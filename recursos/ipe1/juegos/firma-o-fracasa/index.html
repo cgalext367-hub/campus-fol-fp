@@ -1,0 +1,1612 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="FIRMA O FRACASA — El desafío del contrato. Videojuego educativo de IPE I, Unidad 5: El contrato de trabajo (RA3.b).">
+<title>Firma o Fracasa — El desafío del contrato</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='14' y='6' width='36' height='48' rx='4' fill='%23fff' stroke='%23b9bdc4' stroke-width='3'/%3E%3Crect x='20' y='16' width='24' height='4' fill='%232fa36b'/%3E%3Crect x='20' y='26' width='18' height='4' fill='%23b9bdc4'/%3E%3Cpath d='M20 44c6-8 8 4 14-4s6 4 10 0' stroke='%23d44737' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<style>:root{
+  --bg:#e9e1d3; --bg2:#ddd3c2; --card:#fffdf9; --ink:#1d2430; --ink2:#4a5363; --mute:#6d7584;
+  --line:#d9d2c5; --verde:#1f7a4d; --verde2:#2fa36b; --verdeS:#e3f3ea; --rojo:#d44737; --rojo2:#b8382a; --rojoS:#fbe7e3;
+  --ambar:#c98a12; --ambarS:#fbf0d6; --azul:#2c6ea8; --azulS:#e2eef8; --sombra:0 18px 48px rgba(60,45,20,.18);
+  --r:18px; --fs:16px;
+}
+html.contraste{ --bg:#fff; --bg2:#fff; --card:#fff; --ink:#000; --ink2:#000; --mute:#222; --line:#000;
+  --verde:#005c2e; --verde2:#00703a; --rojo:#a3000f; --rojo2:#7a000b; --ambar:#7a4f00; --azul:#00407a; }
+html.grande{ --fs:19px; }
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"Inter","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;font-size:var(--fs);}
+body{overflow:hidden}
+button{font:inherit;cursor:pointer}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+html.reducido *{animation:none!important;transition:none!important}
+
+/* ---------- lienzo de la ciudad ---------- */
+#ciudad{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#ciudad.arrastrando{cursor:grabbing}
+
+/* ---------- portada ---------- */
+.portada{position:fixed;left:clamp(16px,5vw,64px);top:50%;transform:translateY(-50%);width:min(520px,calc(100vw - 32px));
+  background:rgba(255,253,249,.97);border-radius:22px;box-shadow:var(--sombra);padding:clamp(22px,4vw,34px) clamp(20px,3.5vw,34px);z-index:5;max-height:calc(100vh - 32px);overflow:auto}
+.etiqueta{font-size:.72rem;letter-spacing:.14em;font-weight:800;color:var(--verde);text-transform:uppercase}
+.tit-grande{font-family:"Arial Black","Inter",system-ui,sans-serif;font-weight:900;line-height:.92;margin:.25em 0 .1em;letter-spacing:-.02em}
+.tit-grande .a{display:block;color:var(--verde);font-size:clamp(3rem,9vw,4.6rem)}
+.tit-grande .o{display:block;color:var(--mute);font-size:1.6rem;margin:.12em 0 .05em}
+.tit-grande .b{display:block;color:var(--rojo);font-size:clamp(3rem,9vw,4.6rem)}
+.subt{font-weight:700;color:var(--ink2);font-size:1.15rem;margin:.6em 0 1.2em}
+.btn{border:0;border-radius:999px;padding:.8em 1.4em;font-weight:700;display:inline-flex;align-items:center;gap:.5em;justify-content:center}
+.btn-p{background:linear-gradient(180deg,var(--verde2),var(--verde));color:#fff;box-shadow:0 10px 22px rgba(31,122,77,.28);width:100%;font-size:1.05rem;padding:1em 1.4em;justify-content:flex-start}
+.btn-p:hover{filter:brightness(1.06)}
+.btn-s{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn-s:hover{border-color:var(--verde)}
+.btn-r{background:var(--rojo);color:#fff}
+.btn-g{background:var(--verde);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.fila{display:flex;gap:10px;flex-wrap:wrap}
+.fila>.btn-s{flex:1 1 140px}
+.peq{font-size:.82rem;color:var(--mute);line-height:1.45}
+
+/* ---------- HUD ---------- */
+.hud{position:fixed;top:12px;left:12px;right:12px;display:flex;gap:10px;align-items:flex-start;justify-content:space-between;z-index:4;pointer-events:none;flex-wrap:wrap}
+.hud>*{pointer-events:auto}
+.hud-eq{background:var(--card);border-radius:16px;box-shadow:0 6px 20px rgba(0,0,0,.08);padding:10px 14px;display:flex;gap:12px;align-items:center}
+.hud-eq b{font-size:1rem}
+.mini-av{width:34px;height:34px;border-radius:50%;flex:none}
+.medidores{display:flex;gap:8px;flex-wrap:wrap}
+.med{background:var(--card);border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.08);padding:8px 12px;min-width:120px}
+.med small{display:block;font-size:.68rem;font-weight:800;letter-spacing:.08em;color:var(--mute);text-transform:uppercase}
+.med b{font-size:1.1rem}
+.barra{height:6px;border-radius:9px;background:var(--bg2);overflow:hidden;margin-top:4px}
+.barra i{display:block;height:100%;border-radius:9px;background:var(--verde2)}
+.hud-btns{display:flex;gap:6px;flex-wrap:wrap}
+.ico{background:var(--card);border:0;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.08);padding:9px 12px;font-weight:700}
+.zoom{position:fixed;right:12px;bottom:12px;display:flex;flex-direction:column;gap:6px;z-index:4}
+.zoom .ico{width:44px;height:44px;padding:0;font-size:1.2rem}
+.aviso-mapa{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-weight:600;z-index:4;max-width:calc(100vw - 120px);text-align:center;font-size:.9rem;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.aviso-mapa kbd{background:#fff;color:var(--ink);border-radius:5px;padding:0 6px;font-weight:800}
+.lista-mis{position:fixed;left:12px;bottom:12px;z-index:4;background:var(--card);border-radius:16px;box-shadow:0 6px 20px rgba(0,0,0,.08);padding:10px 12px;width:260px;max-height:46vh;overflow:auto}
+.lista-mis h4{margin:0 0 6px;font-size:.75rem;letter-spacing:.1em;color:var(--mute);text-transform:uppercase}
+.lista-mis button{display:flex;width:100%;text-align:left;gap:8px;align-items:center;border:0;background:none;padding:5px 4px;border-radius:8px;font-size:.88rem;color:var(--ink)}
+.lista-mis button:hover:not(:disabled){background:var(--bg)}
+.lista-mis button:disabled{color:var(--mute);cursor:default}
+.num{width:24px;height:24px;border-radius:50%;display:inline-grid;place-items:center;font-size:.78rem;font-weight:800;background:var(--bg2);color:var(--ink2);flex:none}
+.num.ok{background:var(--verde2);color:#fff}
+.num.act{background:var(--rojo);color:#fff}
+@media (max-width:760px){ .lista-mis{display:none} .med{min-width:96px;padding:6px 9px} .aviso-mapa{bottom:70px;max-width:calc(100vw - 32px)} }
+
+/* ---------- capas / paneles ---------- */
+.capa{position:fixed;inset:0;background:rgba(40,32,20,.42);z-index:10;display:flex;align-items:center;justify-content:center;padding:16px}
+.panel{background:var(--card);border-radius:var(--r);box-shadow:var(--sombra);width:min(980px,100%);max-height:calc(100vh - 32px);overflow:auto;position:relative}
+.panel.estrecho{width:min(620px,100%)}
+.p-cab{position:sticky;top:0;background:var(--card);z-index:2;padding:18px 22px 12px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.p-cab h2{margin:.15em 0 0;font-size:1.45rem;line-height:1.15}
+.p-cuerpo{padding:18px 22px 22px}
+.p-pie{position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:12px 22px;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;z-index:2}
+.cerrar{border:0;background:var(--bg);border-radius:50%;width:38px;height:38px;font-size:1.1rem;flex:none}
+.chip{display:inline-block;border-radius:999px;padding:.18em .7em;font-size:.72rem;font-weight:800;letter-spacing:.04em;background:var(--verdeS);color:var(--verde)}
+.chip.r{background:var(--rojoS);color:var(--rojo2)} .chip.a{background:var(--ambarS);color:var(--ambar)} .chip.z{background:var(--azulS);color:var(--azul)}
+.intro{background:var(--bg);border-radius:14px;padding:14px 16px;margin-bottom:16px;line-height:1.5}
+.intro b{color:var(--verde)}
+.nota{border-left:4px solid var(--azul);background:var(--azulS);padding:10px 14px;border-radius:0 12px 12px 0;margin:12px 0;line-height:1.45;font-size:.92rem}
+.fb{border-radius:12px;padding:12px 14px;margin-top:10px;line-height:1.45;font-size:.93rem}
+.fb.ok{background:var(--verdeS);border:1.5px solid var(--verde2)}
+.fb.ko{background:var(--rojoS);border:1.5px solid var(--rojo)}
+.fb.pi{background:var(--ambarS);border:1.5px solid var(--ambar)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+input[type=text],textarea,select{font:inherit;width:100%;padding:.7em .85em;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+label.lb{display:block;font-weight:700;margin:12px 0 6px;font-size:.92rem}
+
+/* ---------- tarjetas y bandejas ---------- */
+.mazo{display:flex;flex-wrap:wrap;gap:10px;min-height:60px;padding:10px;border-radius:14px;background:var(--bg);margin-bottom:14px}
+.tarjeta{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.9rem;line-height:1.35;max-width:300px;box-shadow:0 3px 8px rgba(0,0,0,.06);cursor:grab;user-select:none;text-align:left}
+.mazo .tarjeta{flex:1 1 230px;max-width:360px}
+.tarjeta.sel{border-color:var(--azul);box-shadow:0 0 0 3px var(--azulS)}
+.tarjeta.bien{border-color:var(--verde2);background:var(--verdeS);cursor:default}
+.tarjeta.mal{border-color:var(--rojo);background:var(--rojoS)}
+.bandejas{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.bandeja{border:2px dashed var(--line);border-radius:14px;padding:10px;min-height:120px;background:#fffcf6;display:flex;flex-direction:column;gap:8px}
+.bandeja.sobre{border-color:var(--azul);background:var(--azulS)}
+.bandeja h4{margin:0 0 4px;font-size:.88rem}
+.bandeja h4 small{display:block;font-weight:500;color:var(--mute);font-size:.75rem}
+.bandeja .tarjeta{max-width:none;font-size:.82rem}
+
+/* ---------- contrato (M2) ---------- */
+.papel{background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.08);padding:22px 26px;font-family:Georgia,"Times New Roman",serif;line-height:1.55}
+.papel h3{text-align:center;letter-spacing:.06em;margin:0 0 10px;font-size:1.05rem}
+.clausula{border-radius:10px;padding:10px 12px;margin:8px 0;border:1.5px solid transparent;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+.clausula:hover{background:#faf6ee}
+.clausula .tg{display:flex;gap:6px;font-family:Inter,system-ui,sans-serif}
+.tg button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:.3em .8em;font-size:.8rem;font-weight:700}
+.tg button.on.v{background:var(--verde);color:#fff;border-color:var(--verde)}
+.tg button.on.n{background:var(--rojo);color:#fff;border-color:var(--rojo)}
+.clausula.bien{border-color:var(--verde2);background:var(--verdeS)}
+.clausula.mal{border-color:var(--rojo);background:var(--rojoS)}
+.clausula .exp{grid-column:1/-1;font-family:Inter,system-ui,sans-serif;font-size:.85rem;color:var(--ink2)}
+@media (max-width:600px){.clausula{grid-template-columns:1fr}}
+
+/* ---------- fuentes (M3) ---------- */
+.navegador{border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.nav-barra{background:var(--bg);padding:8px 12px;display:flex;gap:8px;align-items:center;font-size:.85rem;color:var(--mute)}
+.nav-barra span{background:#fff;border-radius:999px;padding:4px 12px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fuentes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;padding:12px}
+.fuente{border:1.5px solid var(--line);border-radius:12px;padding:10px;background:#fff;text-align:left}
+.fuente:hover,.fuente.on{border-color:var(--azul);background:var(--azulS)}
+.fuente b{display:block;font-size:.95rem}
+.fuente small{color:var(--mute);font-size:.76rem}
+.visor{padding:14px 16px;border-top:1px solid var(--line);font-size:.9rem;line-height:1.5;background:#fcfbf8;max-height:260px;overflow:auto}
+
+/* ---------- opciones (M4, M6, M7) ---------- */
+.ops{display:grid;gap:8px;margin-top:10px}
+.op{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:11px 14px;text-align:left;line-height:1.35;display:flex;gap:10px;align-items:flex-start}
+.op:hover:not(:disabled){border-color:var(--azul)}
+.op.bien{border-color:var(--verde2);background:var(--verdeS)}
+.op.mal{border-color:var(--rojo);background:var(--rojoS)}
+.op:disabled{cursor:default}
+.op .l{font-weight:800;color:var(--azul);flex:none}
+.ficha{border-radius:16px;background:var(--bg);padding:16px}
+.ficha h3{margin:.1em 0 .4em}
+.ficha ul{margin:.4em 0;padding-left:1.2em;line-height:1.5}
+.pasos{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.pasos i{width:30px;height:8px;border-radius:9px;background:var(--bg2)}
+.pasos i.ok{background:var(--verde2)} .pasos i.ko{background:var(--rojo)} .pasos i.act{background:var(--ink2)}
+.persona{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.persona .cara{width:54px;height:54px;border-radius:50%;flex:none}
+.bocadillo{background:#fff;border-radius:14px;padding:12px 14px;border:1.5px solid var(--line);line-height:1.45;position:relative}
+
+/* ---------- tabla comparativa ---------- */
+.tabla{width:100%;border-collapse:collapse;font-size:.88rem}
+.tabla th,.tabla td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+.tabla th{background:var(--bg)}
+.tabla td.c{text-align:center}
+
+/* ---------- informe ---------- */
+.ind{display:grid;grid-template-columns:minmax(0,1fr) 110px 48px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.ind .barra{height:10px}
+.final-sello{border-radius:18px;padding:18px;color:#fff;margin-bottom:14px}
+.final-sello h3{margin:.1em 0 .3em;font-size:1.5rem}
+.final-A{background:linear-gradient(135deg,#2fa36b,#1f7a4d)} .final-B{background:linear-gradient(135deg,#d9a12a,#b07a0c)}
+.final-C{background:linear-gradient(135deg,#df5a49,#a83224)} .final-D{background:linear-gradient(135deg,#3f86c6,#245e93)}
+.historial{font-size:.86rem;line-height:1.5;max-height:240px;overflow:auto;background:var(--bg);border-radius:12px;padding:10px 14px}
+.toast{position:fixed;top:84px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:12px;z-index:30;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:90vw;text-align:center}
+.av-op{border:2px solid var(--line);border-radius:14px;background:#fff;padding:8px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.78rem}
+.av-op.on{border-color:var(--verde);box-shadow:0 0 0 3px var(--verdeS)}
+.esc-op{border:2px solid var(--line);border-radius:14px;background:#fff;padding:12px;text-align:left}
+.esc-op.on{border-color:var(--verde);box-shadow:0 0 0 3px var(--verdeS)}
+.esc-op b{display:block}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.sw input{width:22px;height:22px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:.4em 1em;font-weight:700;font-size:.85rem}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.subt-voz{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);background:rgba(0,0,0,.82);color:#fff;padding:8px 14px;border-radius:10px;z-index:40;max-width:80vw;font-size:.9rem}
+
+@media print{
+  body{overflow:visible;background:#fff}
+  #ciudad,.hud,.zoom,.aviso-mapa,.lista-mis,.p-pie,.cerrar,.no-print{display:none!important}
+  .capa{position:static;background:none;padding:0;display:block}
+  .panel{box-shadow:none;max-height:none;width:100%}
+  .p-cab{position:static}
+}
+</style>
+</head>
+<body>
+<canvas id="ciudad" aria-label="Mapa de la ciudad con ocho lugares de misión"></canvas>
+<main id="portada" class="portada" hidden></main>
+<div id="hud" class="hud"></div>
+<nav id="listaMis" class="lista-mis" aria-label="Misiones" hidden></nav>
+<div id="aviso" class="aviso-mapa" aria-live="polite" hidden></div>
+<div id="zoom" class="zoom" hidden>
+  <button class="ico" id="zIn" aria-label="Acercar">+</button>
+  <button class="ico" id="zOut" aria-label="Alejar">−</button>
+  <button class="ico" id="zC" aria-label="Centrar en el avatar" title="Centrar en el avatar">◎</button>
+</div>
+<noscript><p style="padding:20px">Este juego necesita JavaScript. Ábrelo con Chrome, Edge o Firefox.</p></noscript>
+<script>/* =====================================================================
+   FIRMA O FRACASA · IPE I · Unidad 5 · El contrato de trabajo
+   DATOS: criterio, indicadores, escenarios y misiones
+   Normativa: ET (RDL 2/2015) tras RDL 32/2021; SMI 2026 (RD 126/2026)
+   ===================================================================== */
+const META = {
+  titulo: 'Firma o Fracasa',
+  subtitulo: 'El desafío del contrato',
+  unidad: 'IPE I · Unidad 5 · El contrato de trabajo',
+  version: '1.0',
+  codigoDocente: 'FIRMA5',
+  smi: '1.221 €/mes en 14 pagas (RD 126/2026)'
+};
+
+const CRITERIO = {
+  code: 'RA3.b',
+  ra: 'RA3. Analiza sus condiciones laborales como persona trabajadora por cuenta ajena identificándolas en los principales tipos de cambios y vicisitudes relevantes que se pueden presentar en la relación laboral en la normativa laboral y especialmente en el convenio colectivo del sector.',
+  texto: 'b) Se han comparado las principales modalidades de contratación, localizando los diferentes modelos en las fuentes oficiales.'
+};
+
+/* Indicadores didácticos (no son letras oficiales): uno por misión */
+const IND = [
+  { id:1, corto:'Relación laboral', t:'Identifica cuándo existe un contrato de trabajo (notas de laboralidad) y distingue relación común, especial, excluida y trabajo autónomo.' },
+  { id:2, corto:'Elementos y cláusulas', t:'Reconoce los elementos, la capacidad, la forma y los límites legales de las cláusulas de un contrato.' },
+  { id:3, corto:'Fuentes oficiales', t:'Localiza los modelos de contrato y las normas aplicables en las fuentes oficiales (SEPE, BOE, convenio, Seguridad Social).' },
+  { id:4, corto:'Elegir modalidad', t:'Selecciona la modalidad de contrato adecuada a cada necesidad real de la empresa.' },
+  { id:5, corto:'Comparar modalidades', t:'Compara las modalidades por duración, requisitos, período de prueba, retribución e indemnización.' },
+  { id:6, corto:'Límites y cálculos', t:'Aplica los límites legales con cálculos sencillos (prueba, encadenamiento, horas complementarias, indemnización).' },
+  { id:7, corto:'Contratación ética', t:'Detecta usos fraudulentos o discriminatorios de la contratación y valora sus consecuencias.' },
+  { id:8, corto:'Auditoría final', t:'Revisa y corrige sus decisiones de contratación y las justifica con su historial.' }
+];
+
+/* Modalidades disponibles en la Sala de selección */
+const MOD = {
+  IND:  { n:'Indefinido ordinario a jornada completa', c:'#1f7a4d', corto:'Indefinido' },
+  INDP: { n:'Indefinido a tiempo parcial', c:'#3b8f62', corto:'Indef. parcial' },
+  FD:   { n:'Fijo-discontinuo', c:'#2c6ea8', corto:'Fijo-discontinuo' },
+  CP:   { n:'Temporal por circunstancias de la producción', c:'#c98a12', corto:'Circ. producción' },
+  SUS:  { n:'Temporal por sustitución', c:'#a8641f', corto:'Sustitución' },
+  ALT:  { n:'Formativo en alternancia', c:'#7b4fa8', corto:'Alternancia' },
+  PRA:  { n:'Formativo para la obtención de la práctica profesional', c:'#a24f86', corto:'Práctica profesional' },
+  AUT:  { n:'Contrato mercantil: que se dé de alta como autónomo/a y facture', c:'#d44737', corto:'Falso autónomo' }
+};
+
+const POR_QUE_NO = {
+  IND:'El indefinido ordinario es la regla general, pero aquí la necesidad es temporal, de temporada, parcial o formativa: hay una modalidad que encaja mejor.',
+  INDP:'El tiempo parcial indefinido sirve para un puesto estable con menos horas que la jornada completa. Revisa si el puesto es estable y cuántas horas necesita.',
+  FD:'El fijo-discontinuo es para trabajos de temporada o intermitentes que se repiten (con llamamiento). Si la necesidad no se repite, no encaja.',
+  CP:'Circunstancias de la producción: solo para aumentos ocasionales e imprevisibles (máx. 6 meses, ampliable a 1 año por convenio sectorial) o situaciones previsibles de corta duración (máx. 90 días al año). No sirve para puestos estables.',
+  SUS:'La sustitución exige una persona concreta con derecho a reserva de puesto (o completar una jornada reducida, o cubrir un proceso de selección hasta 3 meses).',
+  ALT:'La formación en alternancia combina trabajo con un proceso formativo (FP, universidad o certificados) que la persona está cursando.',
+  PRA:'La práctica profesional es para quien ya tiene un título (en los 3 años siguientes, 5 con discapacidad) y necesita adquirir experiencia adecuada a su nivel.',
+  AUT:'Si la persona trabaja con horario, medios y órdenes de la empresa, es trabajo por cuenta ajena: hacerla autónoma es un «falso autónomo» y la Inspección lo considera fraude.'
+};
+
+/* ------------------------- ESCENARIOS ------------------------- */
+const ESCENARIOS = [
+ { id:'olivo', nombre:'Olivo Azul Diagnóstico', tipo:'Clínica de diagnóstico por imagen', plantilla:22, color:'#2fa36b',
+   desc:'Clínica privada de diagnóstico por imagen (22 personas en plantilla). Abre una nueva sala de resonancia magnética.',
+   capital:40000,
+   vacantes:[
+    { puesto:'Técnica superior en Imagen (TSID)', icono:'🩻',
+      txt:'Marta, técnica de TAC, va a disfrutar de su permiso por nacimiento y cuidado de menor (16 semanas). Necesitáis a alguien que la cubra y que deje el puesto cuando ella vuelva.',
+      datos:['Marta conserva su puesto mientras dura el permiso.','La nueva persona tiene el título de TSID y 4 años de experiencia.','Duración: mientras Marta esté de permiso.'],
+      ok:'SUS', exp:'Marta tiene derecho a reserva de puesto: es un contrato temporal por sustitución. En el contrato debe constar el nombre de la persona sustituida y la causa.', pista:'¿Existe una persona concreta que vuelve a su puesto?', coste:6200 },
+    { puesto:'Técnico/a de resonancia magnética', icono:'🧲',
+      txt:'La nueva sala de resonancia abre de forma permanente, mañana y tarde, todo el año. La dirección necesita a una persona a jornada completa.',
+      datos:['Puesto nuevo y estable.','Jornada completa (40 h semanales).','Sin fecha de finalización prevista.'],
+      ok:'IND', exp:'Es una necesidad permanente: la regla general es el contrato indefinido. Usar un temporal para un puesto estructural sería fraude.', pista:'¿Hay alguna fecha en la que este puesto dejará de ser necesario?', coste:7800 },
+    { puesto:'Técnico en Imagen recién titulado', icono:'🎓',
+      txt:'Javier terminó el CFGS de Imagen para el Diagnóstico hace 14 meses y nunca ha trabajado en un TAC. Queréis que adquiera experiencia acorde a su título durante un año.',
+      datos:['Título obtenido hace 14 meses.','Sin experiencia previa en la clínica.','Duración prevista: 12 meses.'],
+      ok:'PRA', exp:'Contrato formativo para la obtención de la práctica profesional: dentro de los 3 años siguientes al título, duración de 6 meses a 1 año y período de prueba máximo de 1 mes (salvo convenio).', pista:'Ya tiene el título: ¿qué contrato formativo es para quien ya ha terminado sus estudios?', coste:5600 },
+    { puesto:'Refuerzo de técnicos por derivaciones', icono:'📈',
+      txt:'El servicio público de salud os deriva de forma imprevista a cientos de pacientes durante 4 meses para reducir su lista de espera. Después volveréis a la actividad normal.',
+      datos:['Aumento imprevisto de la actividad.','Duración estimada: 4 meses.','No se repetirá cada año.'],
+      ok:'CP', exp:'Incremento ocasional e imprevisible de la actividad: temporal por circunstancias de la producción (máximo 6 meses, ampliable hasta 1 año por convenio sectorial). La causa debe detallarse en el contrato.', pista:'Es un aumento puntual e imprevisible, no un puesto estable.', coste:4300 },
+    { puesto:'Recepcionista de tarde', icono:'🗂️',
+      txt:'La recepción necesita a una persona de lunes a viernes por la tarde, 20 horas a la semana, de forma estable y sin fecha de fin.',
+      datos:['20 horas semanales.','Necesidad permanente.','Todo el año.'],
+      ok:'INDP', exp:'Necesidad estable con menos horas que la jornada completa: contrato indefinido a tiempo parcial, que debe hacerse por escrito indicando las horas y su distribución.', pista:'Estable… pero no a jornada completa.', coste:3900 },
+    { puesto:'Estudiante de FP en alternancia', icono:'📚',
+      txt:'Ana, de 20 años, cursa el CFGS de Imagen en un programa de FP que combina las clases con un contrato en la empresa. El instituto y la clínica han firmado el plan formativo.',
+      datos:['Está estudiando el ciclo ahora mismo.','Hay plan formativo individual y tutor/a en la empresa.','Duración: los dos cursos del ciclo.'],
+      ok:'ALT', exp:'Formación en alternancia: compatibiliza trabajo y estudios (duración de 3 meses a 2 años, sin período de prueba, tiempo de trabajo efectivo máximo del 65 % el primer año y del 85 % el segundo).', pista:'Sigue estudiando: el contrato debe combinar trabajo y formación.', coste:4100 }
+   ]},
+ { id:'mamobus', nombre:'Mamobús Sur', tipo:'Unidad móvil de cribado mamográfico', plantilla:30, color:'#2c6ea8',
+   desc:'Empresa que recorre los pueblos de la provincia con unidades móviles de mamografía en campañas de primavera y otoño (30 personas en plantilla).',
+   capital:40000,
+   vacantes:[
+    { puesto:'Técnicas de mamografía de campaña', icono:'🚐',
+      txt:'Cada año hay dos campañas (primavera y otoño). Las fechas exactas cambian según el calendario de los ayuntamientos, pero las campañas se repiten siempre.',
+      datos:['Trabajo que se repite cada año.','Fechas de inicio variables.','Fuera de campaña no hay actividad para este puesto.'],
+      ok:'FD', exp:'Trabajos de temporada o intermitentes que se repiten: contrato fijo-discontinuo, por escrito, con llamamiento según los criterios del convenio. Las personas conservan su antigüedad.', pista:'La actividad se repite cada año, aunque no sepáis la fecha exacta.', coste:6900 },
+    { puesto:'Conductor/a de la unidad móvil', icono:'🛻',
+      txt:'Fuera de campaña la persona conductora traslada equipos, lleva las unidades a revisión y apoya en el almacén. Se le necesita todo el año a jornada completa.',
+      datos:['Actividad durante todo el año.','Jornada completa.','Sin fecha de fin.'],
+      ok:'IND', exp:'Hay trabajo estable todo el año a jornada completa: contrato indefinido ordinario.', pista:'¿Hay meses en los que no se le necesite?', coste:7600 },
+    { puesto:'Completar una jornada reducida', icono:'⏳',
+      txt:'Lucía, técnica fija, ha pedido reducir su jornada a la mitad por cuidado de su hijo pequeño. Necesitáis a alguien que complete la otra mitad de su jornada.',
+      datos:['Lucía mantiene su puesto con jornada reducida.','La nueva persona trabaja las horas que deja Lucía.','Durará mientras dure la reducción.'],
+      ok:'SUS', exp:'El contrato de sustitución también sirve para completar la jornada reducida de otra persona trabajadora por causa legal. Debe constar el nombre de la persona y la causa.', pista:'Hay una persona concreta que conserva su puesto con menos horas.', coste:3800 },
+    { puesto:'Refuerzo por avería de otra unidad', icono:'🔧',
+      txt:'Una unidad de otra provincia se ha averiado y, de forma imprevista, os toca cubrir sus rutas durante 3 meses.',
+      datos:['Situación imprevisible.','Duración: 3 meses.','Después, actividad normal.'],
+      ok:'CP', exp:'Incremento ocasional e imprevisible: temporal por circunstancias de la producción (máximo 6 meses, ampliable a 1 año por convenio sectorial).', pista:'Puntual e imprevisible.', coste:4200 },
+    { puesto:'Recién titulada en Imagen', icono:'🎓',
+      txt:'Sara terminó el CFGS de Imagen para el Diagnóstico hace 8 meses. Queréis contratarla 6 meses para que adquiera experiencia en mamografía adecuada a su título.',
+      datos:['Título obtenido hace 8 meses.','Duración: 6 meses.','Tendrá una tutora en la empresa.'],
+      ok:'PRA', exp:'Contrato formativo para la obtención de la práctica profesional (de 6 meses a 1 año, dentro de los 3 años siguientes a obtener el título).', pista:'Ya tiene el título y quiere experiencia.', coste:5300 },
+    { puesto:'Inventario anual de equipos', icono:'📋',
+      txt:'Cada diciembre, durante dos semanas, se revisan e inventarían todos los equipos. Sabéis de antemano las fechas y necesitáis una persona de refuerzo esos días.',
+      datos:['Situación previsible y de corta duración.','2 semanas al año.','Fechas conocidas con antelación.'],
+      ok:'CP', exp:'Situaciones ocasionales, previsibles y de duración reducida: circunstancias de la producción, con un máximo de 90 días en el año natural (no continuados). La empresa debe comunicar en el último trimestre del año la previsión a la representación legal.', pista:'Previsible y muy corto: hay una variante del contrato por circunstancias de la producción para esto.', coste:900 }
+   ]},
+ { id:'brisa', nombre:'Hotel Brisa Marina', tipo:'Hotel de costa de temporada', plantilla:60, color:'#c98a12',
+   desc:'Hotel de playa que abre de abril a octubre y cierra en invierno (60 personas en plantilla).',
+   capital:40000,
+   vacantes:[
+    { puesto:'Camareras y camareros de pisos', icono:'🛏️',
+      txt:'Cada temporada (de abril a octubre) necesitáis al mismo equipo de pisos. En invierno el hotel cierra.',
+      datos:['Temporada que se repite cada año.','Cierre en invierno.','El mismo equipo vuelve cada temporada.'],
+      ok:'FD', exp:'Trabajo de temporada que se repite: fijo-discontinuo, con llamamiento al empezar cada temporada.', pista:'Se repite cada año…', coste:7200 },
+    { puesto:'Jefa de recepción', icono:'🛎️',
+      txt:'Durante el invierno gestiona las reservas, los grupos y las ferias de turismo. Se la necesita todo el año a jornada completa.',
+      datos:['Todo el año.','Jornada completa.','Puesto estable.'],
+      ok:'IND', exp:'Necesidad permanente: indefinido ordinario.', pista:'¿Deja de ser necesaria en algún momento?', coste:8200 },
+    { puesto:'Cocinero en incapacidad temporal', icono:'🍳',
+      txt:'Pedro, cocinero fijo, está de baja por incapacidad temporal tras una operación. Necesitáis a alguien que le cubra hasta que vuelva.',
+      datos:['Pedro conserva su puesto.','Duración: hasta su alta médica.','Persona sustituida identificada.'],
+      ok:'SUS', exp:'Persona con reserva de puesto (incapacidad temporal): temporal por sustitución, indicando el nombre de la persona sustituida y la causa.', pista:'Pedro volverá a su puesto.', coste:4600 },
+    { puesto:'Refuerzo por congreso imprevisto', icono:'🎤',
+      txt:'Un congreso internacional se traslada de forma imprevista a vuestro hotel y lo llena tres semanas más de lo normal.',
+      datos:['Imprevisto.','3 semanas.','No se repetirá.'],
+      ok:'CP', exp:'Incremento ocasional e imprevisible de la actividad: circunstancias de la producción.', pista:'Imprevisto y puntual.', coste:2100 },
+    { puesto:'Aprendiz de cocina', icono:'🥘',
+      txt:'Iván, de 18 años, cursa el ciclo de Cocina en un programa que combina las clases con un contrato en una empresa. Hay plan formativo firmado con su centro.',
+      datos:['Estudia el ciclo ahora.','Plan formativo y tutor/a de empresa.','Duración: hasta terminar el ciclo.'],
+      ok:'ALT', exp:'Formación en alternancia: compatibiliza el trabajo con el proceso formativo que está cursando.', pista:'Trabaja y estudia a la vez.', coste:3900 },
+    { puesto:'Administrativo/a de contabilidad', icono:'🧾',
+      txt:'Se necesita a alguien todo el año, 25 horas a la semana, para la contabilidad y las nóminas.',
+      datos:['25 horas semanales.','Todo el año.','Sin fecha de fin.'],
+      ok:'INDP', exp:'Necesidad estable con jornada inferior a la completa: indefinido a tiempo parcial (por escrito, con horas y distribución).', pista:'Estable, pero no a jornada completa.', coste:4800 }
+   ]}
+];
+
+/* ------------------------- MISIÓN 1 · ¿Es un contrato de trabajo? ------------------------- */
+const M1 = {
+  bandejas:[
+    { id:'COM', t:'Relación laboral común', s:'Se aplica el Estatuto de los Trabajadores' },
+    { id:'ESP', t:'Relación laboral especial', s:'Laboral, con una norma propia' },
+    { id:'EXC', t:'Excluida del Derecho laboral', s:'No es un contrato de trabajo' },
+    { id:'AUT', t:'Trabajo autónomo real', s:'Por cuenta propia' }
+  ],
+  tarjetas:[
+    { t:'Una técnica trabaja en una clínica con horario fijo, cobra cada mes y usa los equipos de la empresa.', ok:'COM', exp:'Cumple las notas de laboralidad: voluntaria, personal, retribuida, por cuenta ajena y bajo dirección de la empresa.' },
+    { t:'Un repartidor «autónomo» tiene turnos que fija la empresa, uniforme de la empresa y no puede rechazar pedidos.', ok:'COM', exp:'Aunque facture como autónomo, hay dependencia y ajenidad: es un falso autónomo. Realmente es una relación laboral común.' },
+    { t:'Una médica residente (MIR) se forma como especialista en un hospital.', ok:'ESP', exp:'La residencia para la formación de especialistas en Ciencias de la Salud es una relación laboral de carácter especial.' },
+    { t:'Una persona trabaja como empleada de hogar cuidando a una familia.', ok:'ESP', exp:'El servicio del hogar familiar es una relación laboral especial con su propia norma.' },
+    { t:'Un funcionario de carrera del servicio público de salud.', ok:'EXC', exp:'La relación funcionarial se rige por normas administrativas: está excluida del Estatuto de los Trabajadores.' },
+    { t:'Una vecina ayuda gratis, por amistad, en la mudanza de un amigo.', ok:'EXC', exp:'Los trabajos amistosos, benévolos o de buena vecindad están excluidos: no hay retribución ni dependencia.' },
+    { t:'Un hijo que vive con sus padres ayuda en la tienda familiar (salvo que se demuestre que es asalariado).', ok:'EXC', exp:'Los trabajos familiares de quienes conviven con quien les da trabajo se excluyen, salvo que se demuestre que son personas asalariadas.' },
+    { t:'Una fisioterapeuta tiene su propia consulta, fija sus precios y horarios y atiende a varios clientes.', ok:'AUT', exp:'Trabaja por cuenta propia, con sus medios, organización y riesgo: es autónoma real.' }
+  ],
+  notas:['Voluntaria','Personal','Retribuida','Por cuenta ajena (ajenidad)','Dependiente (bajo dirección de la empresa)']
+};
+
+/* ------------------------- MISIÓN 2 · Revisa el borrador ------------------------- */
+function clausulasM2(esc){
+  const emp = esc.nombre;
+  return [
+    { t:`REUNIDOS: de una parte, ${emp}; de otra, Nerea L., de 17 años, que firma con la autorización escrita de su madre.`, ok:'V', exp:'Las personas de 16 y 17 años pueden contratar con autorización de sus padres o tutores (o si viven de forma independiente con su consentimiento).' },
+    { t:'PRIMERA. La trabajadora prestará servicios como auxiliar administrativa en la sede de la empresa, a jornada completa de 40 horas semanales.', ok:'V', exp:'Objeto, lugar y jornada claros y dentro del máximo legal de 40 horas semanales de promedio en cómputo anual.' },
+    { t:'SEGUNDA. Retribución: 1.000 € brutos mensuales en 14 pagas por la jornada completa.', ok:'N', exp:`Es inferior al Salario Mínimo Interprofesional de 2026 (${META.smi}). Además, debe respetarse el salario del convenio.` },
+    { t:'TERCERA. Período de prueba: 6 meses.', ok:'N', exp:`Para personas que no son técnicos titulados el máximo legal es de 2 meses (3 en empresas de menos de 25 personas). Esta empresa tiene ${esc.plantilla} personas: el máximo sería ${esc.plantilla<25?'3':'2'} meses, salvo lo que fije el convenio.` },
+    { t:'CUARTA. La trabajadora renuncia a sus vacaciones anuales a cambio de una compensación de 300 €.', ok:'N', exp:'Las vacaciones (mínimo 30 días naturales) son irrenunciables y no pueden sustituirse por dinero, salvo al terminar el contrato.' },
+    { t:'QUINTA. Al ser menor de edad, no realizará trabajos nocturnos ni horas extraordinarias.', ok:'V', exp:'Correcto: las personas menores de 18 años no pueden hacer trabajo nocturno ni horas extraordinarias.' },
+    { t:'SEXTA. En caso de embarazo, el contrato quedará extinguido automáticamente.', ok:'N', exp:'Cláusula discriminatoria y nula. El embarazo está especialmente protegido.' },
+    { t:'SÉPTIMA. La empresa comunicará el contenido del contrato al Servicio Público de Empleo y entregará la copia básica a la representación legal en un plazo de 10 días.', ok:'V', exp:'Es una obligación de la empresa: comunicar el contrato (Contrat@) y entregar la copia básica a la representación legal en 10 días.' },
+    { t:'OCTAVA. En lo no previsto, se aplicará el Estatuto de los Trabajadores y el convenio colectivo del sector.', ok:'V', exp:'Correcto: el contrato se integra con la ley y el convenio, que son normas mínimas.' }
+  ];
+}
+
+/* ------------------------- MISIÓN 3 · Fuentes oficiales ------------------------- */
+const FUENTES = {
+  SEPE:{ n:'SEPE', s:'Servicio Público de Empleo Estatal', url:'sepe.es › Empresas › Contratos de trabajo',
+    html:'<b>Contratos de trabajo · Modelos</b><br>Aquí la empresa encuentra la <b>guía de contratos</b> y los <b>modelos oficiales</b> de cada modalidad: indefinido, fijo-discontinuo, duración determinada (circunstancias de la producción y sustitución), formativo en alternancia y formativo para la obtención de la práctica profesional.<br><br><b>Contrat@</b>: aplicación para <b>comunicar el contenido de los contratos</b> y sus copias básicas en los <b>10 días</b> siguientes a su firma.' },
+  BOE:{ n:'BOE', s:'Boletín Oficial del Estado', url:'boe.es › Códigos electrónicos › Estatuto de los Trabajadores',
+    html:'<b>Real Decreto Legislativo 2/2015 · Estatuto de los Trabajadores</b><br>Art. 1: ámbito y exclusiones · Art. 2: relaciones especiales · Art. 7: capacidad para contratar · Art. 8: forma del contrato · Art. 11: contratos formativos · Art. 12: tiempo parcial y relevo · <b>Art. 14: período de prueba</b> · Art. 15: duración (circunstancias de la producción y sustitución) · Art. 16: fijos-discontinuos.<br><br><b>Real Decreto-ley 32/2021</b>: reforma laboral que reorganizó las modalidades de contratación.' },
+  CONV:{ n:'Convenio colectivo', s:'Boletín provincial / REGCON', url:'Registro de convenios (REGCON) · Boletín Oficial de la Provincia',
+    html:'<b>Convenio colectivo del sector</b><br>Fija las <b>tablas salariales</b> de cada grupo profesional, la jornada anual, los <b>períodos de prueba</b> (si mejoran la ley), la ampliación del contrato por circunstancias de la producción hasta 1 año, los criterios de <b>llamamiento</b> de los fijos-discontinuos y la retribución de los contratos formativos.' },
+  SS:{ n:'Seguridad Social', s:'Tesorería General (TGSS) · Sistema RED', url:'seg-social.es › Empresarios › Afiliación',
+    html:'<b>Afiliación y alta</b><br>La empresa debe dar de <b>alta</b> a la persona trabajadora <b>antes de que empiece a trabajar</b>, a través del Sistema RED. También se comunican las bajas y las variaciones de datos.' },
+  INSP:{ n:'Inspección de Trabajo', s:'ITSS', url:'mites.gob.es › Inspección de Trabajo',
+    html:'<b>Inspección de Trabajo y Seguridad Social</b><br>Vigila que se cumplan las normas laborales. Tiene un <b>buzón</b> para comunicar fraudes (por ejemplo, contratos temporales sin causa o falsos autónomos). Puede proponer sanciones.' }
+};
+const M3 = [
+  { q:'Necesitáis descargar el modelo oficial de contrato formativo para la obtención de la práctica profesional.', ok:'SEPE', exp:'El SEPE publica la guía y los modelos oficiales de contrato.' },
+  { q:'¿Dónde comprobáis cuál es el período de prueba máximo que fija la ley?', ok:'BOE', exp:'En el Estatuto de los Trabajadores (art. 14), publicado en el BOE.' },
+  { q:'Habéis firmado un contrato. ¿Con qué organismo y aplicación lo comunicáis en 10 días?', ok:'SEPE', exp:'Con Contrat@, del Servicio Público de Empleo.' },
+  { q:'¿Dónde consultáis el salario que corresponde al grupo profesional de la persona contratada?', ok:'CONV', exp:'Las tablas salariales están en el convenio colectivo del sector.' },
+  { q:'La persona empieza mañana. ¿Dónde tramitáis su alta antes de que empiece?', ok:'SS', exp:'El alta se tramita ante la Tesorería General de la Seguridad Social (Sistema RED) antes del inicio.' },
+  { q:'Una compañera cree que su contrato temporal no tiene causa real. ¿Dónde puede comunicarlo?', ok:'INSP', exp:'La Inspección de Trabajo vigila el fraude en la contratación.' },
+  { q:'¿Qué norma de 2021 reorganizó las modalidades de contratación?', ok:'BOE', exp:'El Real Decreto-ley 32/2021, publicado en el BOE.' },
+  { q:'¿Dónde veis si el contrato por circunstancias de la producción puede ampliarse hasta 1 año en vuestro sector?', ok:'CONV', exp:'La ampliación de 6 meses a 1 año solo es posible si la prevé el convenio colectivo sectorial.' }
+];
+
+/* ------------------------- MISIÓN 5 · Comparador ------------------------- */
+const M5 = {
+  columnas:['IND','FD','CP','SUS','ALT','PRA'],
+  tarjetas:[
+    { t:'Modalidad general, sin fecha de fin', ok:'IND' },
+    { t:'Trabajos de temporada o intermitentes que se repiten, con llamamiento', ok:'FD' },
+    { t:'Conserva la antigüedad de toda la relación, aunque haya meses sin trabajo', ok:'FD' },
+    { t:'Máximo 6 meses, ampliable a 1 año por convenio sectorial', ok:'CP' },
+    { t:'Hasta 90 días al año para situaciones previsibles y cortas', ok:'CP' },
+    { t:'Al terminar, indemnización de 12 días de salario por año trabajado', ok:'CP' },
+    { t:'Dura mientras la persona sustituida tenga reserva de puesto', ok:'SUS' },
+    { t:'Puede cubrir un puesto durante un proceso de selección (máx. 3 meses)', ok:'SUS' },
+    { t:'Duración de 3 meses a 2 años', ok:'ALT' },
+    { t:'No puede tener período de prueba', ok:'ALT' },
+    { t:'Duración de 6 meses a 1 año', ok:'PRA' },
+    { t:'Dentro de los 3 años siguientes al título (5 con discapacidad)', ok:'PRA' }
+  ]
+};
+
+/* ------------------------- MISIÓN 6 · Calculadora laboral ------------------------- */
+const M6 = [
+  { q:'Contratáis a una persona con un contrato temporal de 5 meses. Si el convenio no dice nada, ¿cuál es el período de prueba máximo?',
+    ops:['15 días','1 mes','2 meses','6 meses'], ok:1, exp:'En contratos temporales de duración no superior a 6 meses, el período de prueba no puede superar 1 mes (salvo que el convenio disponga otra cosa).' },
+  { q:'Una empresa de 18 personas contrata indefinidamente a un mozo de almacén (no es técnico titulado). Sin convenio que lo regule, ¿período de prueba máximo?',
+    ops:['1 mes','2 meses','3 meses','6 meses'], ok:2, exp:'En empresas de menos de 25 personas, quien no es técnico titulado puede tener hasta 3 meses de prueba.' },
+  { q:'Lucía ha encadenado tres contratos por circunstancias de la producción en la misma empresa: 19 meses trabajados dentro de un período de 24 meses. ¿Cuál es su situación?',
+    ops:['Sigue siendo temporal mientras tenga contrato','Adquiere la condición de persona trabajadora fija','La empresa debe esperar 6 meses para volver a contratarla','Pasa a ser fija-discontinua automáticamente'], ok:1, exp:'Más de 18 meses en un período de 24, con dos o más contratos por circunstancias de la producción: adquiere la condición de fija.' },
+  { q:'Un contrato por circunstancias de la producción termina tras 6 meses. El salario diario es de 50 €. ¿Indemnización por fin de contrato?',
+    ops:['0 €','300 €','600 €','1.000 €'], ok:1, exp:'12 días por año trabajado: en 6 meses corresponden 6 días × 50 € = 300 €.' },
+  { q:'Un contrato indefinido a tiempo parcial de 20 horas semanales pacta horas complementarias. Si el convenio no dice nada, ¿cuántas horas complementarias pactadas como máximo a la semana (de media)?',
+    ops:['2 horas','4 horas','6 horas','10 horas'], ok:2, exp:'Las horas complementarias pactadas no pueden superar el 30 % de las horas ordinarias (el convenio puede elevarlo hasta el 60 %): 30 % de 20 h = 6 h.' },
+  { q:'En el contrato de formación en alternancia, si el convenio no fija otra cosa, ¿cuál es la retribución mínima del primer año?',
+    ops:['El 40 % del salario del grupo','El 60 % del salario del grupo, en proporción al tiempo de trabajo efectivo y nunca por debajo del SMI proporcional','El 100 % del salario del grupo','Lo que pacten libremente las partes'], ok:1, exp:'No inferior al 60 % el primer año y al 75 % el segundo del salario del grupo profesional, en proporción al tiempo de trabajo efectivo, y nunca inferior al SMI en proporción.' }
+];
+
+/* ------------------------- MISIÓN 7 · Dilemas ------------------------- */
+function dilemasM7(esc){
+  return [
+    { id:'autonomo', titulo:'El «ahorro» del autónomo', quien:'Gerencia', cara:'#7a8696',
+      txt:`«Para ahorrar cotizaciones, que la nueva persona se dé de alta como autónoma y nos facture. Trabajará con nuestro horario, nuestros equipos y nuestras órdenes, como las demás.»`,
+      ops:[
+        { t:'Aceptar: es más barato y ella está de acuerdo.', p:0, cap:+2500, riesgo:+25, clima:-10, fb:'Es un falso autónomo: hay dependencia y ajenidad. La Inspección puede considerarlo relación laboral, exigir las cotizaciones no pagadas con recargo y sancionar a la empresa.' },
+        { t:'Hacerle un contrato de trabajo con alta en la Seguridad Social.', p:1, cap:-1500, riesgo:0, clima:+8, fb:'Correcto: si trabaja bajo la dirección de la empresa, con sus medios y su horario, es trabajo por cuenta ajena.' },
+        { t:'Contrato mercantil solo durante los 3 primeros meses, «a prueba».', p:0.25, cap:+800, riesgo:+15, clima:-5, fb:'Para probar a una persona existe el período de prueba dentro del contrato de trabajo. Durante esos 3 meses seguiría siendo un falso autónomo.' }
+      ]},
+    { id:'becario', titulo:'«Becario» sin contrato', quien:'Coordinación', cara:'#a07c5a',
+      txt:'«Ha venido un chico que terminó el ciclo hace un año. Dice que trabajaría gratis unos meses “para coger experiencia”. ¿Le metemos de becario sin contrato?»',
+      ops:[
+        { t:'Sí: si él quiere, no pasa nada.', p:0, cap:+1200, riesgo:+25, clima:-8, fb:'Ya tiene el título: no está en prácticas académicas con convenio. Si trabaja, es una relación laboral y debe tener contrato y alta. Los derechos laborales son irrenunciables.' },
+        { t:'Ofrecerle un contrato formativo para la obtención de la práctica profesional.', p:1, cap:-1400, riesgo:0, clima:+6, fb:'Correcto: está dentro de los 3 años siguientes al título y quiere adquirir experiencia.' },
+        { t:'Firmar con su antiguo instituto unas prácticas de FCT.', p:0.25, cap:0, riesgo:+10, clima:0, fb:'Las prácticas formativas son para alumnado matriculado, con convenio con el centro educativo, y no pueden sustituir un puesto de trabajo. Él ya ha terminado sus estudios.' }
+      ]},
+    { id:'encadenar', titulo:'Temporal tras temporal', quien:'Dirección financiera', cara:'#5a6f8c',
+      txt:'«El puesto de administración lo cubrimos desde hace dos años con contratos de 6 meses por circunstancias de la producción. Cuando acaba uno, firmamos otro. Así no nos comprometemos.»',
+      ops:[
+        { t:'Seguir igual: cambiando de persona cada vez, nadie llega a los 18 meses.', p:0, cap:+1000, riesgo:+25, clima:-10, fb:'Si un puesto se cubre más de 18 meses en 24 con contratos por circunstancias de la producción, la persona que lo ocupe adquiere la condición de fija. Y un temporal sin causa real es fraude de ley (sanción por cada persona afectada).' },
+        { t:'Convertir el puesto en indefinido: es una necesidad estable.', p:1, cap:-2000, riesgo:-5, clima:+10, fb:'Correcto: las necesidades permanentes se cubren con contratos indefinidos.' },
+        { t:'Pasar a contratos por sustitución.', p:0, cap:0, riesgo:+20, clima:-5, fb:'No hay ninguna persona sustituida: usar la sustitución sin su causa también es fraude.' }
+      ]},
+    { id:'entrevista', titulo:'La pregunta de la entrevista', quien:'Responsable de selección', cara:'#b36a6a',
+      txt:'«En la entrevista de mañana voy a preguntar a cada candidata si piensa tener hijos pronto. Así evitamos sorpresas.»',
+      ops:[
+        { t:'Dejar que pregunte: es información útil para la empresa.', p:0, cap:0, riesgo:+20, clima:-12, fb:'Es una pregunta discriminatoria por razón de sexo. Decidir la contratación por ese motivo vulnera el derecho a la igualdad y puede ser sancionado.' },
+        { t:'Pedirle que pregunte solo por competencias, formación y experiencia.', p:1, cap:0, riesgo:0, clima:+8, fb:'Correcto: la selección debe basarse en criterios objetivos relacionados con el puesto.' },
+        { t:'Preguntarlo en un formulario anónimo para que no quede grabado.', p:0, cap:0, riesgo:+18, clima:-8, fb:'Cambiar el formato no elimina la discriminación.' }
+      ]},
+    { id:'verbal', titulo:'«Ya firmaremos»', quien:'Encargada de turno', cara:'#6a9a7a',
+      txt:'«La nueva técnica empieza hoy. El contrato es temporal de 4 meses, pero lo firmamos la semana que viene y el alta la tramitamos cuando tengamos tiempo.»',
+      ops:[
+        { t:'Vale, lo importante es que empiece ya.', p:0, cap:+300, riesgo:+22, clima:-6, fb:'El alta en la Seguridad Social debe tramitarse antes de empezar. Los contratos temporales de más de 4 semanas deben formalizarse por escrito; si no, se presumen indefinidos y a jornada completa, salvo prueba en contrario.' },
+        { t:'Tramitar el alta antes de que empiece y firmar el contrato por escrito hoy.', p:1, cap:-200, riesgo:0, clima:+5, fb:'Correcto: alta previa, contrato escrito con la causa de la temporalidad y comunicación al SEPE en 10 días.' },
+        { t:'Hacer el alta hoy y dejar el contrato verbal: total, son 4 meses.', p:0.25, cap:0, riesgo:+12, clima:-2, fb:'El alta está bien, pero un temporal de más de 4 semanas debe hacerse por escrito y especificar su causa.' }
+      ]}
+  ];
+}
+
+/* ------------------------- MISIÓN 8 · Auditoría ------------------------- */
+const M8_AFIRMACIONES = [
+  { id:'causa', t:'Cada contrato temporal que hemos hecho tiene una causa real y concreta.' },
+  { id:'falsos', t:'No usamos falsos autónomos ni personas sin contrato.' },
+  { id:'fuentes', t:'Hemos consultado las fuentes oficiales para elegir los modelos y comprobar los límites.' },
+  { id:'estables', t:'Los puestos estables se cubren con contratos indefinidos.' },
+  { id:'clausulas', t:'Nuestros contratos respetan el SMI, el período de prueba legal y los derechos irrenunciables.' },
+  { id:'igualdad', t:'Seleccionamos a las personas sin discriminación.' }
+];
+
+const FINALES = {
+  A:{ t:'Empresa ejemplar', d:'La Inspección no encuentra irregularidades: contratos con causa, por escrito y comunicados. La plantilla confía en la empresa.' },
+  B:{ t:'Contratos con lagunas', d:'No hay fraude grave, pero la Inspección os requiere corregir varios contratos. Toca revisar los procedimientos.' },
+  C:{ t:'Sanción de la Inspección', d:'La Inspección detecta contratos en fraude de ley: las personas afectadas pasan a ser fijas y la empresa recibe una propuesta de sanción.' },
+  D:{ t:'Gran aprendizaje', d:'Empezasteis con decisiones arriesgadas, pero en la auditoría las habéis detectado y corregido. Reconocer y rectificar a tiempo también es una competencia profesional.' }
+};
+
+const AVATARES = [
+  { id:'verde', c:'#2fa36b', n:'Verde' }, { id:'rojo', c:'#d44737', n:'Rojo' }, { id:'azul', c:'#2c6ea8', n:'Azul' },
+  { id:'ambar', c:'#d9a12a', n:'Ámbar' }, { id:'malva', c:'#8a5fb3', n:'Malva' }, { id:'gris', c:'#8d96a3', n:'Plata' }
+];
+
+/* Lugares de la ciudad (coordenadas de casilla) */
+const LUGARES = [
+  { m:1, n:'Asesoría Laboral', t:'¿Es un contrato de trabajo?', x:3, y:3, c:'#2fa36b', ico:'⚖️' },
+  { m:2, n:'Mesa de Firmas', t:'Revisa el borrador', x:7, y:2, c:'#d44737', ico:'✍️' },
+  { m:3, n:'Archivo Oficial', t:'Fuentes oficiales', x:11, y:3, c:'#2c6ea8', ico:'🏛️' },
+  { m:4, n:'Sala de Selección', t:'Seis vacantes', x:12, y:7, c:'#c98a12', ico:'🧑‍💼' },
+  { m:5, n:'Comparador', t:'La tabla de las modalidades', x:11, y:11, c:'#8a5fb3', ico:'📊' },
+  { m:6, n:'Calculadora Laboral', t:'Números que importan', x:7, y:12, c:'#3b8f62', ico:'🧮' },
+  { m:7, n:'Sala de Dirección', t:'¿Todo vale?', x:3, y:11, c:'#a8641f', ico:'🤔' },
+  { m:8, n:'Inspección de Trabajo', t:'La auditoría final', x:2, y:7, c:'#4a5363', ico:'🔍' }
+];
+
+/* =====================================================================
+   CIUDAD ISOMÉTRICA (canvas 2D, sin librerías)
+   ===================================================================== */
+const Ciudad = (() => {
+  const N = 15, TW = 96, TH = 48;
+  let cv, cx, dpr = 1, W = 0, H = 0;
+  let cam = { x: 0, y: 0, z: 1 }, modo = 'portada';
+  let av = { x: 7, y: 7, px: 7, py: 7, color: '#8d96a3', camino: [], t0: 0, desde: null, dir: 1, destino: null };
+  let opciones = {}, hover = null, arr = null, tiempo = 0, reducido = false;
+  const bloqueadas = new Set(), arboles = [], bancos = [], carretera = new Set();
+
+  function clave(x, y) { return x + ',' + y; }
+  function prepararMapa() {
+    for (let i = 1; i < N - 1; i++) { carretera.add(clave(i, 7)); carretera.add(clave(7, i)); }
+    for (let i = 2; i <= 12; i++) { carretera.add(clave(i, 5)); carretera.add(clave(i, 9)); }
+    for (let i = 5; i <= 9; i++) { carretera.add(clave(5, i)); carretera.add(clave(9, i)); }
+    LUGARES.forEach(l => { bloqueadas.add(clave(l.x, l.y)); carretera.delete(clave(l.x, l.y)); });
+    const arb = [[0,0],[1,0],[0,1],[14,0],[13,0],[14,1],[0,14],[1,14],[0,13],[14,14],[13,14],[14,13],[5,1],[9,1],[1,5],[13,5],[1,9],[13,9],[5,13],[9,13],[4,6],[10,6],[4,8],[10,8],[6,4],[8,4],[6,10],[8,10]];
+    arb.forEach(([x, y]) => { if (!bloqueadas.has(clave(x, y)) && !carretera.has(clave(x, y))) { arboles.push({ x, y, s: 0.8 + ((x * 7 + y * 3) % 5) / 10 }); bloqueadas.add(clave(x, y)); } });
+    [[6,6],[8,8]].forEach(([x,y]) => { bancos.push({ x, y }); });
+  }
+
+  function iso(x, y) { return { x: (x - y) * TW / 2, y: (x + y) * TH / 2 }; }
+  function aPantalla(x, y) { const p = iso(x, y); return { x: p.x * cam.z + cam.x, y: p.y * cam.z + cam.y }; }
+  function aCasilla(sx, sy) {
+    const ix = (sx - cam.x) / cam.z, iy = (sy - cam.y) / cam.z;
+    const x = (ix / (TW / 2) + iy / (TH / 2)) / 2, y = (iy / (TH / 2) - ix / (TW / 2)) / 2;
+    return { x: Math.round(x), y: Math.round(y) };
+  }
+
+  function redimensionar() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (modo === 'portada') encuadrePortada(); else if (!cam._ok) centrar(true);
+  }
+  function encuadrePortada() {
+    const z = Math.max(0.55, Math.min(1.05, W / 1500));
+    cam.z = z;
+    const c = iso(7, 7);
+    cam.x = (W < 760 ? W * 0.5 : W * 0.66) - c.x * z;
+    cam.y = H * 0.5 - c.y * z - 20;
+  }
+  function centrar(inmediato) {
+    const p = iso(av.px, av.py);
+    cam.x = W / 2 - p.x * cam.z; cam.y = H / 2 - p.y * cam.z; cam._ok = true;
+  }
+
+  /* --------- dibujo --------- */
+  function rombo(x, y, f, s) {
+    const a = aPantalla(x, y), w = TW / 2 * cam.z, h = TH / 2 * cam.z;
+    cx.beginPath(); cx.moveTo(a.x, a.y - h); cx.lineTo(a.x + w, a.y); cx.lineTo(a.x, a.y + h); cx.lineTo(a.x - w, a.y); cx.closePath();
+    if (f) { cx.fillStyle = f; cx.fill(); } if (s) { cx.strokeStyle = s; cx.lineWidth = 1; cx.stroke(); }
+  }
+  function suelo() {
+    const cont = document.documentElement.classList.contains('contraste');
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      const k = clave(x, y), road = carretera.has(k);
+      let f = (x + y) % 2 ? '#e2d6c1' : '#dccfb8';
+      if (road) f = (x + y) % 2 ? '#cfc3ad' : '#c9bca5';
+      if (cont) f = road ? '#d0d0d0' : '#f2f2f2';
+      rombo(x, y, f, cont ? '#888' : 'rgba(150,130,100,.25)');
+      if (!road) { // círculo decorativo como el suelo de baldosas
+        const a = aPantalla(x, y);
+        cx.beginPath(); cx.ellipse(a.x, a.y, 18 * cam.z, 9 * cam.z, 0, 0, Math.PI * 2);
+        cx.strokeStyle = 'rgba(150,130,100,.22)'; cx.stroke();
+      } else if ((x === 7 || y === 7) && (x + y) % 2 === 0) {
+        const a = aPantalla(x, y); cx.fillStyle = 'rgba(255,255,255,.55)';
+        cx.beginPath(); cx.ellipse(a.x, a.y, 6 * cam.z, 3 * cam.z, 0, 0, Math.PI * 2); cx.fill();
+      }
+    }
+    if (hover && modo === 'juego' && dentro(hover.x, hover.y)) rombo(hover.x, hover.y, 'rgba(44,110,168,.18)', 'rgba(44,110,168,.6)');
+    if (av.destino) rombo(av.destino.x, av.destino.y, 'rgba(47,163,107,.22)', 'rgba(47,163,107,.7)');
+  }
+  function sombra(x, y, rx) {
+    const a = aPantalla(x, y); cx.fillStyle = 'rgba(70,50,20,.18)';
+    cx.beginPath(); cx.ellipse(a.x, a.y + 2 * cam.z, rx * cam.z, rx * .5 * cam.z, 0, 0, Math.PI * 2); cx.fill();
+  }
+  function aclarar(hex, k) {
+    const n = parseInt(hex.slice(1), 16); let r = n >> 16, g = n >> 8 & 255, b = n & 255;
+    const f = v => Math.max(0, Math.min(255, Math.round(k > 0 ? v + (255 - v) * k : v * (1 + k))));
+    return `rgb(${f(r)},${f(g)},${f(b)})`;
+  }
+  function edificio(l) {
+    const est = opciones.estado ? opciones.estado(l.m) : 'bloqueado';
+    const z = cam.z, a = aPantalla(l.x, l.y), w = TW / 2 * .82 * z, h = TH / 2 * .82 * z, alto = (58 + (l.m % 3) * 10) * z;
+    let col = est === 'bloqueado' ? '#b9b2a6' : l.c;
+    sombra(l.x + .25, l.y + .25, 46);
+    // caras
+    cx.fillStyle = aclarar(col, -.28); // izquierda
+    cx.beginPath(); cx.moveTo(a.x - w, a.y); cx.lineTo(a.x, a.y + h); cx.lineTo(a.x, a.y + h - alto); cx.lineTo(a.x - w, a.y - alto); cx.closePath(); cx.fill();
+    cx.fillStyle = aclarar(col, -.12); // derecha
+    cx.beginPath(); cx.moveTo(a.x + w, a.y); cx.lineTo(a.x, a.y + h); cx.lineTo(a.x, a.y + h - alto); cx.lineTo(a.x + w, a.y - alto); cx.closePath(); cx.fill();
+    // ventanas
+    cx.fillStyle = 'rgba(255,255,255,.55)';
+    for (let f = 0; f < 3; f++) for (let c = 0; c < 2; c++) {
+      const t = 0.22 + c * 0.38, yy = alto * (0.25 + f * 0.22);
+      const lx = a.x - w + w * t, ly = a.y + h * t - yy;
+      cx.beginPath(); cx.moveTo(lx, ly); cx.lineTo(lx + w * .22, ly + h * .22); cx.lineTo(lx + w * .22, ly + h * .22 - 9 * z); cx.lineTo(lx, ly - 9 * z); cx.fill();
+      const rx = a.x + w * t, ry = a.y + h - h * t - yy;
+      cx.beginPath(); cx.moveTo(rx, ry); cx.lineTo(rx + w * .22, ry - h * .22); cx.lineTo(rx + w * .22, ry - h * .22 - 9 * z); cx.lineTo(rx, ry - 9 * z); cx.fill();
+    }
+    // puerta (cara derecha, abajo)
+    cx.fillStyle = aclarar(col, -.45);
+    const px = a.x + w * .38, py = a.y + h - h * .38;
+    cx.beginPath(); cx.moveTo(px, py); cx.lineTo(px + w * .24, py - h * .24); cx.lineTo(px + w * .24, py - h * .24 - 18 * z); cx.lineTo(px, py - 18 * z); cx.fill();
+    // tejado
+    cx.fillStyle = aclarar(col, .22);
+    cx.beginPath(); cx.moveTo(a.x, a.y - h - alto); cx.lineTo(a.x + w, a.y - alto); cx.lineTo(a.x, a.y + h - alto); cx.lineTo(a.x - w, a.y - alto); cx.closePath(); cx.fill();
+    cx.strokeStyle = 'rgba(255,255,255,.35)'; cx.stroke();
+    // rótulo flotante con número
+    const by = a.y - alto - h - 26 * z + (est === 'activo' && !reducido ? Math.sin(tiempo / 260) * 5 * z : 0);
+    cx.beginPath(); cx.arc(a.x, by, 15 * z, 0, Math.PI * 2);
+    cx.fillStyle = est === 'hecho' ? '#2fa36b' : est === 'activo' ? '#d44737' : '#fff'; cx.fill();
+    cx.lineWidth = 2; cx.strokeStyle = est === 'bloqueado' ? '#b9b2a6' : '#fff'; cx.stroke(); cx.lineWidth = 1;
+    cx.fillStyle = est === 'bloqueado' ? '#8a8378' : '#fff'; cx.font = `800 ${Math.round(14 * z)}px Inter,system-ui,sans-serif`;
+    cx.textAlign = 'center'; cx.textBaseline = 'middle';
+    cx.fillText(est === 'hecho' ? '✓' : est === 'bloqueado' ? '🔒' : String(l.m), a.x, by + 1);
+    if (est === 'activo') { // signo de exclamación como en el original
+      cx.fillStyle = '#d44737'; cx.font = `900 ${Math.round(26 * z)}px Arial Black,Inter,sans-serif`; cx.fillText('!', a.x + 24 * z, by - 4 * z);
+    }
+  }
+  function redondo(x, y, w, h, r) { cx.beginPath(); cx.moveTo(x + r, y); cx.arcTo(x + w, y, x + w, y + h, r); cx.arcTo(x + w, y + h, x, y + h, r); cx.arcTo(x, y + h, x, y, r); cx.arcTo(x, y, x + w, y, r); cx.closePath(); }
+  function arbol(t) {
+    const a = aPantalla(t.x, t.y), z = cam.z * t.s; sombra(t.x, t.y, 18 * t.s);
+    cx.fillStyle = '#8b6a45'; cx.fillRect(a.x - 3 * z, a.y - 14 * z, 6 * z, 14 * z);
+    const g = cx.createRadialGradient(a.x - 6 * z, a.y - 40 * z, 3 * z, a.x, a.y - 30 * z, 26 * z);
+    g.addColorStop(0, '#5cc58b'); g.addColorStop(1, '#1f7a4d'); cx.fillStyle = g;
+    cx.beginPath(); cx.moveTo(a.x, a.y - 62 * z); cx.lineTo(a.x + 18 * z, a.y - 14 * z); cx.lineTo(a.x - 18 * z, a.y - 14 * z); cx.closePath(); cx.fill();
+  }
+  function banco(b) {
+    const a = aPantalla(b.x, b.y), z = cam.z; sombra(b.x, b.y, 16);
+    cx.fillStyle = '#a3794c'; cx.fillRect(a.x - 16 * z, a.y - 12 * z, 32 * z, 6 * z);
+    cx.fillStyle = '#7d5a35'; cx.fillRect(a.x - 14 * z, a.y - 6 * z, 4 * z, 7 * z); cx.fillRect(a.x + 10 * z, a.y - 6 * z, 4 * z, 7 * z);
+  }
+  function figura(x, y, color, bob, quieto) {
+    const a = aPantalla(x, y), z = cam.z; sombra(x, y, 16);
+    const yy = a.y - (quieto ? 0 : Math.abs(Math.sin(bob)) * 4 * z);
+    const metal = (cx0, cy0, r) => { const g = cx.createRadialGradient(cx0 - r * .4, cy0 - r * .4, r * .1, cx0, cy0, r); g.addColorStop(0, '#ffffff'); g.addColorStop(.45, '#c4c9d0'); g.addColorStop(1, '#7d838c'); return g; };
+    // piernas
+    cx.fillStyle = '#8f959e';
+    const pa = quieto ? 0 : Math.sin(bob) * 4 * z;
+    redondo(a.x - 7 * z + pa, yy - 22 * z, 6 * z, 22 * z, 3 * z); cx.fill();
+    redondo(a.x + 1 * z - pa, yy - 22 * z, 6 * z, 22 * z, 3 * z); cx.fill();
+    // cuerpo
+    cx.fillStyle = metal(a.x, yy - 34 * z, 16 * z); redondo(a.x - 10 * z, yy - 48 * z, 20 * z, 28 * z, 9 * z); cx.fill();
+    // fajín del equipo
+    cx.fillStyle = color; redondo(a.x - 10 * z, yy - 36 * z, 20 * z, 6 * z, 3 * z); cx.fill();
+    // cabeza
+    cx.fillStyle = metal(a.x, yy - 58 * z, 11 * z); cx.beginPath(); cx.arc(a.x, yy - 58 * z, 11 * z, 0, Math.PI * 2); cx.fill();
+    // carpeta (contrato)
+    cx.fillStyle = '#fff'; cx.save(); cx.translate(a.x + 12 * z, yy - 36 * z); cx.rotate(-.25); cx.fillRect(0, 0, 10 * z, 13 * z);
+    cx.fillStyle = color; cx.fillRect(1.5 * z, 3 * z, 7 * z, 1.5 * z); cx.fillRect(1.5 * z, 7 * z, 5 * z, 1.5 * z); cx.restore();
+  }
+  function pnj() { // personajes decorativos (como en la portada original)
+    figura(5.2, 3.6, '#2fa36b', tiempo / 400, true);
+    figura(9.6, 10.5, '#d44737', tiempo / 400, true);
+    figura(12.6, 4.8, '#2c6ea8', tiempo / 400, true);
+  }
+
+  function dibujar() {
+    cx.clearRect(0, 0, W, H);
+    const cont = document.documentElement.classList.contains('contraste');
+    cx.fillStyle = cont ? '#fff' : '#e9e1d3'; cx.fillRect(0, 0, W, H);
+    suelo();
+    const objetos = [];
+    LUGARES.forEach(l => objetos.push({ k: l.x + l.y + .5, f: () => edificio(l) }));
+    arboles.forEach(t => objetos.push({ k: t.x + t.y + .3, f: () => arbol(t) }));
+    bancos.forEach(b => objetos.push({ k: b.x + b.y + .2, f: () => banco(b) }));
+    if (modo === 'juego') objetos.push({ k: av.px + av.py + .6, f: () => figura(av.px, av.py, av.color, tiempo / 90, !av.desde) });
+    else objetos.push({ k: 3, f: pnj });
+    objetos.sort((a, b) => a.k - b.k).forEach(o => o.f());
+    if (cam.z > .5) LUGARES.forEach(etiqueta); // rótulos siempre por encima de árboles y figuras
+  }
+  function etiqueta(l) {
+    const z = cam.z, a = aPantalla(l.x, l.y), h = TH / 2 * .82 * z;
+    cx.font = `700 ${Math.round(12 * z)}px Inter,system-ui,sans-serif`; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+    const tw = cx.measureText(l.n).width + 14 * z, ly = a.y + h + 16 * z;
+    cx.fillStyle = 'rgba(255,253,249,.95)'; redondo(a.x - tw / 2, ly - 10 * z, tw, 20 * z, 10 * z); cx.fill();
+    cx.fillStyle = '#1d2430'; cx.fillText(l.n, a.x, ly);
+  }
+
+  /* --------- movimiento --------- */
+  function dentro(x, y) { return x >= 0 && y >= 0 && x < N && y < N; }
+  function libre(x, y) { return dentro(x, y) && !bloqueadas.has(clave(x, y)); }
+  function bfs(dx, dy, objetivos) {
+    const ini = clave(av.x, av.y), prev = { [ini]: null }, q = [[av.x, av.y]];
+    const meta = objetivos || [[dx, dy]]; const metas = new Set(meta.map(([a, b]) => clave(a, b)));
+    while (q.length) {
+      const [x, y] = q.shift(); const k = clave(x, y);
+      if (metas.has(k)) { const r = []; let c = k; while (c && c !== ini) { const [a, b] = c.split(',').map(Number); r.unshift({ x: a, y: b }); c = prev[c]; } return r; }
+      [[1,0],[-1,0],[0,1],[0,-1]].forEach(([ax, ay]) => { const nx = x + ax, ny = y + ay, nk = clave(nx, ny); if (libre(nx, ny) && !(nk in prev)) { prev[nk] = k; q.push([nx, ny]); } });
+    }
+    return null;
+  }
+  function adyacentes(l) { return [[l.x+1,l.y],[l.x-1,l.y],[l.x,l.y+1],[l.x,l.y-1]].filter(([a,b]) => libre(a,b)); }
+  function lugarCercano() {
+    return LUGARES.find(l => Math.abs(l.x - av.x) + Math.abs(l.y - av.y) === 1) || null;
+  }
+  function paso(dx, dy) {
+    if (av.desde || modo !== 'juego') return;
+    const nx = av.x + dx, ny = av.y + dy;
+    if (!libre(nx, ny)) { const l = LUGARES.find(l => l.x === nx && l.y === ny); if (l && opciones.entrar) opciones.entrar(l.m); return; }
+    av.camino = [{ x: nx, y: ny }]; av.pendiente = null; av.destino = null; avanzar();
+  }
+  function avanzar() {
+    if (!av.camino.length) { av.desde = null; av.destino = null; if (av.pendiente && opciones.entrar) { const m = av.pendiente; av.pendiente = null; opciones.entrar(m); } opciones.mover && opciones.mover(); return; }
+    const s = av.camino.shift(); av.desde = { x: av.x, y: av.y }; av.x = s.x; av.y = s.y; av.t0 = performance.now();
+  }
+  function irA(x, y) {
+    const l = LUGARES.find(l => l.x === x && l.y === y);
+    if (l) {
+      if (Math.abs(l.x - av.x) + Math.abs(l.y - av.y) === 1) { opciones.entrar && opciones.entrar(l.m); return; }
+      const c = bfs(0, 0, adyacentes(l)); if (c) { av.camino = c; av.pendiente = l.m; av.destino = c[c.length - 1]; if (!av.desde) avanzar(); }
+      return;
+    }
+    if (!libre(x, y)) return;
+    const c = bfs(x, y); if (c && c.length) { av.camino = c; av.pendiente = null; av.destino = { x, y }; if (!av.desde) avanzar(); }
+  }
+
+  /* --------- bucle --------- */
+  function bucle(t) {
+    tiempo = t;
+    if (av.desde) {
+      const d = reducido ? 1 : Math.min(1, (t - av.t0) / 170);
+      av.px = av.desde.x + (av.x - av.desde.x) * d; av.py = av.desde.y + (av.y - av.desde.y) * d;
+      if (d >= 1) { av.px = av.x; av.py = av.y; avanzar(); }
+      if (modo === 'juego') { // la cámara sigue suavemente al avatar
+        const p = iso(av.px, av.py), tx = W / 2 - p.x * cam.z, ty = H / 2 - p.y * cam.z;
+        const sc = aPantalla(av.px, av.py);
+        if (sc.x < W * .25 || sc.x > W * .75 || sc.y < H * .25 || sc.y > H * .75) { cam.x += (tx - cam.x) * .08; cam.y += (ty - cam.y) * .08; }
+      }
+    }
+    dibujar(); requestAnimationFrame(bucle);
+  }
+
+  /* --------- eventos --------- */
+  function eventos() {
+    window.addEventListener('resize', redimensionar);
+    cv.addEventListener('pointerdown', e => { if (modo !== 'juego') return; arr = { x: e.clientX, y: e.clientY, cx: cam.x, cy: cam.y, mov: false }; cv.setPointerCapture(e.pointerId); });
+    cv.addEventListener('pointermove', e => {
+      if (modo !== 'juego') return;
+      hover = aCasilla(e.clientX, e.clientY);
+      if (arr) { const dx = e.clientX - arr.x, dy = e.clientY - arr.y; if (Math.abs(dx) + Math.abs(dy) > 6) { arr.mov = true; cv.classList.add('arrastrando'); } if (arr.mov) { cam.x = arr.cx + dx; cam.y = arr.cy + dy; } }
+    });
+    cv.addEventListener('pointerup', e => {
+      if (modo !== 'juego' || !arr) return; cv.classList.remove('arrastrando');
+      if (!arr.mov) {
+        // ¿clic sobre un edificio? (zona alta del edificio)
+        const l = LUGARES.find(l => { const a = aPantalla(l.x, l.y); return Math.abs(e.clientX - a.x) < 40 * cam.z && e.clientY < a.y + 20 * cam.z && e.clientY > a.y - 130 * cam.z; });
+        if (l) irA(l.x, l.y); else { const c = aCasilla(e.clientX, e.clientY); irA(c.x, c.y); }
+      }
+      arr = null;
+    });
+    cv.addEventListener('wheel', e => { if (modo !== 'juego') return; e.preventDefault(); zoom(e.deltaY < 0 ? 1.1 : 1 / 1.1, e.clientX, e.clientY); }, { passive: false });
+    window.addEventListener('keydown', e => {
+      if (modo !== 'juego' || document.querySelector('.capa')) return;
+      if (/input|textarea|select/i.test(document.activeElement.tagName)) return;
+      const k = e.key.toLowerCase(); let m = null;
+      if (k === 'arrowup' || k === 'w') m = [0, -1]; else if (k === 'arrowdown' || k === 's') m = [0, 1];
+      else if (k === 'arrowleft' || k === 'a') m = [-1, 0]; else if (k === 'arrowright' || k === 'd') m = [1, 0];
+      if (m) { e.preventDefault(); paso(...m); }
+      if (k === 'e' || (k === 'enter' && document.activeElement === document.body)) { const l = lugarCercano(); if (l && opciones.entrar) opciones.entrar(l.m); }
+      if (k === '+' ) zoom(1.15); if (k === '-') zoom(1 / 1.15);
+    });
+  }
+  function zoom(f, px, py) {
+    px = px ?? W / 2; py = py ?? H / 2; const nz = Math.max(.45, Math.min(2, cam.z * f)); const k = nz / cam.z;
+    cam.x = px - (px - cam.x) * k; cam.y = py - (py - cam.y) * k; cam.z = nz;
+  }
+
+  return {
+    init(canvas, opts) { cv = canvas; cx = cv.getContext('2d'); opciones = opts || {}; prepararMapa(); redimensionar(); eventos(); requestAnimationFrame(bucle); },
+    modo(m) { modo = m; if (m === 'portada') encuadrePortada(); else { cam.z = Math.max(.7, Math.min(1.1, W / 1300)); centrar(true); } },
+    avatar(c) { av.color = c; },
+    pos() { return { x: av.x, y: av.y }; },
+    ponerPos(p) { if (p && libre(p.x, p.y)) { av.x = av.px = p.x; av.y = av.py = p.y; } },
+    centrar, zoom, lugarCercano, irA,
+    reducido(v) { reducido = v; }
+  };
+})();
+
+/* =====================================================================
+   MOTOR · estado, interfaz, misiones, informe, modo docente
+   ===================================================================== */
+const CLAVE = 'firma_o_fracasa_ud5_v1', CLAVE_AJ = 'firma_o_fracasa_ajustes';
+let E = null;           // estado de la partida
+let AJ = { sonido:true, reducido:false, grande:false, contraste:false, voz:false, subtitulos:true };
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+const eur = n => (n < 0 ? '−' : '') + Math.abs(Math.round(n)).toLocaleString('es-ES') + ' €';
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const LETRAS = 'ABCDEFGH';
+
+/* ---------------- almacenamiento ---------------- */
+let puedeGuardar = true;
+function guardar() { if (!E) return; try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch { puedeGuardar = false; } }
+function cargar() { try { const s = localStorage.getItem(CLAVE); return s ? JSON.parse(s) : null; } catch { puedeGuardar = false; return null; } }
+function guardarAj() { try { localStorage.setItem(CLAVE_AJ, JSON.stringify(AJ)); } catch {} }
+function cargarAj() { try { const s = localStorage.getItem(CLAVE_AJ); if (s) AJ = { ...AJ, ...JSON.parse(s) }; } catch {} aplicarAj(); }
+function aplicarAj() {
+  const h = document.documentElement;
+  h.classList.toggle('reducido', AJ.reducido); h.classList.toggle('grande', AJ.grande); h.classList.toggle('contraste', AJ.contraste);
+  Ciudad.reducido(AJ.reducido);
+}
+
+/* ---------------- sonido y voz ---------------- */
+let actx = null;
+function sonido(tipo) {
+  if (!AJ.sonido) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const notas = { ok:[660, 880], ko:[300, 220], clic:[520], fin:[523, 659, 784, 1046], pista:[740, 600] }[tipo] || [500];
+    notas.forEach((f, i) => {
+      const o = actx.createOscillator(), g = actx.createGain(); o.type = 'triangle'; o.frequency.value = f;
+      const t = actx.currentTime + i * 0.11; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.12, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
+      o.connect(g).connect(actx.destination); o.start(t); o.stop(t + 0.2);
+    });
+  } catch {}
+}
+function hablar(texto) {
+  if (!AJ.voz || !('speechSynthesis' in window)) return;
+  const limpio = String(texto).replace(/<[^>]+>/g, ' ');
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(limpio); u.lang = 'es-ES'; u.rate = 1.02; speechSynthesis.speak(u); } catch {}
+  if (AJ.subtitulos) { let s = $('.subt-voz'); if (!s) { s = document.createElement('div'); s.className = 'subt-voz'; document.body.appendChild(s); } s.textContent = limpio.slice(0, 220) + (limpio.length > 220 ? '…' : ''); clearTimeout(s._t); s._t = setTimeout(() => s.remove(), 7000); }
+}
+
+/* ---------------- utilidades de interfaz ---------------- */
+function toast(t, ms = 2600) { const d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role', 'status'); d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), ms); }
+function capa(html, { clase = '', cerrable = true, alCerrar } = {}) {
+  cerrarCapa();
+  const c = document.createElement('div'); c.className = 'capa';
+  c.innerHTML = `<div class="panel ${clase}" role="dialog" aria-modal="true">${html}</div>`;
+  document.body.appendChild(c);
+  if (cerrable) { $$('.cerrar', c).forEach(b => b.onclick = () => { cerrarCapa(); alCerrar && alCerrar(); }); }
+  c.addEventListener('keydown', e => { if (e.key === 'Escape' && cerrable) { cerrarCapa(); alCerrar && alCerrar(); } });
+  setTimeout(() => { const f = c.querySelector('button,input,textarea,select'); f && f.focus(); }, 30);
+  return c.firstElementChild;
+}
+function cerrarCapa() { $$('.capa').forEach(c => c.remove()); try { speechSynthesis.cancel(); } catch {} }
+function cab(etq, titulo, chips = '') {
+  return `<div class="p-cab"><div><span class="etiqueta">${etq}</span> ${chips}<h2>${titulo}</h2></div><button class="cerrar" aria-label="Cerrar">✕</button></div>`;
+}
+function descargar(nombre, contenido, tipo) {
+  const b = new Blob([contenido], { type: tipo }); const a = document.createElement('a');
+  a.href = URL.createObjectURL(b); a.download = nombre; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+function slug(s) { return String(s || 'equipo').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/gi, '_').replace(/^_|_$/g, '').toLowerCase() || 'equipo'; }
+
+/* ---------------- estado ---------------- */
+function nuevoEstado(eq) {
+  const esc0 = ESCENARIOS.find(s => s.id === eq.escenario);
+  return {
+    v: META.version, id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+    equipo: { nombre: eq.nombre, integrantes: eq.integrantes, avatar: eq.avatar },
+    escenario: eq.escenario, capital: esc0.capital, riesgo: 10, clima: 60,
+    m: {}, contratos: [], dilemas: {}, auditoria: null, final: null,
+    historial: [], pistas: 0, inicio: new Date().toISOString(), fin: null, pos: { x: 7, y: 7 },
+    docente: { rubrica: null, ajuste: null, comentario: '' }
+  };
+}
+const ESC = () => ESCENARIOS.find(s => s.id === E.escenario);
+function reg(m, texto, tipo = 'info') { E.historial.push({ m, texto, tipo, t: new Date().toISOString() }); }
+function mis(m) { return E.m[m] || (E.m[m] = { items: {}, hecho: false, pistas: 0 }); }
+function puntuar(m, id, intento, extra = {}) { // intento: 1 = primera, 2 = segunda, 3+ = resuelto con solución
+  if (mis(m).items[id]) return mis(m).items[id].pts; // si se reabre la misión, cuenta el primer resultado
+  const pts = intento === 1 ? 1 : intento === 2 ? 0.5 : 0;
+  mis(m).items[id] = { pts, intentos: intento, ...extra }; return pts;
+}
+function puntosM(m) { const it = Object.values((E.m[m] || {}).items || {}); if (!it.length) return null; return it.reduce((a, b) => a + b.pts, 0) / it.length; }
+function disponible(m) { return m === 1 || (E.m[m - 1] && E.m[m - 1].hecho); }
+function estadoLugar(m) { if (!E) return m === 1 ? 'activo' : 'bloqueado'; if (E.m[m] && E.m[m].hecho) return 'hecho'; return disponible(m) ? 'activo' : 'bloqueado'; }
+function efecto({ cap = 0, riesgo = 0, clima = 0 }) { E.capital += cap; E.riesgo = clamp(E.riesgo + riesgo, 0, 100); E.clima = clamp(E.clima + clima, 0, 100); pintarHUD(); }
+function pista(m, texto) {
+  mis(m).pistas++; E.pistas++; efecto({ cap: -150 }); reg(m, 'Pista consultada (−150 €).', 'pista'); sonido('pista'); guardar();
+  return `<div class="fb pi" role="status">💡 <b>Asesora:</b> ${texto}</div>`;
+}
+function completar(m, resumen) {
+  const s = mis(m); if (!s.hecho) { s.hecho = true; s.fin = new Date().toISOString(); reg(m, `Misión ${m} completada.`, 'ok'); }
+  guardar(); pintarHUD(); sonido('fin');
+  const p = puntosM(m), l = LUGARES[m - 1];
+  const sig = LUGARES[m];
+  capa(`${cab(`Misión ${m} · ${CRITERIO.code}`, `¡Misión ${m} superada!`)}
+    <div class="p-cuerpo">
+      <div class="intro">${resumen || ''}</div>
+      ${m !== 4 ? `<p><b>Indicador ${m}:</b> ${IND[m - 1].t}</p>
+      <div class="ind"><span>Resultado de la misión</span><div class="barra"><i style="width:${Math.round((p ?? 0) * 100)}%"></i></div><b>${Math.round((p ?? 0) * 100)}%</b></div>` : ''}
+      ${sig ? `<p class="peq">Siguiente lugar: <b>${sig.ico} ${sig.n}</b> (misión ${sig.m}). Caminad hasta él con las flechas o haced clic en el edificio.</p>` : ''}
+    </div>
+    <div class="p-pie">${m === 8 ? '<button class="btn btn-g" id="verInf">Ver informe final ›</button>' : '<button class="btn btn-g cerrar">Volver a la ciudad ›</button>'}</div>`, { clase: 'estrecho' });
+  const vi = $('#verInf'); if (vi) vi.onclick = informe;
+}
+
+/* ---------------- HUD ---------------- */
+function pintarHUD() {
+  let h = $('#hud'); if (!E || !h) return;
+  const av = AVATARES.find(a => a.id === E.equipo.avatar) || AVATARES[0];
+  const hechas = LUGARES.filter(l => E.m[l.m] && E.m[l.m].hecho).length;
+  h.innerHTML = `
+    <div class="hud-eq"><span class="mini-av" style="background:radial-gradient(circle at 35% 30%,#fff,${av.c})"></span>
+      <div><b>${esc(E.equipo.nombre)}</b><div class="peq">${esc(ESC().nombre)} · ${hechas}/8 misiones</div></div></div>
+    <div class="medidores" aria-label="Indicadores de la simulación">
+      <div class="med" title="Dinero virtual para costes de contratación. No es una nota."><small>Presupuesto</small><b>${eur(E.capital)}</b></div>
+      <div class="med" title="Probabilidad de problemas con la Inspección de Trabajo."><small>Riesgo legal</small><b>${E.riesgo}</b><div class="barra"><i style="width:${E.riesgo}%;background:${E.riesgo > 55 ? 'var(--rojo)' : E.riesgo > 25 ? 'var(--ambar)' : 'var(--verde2)'}"></i></div></div>
+      <div class="med" title="Confianza de la plantilla en la empresa."><small>Clima laboral</small><b>${E.clima}</b><div class="barra"><i style="width:${E.clima}%"></i></div></div>
+    </div>
+    <div class="hud-btns">
+      <button class="ico" id="bAyuda" title="Cómo se juega">❔ Ayuda</button>
+      <button class="ico" id="bInf" title="Informe">📄 Informe</button>
+      <button class="ico" id="bAj" title="Ajustes">⚙️</button>
+      <button class="ico" id="bMenu" title="Menú principal">🏠</button>
+    </div>`;
+  $('#bAyuda').onclick = ayuda; $('#bInf').onclick = informe; $('#bAj').onclick = ajustes;
+  $('#bMenu').onclick = () => { guardar(); portada(); };
+  const lm = $('#listaMis');
+  lm.innerHTML = '<h4>Misiones</h4>' + LUGARES.map(l => { const st = estadoLugar(l.m);
+    return `<button data-m="${l.m}" ${st === 'bloqueado' ? 'disabled' : ''}><span class="num ${st === 'hecho' ? 'ok' : st === 'activo' ? 'act' : ''}">${st === 'hecho' ? '✓' : l.m}</span>${l.ico} ${l.n}</button>`; }).join('');
+  $$('button', lm).forEach(b => b.onclick = () => { const l = LUGARES[b.dataset.m - 1]; Ciudad.irA(l.x, l.y); });
+}
+function avisoMapa() {
+  const a = $('#aviso'); if (!a || !E) return;
+  const l = Ciudad.lugarCercano();
+  if (l) a.innerHTML = `${l.ico} <b>${l.n}</b> · pulsa <kbd>E</kbd> o haz clic en el edificio para entrar`;
+  else { const sig = LUGARES.find(x => estadoLugar(x.m) === 'activo'); a.innerHTML = sig ? `Camina con <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> o haz clic en el mapa · Siguiente: <b>${sig.ico} ${sig.n}</b>` : 'Todas las misiones completadas · abre el <b>informe</b>'; }
+}
+
+/* ---------------- portada ---------------- */
+function portada() {
+  cerrarCapa(); E = null; Ciudad.modo('portada');
+  $('#hud').innerHTML = ''; $('#zoom').hidden = true; $('#aviso').hidden = true; $('#listaMis').hidden = true;
+  const prev = cargar();
+  $('#portada').hidden = false;
+  $('#portada').innerHTML = `
+    <div class="etiqueta">${META.unidad}</div>
+    <h1 class="tit-grande"><span class="a">FIRMA</span><span class="o">o</span><span class="b">FRACASA</span></h1>
+    <div class="subt">${META.subtitulo}</div>
+    ${prev ? `<button class="btn btn-p" id="pCont">▶ Continuar: ${esc(prev.equipo.nombre)}</button><div style="height:10px"></div>
+    <button class="btn btn-s" id="pNueva" style="width:100%">✚ Nueva partida</button>` : `<button class="btn btn-p" id="pNueva">✚ Nueva partida</button>`}
+    <div class="fila" style="margin-top:12px">
+      <button class="btn btn-s" id="pImp">📂 Importar partida</button>
+      <button class="btn btn-s" id="pDoc">🎓 Modo docente</button>
+      <button class="btn btn-s" id="pAj">⚙️ Ajustes</button>
+    </div>
+    <p class="peq" style="margin-top:16px">Una simulación de 8 misiones (40–50 minutos) para comparar las modalidades de contratación y localizar los modelos en las fuentes oficiales. Sin cuentas y sin conexión: las partidas se guardan solo en este navegador.</p>
+    ${puedeGuardar ? '' : '<p class="fb ko">Atención: este navegador no permite guardar. La partida se perderá al cerrar.</p>'}
+    <input type="file" id="fImp" accept=".json,application/json" hidden>`;
+  if (prev) $('#pCont').onclick = () => { E = prev; entrarCiudad(); };
+  $('#pNueva').onclick = () => { if (prev && !confirm('Ya hay una partida guardada en este navegador. Si empezáis una nueva, se sustituirá. ¿Continuar?')) return; nuevaPartida(); };
+  $('#pDoc').onclick = docente; $('#pAj').onclick = ajustes;
+  $('#pImp').onclick = () => $('#fImp').click();
+  $('#fImp').onchange = e => leerJSON(e.target.files[0], d => { if (!d || !d.equipo || !d.m) return toast('Ese archivo no es una partida válida.'); E = d; guardar(); toast('Partida importada.'); entrarCiudad(); });
+}
+function leerJSON(f, cb) { if (!f) return; const r = new FileReader(); r.onload = () => { try { cb(JSON.parse(r.result)); } catch { toast('No se ha podido leer el archivo.'); } }; r.readAsText(f); }
+
+/* ---------------- nueva partida ---------------- */
+function nuevaPartida() {
+  let av = 'verde', escSel = null;
+  const p = capa(`${cab('Nueva partida', 'Formad vuestro equipo')}
+    <div class="p-cuerpo">
+      <label class="lb" for="nEq">Nombre del equipo</label><input type="text" id="nEq" maxlength="40" placeholder="Ej.: Las Contratistas">
+      <label class="lb" for="nInt">Integrantes (uno por línea, máximo 4)</label><textarea id="nInt" style="min-height:90px" placeholder="Nombre y apellidos"></textarea>
+      <div class="lb">Elegid vuestro avatar</div>
+      <div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(80px,1fr))">${AVATARES.map(a => `<button class="av-op ${a.id === av ? 'on' : ''}" data-av="${a.id}"><span class="mini-av" style="width:40px;height:40px;background:radial-gradient(circle at 35% 30%,#fff,${a.c})"></span>${a.n}</button>`).join('')}</div>
+      <div class="lb">Empresa en la que trabajaréis (departamento de personas)</div>
+      <div class="grid3">${ESCENARIOS.map(s => `<button class="esc-op" data-esc="${s.id}"><b>${s.nombre}</b><span class="peq">${s.tipo}</span></button>`).join('')}
+        <button class="esc-op" data-esc="azar"><b>🎲 Al azar</b><span class="peq">Os toca una empresa sorpresa</span></button></div>
+      <p class="peq">Si vuestra profesora os ha asignado una empresa, elegid esa. Equipos con la misma empresa podrán comparar sus decisiones al final.</p>
+    </div>
+    <div class="p-pie"><button class="btn btn-s cerrar">Cancelar</button><button class="btn btn-g" id="nOk">Empezar ›</button></div>`, { clase: 'estrecho' });
+  $$('.av-op', p).forEach(b => b.onclick = () => { av = b.dataset.av; $$('.av-op', p).forEach(x => x.classList.toggle('on', x === b)); sonido('clic'); });
+  $$('.esc-op', p).forEach(b => b.onclick = () => { escSel = b.dataset.esc; $$('.esc-op', p).forEach(x => x.classList.toggle('on', x === b)); sonido('clic'); });
+  $('#nOk').onclick = () => {
+    const nombre = $('#nEq').value.trim(); const integ = $('#nInt').value.split('\n').map(s => s.trim()).filter(Boolean).slice(0, 4);
+    if (!nombre) return toast('Escribid el nombre del equipo.');
+    if (!integ.length) return toast('Escribid al menos un integrante.');
+    if (!escSel) return toast('Elegid una empresa (o «Al azar»).');
+    const escenario = escSel === 'azar' ? ESCENARIOS[Math.floor(Math.random() * ESCENARIOS.length)].id : escSel;
+    E = nuevoEstado({ nombre, integrantes: integ, avatar: av, escenario }); reg(0, `Partida creada. Empresa: ${ESC().nombre}.`); guardar();
+    briefing();
+  };
+}
+function briefing() {
+  const s = ESC();
+  capa(`${cab('Vuestro encargo', `Bienvenidos a ${esc(s.nombre)}`)}
+    <div class="p-cuerpo">
+      <div class="intro">${esc(s.desc)}<br><br>Sois el nuevo <b>equipo del departamento de personas</b>. La dirección quiere contratar personal y os da un <b>presupuesto de ${eur(s.capital)}</b> para los costes de contratación del trimestre. Al final, la <b>Inspección de Trabajo</b> revisará todos vuestros contratos.</div>
+      <div class="grid2">
+        <div class="ficha"><h3>🏙️ La ciudad</h3>Hay <b>ocho lugares</b>. En cada uno os espera una misión: relación laboral, cláusulas, fuentes oficiales, selección, comparación, cálculos, dilemas y auditoría. Se desbloquean en orden.</div>
+        <div class="ficha"><h3>📊 Tres indicadores</h3><b>Presupuesto</b>, <b>riesgo legal</b> y <b>clima laboral</b> son la simulación de la empresa: <b>no son una nota</b>. La evaluación educativa (${CRITERIO.code}) está en el informe final.</div>
+        <div class="ficha"><h3>💡 Pistas</h3>La asesora laboral os puede ayudar en cada misión, pero cada consulta cuesta <b>150 €</b> del presupuesto.</div>
+        <div class="ficha"><h3>🏁 Cuatro finales</h3>A · Empresa ejemplar · B · Contratos con lagunas · C · Sanción de la Inspección · D · Gran aprendizaje.</div>
+      </div>
+      <p class="peq">La partida se guarda automáticamente en este navegador después de cada decisión. Si vais a cambiar de ordenador, usad «Informe › Exportar partida».</p>
+    </div>
+    <div class="p-pie"><button class="btn btn-g" id="bIr">Ir a la ciudad ›</button></div>`, { clase: 'estrecho', cerrable: false });
+  hablar(`Bienvenidos a ${s.nombre}. Sois el nuevo equipo del departamento de personas.`);
+  $('#bIr').onclick = () => { cerrarCapa(); entrarCiudad(); };
+}
+function entrarCiudad() {
+  cerrarCapa(); $('#portada').hidden = true; $('#zoom').hidden = false; $('#aviso').hidden = false; $('#listaMis').hidden = false;
+  const av = AVATARES.find(a => a.id === E.equipo.avatar) || AVATARES[0];
+  Ciudad.avatar(av.c); Ciudad.ponerPos(E.pos); Ciudad.modo('juego'); pintarHUD(); avisoMapa();
+}
+function ayuda() {
+  capa(`${cab('Ayuda', 'Cómo se juega')}
+    <div class="p-cuerpo">
+      <ul style="line-height:1.7">
+        <li><b>Caminar:</b> flechas o W A S D. También podéis hacer clic en una casilla o en un edificio.</li>
+        <li><b>Entrar:</b> junto a un edificio, pulsad <b>E</b> o haced clic en él.</li>
+        <li><b>Mapa:</b> arrastrad para moveros; rueda del ratón o botones + y − para el zoom.</li>
+        <li><b>Tarjetas:</b> pulsad una tarjeta y después su destino, o arrastradla.</li>
+        <li><b>Intentos:</b> en casi todas las actividades hay dos intentos; después aparece la solución explicada.</li>
+        <li><b>Pistas:</b> cuestan 150 € del presupuesto (no bajan la nota).</li>
+        <li><b>Misión 4:</b> firmáis los contratos <i>sin</i> corrección inmediata. ¡La Inspección los revisará en la misión 8!</li>
+      </ul>
+      <div class="nota">El resultado de la empresa (final A, B, C o D) es una simulación y no es una calificación. La evaluación educativa por criterio está en el informe.</div>
+    </div>`, { clase: 'estrecho' });
+}
+
+/* ---------------- abrir misión ---------------- */
+function abrirMision(m) {
+  if (!E) return;
+  E.pos = Ciudad.pos(); guardar();
+  if (!disponible(m)) { toast(`Primero completad la misión ${m - 1}.`); sonido('ko'); return; }
+  if (E.m[m] && E.m[m].hecho) { return resumenHecha(m); }
+  sonido('clic');
+  [null, m1, m2, m3, m4, m5, m6, m7, m8][m]();
+}
+function resumenHecha(m) {
+  const p = puntosM(m), l = LUGARES[m - 1];
+  capa(`${cab(`Misión ${m} · completada`, `${l.ico} ${l.n}: ${l.t}`)}
+    <div class="p-cuerpo"><p>${IND[m - 1].t}</p>
+    ${m === 4 ? '<p>Habéis firmado los contratos. Su revisión se hace en la misión 8 (auditoría).</p>' : `<div class="ind"><span>Resultado</span><div class="barra"><i style="width:${Math.round((p ?? 0) * 100)}%"></i></div><b>${Math.round((p ?? 0) * 100)}%</b></div>`}
+    <p class="peq">Las misiones solo se juegan una vez: vuestras decisiones forman parte del historial que revisará la Inspección.</p></div>
+    <div class="p-pie"><button class="btn btn-g cerrar">Volver</button></div>`, { clase: 'estrecho' });
+}
+
+/* ---------------- motor genérico de clasificación (M1 y M5) ---------------- */
+function clasificar({ m, cont, tarjetas, bandejas, alTerminar }) {
+  const st = tarjetas.map((t, i) => ({ ...t, i, en: null, fallos: 0, bloq: false }));
+  let sel = null;
+  function pintar() {
+    const libres = st.filter(t => !t.en);
+    cont.innerHTML = `
+      <div class="mazo" id="mazo" aria-label="Tarjetas por colocar">${libres.length ? libres.map(t => tarjetaH(t)).join('') : '<span class="peq">Todas las tarjetas están colocadas. Pulsad «Comprobar».</span>'}</div>
+      <div class="bandejas">${bandejas.map(b => `<div class="bandeja" data-b="${b.id}" tabindex="0" role="button" aria-label="Bandeja ${esc(b.t)}"><h4>${b.t}${b.s ? `<small>${b.s}</small>` : ''}</h4>${st.filter(t => t.en === b.id).map(t => tarjetaH(t)).join('')}</div>`).join('')}</div>
+      <div id="fbC"></div>`;
+    $$('.tarjeta', cont).forEach(el => {
+      const t = st[el.dataset.i];
+      el.draggable = !t.bloq;
+      el.onclick = e => { e.stopPropagation(); if (t.bloq) return; if (t.en) { t.en = null; sel = null; pintar(); return; } sel = sel === t.i ? null : t.i; pintar(); };
+      el.ondragstart = e => { e.dataTransfer.setData('text/plain', t.i); sel = t.i; };
+    });
+    $$('.bandeja', cont).forEach(b => {
+      const poner = i => { const t = st[i]; if (!t || t.bloq) return; t.en = b.dataset.b; sel = null; sonido('clic'); pintar(); };
+      b.onclick = () => { if (sel !== null) poner(sel); };
+      b.onkeydown = e => { if ((e.key === 'Enter' || e.key === ' ') && sel !== null) { e.preventDefault(); poner(sel); } };
+      b.ondragover = e => { e.preventDefault(); b.classList.add('sobre'); };
+      b.ondragleave = () => b.classList.remove('sobre');
+      b.ondrop = e => { e.preventDefault(); poner(+e.dataTransfer.getData('text/plain')); };
+    });
+    const mz = $('#mazo', cont); mz.ondragover = e => e.preventDefault(); mz.ondrop = e => { e.preventDefault(); const t = st[+e.dataTransfer.getData('text/plain')]; if (t && !t.bloq) { t.en = null; pintar(); } };
+  }
+  function tarjetaH(t) { return `<button class="tarjeta ${sel === t.i ? 'sel' : ''} ${t.bloq ? 'bien' : ''} ${t.marcaMal ? 'mal' : ''}" data-i="${t.i}">${esc(t.t)}</button>`; }
+  function comprobar() {
+    if (st.some(t => !t.en)) return toast('Colocad todas las tarjetas antes de comprobar.');
+    const msgs = [];
+    st.forEach(t => {
+      if (t.bloq) return;
+      if (t.en === t.ok) { t.bloq = true; t.marcaMal = false; puntuar(m, 'c' + t.i, t.fallos + 1); if (t.exp) msgs.push(`✔ <b>${esc(t.t.slice(0, 60))}…</b> ${t.exp}`); }
+      else { t.fallos++; if (t.fallos >= 2) { t.en = t.ok; t.bloq = true; puntuar(m, 'c' + t.i, 3); msgs.push(`✖ <b>${esc(t.t.slice(0, 60))}…</b> va en «${bandejas.find(b => b.id === t.ok).t}». ${t.exp || ''}`); }
+        else { t.en = null; t.marcaMal = true; } }
+    });
+    const quedan = st.filter(t => !t.bloq).length;
+    pintar();
+    const fb = $('#fbC', cont);
+    if (quedan) { sonido('ko'); fb.innerHTML = `<div class="fb ko">Hay ${quedan} tarjeta(s) mal colocada(s): han vuelto al mazo marcadas en rojo. Tenéis otro intento.</div>${msgs.length ? `<div class="fb ok">${msgs.join('<br>')}</div>` : ''}`; }
+    else { sonido('ok'); fb.innerHTML = `<div class="fb ok">${msgs.join('<br>')}</div>`; alTerminar(); }
+    guardar();
+  }
+  pintar();
+  return { comprobar };
+}
+
+/* ================= MISIÓN 1 ================= */
+function m1() {
+  const p = capa(`${cab('Misión 1 · ' + CRITERIO.code + ' · Indicador 1', '⚖️ Asesoría Laboral: ¿es un contrato de trabajo?')}
+    <div class="p-cuerpo">
+      <div class="intro">Antes de contratar, la asesora os pone a prueba: <b>no todo trabajo es un contrato de trabajo</b>. Hay contrato cuando se cumplen las <b>notas de laboralidad</b>: ${M1.notas.map(n => `<span class="chip z">${n}</span>`).join(' ')}<br>Clasificad cada situación.</div>
+      <div id="zona"></div><div id="pis"></div>
+    </div>
+    <div class="p-pie"><button class="btn btn-s" id="bP">💡 Pista (−150 €)</button><button class="btn btn-g" id="bC">Comprobar</button></div>`);
+  hablar('Misión 1. No todo trabajo es un contrato de trabajo. Clasificad cada situación.');
+  const c = clasificar({ m: 1, cont: $('#zona', p), tarjetas: M1.tarjetas, bandejas: M1.bandejas, alTerminar: () => {
+    reg(1, 'Clasificación de relaciones laborales completada.');
+    $('#bC').textContent = 'Terminar misión ›'; $('#bC').onclick = () => completar(1, 'Ya distinguís cuándo hay un contrato de trabajo. Recordad: el nombre que se le dé («autónomo», «becario»…) no importa; importan las condiciones reales.');
+  } });
+  $('#bC').onclick = c.comprobar;
+  $('#bP').onclick = () => { $('#pis').innerHTML = pista(1, 'Fijaos en quién organiza el trabajo y pone los medios (dependencia y ajenidad). Si hay ley propia (residentes MIR, hogar familiar…) es especial. Si no hay retribución o es funcionarial o familiar, está excluida.'); $('#bP').disabled = true; };
+}
+
+/* ================= MISIÓN 2 ================= */
+function m2() {
+  const cl = clausulasM2(ESC()); const st = cl.map((c, i) => ({ ...c, i, r: null, fallos: 0, bloq: false }));
+  const p = capa(`${cab('Misión 2 · ' + CRITERIO.code + ' · Indicador 2', '✍️ Mesa de Firmas: revisa el borrador')}
+    <div class="p-cuerpo">
+      <div class="intro">Gerencia ha redactado un contrato para una auxiliar administrativa. Antes de firmarlo, marcad cada cláusula como <b>válida</b> o <b>nula / ilegal</b>. Recordad los <b>elementos esenciales</b> (consentimiento, objeto y causa), la <b>capacidad</b> para contratar, la <b>forma</b> y los límites de la ley y del convenio.</div>
+      <div class="papel"><h3>CONTRATO DE TRABAJO</h3><div id="cls"></div></div>
+      <div id="fb2"></div><div id="pis"></div>
+    </div>
+    <div class="p-pie"><button class="btn btn-s" id="bP">💡 Pista (−150 €)</button><button class="btn btn-g" id="bC">Comprobar</button></div>`);
+  hablar('Misión 2. Revisad el borrador del contrato y marcad cada cláusula como válida o nula.');
+  function pintar() {
+    $('#cls', p).innerHTML = st.map(c => `<div class="clausula ${c.bloq ? (c.fallos ? 'mal' : 'bien') : ''}" style="${c.bloq && c.fallos && c.fallos < 2 ? '' : ''}">
+      <div>${esc(c.t)}</div>
+      <div class="tg" role="group" aria-label="Valoración de la cláusula">${c.bloq ? `<span class="chip ${c.ok === 'V' ? '' : 'r'}">${c.ok === 'V' ? 'Válida' : 'Nula'}</span>` :
+        `<button class="v ${c.r === 'V' ? 'on' : ''}" data-i="${c.i}" data-r="V" aria-pressed="${c.r === 'V'}">Válida</button><button class="n ${c.r === 'N' ? 'on' : ''}" data-i="${c.i}" data-r="N" aria-pressed="${c.r === 'N'}">Nula</button>`}</div>
+      ${c.bloq ? `<div class="exp">${c.fallos ? '✖' : '✔'} ${esc(c.exp)}</div>` : c.marcaMal ? '<div class="exp" style="color:var(--rojo2)">✖ Revisad esta cláusula.</div>' : ''}
+    </div>`).join('');
+    $$('.tg button', p).forEach(b => b.onclick = () => { st[b.dataset.i].r = b.dataset.r; sonido('clic'); pintar(); });
+  }
+  pintar();
+  $('#bC').onclick = () => {
+    if (st.some(c => !c.bloq && !c.r)) return toast('Valorad todas las cláusulas.');
+    let mal = 0;
+    st.forEach(c => { if (c.bloq) return;
+      if (c.r === c.ok) { c.bloq = true; puntuar(2, 'cl' + c.i, c.fallos + 1); c.marcaMal = false; }
+      else { c.fallos++; if (c.fallos >= 2) { c.bloq = true; puntuar(2, 'cl' + c.i, 3); } else { mal++; c.marcaMal = true; c.r = null; } } });
+    pintar(); guardar();
+    if (mal) { sonido('ko'); $('#fb2').innerHTML = `<div class="fb ko">${mal} cláusula(s) mal valorada(s). Tenéis otro intento.</div>`; return; }
+    sonido('ok'); reg(2, 'Borrador de contrato revisado.');
+    $('#fb2').innerHTML = '<div class="fb ok">Contrato revisado. Las cláusulas nulas se tienen por no puestas y se sustituyen por lo que dicen la ley y el convenio: el resto del contrato sigue siendo válido.</div>';
+    $('#bC').textContent = 'Terminar misión ›'; $('#bC').onclick = () => completar(2, 'Habéis revisado capacidad, objeto, salario, período de prueba y derechos irrenunciables. Una cláusula ilegal no anula todo el contrato: solo esa parte.');
+  };
+  $('#bP').onclick = () => { $('#pis').innerHTML = pista(2, `Hay 4 cláusulas nulas. Comparad el salario con el SMI (${META.smi}), el período de prueba con el art. 14 del ET y pensad si un derecho puede «venderse».`); $('#bP').disabled = true; };
+}
+
+/* ================= MISIÓN 3 ================= */
+function m3() {
+  let i = 0, fuente = null, fallos = 0;
+  const p = capa(`${cab('Misión 3 · ' + CRITERIO.code + ' · Indicador 3', '🏛️ Archivo Oficial: localiza la fuente')}
+    <div class="p-cuerpo">
+      <div class="intro">El criterio dice: <i>«localizando los diferentes modelos en las <b>fuentes oficiales</b>»</i>. Para cada tarea, abrid las fuentes del navegador, leed qué contienen y elegid la correcta.</div>
+      <div class="pasos" id="pasos"></div>
+      <div class="ficha" id="preg"></div>
+      <div class="navegador" style="margin-top:12px"><div class="nav-barra">🔒 <span id="url">Elegid una fuente oficial</span></div>
+        <div class="fuentes">${Object.entries(FUENTES).map(([k, f]) => `<button class="fuente" data-f="${k}"><b>${f.n}</b><small>${f.s}</small></button>`).join('')}</div>
+        <div class="visor" id="visor">Pulsad una fuente para ver su contenido.</div></div>
+      <div id="fb3"></div><div id="pis"></div>
+    </div>
+    <div class="p-pie"><button class="btn btn-s" id="bP">💡 Pista (−150 €)</button><button class="btn btn-g" id="bC" disabled>Responder con esta fuente</button></div>`);
+  hablar('Misión 3. Localizad cada modelo y cada norma en la fuente oficial correcta.');
+  function pintar() {
+    $('#pasos', p).innerHTML = M3.map((_, j) => { const it = mis(3).items['q' + j]; return `<i class="${it ? (it.pts === 1 ? 'ok' : 'ko') : j === i ? 'act' : ''}"></i>`; }).join('');
+    $('#preg', p).innerHTML = `<span class="chip z">Tarea ${i + 1} de ${M3.length}</span><h3>${M3[i].q}</h3>`;
+    $$('.fuente', p).forEach(b => b.classList.toggle('on', b.dataset.f === fuente));
+    $('#bC').disabled = !fuente; $('#bP').disabled = false;
+  }
+  $$('.fuente', p).forEach(b => b.onclick = () => { fuente = b.dataset.f; const f = FUENTES[fuente]; $('#url').textContent = f.url; $('#visor').innerHTML = f.html; sonido('clic'); pintar(); });
+  $('#bC').onclick = () => {
+    const q = M3[i];
+    if (fuente === q.ok) { puntuar(3, 'q' + i, fallos + 1); sonido('ok'); $('#fb3').innerHTML = `<div class="fb ok">✔ ${q.exp}</div>`; siguiente(); }
+    else { fallos++; sonido('ko');
+      if (fallos >= 2) { puntuar(3, 'q' + i, 3); $('#fb3').innerHTML = `<div class="fb ko">✖ La fuente correcta era <b>${FUENTES[q.ok].n}</b>. ${q.exp}</div>`; siguiente(); }
+      else $('#fb3').innerHTML = `<div class="fb ko">✖ En «${FUENTES[fuente].n}» no está lo que buscáis. Leed de nuevo el contenido de las fuentes. Otro intento.</div>`; }
+    guardar();
+  };
+  function siguiente() {
+    fallos = 0; $('#pis').innerHTML = '';
+    if (i < M3.length - 1) { i++; fuente = null; pintar(); }
+    else { pintar(); reg(3, 'Fuentes oficiales localizadas.'); $('#bC').disabled = false; $('#bP').disabled = true; $('#bC').textContent = 'Terminar misión ›'; $('#bC').onclick = () => completar(3, 'SEPE (modelos y Contrat@), BOE (Estatuto de los Trabajadores y RDL 32/2021), convenio colectivo (salarios, prueba, llamamiento), Seguridad Social (alta) e Inspección de Trabajo (fraude). ¡Ya sabéis dónde buscar!'); }
+  }
+  $('#bP').onclick = () => { $('#pis').innerHTML = pista(3, 'Modelos y comunicación del contrato → SEPE. Leyes → BOE. Salarios y lo que mejora la ley en tu sector → convenio. Alta → Seguridad Social. Denuncias de fraude → Inspección.'); $('#bP').disabled = true; };
+  pintar();
+}
+
+/* ================= MISIÓN 4 ================= */
+function m4() {
+  const vac = ESC().vacantes; let i = E.contratos.length, sel = null, usoPista = false;
+  if (i >= vac.length) return completar(4, '');
+  const p = capa(`${cab('Misión 4 · ' + CRITERIO.code + ' · Indicador 4', '🧑‍💼 Sala de Selección: seis vacantes')}
+    <div class="p-cuerpo">
+      <div class="intro">La dirección necesita cubrir <b>seis puestos</b>. Para cada uno, elegid la modalidad de contrato y <b>firmadlo</b>. ⚠️ Aquí <b>no hay corrección inmediata</b>: la Inspección de Trabajo revisará todos los contratos en la misión 8. Podéis consultar a la asesora antes de firmar (−150 €).</div>
+      <div class="pasos" id="pasos"></div>
+      <div class="grid2"><div class="ficha" id="vac"></div><div><b>Modalidad de contrato</b><div class="ops" id="ops"></div></div></div>
+      <div id="pis"></div>
+    </div>
+    <div class="p-pie"><button class="btn btn-s" id="bP">💡 Consultar a la asesora (−150 €)</button><button class="btn btn-r" id="bF" disabled>✍️ Firmar contrato</button></div>`);
+  hablar('Misión 4. Elegid y firmad el contrato de cada vacante. La Inspección los revisará al final.');
+  function pintar() {
+    const v = vac[i];
+    $('#pasos', p).innerHTML = vac.map((_, j) => `<i class="${j < i ? 'ok' : j === i ? 'act' : ''}"></i>`).join('');
+    $('#vac', p).innerHTML = `<span class="chip a">Vacante ${i + 1} de ${vac.length}</span><h3>${v.icono} ${esc(v.puesto)}</h3><p style="line-height:1.5">${esc(v.txt)}</p><ul>${v.datos.map(d => `<li>${esc(d)}</li>`).join('')}</ul><p class="peq">Coste estimado del trimestre: <b>${eur(v.coste)}</b></p>`;
+    $('#ops', p).innerHTML = Object.entries(MOD).map(([k, mo], j) => `<button class="op ${sel === k ? 'bien' : ''}" data-k="${k}" aria-pressed="${sel === k}"><span class="l">${LETRAS[j]}</span>${mo.n}</button>`).join('');
+    $$('.op', p).forEach(b => b.onclick = () => { sel = b.dataset.k; sonido('clic'); pintar(); });
+    $('#bF').disabled = !sel; $('#bP').disabled = usoPista;
+  }
+  $('#bP').onclick = () => { usoPista = true; $('#pis').innerHTML = pista(4, vac[i].pista); pintar(); };
+  $('#bF').onclick = () => {
+    const v = vac[i], ok = sel === v.ok;
+    E.contratos.push({ i, puesto: v.puesto, elegido: sel, correcto: v.ok, pista: usoPista, final: sel });
+    mis(4).items['v' + i] = { pts: ok ? (usoPista ? 0.75 : 1) : 0, intentos: 1, elegido: sel };
+    efecto({ cap: -(sel === 'AUT' ? Math.round(v.coste * .7) : v.coste), riesgo: ok ? 0 : (sel === 'AUT' ? 20 : 12), clima: ok ? 2 : -3 });
+    reg(4, `Contrato firmado: ${v.puesto} → ${MOD[sel].n}.`, 'firma'); sonido('clic'); guardar();
+    toast(`✍️ Contrato firmado: ${MOD[sel].corto}`);
+    i++; sel = null; usoPista = false; $('#pis').innerHTML = '';
+    if (i < vac.length) pintar();
+    else completar(4, `Habéis firmado ${vac.length} contratos. Coste total: ${eur(E.contratos.reduce((a, c) => a + vac[c.i].coste, 0))}. <b>Todavía no sabéis si son correctos</b>: en las misiones 5 y 6 compararéis las modalidades… y en la 8 la Inspección revisará cada contrato. Si descubrís un error, podréis corregirlo en la auditoría.`);
+  };
+  pintar();
+}
+
+/* ================= MISIÓN 5 ================= */
+function m5() {
+  const p = capa(`${cab('Misión 5 · ' + CRITERIO.code + ' · Indicador 5', '📊 Comparador: la tabla de las modalidades')}
+    <div class="p-cuerpo">
+      <div class="intro">Comparar es buscar <b>en qué se parecen y en qué se diferencian</b>. Colocad cada característica en la modalidad a la que corresponde. ¿Os ayuda a revisar los contratos que firmasteis?</div>
+      <div id="zona"></div><div id="pis"></div>
+    </div>
+    <div class="p-pie"><button class="btn btn-s" id="bP">💡 Pista (−150 €)</button><button class="btn btn-g" id="bC">Comprobar</button></div>`);
+  hablar('Misión 5. Colocad cada característica en su modalidad de contrato.');
+  const band = M5.columnas.map(k => ({ id: k, t: MOD[k].corto }));
+  const c = clasificar({ m: 5, cont: $('#zona', p), tarjetas: M5.tarjetas, bandejas: band, alTerminar: () => {
+    reg(5, 'Tabla comparativa de modalidades completada.');
+    $('#zona', p).insertAdjacentHTML('beforeend', tablaResumen());
+    $('#bC').textContent = 'Terminar misión ›'; $('#bC').onclick = () => completar(5, 'Tenéis vuestra tabla comparativa de modalidades. Guardadla: es la mejor chuleta para la auditoría.');
+  } });
+  $('#bC').onclick = c.comprobar;
+  $('#bP').onclick = () => { $('#pis').innerHTML = pista(5, 'Los dos formativos se distinguen por la duración: alternancia 3 meses–2 años; práctica 6 meses–1 año. Lo de «90 días» y «12 días por año» es del contrato por circunstancias de la producción.'); $('#bP').disabled = true; };
+}
+function tablaResumen() {
+  return `<h3 style="margin-top:18px">Vuestra tabla comparativa</h3><div style="overflow:auto"><table class="tabla">
+    <tr><th>Modalidad</th><th>¿Para qué?</th><th>Duración</th><th>Forma</th><th>Al terminar</th></tr>
+    <tr><td><b>Indefinido</b></td><td>Necesidades permanentes (regla general)</td><td>Sin fin</td><td>Escrito o verbal (escrito si es a tiempo parcial)</td><td>Según la causa de extinción</td></tr>
+    <tr><td><b>Fijo-discontinuo</b></td><td>Temporada o intermitente que se repite</td><td>Indefinida, con llamamiento</td><td>Escrito</td><td>Conserva antigüedad</td></tr>
+    <tr><td><b>Circ. producción</b></td><td>Aumento imprevisible / previsible y corto</td><td>Máx. 6 meses (1 año por convenio) · 90 días/año</td><td>Escrito si supera 4 semanas</td><td>12 días por año</td></tr>
+    <tr><td><b>Sustitución</b></td><td>Persona con reserva de puesto, jornada reducida o selección</td><td>Mientras dure la causa (selección máx. 3 meses)</td><td>Escrito, con nombre de la persona sustituida</td><td>Sin indemnización</td></tr>
+    <tr><td><b>Alternancia</b></td><td>Trabajo + estudios en curso</td><td>3 meses – 2 años</td><td>Escrito + plan formativo</td><td>Sin indemnización</td></tr>
+    <tr><td><b>Práctica profesional</b></td><td>Experiencia tras el título (3 años / 5 discapacidad)</td><td>6 meses – 1 año</td><td>Escrito</td><td>Sin indemnización</td></tr>
+  </table></div>`;
+}
+
+/* ================= MISIÓN 6 ================= */
+function m6() {
+  let i = 0, fallos = 0;
+  const p = capa(`${cab('Misión 6 · ' + CRITERIO.code + ' · Indicador 6', '🧮 Calculadora Laboral: números que importan')}
+    <div class="p-cuerpo">
+      <div class="intro">La ley pone <b>límites</b> a cada modalidad. Haced los cálculos (podéis usar papel y la calculadora) y elegid la respuesta correcta.</div>
+      <div class="pasos" id="pasos"></div><div class="ficha" id="q"></div><div id="fb6"></div><div id="pis"></div>
+    </div>
+    <div class="p-pie"><button class="btn btn-s" id="bP">💡 Pista (−150 €)</button><button class="btn btn-g" id="bS" hidden>Siguiente ›</button></div>`);
+  hablar('Misión 6. Aplicad los límites legales con cálculos sencillos.');
+  const pistas = ['Art. 14 ET: en temporales de hasta 6 meses…', 'Empresas de menos de 25 personas…', 'Regla de los 18 meses en un período de 24.', 'Regla de tres: 12 días por año → ¿cuántos días por medio año?', '30 % de las horas ordinarias.', 'Primer año 60 %, segundo 75 %.'];
+  function pintar() {
+    const q = M6[i];
+    $('#pasos', p).innerHTML = M6.map((_, j) => { const it = mis(6).items['q' + j]; return `<i class="${it ? (it.pts === 1 ? 'ok' : 'ko') : j === i ? 'act' : ''}"></i>`; }).join('');
+    $('#q', p).innerHTML = `<span class="chip">Caso ${i + 1} de ${M6.length}</span><h3>${q.q}</h3><div class="ops">${q.ops.map((o, j) => `<button class="op" data-j="${j}"><span class="l">${LETRAS[j]}</span>${o}</button>`).join('')}</div>`;
+    $$('.op', p).forEach(b => b.onclick = () => responder(+b.dataset.j, b));
+    $('#bP').disabled = false;
+  }
+  function responder(j, b) {
+    const q = M6[i];
+    if (j === q.ok) { b.classList.add('bien'); puntuar(6, 'q' + i, fallos + 1); sonido('ok'); $('#fb6').innerHTML = `<div class="fb ok">✔ ${q.exp}</div>`; fin(); }
+    else { b.classList.add('mal'); b.disabled = true; fallos++; sonido('ko');
+      if (fallos >= 2) { puntuar(6, 'q' + i, 3); $$('.op', p)[q.ok].classList.add('bien'); $('#fb6').innerHTML = `<div class="fb ko">✖ La respuesta correcta es la ${LETRAS[q.ok]}. ${q.exp}</div>`; fin(); }
+      else $('#fb6').innerHTML = '<div class="fb ko">✖ No es correcto. Otro intento.</div>'; }
+    guardar();
+  }
+  function fin() { $$('.op', p).forEach(b => b.disabled = true); $('#bS').hidden = false; $('#bP').disabled = true; }
+  $('#bS').onclick = () => {
+    $('#fb6').innerHTML = ''; $('#pis').innerHTML = ''; $('#bS').hidden = true; fallos = 0;
+    if (i < M6.length - 1) { i++; pintar(); } else { reg(6, 'Casos de cálculo resueltos.'); completar(6, 'Período de prueba, encadenamiento, indemnización, horas complementarias y retribución de los formativos: los límites legales protegen a la persona trabajadora.'); }
+  };
+  $('#bP').onclick = () => { $('#pis').innerHTML = pista(6, pistas[i]); $('#bP').disabled = true; };
+  pintar();
+}
+
+/* ================= MISIÓN 7 ================= */
+function m7() {
+  const dil = dilemasM7(ESC()); let i = Object.keys(E.dilemas).length;
+  if (i >= dil.length) return completar(7, '');
+  const p = capa(`${cab('Misión 7 · ' + CRITERIO.code + ' · Indicador 7', '🤔 Sala de Dirección: ¿todo vale?')}
+    <div class="p-cuerpo">
+      <div class="intro">Distintas personas de la empresa os proponen «atajos». Cada decisión cambia el presupuesto, el riesgo legal y el clima laboral. <b>Lo barato puede salir muy caro.</b></div>
+      <div class="pasos" id="pasos"></div><div id="dil"></div><div id="fb7"></div>
+    </div>
+    <div class="p-pie"><button class="btn btn-g" id="bS" hidden>Siguiente ›</button></div>`);
+  hablar('Misión 7. Dilemas: ¿todo vale para ahorrar?');
+  function pintar() {
+    const d = dil[i];
+    $('#pasos', p).innerHTML = dil.map((x, j) => { const r = E.dilemas[x.id]; return `<i class="${r ? (r.p === 1 ? 'ok' : 'ko') : j === i ? 'act' : ''}"></i>`; }).join('');
+    $('#dil', p).innerHTML = `<div class="ficha"><span class="chip r">Dilema ${i + 1} de ${dil.length}</span><h3>${d.titulo}</h3>
+      <div class="persona"><span class="cara" style="background:radial-gradient(circle at 35% 30%,#fff,${d.cara})"></span><div class="bocadillo"><b>${d.quien}:</b> ${esc(d.txt)}</div></div>
+      <div class="ops">${d.ops.map((o, j) => `<button class="op" data-j="${j}"><span class="l">${LETRAS[j]}</span>${esc(o.t)}</button>`).join('')}</div></div>`;
+    $$('.op', p).forEach(b => b.onclick = () => elegir(+b.dataset.j, b));
+    hablar(d.txt);
+  }
+  function elegir(j, b) {
+    const d = dil[i], o = d.ops[j];
+    E.dilemas[d.id] = { j, p: o.p, t: o.t }; mis(7).items[d.id] = { pts: o.p, intentos: 1, eleccion: o.t };
+    efecto({ cap: o.cap, riesgo: o.riesgo, clima: o.clima });
+    reg(7, `Dilema «${d.titulo}»: ${o.t}`, o.p === 1 ? 'ok' : 'ko'); guardar();
+    $$('.op', p).forEach(x => x.disabled = true); b.classList.add(o.p === 1 ? 'bien' : 'mal');
+    if (o.p !== 1) $$('.op', p)[d.ops.findIndex(x => x.p === 1)].classList.add('bien');
+    sonido(o.p === 1 ? 'ok' : 'ko');
+    const ef = [o.cap ? `Presupuesto ${o.cap > 0 ? '+' : ''}${eur(o.cap)}` : '', o.riesgo ? `Riesgo ${o.riesgo > 0 ? '+' : ''}${o.riesgo}` : '', o.clima ? `Clima ${o.clima > 0 ? '+' : ''}${o.clima}` : ''].filter(Boolean).join(' · ');
+    $('#fb7').innerHTML = `<div class="fb ${o.p === 1 ? 'ok' : 'ko'}">${o.p === 1 ? '✔' : '✖'} ${o.fb}${ef ? `<div class="peq" style="margin-top:6px">${ef}</div>` : ''}</div>`;
+    $('#bS').hidden = false;
+  }
+  $('#bS').onclick = () => { $('#fb7').innerHTML = ''; $('#bS').hidden = true; i++; if (i < dil.length) pintar(); else completar(7, 'Los derechos laborales son irrenunciables y el nombre del contrato no cambia la realidad: falsos autónomos, becarios sin contrato o temporales sin causa son fraude. Además del riesgo de sanción, dañan la confianza de la plantilla.'); };
+  pintar();
+}
+
+/* ================= MISIÓN 8 ================= */
+function m8() {
+  const vac = ESC().vacantes; const riesgoAntes = E.riesgo;
+  const rev = E.contratos.map(c => ({ ...c, decision: null, nueva: null }));
+  let paso = 1, elegidas = [];
+  const p = capa(`${cab('Misión 8 · ' + CRITERIO.code + ' · Indicador 8', '🔍 Inspección de Trabajo: la auditoría final')}
+    <div class="p-cuerpo" id="c8"></div>
+    <div class="p-pie" id="pie8"></div>`, { cerrable: false });
+  $('.cerrar', p).remove();
+  hablar('Misión 8. La inspectora de Trabajo ha llegado. Va a revisar vuestros contratos.');
+  function paso1() {
+    $('#c8', p).innerHTML = `
+      <div class="persona"><span class="cara" style="background:radial-gradient(circle at 35% 30%,#fff,#4a5363)"></span><div class="bocadillo"><b>Inspectora:</b> «Buenos días. Vengo a revisar los contratos firmados este trimestre. Para cada uno, decidme si lo <b>mantenéis</b> o si lo <b>regularizáis</b> cambiando la modalidad. Solo tenéis una oportunidad por contrato.»</div></div>
+      <div class="nota">Usad vuestra tabla de la misión 5. Si un contrato era incorrecto y lo regularizáis ahora, cuenta como <b>aprendizaje</b>. Si cambiáis uno que estaba bien, lo convertiréis en un error.</div>
+      ${rev.map((c, j) => `<div class="ficha" style="margin-bottom:10px">
+        <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>${vac[c.i].icono} ${esc(c.puesto)}</b><span class="chip a">Firmado: ${MOD[c.elegido].corto}</span></div>
+        <p class="peq" style="margin:.4em 0">${esc(vac[c.i].txt)}</p>
+        <div class="fila"><button class="btn btn-s ${c.decision === 'm' ? 'on' : ''}" data-j="${j}" data-d="m" style="${c.decision === 'm' ? 'border-color:var(--verde);background:var(--verdeS)' : ''}">✔ Mantener</button>
+        <select data-j="${j}" aria-label="Regularizar con otra modalidad" style="flex:1 1 240px"><option value="">↻ Regularizar con…</option>${Object.entries(MOD).filter(([k]) => k !== c.elegido).map(([k, mo]) => `<option value="${k}" ${c.nueva === k ? 'selected' : ''}>${mo.n}</option>`).join('')}</select></div></div>`).join('')}`;
+    $$('[data-d]', p).forEach(b => b.onclick = () => { const c = rev[b.dataset.j]; c.decision = 'm'; c.nueva = null; sonido('clic'); paso1(); });
+    $$('select[data-j]', p).forEach(s => s.onchange = () => { const c = rev[s.dataset.j]; c.nueva = s.value || null; c.decision = s.value ? 'r' : null; paso1(); });
+    $('#pie8', p).innerHTML = '<button class="btn btn-g" id="b8">Entregar a la inspectora ›</button>';
+    $('#b8').onclick = () => { if (rev.some(c => !c.decision)) return toast('Decidid qué hacer con cada contrato.'); resolver1(); };
+  }
+  let aud = null;
+  function resolver1() {
+    let rectificados = 0, aciertos = 0;
+    const filas = rev.map(c => {
+      const final = c.decision === 'm' ? c.elegido : c.nueva, ok0 = c.elegido === c.correcto, okF = final === c.correcto;
+      let res;
+      if (ok0 && okF) { res = 'Correcto desde el principio'; aciertos++; }
+      else if (!ok0 && okF) { res = 'Regularizado: ¡bien detectado!'; rectificados++; aciertos++; efecto({ riesgo: -10, clima: +2 }); }
+      else if (ok0 && !okF) { res = 'Estaba bien y lo habéis cambiado'; efecto({ riesgo: +8 }); }
+      else { res = 'Contrato incorrecto sin regularizar'; efecto({ riesgo: +5 }); }
+      const ec = E.contratos.find(x => x.i === c.i); ec.final = final; ec.auditoria = res;
+      mis(8).items['a' + c.i] = { pts: okF ? 1 : 0, intentos: 1 };
+      return { c, final, okF, res };
+    });
+    aud = { rectificados, aciertos, riesgoAntes };
+    sonido(aciertos === rev.length ? 'ok' : 'ko'); guardar();
+    $('#c8', p).innerHTML = `<h3>Resultado de la revisión de contratos</h3><div style="overflow:auto"><table class="tabla">
+      <tr><th>Puesto</th><th>Firmado</th><th>Tras la auditoría</th><th>Correcto</th><th>Resultado</th></tr>
+      ${filas.map(f => `<tr><td>${esc(f.c.puesto)}</td><td>${MOD[f.c.elegido].corto}</td><td>${MOD[f.final].corto}</td><td>${MOD[f.c.correcto].corto}</td><td>${f.okF ? '✔' : '✖'} ${f.res}</td></tr>`).join('')}</table></div>
+      ${filas.filter(f => !f.okF).map(f => `<div class="fb ko"><b>${esc(f.c.puesto)}:</b> ${vac[f.c.i].exp}</div>`).join('')}
+      ${filas.filter(f => f.okF).length ? `<details style="margin-top:10px"><summary>Ver la explicación de los contratos correctos</summary>${filas.filter(f => f.okF).map(f => `<div class="fb ok"><b>${esc(f.c.puesto)}:</b> ${vac[f.c.i].exp}</div>`).join('')}</details>` : ''}`;
+    $('#pie8', p).innerHTML = '<button class="btn btn-g" id="b8">Continuar con la declaración ›</button>';
+    $('#b8').onclick = paso2; reg(8, `Auditoría: ${aciertos}/${rev.length} contratos correctos tras la revisión (${rectificados} regularizados).`, 'auditoria');
+  }
+  function paso2() {
+    $('#c8', p).innerHTML = `
+      <div class="persona"><span class="cara" style="background:radial-gradient(circle at 35% 30%,#fff,#4a5363)"></span><div class="bocadillo"><b>Inspectora:</b> «Para terminar, elegid <b>tres afirmaciones</b> que vuestra empresa pueda defender. Las contrastaré con vuestro historial.»</div></div>
+      <div class="ops">${M8_AFIRMACIONES.map(a => `<button class="op ${elegidas.includes(a.id) ? 'bien' : ''}" data-a="${a.id}" aria-pressed="${elegidas.includes(a.id)}">${elegidas.includes(a.id) ? '☑' : '☐'} ${a.t}</button>`).join('')}</div>
+      <p class="peq">Elegidas: ${elegidas.length} de 3.</p>`;
+    $$('[data-a]', p).forEach(b => b.onclick = () => { const id = b.dataset.a; if (elegidas.includes(id)) elegidas = elegidas.filter(x => x !== id); else if (elegidas.length < 3) elegidas.push(id); else toast('Solo podéis elegir tres.'); sonido('clic'); paso2(); });
+    $('#pie8', p).innerHTML = '<button class="btn btn-g" id="b8">Entregar declaración ›</button>';
+    $('#b8').onclick = () => { if (elegidas.length !== 3) return toast('Elegid exactamente tres afirmaciones.'); resolver2(); };
+  }
+  function respaldo(id) {
+    const d = E.dilemas, cs = E.contratos, okF = c => c.final === c.correcto;
+    const p3 = puntosM(3) ?? 0, p2 = puntosM(2) ?? 0, p6 = puntosM(6) ?? 0;
+    switch (id) {
+      case 'causa': return cs.filter(c => ['CP', 'SUS', 'FD'].includes(c.correcto) || ['CP', 'SUS'].includes(c.final)).every(okF) && d.verbal?.p === 1;
+      case 'falsos': return d.autonomo?.p === 1 && d.becario?.p === 1 && !cs.some(c => c.final === 'AUT');
+      case 'fuentes': return p3 >= 0.7;
+      case 'estables': return cs.filter(c => ['IND', 'INDP'].includes(c.correcto)).every(okF) && d.encadenar?.p === 1;
+      case 'clausulas': return p2 >= 0.7 && p6 >= 0.5;
+      case 'igualdad': return d.entrevista?.p === 1;
+    }
+    return false;
+  }
+  function resolver2() {
+    const res = elegidas.map(id => ({ id, t: M8_AFIRMACIONES.find(a => a.id === id).t, ok: respaldo(id) }));
+    res.forEach(r => { mis(8).items['d_' + r.id] = { pts: r.ok ? 1 : 0, intentos: 1 }; if (!r.ok) efecto({ riesgo: +5 }); });
+    aud.declaracion = res; sonido(res.every(r => r.ok) ? 'ok' : 'ko'); guardar();
+    $('#c8', p).innerHTML = `<h3>La inspectora contrasta vuestra declaración</h3>
+      ${res.map(r => `<div class="fb ${r.ok ? 'ok' : 'ko'}">${r.ok ? '✔ <b>Respaldada</b>' : '✖ <b>Sin respaldo</b>'} · ${r.t}</div>`).join('')}
+      <p class="peq">Una afirmación está respaldada cuando vuestro historial (contratos tras la auditoría, dilemas y resultados de las misiones) la demuestra.</p>
+      <label class="lb" for="refl">Último paso · Reflexión del equipo (la revisará vuestra profesora)</label>
+      <p class="peq" style="margin-top:0">Elegid uno de vuestros contratos y explicad: ¿por qué esa modalidad es la adecuada y no otra?, ¿qué límite legal tiene? y ¿en qué fuente oficial lo habéis comprobado?</p>
+      <textarea id="refl" placeholder="Escribid aquí vuestra respuesta (mínimo 40 caracteres)">${esc(E.reflexion || '')}</textarea>`;
+    $('#pie8', p).innerHTML = '<button class="btn btn-g" id="b8">Conocer el veredicto ›</button>';
+    $('#b8').onclick = () => { const t = $('#refl').value.trim(); if (t.length < 40) return toast('Escribid una reflexión un poco más completa (mínimo 40 caracteres).'); E.reflexion = t; veredicto(); };
+  }
+  function veredicto() {
+    const fraudesC = E.contratos.filter(c => c.final !== c.correcto).length;
+    const fraudesD = Object.values(E.dilemas).filter(d => d.p === 0).length;
+    const respaldadas = aud.declaracion.filter(r => r.ok).length;
+    let f;
+    if (fraudesC === 0 && fraudesD === 0 && respaldadas >= 2 && E.riesgo <= 25) f = 'A';
+    else if (fraudesC + fraudesD >= 4 || E.riesgo > 60) f = 'C';
+    else if (aud.rectificados >= 2 && fraudesC <= 1) f = 'D';
+    else f = 'B';
+    let sancion = 0;
+    if (f === 'C') { sancion = (fraudesC + fraudesD) * 3000; efecto({ cap: -sancion, clima: -10 }); }
+    if (f === 'A') efecto({ clima: +10 });
+    E.auditoria = { ...aud, fraudesC, fraudesD, respaldadas, sancion, riesgoFinal: E.riesgo };
+    E.final = f; E.fin = new Date().toISOString(); reg(8, `Final ${f}: ${FINALES[f].t}.`, 'final'); guardar();
+    completar(8, `<div class="final-sello final-${f}"><span class="etiqueta" style="color:#fff">Final ${f}</span><h3>${FINALES[f].t}</h3>${FINALES[f].d}${sancion ? `<p><b>Propuesta de sanción (simulada): ${eur(sancion)}</b> · infracción grave por cada persona afectada.</p>` : ''}</div>
+      Contratos correctos tras la auditoría: <b>${aud.aciertos}/${E.contratos.length}</b> · regularizados: <b>${aud.rectificados}</b> · afirmaciones respaldadas: <b>${respaldadas}/3</b>.<br><br><i>El final es el resultado de la simulación empresarial, no vuestra nota. La evaluación educativa está en el informe.</i>`);
+  }
+  paso1();
+}
+
+/* ---------------- evaluación ---------------- */
+function evaluacion(est = E) {
+  const ind = IND.map(x => { const it = Object.values((est.m[x.id] || {}).items || {}); return { ...x, v: it.length ? it.reduce((a, b) => a + b.pts, 0) / it.length : null }; });
+  const hechos = ind.filter(x => x.v !== null);
+  const nota = hechos.length ? hechos.reduce((a, b) => a + b.v, 0) / IND.length * 10 : 0; // las misiones no hechas cuentan 0
+  return { ind, nota: Math.round(nota * 10) / 10, completas: LUGARES.filter(l => est.m[l.m] && est.m[l.m].hecho).length };
+}
+const RUBRICA = [
+  { n:0, t:'No responde o la respuesta no se relaciona con el contrato elegido.' },
+  { n:1, t:'Nombra la modalidad, pero no justifica por qué ni cita límites o fuentes.' },
+  { n:2, t:'Justifica la modalidad con la necesidad de la empresa y cita un límite legal o una fuente oficial.' },
+  { n:3, t:'Justifica con precisión, compara con otra modalidad descartada y cita el límite legal y la fuente oficial (SEPE, ET/BOE o convenio).' }
+];
+
+/* ---------------- informe ---------------- */
+function informeHTML(est, paraDescarga) {
+  const ev = evaluacion(est), s = ESCENARIOS.find(x => x.id === est.escenario), vac = s.vacantes;
+  const f = est.final;
+  const dur = est.fin ? Math.round((new Date(est.fin) - new Date(est.inicio)) / 60000) : null;
+  return `
+    <p><b>Equipo:</b> ${esc(est.equipo.nombre)} · <b>Integrantes:</b> ${est.equipo.integrantes.map(esc).join(', ')}<br>
+    <b>Empresa:</b> ${esc(s.nombre)} (${esc(s.tipo)}) · <b>Inicio:</b> ${new Date(est.inicio).toLocaleString('es-ES')} ${dur !== null ? `· <b>Duración:</b> ${dur} min` : ''} · <b>Misiones:</b> ${ev.completas}/8 · <b>Pistas:</b> ${est.pistas}</p>
+    <h3>A. Resultado de la simulación (no es una calificación)</h3>
+    ${f ? `<div class="final-sello final-${f}" style="${paraDescarga ? 'color:#fff;border-radius:14px;padding:14px;background:' + ({ A:'#1f7a4d', B:'#b07a0c', C:'#a83224', D:'#245e93' })[f] : ''}"><b>Final ${f} · ${FINALES[f].t}</b><br>${FINALES[f].d}</div>` : '<p>Partida en curso: todavía no hay final.</p>'}
+    <p>Presupuesto: <b>${eur(est.capital)}</b> · Riesgo legal: <b>${est.riesgo}</b>/100 · Clima laboral: <b>${est.clima}</b>/100</p>
+    <h3>B. Evaluación educativa · ${CRITERIO.code}</h3>
+    <p class="peq"><b>${CRITERIO.code}</b> ${esc(CRITERIO.texto)}</p>
+    ${ev.ind.map(x => `<div class="ind"><span><b>Ind. ${x.id}</b> · ${x.t}</span><div class="barra"><i style="width:${Math.round((x.v ?? 0) * 100)}%"></i></div><b>${x.v === null ? '—' : Math.round(x.v * 100) + '%'}</b></div>`).join('')}
+    <p style="font-size:1.15rem;margin-top:12px"><b>Calificación automática ${CRITERIO.code}: ${ev.nota.toFixed(1).replace('.', ',')} / 10</b>${est.docente && est.docente.ajuste != null && est.docente.ajuste !== '' ? ` · <b>Calificación del docente: ${String(est.docente.ajuste).replace('.', ',')} / 10</b>` : ''}</p>
+    <p class="peq">Cálculo: media de los 8 indicadores (una misión no hecha cuenta 0). En cada actividad: acierto al primer intento = 100 %, al segundo = 50 %, con solución = 0 %. En la misión 4, contrato correcto = 100 % (75 % si se consultó a la asesora). En la 7, la opción legal = 100 %. Las pistas no restan nota: solo presupuesto.</p>
+    <h3>C. Contratos firmados y auditoría</h3>
+    ${est.contratos.length ? `<table class="tabla" style="width:100%;border-collapse:collapse"><tr><th>Puesto</th><th>Firmado</th><th>Tras la auditoría</th><th>Modalidad adecuada</th></tr>
+      ${est.contratos.map(c => `<tr><td>${esc(c.puesto)}</td><td>${c.elegido === c.correcto ? '✔' : '✖'} ${MOD[c.elegido].corto}${c.pista ? ' 💡' : ''}</td><td>${c.final === c.correcto ? '✔' : '✖'} ${MOD[c.final].corto}</td><td>${MOD[c.correcto].corto}</td></tr>`).join('')}</table>` : '<p>Sin contratos firmados.</p>'}
+    ${est.auditoria && est.auditoria.declaracion ? `<p><b>Declaración ante la Inspección:</b></p><ul>${est.auditoria.declaracion.map(r => `<li>${r.ok ? '✔ Respaldada' : '✖ Sin respaldo'} · ${esc(r.t)}</li>`).join('')}</ul>` : ''}
+    <h3>D. Dilemas</h3>
+    ${Object.keys(est.dilemas).length ? `<ul>${dilemasM7(s).filter(d => est.dilemas[d.id]).map(d => `<li><b>${d.titulo}:</b> ${est.dilemas[d.id].p === 1 ? '✔' : '✖'} ${esc(est.dilemas[d.id].t)}</li>`).join('')}</ul>` : '<p>Sin dilemas resueltos.</p>'}
+    <h3>E. Reflexión del equipo (revisión docente)</h3>
+    <p style="white-space:pre-wrap;background:#f6f2ea;border-radius:10px;padding:10px">${est.reflexion ? esc(est.reflexion) : '—'}</p>
+    <p><b>Rúbrica:</b> ${est.docente && est.docente.rubrica != null ? `nivel ${est.docente.rubrica}/3 · ${RUBRICA[est.docente.rubrica].t}` : 'pendiente de revisión por la profesora.'}${est.docente && est.docente.comentario ? `<br><b>Comentario:</b> ${esc(est.docente.comentario)}` : ''}</p>
+    <h3>F. Historial</h3>
+    <div class="historial">${est.historial.map(h => `<div>${new Date(h.t).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })} · ${h.m ? 'M' + h.m + ' · ' : ''}${esc(h.texto)}</div>`).join('')}</div>
+    <p class="peq">Informe generado en este dispositivo por «Firma o Fracasa» (${META.unidad}, v${META.version}) el ${new Date().toLocaleString('es-ES')}.</p>`;
+}
+function informe() {
+  if (!E) return;
+  const p = capa(`${cab('Informe final', `Informe del equipo «${esc(E.equipo.nombre)}»`)}
+    <div class="p-cuerpo">${informeHTML(E)}</div>
+    <div class="p-pie no-print">
+      <button class="btn btn-s" id="iJson">⬇ Exportar partida (.json)</button>
+      <button class="btn btn-s" id="iHtml">⬇ Descargar informe (.html)</button>
+      <button class="btn btn-g" id="iPrint">🖨 Imprimir / Guardar PDF</button></div>`);
+  $('#iJson').onclick = () => descargar(`firma_o_fracasa_${slug(E.equipo.nombre)}.json`, JSON.stringify(E, null, 1), 'application/json');
+  $('#iHtml').onclick = () => descargar(`informe_firma_o_fracasa_${slug(E.equipo.nombre)}.html`, informeSuelto(E), 'text/html');
+  $('#iPrint').onclick = () => window.print();
+}
+function informeSuelto(est) {
+  return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Informe · ${esc(est.equipo.nombre)} · Firma o Fracasa</title>
+  <style>body{font-family:system-ui,Segoe UI,Arial,sans-serif;max-width:900px;margin:24px auto;padding:0 16px;color:#1d2430;line-height:1.5}h1{color:#1f7a4d}h3{border-bottom:2px solid #e9e1d3;padding-bottom:4px;margin-top:26px}
+  .ind{display:grid;grid-template-columns:1fr 110px 50px;gap:10px;align-items:center;border-bottom:1px solid #eee;padding:6px 0;font-size:.92rem}.barra{height:10px;background:#eee;border-radius:9px;overflow:hidden}.barra i{display:block;height:100%;background:#2fa36b}
+  .tabla th,.tabla td{border:1px solid #ccc;padding:6px 8px;text-align:left;font-size:.9rem}.tabla th{background:#f3eee5}.peq{font-size:.85rem;color:#555}.historial{font-size:.85rem;background:#f6f2ea;border-radius:10px;padding:10px}</style></head>
+  <body><h1>Firma o Fracasa · Informe del equipo «${esc(est.equipo.nombre)}»</h1><p class="peq">${META.unidad}</p>${informeHTML(est, true)}
+  <script type="application/json" id="partida">${JSON.stringify(est).replace(/</g, '\\u003c')}<\/script></body></html>`;
+}
+
+/* ---------------- ajustes ---------------- */
+function ajustes() {
+  const filas = [['sonido', 'Efectos de sonido'], ['reducido', 'Movimiento reducido'], ['grande', 'Texto grande'], ['contraste', 'Alto contraste'], ['voz', 'Narración por voz del navegador'], ['subtitulos', 'Subtítulos de la narración']];
+  const p = capa(`${cab('Ajustes', 'Accesibilidad y sonido')}
+    <div class="p-cuerpo">${filas.map(([k, t]) => `<label class="sw"><span>${t}</span><input type="checkbox" data-k="${k}" ${AJ[k] ? 'checked' : ''}></label>`).join('')}
+      <p class="peq" style="margin-top:14px"><b>Controles:</b> ratón o pantalla táctil; teclado con Tab, Intro y Espacio. En la ciudad: flechas o WASD para caminar y E para entrar. En las tarjetas: pulsa una tarjeta y después su destino, o arrástrala.</p></div>
+    <div class="p-pie"><button class="btn btn-g cerrar">Hecho</button></div>`, { clase: 'estrecho' });
+  $$('input[data-k]', p).forEach(i => i.onchange = () => { AJ[i.dataset.k] = i.checked; guardarAj(); aplicarAj(); if (i.dataset.k === 'voz' && i.checked) hablar('Narración activada.'); });
+}
+
+/* ---------------- modo docente ---------------- */
+let clase = [];
+function docente() {
+  const p = capa(`${cab('Modo docente', 'Acceso docente')}
+    <div class="p-cuerpo"><p>Esta sección contiene las respuestas esperadas. Introducid el código docente (consultadlo en la guía docente).</p>
+      <input type="text" id="cod" autocomplete="off" aria-label="Código docente" placeholder="Código docente"><div id="fbc"></div>
+      <p class="peq">El código solo evita accesos accidentales del alumnado; no es una medida de seguridad.</p></div>
+    <div class="p-pie"><button class="btn btn-s cerrar">Cancelar</button><button class="btn btn-g" id="bCod">Entrar</button></div>`, { clase: 'estrecho' });
+  const ok = () => { if ($('#cod').value.trim().toUpperCase() === META.codigoDocente) panelDocente('crit'); else $('#fbc').innerHTML = '<div class="fb ko">Código incorrecto.</div>'; };
+  $('#bCod').onclick = ok; $('#cod').onkeydown = e => { if (e.key === 'Enter') ok(); };
+}
+function panelDocente(tab) {
+  const tabs = [['crit', 'Criterio e indicadores'], ['sol', 'Soluciones'], ['part', 'Partida de este navegador'], ['clase', 'Resultados de la clase']];
+  const p = capa(`${cab('Modo docente', 'Panel del profesorado')}
+    <div class="p-cuerpo"><div class="tabs">${tabs.map(([k, t]) => `<button data-t="${k}" class="${k === tab ? 'on' : ''}">${t}</button>`).join('')}</div><div id="dc"></div></div>
+    <div class="p-pie"><button class="btn btn-g cerrar">Cerrar</button></div>`, { alCerrar: () => { if (!E) portada(); } });
+  $$('[data-t]', p).forEach(b => b.onclick = () => panelDocente(b.dataset.t));
+  const dc = $('#dc', p);
+  if (tab === 'crit') dc.innerHTML = `
+    <div class="intro"><b>${CRITERIO.ra}</b><br><br><b>${CRITERIO.code}</b> ${CRITERIO.texto}</div>
+    <p>Según la programación del módulo, la Unidad 5 trabaja el criterio <b>RA3.b</b>. El juego lo desglosa en 8 indicadores observables (no son letras oficiales), uno por misión:</p>
+    <table class="tabla"><tr><th>Misión</th><th>Lugar</th><th>Indicador</th></tr>${IND.map(x => `<tr><td class="c">${x.id}</td><td>${LUGARES[x.id - 1].ico} ${LUGARES[x.id - 1].n}</td><td>${x.t}</td></tr>`).join('')}</table>
+    <h3>Cálculo de la calificación</h3><p>Media de los 8 indicadores × 10. Acierto al primer intento 100 %, al segundo 50 %, con solución 0 %. M4: contrato correcto 100 % (75 % con pista), incorrecto 0 %. M7: opción legal 100 %, parcial 25 %, ilegal 0 %. M8: contratos correctos tras la auditoría + afirmaciones respaldadas. Las pistas cuestan presupuesto, no nota. La reflexión final se valora con rúbrica (0–3) y la docente puede fijar una calificación ajustada.</p>
+    <h3>Rúbrica de la reflexión (M8)</h3><table class="tabla">${RUBRICA.map(r => `<tr><td class="c"><b>${r.n}</b></td><td>${r.t}</td></tr>`).join('')}</table>
+    <h3>Finales (simulación)</h3><ul>${Object.entries(FINALES).map(([k, v]) => `<li><b>${k} · ${v.t}:</b> ${v.d}</li>`).join('')}</ul>
+    <p class="peq">A: ningún contrato ni dilema ilegal, ≥ 2 afirmaciones respaldadas y riesgo ≤ 25. C: 4 o más irregularidades (contratos + dilemas) o riesgo > 60. D: no es C, ≥ 2 contratos regularizados en la auditoría y como mucho 1 incorrecto. B: el resto. El final D puede ir acompañado de una evaluación educativa alta.</p>`;
+  if (tab === 'sol') dc.innerHTML = `
+    <h3>M1 · Relación laboral</h3><ul>${M1.tarjetas.map(t => `<li>${esc(t.t)} → <b>${M1.bandejas.find(b => b.id === t.ok).t}</b></li>`).join('')}</ul>
+    <h3>M2 · Cláusulas (ejemplo con la empresa de 22 personas)</h3><ul>${clausulasM2(ESCENARIOS[0]).map(c => `<li><b>${c.ok === 'V' ? 'Válida' : 'Nula'}</b> · ${esc(c.t)}<br><span class="peq">${esc(c.exp)}</span></li>`).join('')}</ul>
+    <h3>M3 · Fuentes oficiales</h3><ul>${M3.map(q => `<li>${q.q} → <b>${FUENTES[q.ok].n}</b></li>`).join('')}</ul>
+    <h3>M4 · Vacantes por empresa</h3>${ESCENARIOS.map(s => `<p><b>${s.nombre}</b></p><ul>${s.vacantes.map(v => `<li>${esc(v.puesto)} → <b>${MOD[v.ok].n}</b></li>`).join('')}</ul>`).join('')}
+    <h3>M5 · Comparador</h3><ul>${M5.tarjetas.map(t => `<li>${t.t} → <b>${MOD[t.ok].corto}</b></li>`).join('')}</ul>
+    <h3>M6 · Cálculos</h3><ol>${M6.map(q => `<li>${q.q}<br><b>${q.ops[q.ok]}</b> · <span class="peq">${q.exp}</span></li>`).join('')}</ol>
+    <h3>M7 · Dilemas</h3><ul>${dilemasM7(ESCENARIOS[0]).map(d => `<li><b>${d.titulo}:</b> ${esc(d.ops.find(o => o.p === 1).t)}</li>`).join('')}</ul>
+    <h3>M8 · Afirmaciones y su respaldo</h3><ul>
+      <li><b>Causa real:</b> contratos temporales/fijos-discontinuos correctos tras la auditoría y dilema «Ya firmaremos» resuelto bien.</li>
+      <li><b>Sin falsos autónomos:</b> dilemas del autónomo y del becario bien resueltos y ningún contrato «autónomo».</li>
+      <li><b>Fuentes oficiales:</b> M3 ≥ 70 %.</li><li><b>Puestos estables:</b> indefinidos correctos y dilema del encadenamiento bien resuelto.</li>
+      <li><b>Cláusulas legales:</b> M2 ≥ 70 % y M6 ≥ 50 %.</li><li><b>Igualdad:</b> dilema de la entrevista bien resuelto.</li></ul>`;
+  if (tab === 'part') {
+    const est = E || cargar();
+    if (!est) { dc.innerHTML = '<p>No hay ninguna partida guardada en este navegador.</p>'; return; }
+    dc.innerHTML = `${informeHTML(est)}
+      <h3>Valoración docente</h3>
+      <label class="lb">Nivel de la rúbrica de la reflexión</label><select id="dR"><option value="">Pendiente</option>${RUBRICA.map(r => `<option value="${r.n}" ${est.docente?.rubrica === r.n ? 'selected' : ''}>${r.n} · ${r.t}</option>`).join('')}</select>
+      <label class="lb">Calificación o ajuste del docente (0–10, opcional)</label><input type="text" id="dA" inputmode="decimal" value="${est.docente?.ajuste ?? ''}">
+      <label class="lb">Comentario</label><textarea id="dC">${esc(est.docente?.comentario || '')}</textarea>
+      <div class="fila" style="margin-top:12px"><button class="btn btn-g" id="dG">Guardar valoración</button><button class="btn btn-s" id="dJ">⬇ Exportar .json</button><button class="btn btn-r" id="dB">Borrar partida de este navegador</button></div>`;
+    $('#dG').onclick = () => { const r = $('#dR').value; const a = $('#dA').value.trim().replace(',', '.');
+      if (a && (isNaN(+a) || +a < 0 || +a > 10)) return toast('La calificación debe estar entre 0 y 10.');
+      est.docente = { rubrica: r === '' ? null : +r, ajuste: a === '' ? null : +a, comentario: $('#dC').value.trim() };
+      if (E) E.docente = est.docente; try { localStorage.setItem(CLAVE, JSON.stringify(est)); } catch {} toast('Valoración guardada.'); panelDocente('part'); };
+    $('#dJ').onclick = () => descargar(`firma_o_fracasa_${slug(est.equipo.nombre)}.json`, JSON.stringify(est, null, 1), 'application/json');
+    $('#dB').onclick = () => { if (!confirm('¿Borrar definitivamente la partida guardada en este navegador? No se puede deshacer.')) return; try { localStorage.removeItem(CLAVE); } catch {} E = null; toast('Partida borrada.'); portada(); };
+  }
+  if (tab === 'clase') {
+    dc.innerHTML = `<p>Aquí se reúne la clase: importad los archivos <b>.json</b> que exporta cada equipo, o los <b>informes .html</b> que descargan (llevan la partida dentro). Podéis seleccionar varios a la vez. Los datos no salen de este ordenador.</p>
+      <div class="fila"><button class="btn btn-g" id="cI">📂 Importar archivos</button><button class="btn btn-s" id="cCsv" ${clase.length ? '' : 'disabled'}>⬇ Descargar CSV</button><button class="btn btn-s" id="cV" ${clase.length ? '' : 'disabled'}>Vaciar</button></div>
+      <input type="file" id="cF" multiple accept=".json,.html,application/json,text/html" hidden>
+      <div id="cT" style="margin-top:14px;overflow:auto"></div>`;
+    const pintarT = () => {
+      if (!clase.length) { $('#cT').innerHTML = '<p class="peq">Todavía no hay partidas importadas.</p>'; return; }
+      $('#cT').innerHTML = `<table class="tabla"><tr><th>Equipo</th><th>Empresa</th><th>Misiones</th><th>Final</th>${IND.map(x => `<th title="${x.t}">I${x.id}</th>`).join('')}<th>Nota auto</th><th>Rúbrica</th><th>Docente</th></tr>
+        ${clase.map(e => { const ev = evaluacion(e); return `<tr><td>${esc(e.equipo.nombre)}</td><td>${esc(ESCENARIOS.find(s => s.id === e.escenario)?.nombre)}</td><td class="c">${ev.completas}/8</td><td class="c">${e.final || '—'}</td>${ev.ind.map(x => `<td class="c">${x.v === null ? '—' : Math.round(x.v * 100)}</td>`).join('')}<td class="c"><b>${ev.nota.toFixed(1).replace('.', ',')}</b></td><td class="c">${e.docente?.rubrica ?? '—'}</td><td class="c">${e.docente?.ajuste ?? '—'}</td></tr>`; }).join('')}</table>
+        <p class="peq">Comparad equipos que empezaron con la misma empresa y acabaron en finales distintos: ¿qué decisión marcó la diferencia?</p>`;
+    };
+    pintarT();
+    $('#cI').onclick = () => $('#cF').click();
+    $('#cF').onchange = e => { const fs = [...e.target.files]; let n = 0;
+      fs.forEach(f => { const r = new FileReader(); r.onload = () => { try {
+          let txt = r.result; if (/\.html?$/i.test(f.name)) { const m = txt.match(/<script type="application\/json" id="partida">([\s\S]*?)<\/script>/); txt = m ? m[1] : ''; }
+          const d = JSON.parse(txt); if (d && d.equipo && d.m) { clase = clase.filter(x => x.id !== d.id); clase.push(d); }
+        } catch {} if (++n === fs.length) { toast(`${clase.length} partida(s) en la tabla.`); panelDocente('clase'); } }; r.readAsText(f); }); };
+    $('#cV').onclick = () => { clase = []; panelDocente('clase'); };
+    $('#cCsv').onclick = () => {
+      const cab = ['Equipo', 'Integrantes', 'Empresa', 'Misiones', 'Final', ...IND.map(x => `Ind${x.id} ${x.corto}`), 'Nota automática RA3.b', 'Rúbrica reflexión', 'Calificación docente', 'Pistas', 'Presupuesto', 'Riesgo', 'Clima', 'Reflexión'];
+      const filas = clase.map(e => { const ev = evaluacion(e); return [e.equipo.nombre, e.equipo.integrantes.join(' / '), ESCENARIOS.find(s => s.id === e.escenario)?.nombre, ev.completas, e.final || '', ...ev.ind.map(x => x.v === null ? '' : Math.round(x.v * 100)), ev.nota.toString().replace('.', ','), e.docente?.rubrica ?? '', e.docente?.ajuste ?? '', e.pistas, e.capital, e.riesgo, e.clima, e.reflexion || '']; });
+      const csv = '\ufeff' + [cab, ...filas].map(f => f.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(';')).join('\r\n');
+      descargar('firma_o_fracasa_clase.csv', csv, 'text/csv');
+    };
+  }
+}
+
+/* ---------------- arranque ---------------- */
+window.addEventListener('DOMContentLoaded', () => {
+  Ciudad.init($('#ciudad'), { estado: estadoLugar, entrar: abrirMision, mover: () => { if (E) { E.pos = Ciudad.pos(); avisoMapa(); } } });
+  cargarAj();
+  $('#zIn').onclick = () => Ciudad.zoom(1.15); $('#zOut').onclick = () => Ciudad.zoom(1 / 1.15); $('#zC').onclick = () => Ciudad.centrar();
+  setInterval(() => { if (E && !$('.capa')) { avisoMapa(); } }, 800);
+  window.addEventListener('beforeunload', guardar);
+  portada();
+});
+</script>
+</body>
+</html>

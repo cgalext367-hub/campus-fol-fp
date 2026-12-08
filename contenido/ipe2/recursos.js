@@ -1,0 +1,155 @@
+/* Recursos del módulo (materiales de la profesora). Generado con herramientas/copiar_recursos.py
+   a partir de herramientas/recursos_def.py: para añadir o quitar un recurso, edita ese catálogo y vuelve a ejecutarlo. */
+CAMPUS.recursos.ipe2 = [
+ {
+  "ud": 0,
+  "apartado": "presentacion",
+  "tipo": "canva",
+  "titulo": "Primera sesión · Del aula al empleo",
+  "detalle": "Presentación en Canva",
+  "enlace": "https://www.canva.com/design/DAHUm9pYbGU/view",
+  "oculto": true
+ },
+ {
+  "ud": 0,
+  "apartado": "aprende",
+  "tipo": "infografia",
+  "titulo": "El módulo de un vistazo",
+  "detalle": "Infografía resumen",
+  "archivo": "recursos/ipe2/infografia-modulo.jpg"
+ },
+ {
+  "ud": 1,
+  "apartado": "aprende",
+  "tipo": "video",
+  "titulo": "Del aula al empleo",
+  "detalle": "Vídeo",
+  "archivo": "recursos/ipe2/ud1-del-aula-al-empleo.mp4"
+ },
+ {
+  "ud": 1,
+  "apartado": "aprende",
+  "tipo": "apuntes",
+  "titulo": "La búsqueda de empleo",
+  "detalle": "Apuntes de la unidad",
+  "archivo": "recursos/ipe2/ud1-busqueda-de-empleo.pdf"
+ },
+ {
+  "ud": 1,
+  "apartado": "aprende",
+  "tipo": "video",
+  "titulo": "Entrevista 10/10",
+  "detalle": "Vídeo",
+  "archivo": "recursos/ipe2/ud1-entrevista-10.mp4"
+ },
+ {
+  "ud": 4,
+  "apartado": "presentacion",
+  "tipo": "presentacion",
+  "titulo": "El cliente antes que la idea",
+  "detalle": "Presentación de la unidad",
+  "archivo": "recursos/ipe2/ud4-cliente-y-idea.pdf"
+ },
+ {
+  "ud": 4,
+  "apartado": "juega",
+  "tipo": "juego",
+  "titulo": "Emprende o Fracasa",
+  "detalle": "Entrevista a posibles clientes y descubre si tu idea resuelve un problema real.",
+  "archivo": "recursos/ipe2/juegos/emprende-o-fracasa/index.html",
+  "imagen": "img/juegos/emprende-o-fracasa.svg"
+ },
+ {
+  "ud": 4,
+  "apartado": "juega",
+  "tipo": "juego",
+  "titulo": "Expediente Emprende",
+  "detalle": "Investiga las pistas y valida la idea de negocio antes de lanzarla.",
+  "archivo": "recursos/ipe2/juegos/expediente-emprende/index.html",
+  "imagen": "img/juegos/expediente-emprende.svg"
+ },
+ {
+  "ud": 5,
+  "apartado": "presentacion",
+  "tipo": "presentacion",
+  "titulo": "El entorno y la competencia",
+  "detalle": "Presentación de la unidad",
+  "archivo": "recursos/ipe2/ud5-entorno-competencia.pdf"
+ },
+ {
+  "ud": 5,
+  "apartado": "aprende",
+  "tipo": "presentacion",
+  "titulo": "El entorno y la competencia (RA 4)",
+  "detalle": "Presentación ampliada",
+  "archivo": "recursos/ipe2/ud5-entorno-competencia-ra4.pdf"
+ },
+ {
+  "ud": 5,
+  "apartado": "aprende",
+  "tipo": "presentacion",
+  "titulo": "El entorno y la competencia: repaso",
+  "detalle": "Presentación de apoyo",
+  "archivo": "recursos/ipe2/ud5-entorno-competencia-apoyo.pdf"
+ },
+ {
+  "ud": 5,
+  "apartado": "practica",
+  "tipo": "actividad",
+  "titulo": "Ejercicios DAFO",
+  "detalle": "Una versión para cada ciclo. Descárgala y complétala.",
+  "archivos": [
+   {
+    "t": "DAFO · Imagen para el Diagnóstico",
+    "archivo": "recursos/ipe2/ud5-dafo-imagen-diagnostico.docx"
+   },
+   {
+    "t": "DAFO · Administración y Finanzas",
+    "archivo": "recursos/ipe2/ud5-dafo-administracion-finanzas.docx"
+   }
+  ]
+ },
+ {
+  "ud": 5,
+  "apartado": "juega",
+  "tipo": "juego",
+  "titulo": "Empresa Life",
+  "detalle": "Dirige tu empresa día a día: analiza el entorno y responde a la competencia.",
+  "archivo": "recursos/ipe2/juegos/empresa-life/index.html",
+  "imagen": "img/juegos/empresa-life.svg"
+ },
+ {
+  "ud": 5,
+  "apartado": "juega",
+  "tipo": "juego",
+  "titulo": "Misión Empresa: el desafío estratégico",
+  "detalle": "Un reto por equipos para tomar decisiones estratégicas con PESTEL, Porter y DAFO.",
+  "archivo": "recursos/ipe2/juegos/mision-empresa/index.html",
+  "imagen": "img/juegos/mision-empresa.svg"
+ },
+ {
+  "ud": 5,
+  "apartado": "juega",
+  "tipo": "actividad",
+  "titulo": "Guía del alumnado · Misión Empresa",
+  "detalle": "Cómo se juega y qué tenéis que entregar",
+  "archivo": "recursos/ipe2/juegos/mision-empresa/guia-alumnado.html"
+ },
+ {
+  "ud": 6,
+  "apartado": "aprende",
+  "tipo": "comic",
+  "titulo": "Misión: Marketing",
+  "detalle": "Cómic",
+  "archivo": "recursos/ipe2/ud6-mision-marketing.pdf"
+ },
+ {
+  "ud": 6,
+  "apartado": "juega",
+  "tipo": "juego",
+  "titulo": "HYPE CITY",
+  "detalle": "Lanzad por equipos la campaña de marketing de vuestra marca en la ciudad.",
+  "archivo": "recursos/ipe2/juegos/hype-city/index.html",
+  "imagen": "img/juegos/hype-city.svg"
+ }
+];

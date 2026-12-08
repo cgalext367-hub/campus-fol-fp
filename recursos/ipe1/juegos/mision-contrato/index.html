@@ -1,0 +1,1722 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Misión Contrato: Código Laboral</title>
+<meta name="description" content="Juego de repaso de IPE I · UD5 · El contrato de trabajo: tipos, modificación, suspensión y extinción.">
+<style>
+:root{
+  --navy-900:#061328; --navy-800:#0a1d3b; --navy-700:#0f2a52; --navy-600:#173a6c; --navy-500:#21508f;
+  --teal:#19c3b5; --teal-soft:#7fe3da; --teal-dark:#0e8f85;
+  --gold:#e9b44c; --gold-soft:#f6d892;
+  --white:#ffffff; --ink:#eaf2ff; --muted:#a9bbd6;
+  --ok:#2fd18b; --ok-bg:rgba(47,209,139,.14);
+  --bad:#ff6b6b; --bad-bg:rgba(255,107,107,.14);
+  --warn:#ffc65c; --warn-bg:rgba(255,198,92,.14);
+  --card:rgba(255,255,255,.05); --card-strong:rgba(255,255,255,.09); --line:rgba(160,200,255,.18);
+  --radius:16px; --shadow:0 10px 30px rgba(0,0,0,.35);
+  --fs:clamp(17px, 1.05vw + 9px, 21px);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{
+  background:var(--navy-900);
+  background-image:
+    radial-gradient(1200px 600px at 85% -10%, rgba(25,195,181,.18), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(233,180,76,.10), transparent 60%),
+    linear-gradient(180deg, var(--navy-800), var(--navy-900));
+  background-attachment:fixed;
+  color:var(--ink); font-family:"Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size:var(--fs); line-height:1.45;
+}
+body::before{ /* rejilla tipo monitor */
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background-image:linear-gradient(rgba(127,227,218,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(127,227,218,.05) 1px, transparent 1px);
+  background-size:40px 40px;
+}
+body::after{ /* línea de escaneo */
+  content:""; position:fixed; left:0; right:0; height:120px; top:-120px; pointer-events:none; z-index:0;
+  background:linear-gradient(180deg, transparent, rgba(25,195,181,.07), transparent);
+  animation:scan 9s linear infinite;
+}
+@keyframes scan{to{top:110%}}
+#app{position:relative; z-index:1; min-height:100%; display:flex; flex-direction:column}
+main{flex:1; width:100%; max-width:1180px; margin:0 auto; padding:24px 20px 48px}
+h1,h2,h3{line-height:1.15; margin:0 0 .5em}
+h1{font-size:clamp(2rem, 4.4vw, 3.4rem); letter-spacing:.02em}
+h2{font-size:clamp(1.5rem, 2.6vw, 2.1rem)}
+h3{font-size:1.2rem}
+p{margin:.4em 0 .8em}
+a{color:var(--teal-soft)}
+.muted{color:var(--muted)}
+.gold{color:var(--gold)}
+.teal{color:var(--teal)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--gold); outline-offset:3px; border-radius:8px}
+
+/* Botones */
+.btn{
+  font:inherit; font-weight:650; cursor:pointer; border:2px solid transparent; border-radius:12px;
+  padding:.7em 1.2em; min-height:52px; display:inline-flex; align-items:center; justify-content:center; gap:.5em;
+  background:var(--teal); color:#03201d; transition:transform .15s, background .15s, box-shadow .15s;
+  box-shadow:0 6px 18px rgba(25,195,181,.25);
+}
+.btn:hover{transform:translateY(-1px); background:#2bd6c8}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.45; cursor:not-allowed; transform:none}
+.btn.gold{background:var(--gold); color:#2a1a00; box-shadow:0 6px 18px rgba(233,180,76,.25)}
+.btn.gold:hover{background:var(--gold-soft)}
+.btn.ghost{background:transparent; color:var(--ink); border-color:var(--line); box-shadow:none}
+.btn.ghost:hover{background:var(--card-strong)}
+.btn.small{min-height:40px; padding:.35em .8em; font-size:.85em}
+.btn.danger{background:#ff8a8a; color:#2b0000}
+.icon-btn{font:inherit; cursor:pointer; background:var(--card); color:var(--ink); border:1px solid var(--line); border-radius:10px; min-width:44px; min-height:44px; display:inline-flex; align-items:center; justify-content:center; gap:.35em; padding:0 .6em; font-size:.85em}
+.icon-btn:hover{background:var(--card-strong)}
+.row{display:flex; gap:12px; flex-wrap:wrap; align-items:center}
+.row.end{justify-content:flex-end}
+.row.center{justify-content:center}
+.spacer{flex:1}
+
+/* Tarjetas */
+.card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow); backdrop-filter:blur(3px)}
+.panel-title{display:flex; align-items:center; gap:.5em; font-size:.8em; text-transform:uppercase; letter-spacing:.12em; color:var(--teal-soft); margin-bottom:.6em; font-weight:700}
+.chip{display:inline-flex; align-items:center; gap:.35em; font-size:.78em; padding:.25em .7em; border-radius:999px; background:var(--card-strong); border:1px solid var(--line); white-space:nowrap}
+.chip.gold{border-color:rgba(233,180,76,.5); color:var(--gold-soft)}
+.chip.teal{border-color:rgba(25,195,181,.5); color:var(--teal-soft)}
+
+/* Cabecera de juego */
+.hud{position:sticky; top:0; z-index:20; background:rgba(6,19,40,.88); backdrop-filter:blur(8px); border-bottom:1px solid var(--line)}
+.hud-inner{max-width:1240px; margin:0 auto; padding:10px 20px; display:flex; gap:12px; align-items:center; flex-wrap:wrap}
+.hud .brand{font-weight:800; letter-spacing:.06em; font-size:.9em; display:flex; align-items:center; gap:.5em}
+.hud .brand svg{width:26px; height:26px}
+.hud .stat{display:flex; flex-direction:column; line-height:1.1; font-size:.75em; color:var(--muted)}
+.hud .stat b{font-size:1.35em; color:var(--white)}
+.hud .stat b.gold{color:var(--gold)}
+.hud.turnos .brand span{display:none}
+.hud.turnos .stat span{max-width:118px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.hud.turnos .icon-btn .lbltxt{display:none}
+.progress{flex:1; min-width:120px}
+.progress .bar{height:12px; background:rgba(255,255,255,.08); border-radius:99px; overflow:hidden; border:1px solid var(--line)}
+.progress .fill{height:100%; background:linear-gradient(90deg, var(--teal-dark), var(--teal), var(--gold)); width:0; transition:width .6s ease}
+.progress .lbl{font-size:.72em; color:var(--muted); margin-top:3px}
+.frags{display:flex; gap:5px}
+.frag{width:34px; height:34px; border-radius:8px; border:1px dashed var(--line); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:.8em; color:var(--muted)}
+.frag:not(.on){opacity:.6}
+.frag.on{border:1px solid var(--gold); background:rgba(233,180,76,.15); color:var(--gold)}
+.timer{font-variant-numeric:tabular-nums}
+.timer.over b{color:var(--warn)}
+.turn-banner{background:linear-gradient(90deg, rgba(233,180,76,.2), transparent); border-left:4px solid var(--gold); padding:.5em 1em; border-radius:8px; margin-bottom:14px; font-weight:700}
+
+/* Inicio */
+.hero{display:grid; grid-template-columns:1.2fr .8fr; gap:28px; align-items:center; margin-top:2vh}
+.hero .kicker{color:var(--teal-soft); letter-spacing:.2em; text-transform:uppercase; font-size:.8em; font-weight:700}
+.hero h1 .accent{color:var(--teal)}
+.hero h1 .accent2{color:var(--gold)}
+.terminal{font-family:ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; font-size:.82em; background:rgba(0,0,0,.35); border:1px solid var(--line); border-radius:12px; padding:16px 18px; color:#bff7f1}
+.terminal .err{color:#ff9b9b}
+.terminal .ok{color:var(--gold-soft)}
+.blink{animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.scanner{aspect-ratio:1; max-width:360px; margin:auto; position:relative}
+.scanner svg{width:100%; height:100%}
+.form-grid{display:grid; gap:14px}
+label.lbl{font-weight:650; display:block; margin-bottom:6px}
+input[type=text], input[type=password], input[type=number], select{
+  font:inherit; width:100%; padding:.65em .8em; border-radius:10px; border:2px solid var(--line); background:rgba(0,0,0,.3); color:var(--white); min-height:50px
+}
+input:focus, select:focus{border-color:var(--teal); outline:none}
+.seg{display:inline-flex; border:1px solid var(--line); border-radius:12px; overflow:hidden}
+.seg button{font:inherit; background:transparent; color:var(--ink); border:0; padding:.6em 1em; cursor:pointer; min-height:48px}
+.seg button[aria-pressed=true]{background:var(--teal); color:#03201d; font-weight:700}
+
+/* Mapa de misiones */
+.missions{display:grid; grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); gap:16px}
+.mission{position:relative; text-align:left; font:inherit; color:inherit; cursor:pointer; background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:18px; min-height:220px; display:flex; flex-direction:column; gap:8px; transition:transform .2s, border-color .2s, background .2s}
+.mission:hover:not([disabled]){transform:translateY(-3px); border-color:var(--teal); background:var(--card-strong)}
+.mission[disabled]{cursor:not-allowed; opacity:.55}
+.mission .num{font-size:2.2em; font-weight:900; color:var(--teal); line-height:1}
+.mission.done .num{color:var(--gold)}
+.mission .t{font-weight:800; font-size:1.05em}
+.mission .th{font-size:.82em; color:var(--muted)}
+.mission .status{margin-top:auto}
+.mission .status .chip{white-space:normal; line-height:1.25}
+.howto{display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:12px; font-size:.9em}
+.howto div{background:rgba(0,0,0,.2); border-radius:12px; padding:12px 14px; border:1px solid var(--line)}
+.howto b{color:var(--teal-soft)}
+
+/* Reto */
+.reto-head{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px}
+.enunciado{font-size:1.18em; font-weight:600; margin:.2em 0 .8em}
+.context{border-left:4px solid var(--teal); background:rgba(25,195,181,.08); padding:12px 16px; border-radius:10px; margin:0 0 14px}
+.context.convenio{border-left-color:var(--gold); background:rgba(233,180,76,.08)}
+.context .panel-title{margin-bottom:.3em}
+.options{display:grid; gap:12px; margin:14px 0}
+.opt{font:inherit; color:var(--ink); text-align:left; cursor:pointer; background:rgba(255,255,255,.04); border:2px solid var(--line); border-radius:14px; padding:14px 16px; display:flex; gap:14px; align-items:flex-start; min-height:60px; transition:border-color .15s, background .15s}
+.opt:hover:not([disabled]){border-color:var(--teal-soft); background:rgba(255,255,255,.07)}
+.opt .letter{flex:0 0 auto; width:36px; height:36px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-weight:800; background:var(--navy-600); color:var(--teal-soft)}
+.opt[aria-pressed=true]{border-color:var(--teal); background:rgba(25,195,181,.13)}
+.opt[aria-pressed=true] .letter{background:var(--teal); color:#03201d}
+.opt.wrong{border-color:var(--bad); background:var(--bad-bg)}
+.opt.wrong .letter{background:var(--bad); color:#2b0000}
+.opt.right{border-color:var(--ok); background:var(--ok-bg)}
+.opt.right .letter{background:var(--ok); color:#002b17}
+.opt[disabled]{cursor:default}
+.opt .fbline{display:block; font-size:.86em; margin-top:6px; color:#ffd2d2}
+.opt.right .fbline{color:#c9ffe6}
+.phase{font-size:.85em; text-transform:uppercase; letter-spacing:.1em; color:var(--gold-soft); font-weight:700; margin-top:10px}
+
+.actions{display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-top:16px}
+.feedback{margin-top:18px; border-radius:14px; padding:16px 18px; border:2px solid var(--line); animation:pop .35s ease}
+.feedback.ok{border-color:var(--ok); background:var(--ok-bg)}
+.feedback.bad{border-color:var(--bad); background:var(--bad-bg)}
+.feedback.info{border-color:var(--warn); background:var(--warn-bg)}
+.feedback .fb-title{font-weight:800; font-size:1.1em; margin-bottom:.3em}
+.feedback .fund{font-size:.85em; color:var(--muted); margin-top:.6em; border-top:1px dashed var(--line); padding-top:.6em}
+.feedback ul{margin:.4em 0; padding-left:1.2em}
+.hint{margin-top:12px; border:1px dashed var(--gold); background:rgba(233,180,76,.08); border-radius:12px; padding:12px 16px}
+@keyframes pop{from{transform:scale(.97); opacity:0}to{transform:none; opacity:1}}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+
+/* Expediente / contrato */
+.doc{background:#f4f7fb; color:#0d1b2e; border-radius:12px; padding:18px 20px; box-shadow:var(--shadow); position:relative; overflow:hidden}
+.doc::before{content:"EXPEDIENTE BLOQUEADO"; position:absolute; right:-40px; top:22px; transform:rotate(18deg); font-weight:900; letter-spacing:.1em; font-size:.75em; color:rgba(200,40,40,.55); border:3px solid rgba(200,40,40,.45); padding:4px 40px}
+.doc.solved::before{content:"EXPEDIENTE REVISADO"; color:rgba(20,140,90,.6); border-color:rgba(20,140,90,.5)}
+.doc h3{color:#0a2a55; margin-bottom:.2em}
+.doc .docsub{font-size:.8em; color:#4b5d78; margin-bottom:.8em}
+.doc-row{display:grid; grid-template-columns:minmax(120px, .9fr) 2fr auto; gap:12px; align-items:center; padding:10px 0; border-top:1px solid #d6dfec}
+.doc-row .k{font-weight:700; color:#173a6c; font-size:.9em}
+.doc-row .v{font-size:.95em}
+.doc-row .tg{display:flex; gap:6px}
+.tg button{font:inherit; font-size:.8em; font-weight:700; cursor:pointer; border-radius:10px; border:2px solid #b7c5da; background:#fff; color:#173a6c; padding:.45em .7em; min-height:44px; white-space:nowrap}
+.tg button[aria-pressed=true].okb{background:#1a9b6c; border-color:#1a9b6c; color:#fff}
+.tg button[aria-pressed=true].rvb{background:#d9822b; border-color:#d9822b; color:#fff}
+.doc-row.wrong{background:rgba(255,107,107,.18); border-radius:8px; padding-left:8px; padding-right:8px}
+.doc-row .rowfb{grid-column:1/-1; font-size:.85em; color:#173a6c; background:#e6eef9; border-radius:8px; padding:8px 10px}
+
+/* Clasificación */
+.classify{display:grid; gap:14px}
+.pool{display:flex; flex-wrap:wrap; gap:10px; min-height:70px; padding:12px; border-radius:14px; border:2px dashed var(--line); background:rgba(0,0,0,.18)}
+.bins{display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:12px}
+.bin{border:2px solid var(--line); border-radius:14px; padding:10px; min-height:150px; background:rgba(255,255,255,.03); display:flex; flex-direction:column; gap:8px}
+.bin.over{border-color:var(--gold); background:rgba(233,180,76,.08)}
+.bin h4{margin:0 0 4px; font-size:.95em; color:var(--teal-soft); display:flex; justify-content:space-between}
+.ccard{background:var(--navy-600); border:1px solid var(--line); border-radius:12px; padding:10px 12px; font-size:.88em; cursor:grab; max-width:100%; flex:1 1 260px}
+.ccard.dragging{opacity:.5}
+.ccard.wrong{border:2px solid var(--bad); background:#4a2433}
+.ccard.right{border:2px solid var(--ok)}
+.ccard .cbtns{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+.ccard .cbtns button{font:inherit; font-size:.78em; cursor:pointer; border-radius:8px; border:1px solid var(--line); background:rgba(0,0,0,.25); color:var(--ink); padding:.3em .6em; min-height:38px}
+.ccard .cbtns button:hover{border-color:var(--teal)}
+.ccard .cbtns button[aria-pressed=true]{background:var(--teal); color:#03201d; font-weight:700}
+
+/* Fragmento y código */
+.unlock{display:flex; flex-direction:column; align-items:center; text-align:center; gap:14px; padding:30px 10px}
+.bigfrag{font-size:clamp(2.4rem, 7vw, 4.6rem); font-weight:900; color:var(--gold); border:3px solid var(--gold); border-radius:18px; padding:.2em .6em; background:rgba(233,180,76,.1); animation:glow 2s ease-in-out infinite; letter-spacing:.05em}
+@keyframes glow{50%{box-shadow:0 0 40px rgba(233,180,76,.45)}}
+.lockicon{width:90px; height:90px}
+.tiles{display:flex; flex-wrap:wrap; gap:12px; justify-content:center}
+.tile{font:inherit; cursor:pointer; min-width:150px; min-height:84px; border-radius:14px; border:2px solid var(--gold); background:rgba(233,180,76,.1); color:var(--ink); padding:10px; display:flex; flex-direction:column; align-items:center; justify-content:center}
+.tile b{font-size:1.5em; color:var(--gold)}
+.tile[disabled]{opacity:.3; cursor:default}
+.slots{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin:16px 0}
+.slot{width:86px; height:70px; border-radius:12px; border:2px dashed var(--line); display:flex; align-items:center; justify-content:center; font-size:1.5em; font-weight:900; color:var(--gold)}
+.slot.filled{border-style:solid; border-color:var(--gold)}
+
+/* Resultados */
+table{border-collapse:collapse; width:100%}
+th,td{border-bottom:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top}
+th{color:var(--teal-soft); font-size:.85em; text-transform:uppercase; letter-spacing:.06em}
+.meter{height:10px; background:rgba(255,255,255,.08); border-radius:99px; overflow:hidden; min-width:90px}
+.meter i{display:block; height:100%; background:var(--teal)}
+.meter i.low{background:var(--warn)}
+.big-score{font-size:clamp(3rem, 9vw, 6rem); font-weight:900; color:var(--gold); line-height:1}
+.confetti{position:fixed; inset:0; pointer-events:none; z-index:50; overflow:hidden}
+.confetti i{position:absolute; top:-20px; width:10px; height:16px; opacity:.9; animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+
+/* Modal */
+.modal-back{position:fixed; inset:0; background:rgba(2,8,20,.75); z-index:60; display:flex; align-items:flex-start; justify-content:center; padding:4vh 14px; overflow:auto}
+.modal{background:var(--navy-800); border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow); width:100%; max-width:640px; padding:24px; animation:pop .25s ease}
+.modal.wide{max-width:1180px}
+.modal h2{display:flex; align-items:center; gap:.4em}
+.tabs{display:flex; gap:6px; flex-wrap:wrap; border-bottom:1px solid var(--line); margin:10px 0 16px}
+.tabs button{font:inherit; background:transparent; color:var(--muted); border:0; border-bottom:3px solid transparent; padding:.6em 1em; cursor:pointer; min-height:46px}
+.tabs button[aria-selected=true]{color:var(--white); border-bottom-color:var(--teal); font-weight:700}
+.tbank{font-size:.8em}
+.tbank td{min-width:90px}
+.tbank td.wide{min-width:190px}
+.toast{position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:var(--navy-600); border:1px solid var(--teal); padding:.7em 1.2em; border-radius:12px; z-index:80; box-shadow:var(--shadow)}
+
+/* Movimiento reducido */
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important}
+  body::after{display:none}
+}
+body.reduce *, body.reduce *::before, body.reduce *::after{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important}
+body.reduce::after{display:none}
+
+@media (max-width: 860px){
+  .hero{grid-template-columns:1fr}
+  .scanner{max-width:220px}
+  .doc-row{grid-template-columns:1fr; gap:6px}
+  .hud-inner{gap:10px}
+  .frag{width:32px}
+}
+@media (max-width: 700px){
+  .hud{position:static}
+}
+@media print{
+  body{background:#fff; color:#000}
+  body::before, body::after, .hud, .no-print{display:none !important}
+  .modal-back{position:static; background:none; padding:0}
+  .modal{box-shadow:none; border:0; background:#fff; color:#000; max-width:none}
+  th{color:#000} td,th{border-color:#999}
+  #app{display:none}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modal-root"></div>
+<div id="live" class="sr-only" aria-live="polite"></div>
+
+<!-- =====================================================================
+     BANCO DE RETOS Y CONFIGURACIÓN
+     ---------------------------------------------------------------------
+     Todo el contenido editable del juego está en este bloque.
+     La lógica del juego (más abajo) no necesita tocarse para cambiar
+     preguntas. Consulta INSTRUCCIONES_MODIFICAR.md para ver ejemplos.
+     ===================================================================== -->
+<script id="banco-retos">
+const CONFIG = {
+  titulo: "MISIÓN CONTRATO: CÓDIGO LABORAL",
+  pinDocente: "IPE1",          // PIN del modo docente (cámbialo si quieres)
+  cronometroActivo: true,      // valor por defecto (modificable en el panel docente)
+  duracionMin: 45,             // minutos por defecto
+  factorIntentos: [1, 0.6, 0.3], // 1.er intento 100 %, 2.º 60 %, 3.º y siguientes 30 %
+  penalizacionPista: 0.25,     // la pista resta un 25 % de los puntos del reto
+  intentosParaSolucion: 2,     // tras 2 errores aparece el botón «Ver solución» (0 puntos)
+  rachaMinima: 3,              // desde el 3.er acierto seguido a la primera...
+  bonusPorRacha: 5,            // ...+5 puntos por reto...
+  bonusMax: 100,               // ...hasta un máximo de 100. Retos (900) + bonus (100) = 1000
+  centroConciliacion: "en Andalucía, el CMAC de la Junta de Andalucía"
+};
+
+/* Descripciones orientativas de los criterios. Sustituidlas por la
+   redacción literal de vuestra programación didáctica si es distinta. */
+const CRITERIOS = {
+  "RA3.b": "Contrato de trabajo: elementos, requisitos y modalidades de contratación.",
+  "RA3.c": "Nuevos entornos de organización del trabajo y modificación de las condiciones de trabajo.",
+  "RA3.e": "Suspensión y extinción del contrato; derechos y vías de reclamación."
+};
+
+const MISIONES = [
+  { id:1, titulo:"Expedientes bajo sospecha", tema:"Elementos y requisitos del contrato", fragmento:"8", etiqueta:"Forma del contrato",
+    briefing:"Los primeros expedientes recuperados tienen datos alterados. Revisad cada contrato y separad lo que es correcto de lo que necesita revisión.",
+    repaso:"Repasad los arts. 6, 7, 8, 11 y 14 ET: capacidad para contratar, forma escrita, contratos formativos y período de prueba." },
+  { id:2, titulo:"El contrato adecuado", tema:"Modalidades de contratación", fragmento:"15", etiqueta:"Duración del contrato",
+    briefing:"La clínica necesita personal. Elegid la modalidad correcta para cada situación y justificad la elección.",
+    repaso:"Repasad los arts. 11, 12, 15 y 16 ET y la Ley 14/1994 de ETT: presunción de contrato indefinido y causas tasadas de temporalidad." },
+  { id:3, titulo:"La clínica cambia", tema:"Nuevos entornos y modificaciones", fragmento:"41", etiqueta:"Modificación sustancial",
+    briefing:"Teletrabajo, cambios de turno, traslados… Cada decisión tiene consecuencias. Elegid la respuesta jurídicamente correcta.",
+    repaso:"Repasad la Ley 10/2021 de trabajo a distancia, el art. 34.8 ET y los arts. 39, 40 y 41 ET (movilidad funcional, geográfica y MSCT)." },
+  { id:4, titulo:"Contratos en pausa", tema:"Suspensión de la relación laboral", fragmento:"45", etiqueta:"Suspensión",
+    briefing:"Hay expedientes mezclados. Clasificadlos y resolved los casos de personas cuyo contrato está en pausa.",
+    repaso:"Repasad los arts. 45, 46 y 48 ET: causas y efectos de la suspensión, excedencias y nacimiento y cuidado de menor." },
+  { id:5, titulo:"El expediente final", tema:"Extinción y vías de reclamación", fragmento:"49", etiqueta:"Extinción",
+    briefing:"El último expediente está cifrado: un caso completo de despido en el servicio de radiodiagnóstico. Analizad cada decisión.",
+    repaso:"Repasad los arts. 49 a 56 ET y los arts. 63–65 LRJS: tipos de despido, indemnizaciones, plazos y conciliación previa." }
+];
+
+/* Expedientes de contexto compartidos por varios retos */
+const CASOS = {
+  rios: "**Expediente Ríos.** Clínica Horizonte Diagnóstico tiene **60 personas** en plantilla. Tras implantar un sistema de radiología digital con flujo de trabajo automatizado, cierra una sala de radiología convencional. El 1 de octubre entrega carta a **Alberto Ríos** (TSID, contrato indefinido, **4 años** de antigüedad, salario diario con prorrata de pagas: **70 €**) comunicándole la extinción de su contrato por causas técnicas y organizativas, con efectos el 16 de octubre. En los últimos 90 días la clínica ha extinguido por esta causa **4 contratos** en total."
+};
+
+/* TIPOS DE RETO
+   - "test": elección única. opciones:[{t, ok, fb}]  (fb = explicación/consecuencia de esa opción)
+             estilo:"decision" muestra la fb como «Consecuencia».
+   - "justificar": dos fases. opciones (modalidad) + justificaciones:[{t, ok, fb}]
+   - "contrato": revisión de expediente. campos:[{k, v, ok, fb}] (ok:true = correcto; ok:false = requiere revisión)
+   - "clasificar": categorias:[...], tarjetas:[{t, cat, fb}] (cat = índice de la categoría correcta)
+   Campos comunes: id, mision, criterio, dificultad (1 baja · 2 media · 3 alta), puntos, titulo,
+   enunciado, pista, explicacion, fundamento, y opcionalmente caso (clave de CASOS) o convenio (extracto). */
+const RETOS = [
+/* ============================ MISIÓN 1 ============================ */
+{ id:"M1-01", mision:1, criterio:"RA3.b", dificultad:2, puntos:25, tipo:"contrato",
+  titulo:"Contrato temporal de Lucía",
+  enunciado:"Revisad el contrato de Lucía. Marcad cada elemento como **Correcto** o **Revisar**.",
+  doc:"Contrato de trabajo n.º HZ-2026-031",
+  campos:[
+    {k:"Empresa", v:"Clínica Horizonte Diagnóstico, S.L. (datos ficticios)", ok:true, fb:"Identificación de la empresa: correcta."},
+    {k:"Trabajadora", v:"Lucía Méndez, 22 años, Técnica Superior en Imagen para el Diagnóstico", ok:true, fb:"Persona mayor de edad con plena capacidad para contratar (art. 7 ET)."},
+    {k:"Modalidad y causa", v:"Duración determinada por circunstancias de la producción: incremento ocasional e imprevisible de estudios de TC por el cierre temporal del TC del hospital comarcal. Se explica su conexión con la duración.", ok:true, fb:"Causa concreta y conectada con la duración, como exige el art. 15.1 ET."},
+    {k:"Duración", v:"6 meses", ok:true, fb:"Dentro del máximo legal de 6 meses del art. 15.2 ET."},
+    {k:"Forma", v:"Pacto verbal. Se firmará por escrito al terminar el contrato.", ok:false, fb:"Los contratos de duración determinada superiores a 4 semanas deben constar por escrito. Si no, se presumen indefinidos y a jornada completa, salvo prueba en contrario (art. 8.2 ET)."},
+    {k:"Período de prueba", v:"3 meses", ok:false, fb:"En contratos temporales del art. 15 ET de duración no superior a 6 meses, el período de prueba no puede exceder de 1 mes, salvo previsión distinta en convenio (art. 14.1 ET). No se aporta convenio que lo permita."},
+    {k:"Vacaciones", v:"La trabajadora renuncia a sus vacaciones a cambio de 300 € al final del contrato.", ok:false, fb:"Las vacaciones no pueden sustituirse por compensación económica (art. 38.1 ET) y la trabajadora no puede renunciar a derechos indisponibles (art. 3.5 ET)."}
+  ],
+  pista:"Fijaos en tres cosas: cómo se formaliza, cuánto puede durar la prueba en un contrato corto y si se puede «vender» un derecho.",
+  explicacion:"Un contrato puede estar bien en su causa y duración y, aun así, contener cláusulas que la ley no admite. La forma escrita es obligatoria en los temporales de más de 4 semanas; la prueba tiene límite especial en los temporales cortos; y las vacaciones no se cambian por dinero.",
+  fundamento:"Arts. 3.5, 7, 8.2, 14.1, 15.1, 15.2 y 38.1 ET (RDLeg. 2/2015)." },
+
+{ id:"M1-02", mision:1, criterio:"RA3.b", dificultad:2, puntos:25, tipo:"contrato",
+  titulo:"Un menor en recepción",
+  enunciado:"Daniel tiene 17 años y va a trabajar en la recepción de urgencias. Revisad su contrato.",
+  doc:"Contrato de trabajo n.º HZ-2026-044",
+  campos:[
+    {k:"Trabajador", v:"Daniel Ruiz, 17 años, no emancipado", ok:true, fb:"Un mayor de 16 y menor de 18 puede contratar con el consentimiento de quien ejerce la patria potestad o tutela (art. 7.b ET)."},
+    {k:"Consentimiento", v:"Autorización por escrito de su madre, que ejerce la patria potestad, adjunta al contrato", ok:true, fb:"Cumple el requisito de capacidad del art. 7.b ET."},
+    {k:"Puesto", v:"Auxiliar de recepción: citación de pacientes y atención telefónica", ok:true, fb:"Tareas administrativas sin riesgo especial: admisibles."},
+    {k:"Horario", v:"Turno de noche en urgencias, de 22:00 a 06:00", ok:false, fb:"Las personas menores de 18 años no pueden realizar trabajos nocturnos (art. 6.2 ET)."},
+    {k:"Horas extraordinarias", v:"Disponibilidad obligatoria para hacer horas extraordinarias en picos de actividad", ok:false, fb:"Las personas menores de 18 años no pueden realizar horas extraordinarias (art. 6.3 ET)."},
+    {k:"Modalidad", v:"Contrato indefinido a jornada completa", ok:true, fb:"Modalidad válida: no exige causa."}
+  ],
+  pista:"La edad no impide contratar, pero sí limita algunas condiciones de trabajo. Buscad las del art. 6 ET.",
+  explicacion:"Con 16 o 17 años se puede firmar un contrato con la autorización correspondiente, pero la ley protege a los menores: no pueden hacer trabajo nocturno, horas extraordinarias ni actividades declaradas insalubres, penosas, nocivas o peligrosas.",
+  fundamento:"Arts. 6.1, 6.2, 6.3 y 7.b ET." },
+
+{ id:"M1-03", mision:1, criterio:"RA3.b", dificultad:3, puntos:30, tipo:"contrato",
+  titulo:"Prácticas sin plan",
+  enunciado:"Marta terminó su título de TSID hace dos años y la clínica le ofrece un contrato formativo para la obtención de práctica profesional. Revisad el expediente.",
+  doc:"Contrato formativo n.º HZ-2026-052",
+  campos:[
+    {k:"Modalidad", v:"Contrato formativo para la obtención de práctica profesional", ok:true, fb:"Modalidad del art. 11.3 ET."},
+    {k:"Titulación", v:"Título de Técnico Superior en Imagen para el Diagnóstico y Medicina Nuclear, obtenido hace 2 años", ok:true, fb:"Debe celebrarse dentro de los 3 años siguientes a terminar los estudios (5 si la persona tiene discapacidad): se cumple."},
+    {k:"Duración", v:"4 meses", ok:false, fb:"La duración no puede ser inferior a 6 meses ni superior a 1 año (art. 11.3 ET)."},
+    {k:"Período de prueba", v:"1 mes", ok:true, fb:"Máximo de 1 mes, salvo lo dispuesto en convenio (art. 11.3 ET)."},
+    {k:"Plan formativo y tutoría", v:"No se prevé plan formativo individual ni persona tutora: «aprenderá trabajando».", ok:false, fb:"La empresa debe elaborar un plan formativo individual con el contenido de la práctica y asignar una persona tutora (art. 11.3 ET)."},
+    {k:"Retribución", v:"La fijada en el convenio colectivo aplicable para este tipo de contrato", ok:true, fb:"Correcto: la fija el convenio o, en su defecto, la del grupo profesional según las funciones (art. 11.3 ET)."}
+  ],
+  pista:"Este contrato tiene un mínimo y un máximo de duración, y su razón de ser es que la práctica esté planificada.",
+  explicacion:"El contrato para la obtención de práctica profesional sirve para adquirir experiencia adecuada al nivel de estudios. Por eso la ley fija una duración mínima (6 meses) y máxima (1 año) y exige plan formativo individual y tutoría.",
+  fundamento:"Art. 11.3 ET (redacción del RDL 32/2021)." },
+
+{ id:"M1-04", mision:1, criterio:"RA3.b", dificultad:1, puntos:15, tipo:"test",
+  titulo:"¿Contrato de palabra?",
+  enunciado:"La clínica contrata a Iker como TSID con un contrato **indefinido a jornada completa** acordado de palabra. ¿Qué afirmación es correcta?",
+  opciones:[
+    {t:"El contrato es nulo porque todo contrato de trabajo debe ser escrito.", ok:false, fb:"No: rige la libertad de forma salvo que una norma exija la forma escrita (art. 8.1 ET)."},
+    {t:"Es válido, aunque cualquiera de las partes puede exigir que se formalice por escrito; además, la empresa debe informar por escrito de los elementos esenciales del contrato.", ok:true, fb:"Correcto."},
+    {t:"Solo es válido durante las primeras 4 semanas; después se extingue.", ok:false, fb:"La regla de las 4 semanas se refiere a la forma escrita de los contratos temporales, no a la validez de un indefinido."},
+    {t:"Es válido únicamente si el SEPE lo autoriza previamente.", ok:false, fb:"El SEPE no autoriza contratos: la empresa comunica su contenido, pero no hay autorización previa."}
+  ],
+  pista:"El art. 8 ET enumera qué contratos deben ser escritos. ¿Está aquí el indefinido ordinario a jornada completa?",
+  explicacion:"El contrato puede celebrarse por escrito o de palabra. Solo deben ser escritos los que exige la ley (formativos, tiempo parcial, fijos-discontinuos, trabajo a distancia, temporales de más de 4 semanas…). Aun así, cualquiera de las partes puede exigir la forma escrita y, si la relación dura más de 4 semanas, la empresa debe informar por escrito de los elementos esenciales.",
+  fundamento:"Art. 8.1, 8.2, 8.4 y 8.5 ET." },
+
+{ id:"M1-05", mision:1, criterio:"RA3.b", dificultad:2, puntos:25, tipo:"test",
+  titulo:"Período de prueba según convenio",
+  convenio:"**Convenio colectivo (extracto ficticio para este juego). Art. 14. Período de prueba.** Grupo II (técnicos superiores sanitarios): **3 meses**. Grupo IV (administración y recepción): **1 mes**. El pacto deberá constar por escrito.",
+  enunciado:"Andrés (TSID, Grupo II) firmó un contrato indefinido con una cláusula escrita de período de prueba «de 3 meses según convenio». A las 10 semanas la clínica le comunica que no supera la prueba. ¿Es válida la decisión?",
+  opciones:[
+    {t:"No: el límite legal para personal no titulado es de 2 meses y siempre prevalece sobre el convenio.", ok:false, fb:"Los plazos del art. 14.1 ET se aplican en defecto de convenio. Aquí el convenio fija 3 meses."},
+    {t:"Sí, pero la clínica debe pagarle 20 días de salario por año trabajado.", ok:false, fb:"La resolución durante el período de prueba no genera indemnización."},
+    {t:"Sí: el pacto es escrito y está dentro del plazo del convenio; la resolución durante la prueba no genera indemnización.", ok:true, fb:"Correcto."},
+    {t:"Solo sería válida si la clínica le hubiera avisado con 15 días de antelación.", ok:false, fb:"Durante la prueba cualquiera de las partes puede resolver la relación sin preaviso, salvo pacto en contrario."}
+  ],
+  pista:"Leed el extracto del convenio: ¿quién fija primero la duración de la prueba, la ley o el convenio?",
+  explicacion:"La duración del período de prueba la fija el convenio; los límites legales (6 meses técnicos titulados, 2 meses resto, 3 meses en empresas de menos de 25) son supletorios. Durante la prueba cualquiera de las partes puede resolver sin indemnización. Ojo: la decisión sería nula si fuese discriminatoria o si afectase, por ejemplo, a una trabajadora embarazada sin motivos ajenos al embarazo.",
+  fundamento:"Art. 14.1 y 14.2 ET." },
+
+{ id:"M1-06", mision:1, criterio:"RA3.b", dificultad:2, puntos:25, tipo:"test",
+  titulo:"Prueba para alguien conocido",
+  enunciado:"Sara trabajó 5 meses en la clínica como TSID sustituyendo a un compañero. Ahora la contratan como indefinida **para el mismo puesto** y el contrato incluye 3 meses de prueba. ¿Qué ocurre con esa cláusula?",
+  opciones:[
+    {t:"Es válida porque se trata de un contrato nuevo.", ok:false, fb:"Que el contrato sea nuevo no cambia que la empresa ya conoce su desempeño en esas funciones."},
+    {t:"Es nula, porque Sara ya desempeñó las mismas funciones en la empresa con otra modalidad de contrato.", ok:true, fb:"Correcto."},
+    {t:"Es válida, pero solo durante 1 mes.", ok:false, fb:"No se trata de reducirla: el pacto es nulo."},
+    {t:"Solo es nula si el convenio colectivo lo dice expresamente.", ok:false, fb:"La nulidad la establece directamente el art. 14.1 ET."}
+  ],
+  pista:"¿Para qué sirve el período de prueba? ¿Lo necesita la clínica en este caso?",
+  explicacion:"El período de prueba sirve para comprobar la aptitud de la persona. Por eso es nulo pactarlo cuando ya ha desempeñado las mismas funciones en la empresa con anterioridad, bajo cualquier modalidad de contratación.",
+  fundamento:"Art. 14.1, último párrafo, ET." },
+
+/* ============================ MISIÓN 2 ============================ */
+{ id:"M2-01", mision:2, criterio:"RA3.b", dificultad:1, puntos:15, tipo:"justificar",
+  titulo:"Nueva sala de resonancia",
+  enunciado:"La clínica abre una nueva sala de resonancia magnética con actividad estable de lunes a viernes y necesita una persona TSID de forma permanente.",
+  opciones:[
+    {t:"Contrato de duración determinada por circunstancias de la producción", ok:false, fb:"No hay un incremento ocasional: la necesidad es permanente."},
+    {t:"Contrato indefinido", ok:true, fb:""},
+    {t:"Contrato para obra o servicio determinado", ok:false, fb:"Esta modalidad desapareció con la reforma laboral del RDL 32/2021."},
+    {t:"Contrato formativo para la obtención de práctica profesional", ok:false, fb:"Es un contrato formativo con duración máxima de 1 año; no responde a una necesidad permanente."}
+  ],
+  justificaciones:[
+    {t:"Toda actividad nueva justifica un contrato temporal durante el primer año.", ok:false, fb:"La ley no prevé esa causa: abrir una actividad estable no es una causa de temporalidad."},
+    {t:"La necesidad es estable: el contrato se presume indefinido y la temporalidad solo cabe con una causa justificada.", ok:true, fb:""},
+    {t:"Así la clínica podrá despedir sin indemnización cuando quiera.", ok:false, fb:"Falso: el contrato indefinido no permite despedir libremente ni sin indemnización."}
+  ],
+  pista:"Desde la reforma de 2021, ¿cuál es la regla general y cuál la excepción?",
+  explicacion:"El contrato de trabajo se presume concertado por tiempo indefinido. Los contratos de duración determinada solo caben por circunstancias de la producción o por sustitución de persona trabajadora, con causa concreta. Una necesidad permanente se cubre con un contrato indefinido.",
+  fundamento:"Art. 15.1 ET (redacción del RDL 32/2021)." },
+
+{ id:"M2-02", mision:2, criterio:"RA3.b", dificultad:2, puntos:25, tipo:"justificar",
+  titulo:"Elena se va de permiso",
+  enunciado:"Elena, TSID de mamografía, iniciará dentro de tres semanas su suspensión por nacimiento y cuidado de menor. La clínica quiere cubrir su puesto mientras esté ausente.",
+  opciones:[
+    {t:"Contrato fijo-discontinuo", ok:false, fb:"El fijo-discontinuo es para trabajos estacionales o intermitentes, no para cubrir una ausencia concreta."},
+    {t:"Contrato formativo en alternancia", ok:false, fb:"Su finalidad es compatibilizar trabajo y formación, no sustituir a una persona."},
+    {t:"Contrato de duración determinada por sustitución de persona trabajadora", ok:true, fb:""},
+    {t:"Contrato por circunstancias de la producción", ok:false, fb:"No hay incremento de actividad: hay una ausencia con reserva de puesto."}
+  ],
+  justificaciones:[
+    {t:"Puede durar como máximo 6 meses aunque Elena siga ausente.", ok:false, fb:"El contrato de sustitución dura mientras dure la ausencia con reserva de puesto."},
+    {t:"Basta con poner «sustituciones varias» sin indicar a quién se sustituye.", ok:false, fb:"El contrato debe especificar el nombre de la persona sustituida y la causa."},
+    {t:"Cubre a una persona con derecho a reserva de puesto; debe identificarla y la causa, y puede empezar antes (como máximo 15 días) para el traspaso de tareas.", ok:true, fb:""}
+  ],
+  pista:"¿Elena tiene derecho a volver a su puesto? Entonces, ¿qué está haciendo la nueva persona?",
+  explicacion:"El contrato de sustitución cubre a una persona con derecho a reserva del puesto. Debe indicar el nombre de la persona sustituida y la causa de la sustitución, y puede iniciarse antes de la ausencia el tiempo imprescindible para el traspaso, como máximo 15 días.",
+  fundamento:"Art. 15.3 ET; art. 48.4 ET (suspensión por nacimiento)." },
+
+{ id:"M2-03", mision:2, criterio:"RA3.b", dificultad:2, puntos:25, tipo:"justificar",
+  titulo:"Avalancha de pacientes",
+  enunciado:"Por avería y obras, el TC del hospital comarcal estará cerrado unos 4 meses. Sus pacientes se derivan a la clínica y la demanda de TC aumenta de forma imprevista.",
+  opciones:[
+    {t:"Contrato de duración determinada por circunstancias de la producción", ok:true, fb:""},
+    {t:"Contrato de sustitución", ok:false, fb:"Nadie de la plantilla está ausente: lo que hay es más trabajo."},
+    {t:"Contrato indefinido fijo-discontinuo", ok:false, fb:"No es una actividad de temporada ni intermitente que se repita."},
+    {t:"Contrato formativo para la obtención de práctica profesional", ok:false, fb:"La finalidad formativa no responde a un pico de actividad."}
+  ],
+  justificaciones:[
+    {t:"Puede durar todo lo que la empresa quiera mientras haya pacientes.", ok:false, fb:"La duración está limitada por la ley."},
+    {t:"Es un incremento ocasional e imprevisible; máximo 6 meses (ampliable hasta 1 año solo por convenio sectorial) y el contrato debe precisar la causa y su conexión con la duración.", ok:true, fb:""},
+    {t:"Cualquier aumento de trabajo permite un contrato temporal de hasta 3 años.", ok:false, fb:"Ese plazo no existe para esta modalidad."}
+  ],
+  pista:"Pensad en la causa (más trabajo, imprevisto) y en el límite máximo que fija el art. 15.2 ET.",
+  explicacion:"El incremento ocasional e imprevisible de la actividad justifica un contrato por circunstancias de la producción, de hasta 6 meses (o hasta 1 año si lo amplía el convenio sectorial). El contrato debe especificar con precisión la causa, las circunstancias concretas y su conexión con la duración.",
+  fundamento:"Art. 15.1 y 15.2 ET." },
+
+{ id:"M2-04", mision:2, criterio:"RA3.b", dificultad:3, puntos:30, tipo:"test",
+  titulo:"Vacante en selección",
+  enunciado:"Un TSID de plantilla se jubila. La clínica ha abierto un proceso de selección para cubrir la vacante con un contrato indefinido y necesita a alguien mientras concluye. ¿Qué opción es correcta?",
+  opciones:[
+    {t:"Contrato por circunstancias de la producción de hasta 1 año.", ok:false, fb:"No hay incremento de actividad: la causa es cubrir una vacante mientras se selecciona."},
+    {t:"Contrato de sustitución sin límite de duración, hasta que se cubra la plaza.", ok:false, fb:"En este supuesto la ley sí fija un límite de duración."},
+    {t:"No existe ninguna modalidad: el puesto debe quedar vacío.", ok:false, fb:"El art. 15.3 ET prevé expresamente este supuesto."},
+    {t:"Contrato de sustitución para cubrir temporalmente el puesto durante el proceso de selección: máximo 3 meses (o menos si lo fija el convenio) y sin repetir otro con el mismo objeto.", ok:true, fb:"Correcto."}
+  ],
+  pista:"El contrato de sustitución no solo sirve para ausencias con reserva de puesto. Revisad el último supuesto del art. 15.3 ET.",
+  explicacion:"El contrato de sustitución puede utilizarse para cubrir temporalmente un puesto durante el proceso de selección o promoción para su cobertura definitiva mediante contrato fijo. Su duración no puede superar 3 meses (o el plazo inferior que fije el convenio) y, superada esa duración, no puede celebrarse otro con el mismo objeto.",
+  fundamento:"Art. 15.3 ET." },
+
+{ id:"M2-05", mision:2, criterio:"RA3.b", dificultad:2, puntos:25, tipo:"justificar",
+  titulo:"Estudiar y trabajar",
+  enunciado:"Nora cursa 2.º del CFGS de Imagen para el Diagnóstico. La clínica quiere contratarla para que compagine un trabajo retribuido con sus estudios, coordinándose con el centro educativo.",
+  opciones:[
+    {t:"Contrato formativo para la obtención de práctica profesional", ok:false, fb:"Requiere tener ya el título; Nora todavía está estudiando."},
+    {t:"Contrato por circunstancias de la producción", ok:false, fb:"No responde a un pico de actividad ni tiene finalidad formativa."},
+    {t:"Contrato de formación en alternancia", ok:true, fb:""},
+    {t:"Contrato de sustitución", ok:false, fb:"No cubre a nadie ausente."}
+  ],
+  justificaciones:[
+    {t:"Permite pagarle menos del salario mínimo porque es formación.", ok:false, fb:"La retribución no puede ser inferior al SMI en proporción al tiempo de trabajo efectivo."},
+    {t:"Exige que Nora haya terminado el título antes de firmar.", ok:false, fb:"Eso corresponde al contrato de práctica profesional."},
+    {t:"Compatibiliza trabajo retribuido y formación; requiere plan formativo y tutoría en la empresa y en el centro, y el trabajo efectivo no puede superar el 65 % de la jornada el 1.er año ni el 85 % el 2.º.", ok:true, fb:""}
+  ],
+  pista:"Hay dos contratos formativos: uno para quien estudia y otro para quien ya tiene el título.",
+  explicacion:"El contrato de formación en alternancia compatibiliza la actividad laboral retribuida con procesos formativos de FP, universitarios o del catálogo de especialidades formativas. Exige tutoría en la empresa y en el centro formativo y limita el tiempo de trabajo efectivo (65 % el primer año, 85 % el segundo). No permite horas extraordinarias ni, como regla general, trabajo nocturno o a turnos.",
+  fundamento:"Art. 11.2 ET (redacción del RDL 32/2021)." },
+
+{ id:"M2-06", mision:2, criterio:"RA3.b", dificultad:3, puntos:30, tipo:"test",
+  titulo:"La ETT y la sala de TC",
+  enunciado:"Para cubrir tres semanas de vacaciones en la sala de TC (zona controlada por radiaciones ionizantes), la gerencia propone pedir a una empresa de trabajo temporal (ETT) un TSID cedido. ¿Es posible?",
+  opciones:[
+    {t:"Sí, siempre que la ETT le pague lo mismo que a la plantilla.", ok:false, fb:"La igualdad en condiciones esenciales es un derecho de la persona cedida, pero aquí la cesión está prohibida."},
+    {t:"Sí, si la cesión dura menos de 3 meses.", ok:false, fb:"La prohibición no depende de la duración."},
+    {t:"No: la ley prohíbe ceder trabajadores de ETT para trabajos con exposición a radiaciones ionizantes en zonas controladas. La clínica debe contratar directamente.", ok:true, fb:"Correcto."},
+    {t:"Sí, si el trabajador lleva su propio dosímetro.", ok:false, fb:"La prohibición es legal y no se salva con medidas individuales."}
+  ],
+  pista:"La Ley 14/1994 tiene una lista de trabajos «de especial peligrosidad» en los que no se puede usar una ETT.",
+  explicacion:"La Ley de ETT prohíbe los contratos de puesta a disposición para trabajos especialmente peligrosos, entre ellos los que implican exposición a radiaciones ionizantes en zonas controladas. La clínica puede contratar directamente, por ejemplo por circunstancias de la producción (que incluyen expresamente las oscilaciones derivadas de las vacaciones anuales). Para puestos sin esa exposición (p. ej., recepción) sí podría usar una ETT en los mismos supuestos que un contrato temporal, y la persona cedida tendría derecho a las condiciones esenciales de trabajo de la plantilla.",
+  fundamento:"Ley 14/1994: arts. 6.2, 8.b, 11.1 y disposición adicional segunda.1.a; art. 15.2 ET." },
+
+{ id:"M2-07", mision:2, criterio:"RA3.b", dificultad:2, puntos:25, tipo:"test",
+  titulo:"Media jornada, horas de más",
+  enunciado:"Iris tiene un contrato **a tiempo parcial de 20 horas semanales**. En invierno, la clínica quiere que haga «horas extra» para reducir la lista de espera. ¿Qué es correcto?",
+  opciones:[
+    {t:"Puede exigirle hasta 80 horas extraordinarias al año, como a cualquier trabajador.", ok:false, fb:"Las personas a tiempo parcial no pueden hacer horas extraordinarias (salvo fuerza mayor)."},
+    {t:"Puede exigírselas si las paga al doble.", ok:false, fb:"El precio no cambia la prohibición."},
+    {t:"Puede pasar su contrato a jornada completa sin su consentimiento.", ok:false, fb:"La conversión de tiempo parcial a completo es voluntaria para la persona trabajadora."},
+    {t:"No puede pedirle horas extraordinarias (salvo para prevenir o reparar siniestros); para más horas debe pactar por escrito horas complementarias o un aumento de jornada que Iris acepte.", ok:true, fb:"Correcto."}
+  ],
+  pista:"El art. 12 ET tiene su propio sistema de «horas adicionales» para el tiempo parcial.",
+  explicacion:"Las personas trabajadoras a tiempo parcial no pueden realizar horas extraordinarias, salvo las del art. 35.3 ET (prevenir o reparar siniestros y otros daños extraordinarios y urgentes). Para ampliar horas existen las horas complementarias, que requieren pacto específico por escrito (o, en contratos indefinidos, el ofrecimiento voluntario que la persona puede aceptar). El contrato a tiempo parcial debe formalizarse por escrito.",
+  fundamento:"Arts. 8.2, 12.4.c, 12.4.e y 12.5 ET; art. 35.3 ET." },
+
+/* ============================ MISIÓN 3 ============================ */
+{ id:"M3-01", mision:3, criterio:"RA3.c", dificultad:1, puntos:15, tipo:"test", estilo:"decision",
+  titulo:"Teletrabajo obligatorio",
+  enunciado:"La gerencia anuncia: «Desde el lunes, el personal de citación trabajará desde casa tres días por semana. Es obligatorio». Javier, administrativo, prefiere seguir presencial. ¿Qué le aconsejáis?",
+  opciones:[
+    {t:"Debe aceptar: es una modificación sustancial que la empresa puede imponer con 15 días de preaviso.", ok:false, fb:"Javier firma bajo presión… pero la Ley 10/2021 establece que el trabajo a distancia no puede imponerse a través del procedimiento de modificación sustancial."},
+    {t:"Puede negarse: el trabajo a distancia es voluntario para ambas partes y exige un acuerdo por escrito.", ok:true, fb:"Javier sigue trabajando de forma presencial. Su negativa no puede ser causa de despido ni de modificación de sus condiciones."},
+    {t:"Debe aceptar, aunque luego podrá volver a la oficina cuando quiera sin avisar.", ok:false, fb:"Javier acepta algo que no estaba obligado a aceptar, y además la reversibilidad se ejerce en los términos pactados en el acuerdo, no «sin avisar»."}
+  ],
+  pista:"El trabajo a distancia se basa en un principio que empieza por «v».",
+  explicacion:"El trabajo a distancia es voluntario para la persona trabajadora y para la empresa, requiere un acuerdo por escrito y es reversible. La negativa a trabajar a distancia no es causa justificativa de despido ni de modificación sustancial de condiciones. Es «regular» cuando, en un período de referencia de 3 meses, supone al menos el 30 % de la jornada.",
+  fundamento:"Ley 10/2021, de trabajo a distancia: arts. 1, 5, 6 y 7." },
+
+{ id:"M3-02", mision:3, criterio:"RA3.c", dificultad:2, puntos:25, tipo:"test", estilo:"decision",
+  titulo:"¿Quién paga el ordenador?",
+  enunciado:"Ana, coordinadora de citas, acuerda teletrabajar 2 días por semana (40 % de su jornada). En el acuerdo aparece: «La trabajadora aportará su ordenador, conexión y teléfono, sin compensación». ¿Qué hacéis con esa cláusula?",
+  opciones:[
+    {t:"La damos por buena: si elige teletrabajar, los gastos son suyos.", ok:false, fb:"Ana acabaría pagando de su bolsillo herramientas de trabajo que la ley obliga a facilitar y compensar."},
+    {t:"Solo habría derecho a compensación si teletrabajara el 100 % de la jornada.", ok:false, fb:"No: basta con que el trabajo a distancia sea regular (al menos el 30 % en 3 meses). Ana está en el 40 %."},
+    {t:"La revisamos: Ana tiene derecho a la dotación de medios y a la compensación de los gastos; el convenio o acuerdo colectivo puede concretar cómo se compensan.", ok:true, fb:"Se renegocia el acuerdo: la clínica facilita los equipos y fija la compensación de gastos, que debe figurar en el acuerdo."}
+  ],
+  pista:"Comprobad primero si su teletrabajo es «regular» (porcentaje y período de referencia).",
+  explicacion:"Quien trabaja a distancia de forma regular tiene derecho a la dotación y mantenimiento de medios, equipos y herramientas, y a que la empresa sufrague o compense los gastos relacionados. El acuerdo de trabajo a distancia debe incluir el inventario de medios y la enumeración de los gastos y su forma de compensación.",
+  fundamento:"Ley 10/2021: arts. 1, 7, 11 y 12." },
+
+{ id:"M3-03", mision:3, criterio:"RA3.c", dificultad:1, puntos:15, tipo:"test", estilo:"decision",
+  titulo:"WhatsApp a las 23:00",
+  enunciado:"Un domingo a las 23:00, la supervisora escribe al grupo de WhatsApp del equipo pidiendo que confirmen los cambios del lunes «antes de las 7». Raúl no contesta hasta que empieza su turno. ¿Puede sancionarle la clínica?",
+  opciones:[
+    {t:"Sí, porque el teléfono es de empresa y debe estar siempre disponible.", ok:false, fb:"La clínica abre un expediente que no prosperaría: el derecho a la desconexión no depende de quién sea el dispositivo."},
+    {t:"Sí, si Raúl teletrabaja; si es presencial, no.", ok:false, fb:"El derecho a la desconexión digital corresponde a todas las personas trabajadoras, no solo a las que teletrabajan."},
+    {t:"No: Raúl ejerce su derecho a la desconexión digital fuera de su tiempo de trabajo.", ok:true, fb:"La clínica revisa su política interna de comunicaciones fuera de horario, como exige la ley."}
+  ],
+  pista:"Este derecho aparece en el Estatuto, en la ley de protección de datos y en la de trabajo a distancia.",
+  explicacion:"Las personas trabajadoras tienen derecho a la desconexión digital para garantizar, fuera del tiempo de trabajo, el respeto de su descanso, permisos y vacaciones y su intimidad. La empresa debe elaborar una política interna sobre este derecho, oída la representación legal.",
+  fundamento:"Art. 20 bis ET; art. 88 LO 3/2018 (LOPDGDD); art. 18 Ley 10/2021." },
+
+{ id:"M3-04", mision:3, criterio:"RA3.c", dificultad:2, puntos:25, tipo:"test", estilo:"decision",
+  titulo:"Una técnica en recepción",
+  enunciado:"Por varias bajas imprevistas en recepción, la clínica pide a Sonia (TSID) que atienda el mostrador de citación durante dos semanas. ¿Qué es correcto?",
+  opciones:[
+    {t:"Es posible como movilidad funcional: debe estar justificado por necesidades perentorias o imprevisibles, durar el tiempo imprescindible, Sonia conserva su retribución de origen y se informa a la representación de las personas trabajadoras.", ok:true, fb:"Sonia cubre el mostrador dos semanas cobrando su salario de técnica y vuelve a su puesto."},
+    {t:"Es una modificación sustancial y requiere 15 días de preaviso.", ok:false, fb:"La clínica retrasa la solución y la recepción se colapsa: un encargo temporal y justificado de funciones inferiores es movilidad funcional (art. 39 ET), no art. 41."},
+    {t:"Es posible, y la clínica puede pagarle durante esas semanas el salario de recepción.", ok:false, fb:"Sonia pierde salario indebidamente: con funciones inferiores se mantiene la retribución de origen."},
+    {t:"Nunca se pueden encargar funciones de otro grupo profesional.", ok:false, fb:"La clínica no puede reorganizarse ante una urgencia… aunque la ley sí lo permite con límites."}
+  ],
+  pista:"Movilidad funcional hacia abajo: ¿qué causa exige y qué pasa con el sueldo?",
+  explicacion:"La movilidad funcional fuera del grupo profesional solo cabe con razones técnicas u organizativas y por el tiempo imprescindible. Si las funciones son inferiores, debe estar justificada por necesidades perentorias o imprevisibles, y se mantiene la retribución de origen. Siempre con respeto a la dignidad y a las titulaciones exigidas, y comunicándolo a la representación legal.",
+  fundamento:"Art. 39.1, 39.2 y 39.3 ET." },
+
+{ id:"M3-05", mision:3, criterio:"RA3.c", dificultad:3, puntos:30, tipo:"test", estilo:"decision",
+  titulo:"Supervisor sin nombramiento",
+  enunciado:"Durante 7 de los últimos 12 meses, Tomás (TSID) ha asumido las funciones de supervisor del servicio de radiodiagnóstico, propias de un grupo profesional superior, cobrando su salario de técnico. ¿Qué derechos tiene?",
+  opciones:[
+    {t:"Ninguno, porque aceptó hacerlo voluntariamente.", ok:false, fb:"Tomás renuncia a dinero que le corresponde: los derechos derivados de realizar funciones superiores no se pierden por haberlas aceptado."},
+    {t:"Pasa automáticamente a ser supervisor sin ningún trámite.", ok:false, fb:"Tomás se considera supervisor… pero la ley no da un ascenso automático: le permite reclamarlo."},
+    {t:"Puede reclamar la diferencia salarial y, al superar 6 meses en un año, el ascenso (si el convenio no lo impide) o, en todo caso, la cobertura de la vacante.", ok:true, fb:"Tomás presenta su reclamación a la empresa y, si se la deniega, puede acudir a la jurisdicción social."},
+    {t:"Solo tendría derechos después de 2 años completos.", ok:false, fb:"Tomás espera sin necesidad: el umbral es de 6 meses en un año u 8 en dos años."}
+  ],
+  pista:"Buscad en el art. 39 ET los números «6» y «8».",
+  explicacion:"Quien realiza funciones superiores a las de su grupo tiene derecho a la retribución correspondiente a las funciones que efectivamente realiza. Si lo hace durante más de 6 meses en un año u 8 durante dos años, puede reclamar el ascenso (si no lo impide el convenio) o, en todo caso, la cobertura de la vacante según las reglas de ascenso de la empresa.",
+  fundamento:"Art. 39.2 y 39.3 ET." },
+
+{ id:"M3-06", mision:3, criterio:"RA3.c", dificultad:3, puntos:30, tipo:"test", estilo:"decision",
+  titulo:"Traslado a Almería",
+  enunciado:"La clínica, con sede en Sevilla, abre un centro en Almería. Comunica a Pablo, **con 10 días de antelación** y alegando razones organizativas, que se traslada allí de forma definitiva. Tendrá que cambiar de residencia. ¿Qué le explicáis?",
+  opciones:[
+    {t:"Debe incorporarse en 10 días; si no, será despedido disciplinariamente.", ok:false, fb:"Pablo se muda deprisa sin conocer sus opciones… y la empresa ni siquiera respetó el preaviso legal."},
+    {t:"Puede negarse y la clínica debe pagarle 33 días por año, como en un despido improcedente.", ok:false, fb:"Pablo reclama una indemnización que no corresponde: la extinción por traslado tiene su propia cuantía."},
+    {t:"Es movilidad funcional y no tiene ninguna opción.", ok:false, fb:"Cambiar de ciudad con cambio de residencia es movilidad geográfica (art. 40 ET), no funcional."},
+    {t:"El preaviso es insuficiente (mínimo 30 días). Pablo puede aceptar con compensación de gastos, extinguir el contrato con 20 días de salario por año (máx. 12 mensualidades) o aceptar e impugnar la decisión ante la jurisdicción social.", ok:true, fb:"Pablo conoce sus tres caminos y cuenta con el plazo de impugnación (20 días hábiles), sin necesidad de conciliación previa."}
+  ],
+  pista:"Traslado con cambio de residencia: art. 40 ET. Buscad el preaviso y la indemnización.",
+  explicacion:"El traslado que exige cambio de residencia requiere razones económicas, técnicas, organizativas o de producción y notificación con al menos 30 días de antelación. La persona puede aceptarlo (con compensación de gastos), extinguir el contrato con 20 días de salario por año (prorrateando por meses, máximo 12 mensualidades) o impugnarlo ante la jurisdicción social. Un cambio de centro en la misma localidad, sin cambio de residencia, no es traslado del art. 40.",
+  fundamento:"Art. 40.1 ET; arts. 64.1 y 138 LRJS; art. 59.4 ET." },
+
+{ id:"M3-07", mision:3, criterio:"RA3.c", dificultad:3, puntos:30, tipo:"test", estilo:"decision",
+  titulo:"De mañanas a turnos rotativos",
+  enunciado:"Carmen lleva 3 años en turno fijo de mañana. La clínica le notifica por escrito, con 15 días de antelación y alegando razones organizativas, que pasará a turnos rotativos de mañana, tarde y noche. Es una medida individual. ¿Qué opciones tiene?",
+  opciones:[
+    {t:"Ninguna: es un cambio ordinario dentro del poder de dirección.", ok:false, fb:"Carmen se resigna… pero cambiar el régimen de turnos es una materia típica de modificación sustancial."},
+    {t:"Puede extinguir su contrato con 33 días por año porque equivale a un despido improcedente.", ok:false, fb:"La cuantía no es esa: la extinción por modificación sustancial tiene su propia indemnización."},
+    {t:"Es una modificación sustancial (régimen de turnos): puede aceptarla, impugnarla en 20 días hábiles o, si resulta perjudicada, extinguir el contrato con 20 días por año (máx. 9 mensualidades).", ok:true, fb:"Carmen elige con información. Si impugna y la medida se declara injustificada, tendrá derecho a ser repuesta en sus anteriores condiciones."},
+    {t:"La clínica necesitaba su consentimiento firmado para cualquier cambio.", ok:false, fb:"No: si hay causas probadas y se respeta el procedimiento, la empresa puede acordar la modificación sin consentimiento."}
+  ],
+  pista:"Revisad la lista de materias del art. 41.1 ET y los plazos del 41.3.",
+  explicacion:"El régimen de trabajo a turnos es una de las materias de modificación sustancial. En una modificación individual, la empresa debe notificarla con al menos 15 días de antelación. La persona puede aceptarla, impugnarla ante la jurisdicción social o, si resulta perjudicada, rescindir el contrato con 20 días por año (máx. 9 meses). Los ajustes menores, no sustanciales, entran en el poder de dirección ordinario; las modificaciones colectivas exigen además un período de consultas.",
+  fundamento:"Art. 41.1, 41.3 y 41.4 ET; art. 59.4 ET; art. 138 LRJS." },
+
+{ id:"M3-08", mision:3, criterio:"RA3.c", dificultad:2, puntos:25, tipo:"test", estilo:"decision",
+  titulo:"Entrar a las nueve",
+  enunciado:"Lucas, TSID con una hija de 4 años, pide adaptar su horario para entrar a las 9:00 en lugar de a las 8:00, sin reducir jornada. El convenio no regula el procedimiento. ¿Cómo debe responder la clínica?",
+  opciones:[
+    {t:"Puede ignorar la solicitud: el horario es decisión exclusiva de la empresa.", ok:false, fb:"Lucas tiene un derecho a solicitar la adaptación que la empresa debe tramitar."},
+    {t:"Debe abrir una negociación de un máximo de 15 días y responder por escrito: aceptar, proponer una alternativa o denegar con razones objetivas.", ok:true, fb:"La clínica propone entrar a las 8:30 los martes y jueves y a las 9:00 el resto. Si Lucas no estuviese conforme, podría acudir a la jurisdicción social."},
+    {t:"Lucas puede empezar a entrar a las 9:00 desde mañana sin esperar respuesta.", ok:false, fb:"Lucas se arriesga a una sanción: la ley regula un procedimiento de solicitud y respuesta."},
+    {t:"Solo tiene derecho si reduce su jornada y su salario.", ok:false, fb:"La adaptación de jornada (art. 34.8) es distinta de la reducción de jornada (art. 37.6)."}
+  ],
+  pista:"Flexibilidad para conciliar: art. 34.8 ET.",
+  explicacion:"Las personas trabajadoras pueden solicitar adaptaciones de la duración y distribución de la jornada, de la ordenación del tiempo de trabajo y de la forma de prestación (incluido el trabajo a distancia) para conciliar, con hijos o hijas hasta los 12 años, entre otros supuestos. Sin regulación en convenio, la empresa abre un período de negociación de máximo 15 días y responde por escrito: acepta, propone una alternativa o deniega con razones objetivas. Las discrepancias se resuelven ante la jurisdicción social.",
+  fundamento:"Art. 34.8 ET; art. 139 LRJS." },
+
+/* ============================ MISIÓN 4 ============================ */
+{ id:"M4-01", mision:4, criterio:"RA3.e", dificultad:2, puntos:25, tipo:"clasificar",
+  titulo:"Expedientes mezclados",
+  enunciado:"Clasificad cada expediente según lo que le ocurre a la relación laboral. Podéis arrastrar las tarjetas o usar los botones de cada una.",
+  categorias:["Suspensión","Modificación","Extinción"],
+  tarjetas:[
+    {t:"Ana, TSID, está de baja médica por gripe (incapacidad temporal).", cat:0, fb:"IT: suspensión (art. 45.1.c ET)."},
+    {t:"Leo inicia su suspensión por nacimiento y cuidado de menor.", cat:0, fb:"Nacimiento: suspensión (art. 45.1.d ET)."},
+    {t:"La clínica pasa a Inés de turno fijo de mañana a turnos rotativos.", cat:1, fb:"Régimen de turnos: modificación sustancial (art. 41 ET)."},
+    {t:"Omar es trasladado definitivamente a un centro de otra provincia.", cat:1, fb:"Movilidad geográfica: modificación (art. 40 ET)."},
+    {t:"Rosa presenta su dimisión para irse a un hospital público.", cat:2, fb:"Dimisión: extinción por voluntad de la trabajadora (art. 49.1.d ET)."},
+    {t:"Vuelve la persona sustituida y termina el contrato de sustitución de Gael.", cat:2, fb:"Extinción por cumplimiento de la causa del contrato (art. 49.1.c ET)."},
+    {t:"Sara, embarazada, no puede ser reubicada sin exposición a radiación: riesgo durante el embarazo.", cat:0, fb:"Riesgo durante el embarazo: suspensión (art. 45.1.d ET)."},
+    {t:"Despido disciplinario de un técnico por transgresión de la buena fe contractual.", cat:2, fb:"Despido disciplinario: extinción (arts. 49.1.k y 54 ET)."},
+    {t:"Marcos secunda una huelga legal convocada en el sector.", cat:0, fb:"Ejercicio del derecho de huelga: suspensión (art. 45.1.l ET)."}
+  ],
+  pista:"Preguntaos: ¿la relación sigue igual pero en pausa, sigue pero con condiciones distintas, o termina?",
+  explicacion:"En la **suspensión** el contrato sigue vivo pero se interrumpen temporalmente las obligaciones de trabajar y remunerar el trabajo, normalmente con reserva de puesto. En la **modificación** el contrato continúa con condiciones distintas. En la **extinción** la relación laboral termina.",
+  fundamento:"Arts. 40, 41, 45, 49 y 54 ET." },
+
+{ id:"M4-02", mision:4, criterio:"RA3.e", dificultad:3, puntos:30, tipo:"clasificar",
+  titulo:"¿Vuelvo a mi puesto?",
+  enunciado:"Clasificad cada situación según el derecho que tiene la persona al reincorporarse. Familia no numerosa en todos los casos.",
+  categorias:["Reserva del mismo puesto","Puesto del mismo grupo o categoría equivalente","Solo derecho preferente al reingreso"],
+  tarjetas:[
+    {t:"Incapacidad temporal de 2 meses.", cat:0, fb:"La suspensión conlleva reserva del puesto (art. 48.1 ET)."},
+    {t:"Excedencia forzosa por ser elegida concejala con dedicación exclusiva.", cat:0, fb:"La excedencia forzosa da derecho a la conservación del puesto y al cómputo de antigüedad (art. 46.1 ET)."},
+    {t:"Excedencia por cuidado de un hijo: está en el mes 8.", cat:0, fb:"Durante el primer año, reserva de su puesto de trabajo (art. 46.3 ET)."},
+    {t:"Excedencia por cuidado de un hijo: está en el mes 20.", cat:1, fb:"Pasado el primer año, reserva de un puesto del mismo grupo profesional o categoría equivalente (art. 46.3 ET)."},
+    {t:"Excedencia para cuidar a su padre dependiente: está en el mes 15.", cat:1, fb:"Igual que la anterior: tras el primer año, puesto del mismo grupo o categoría equivalente (art. 46.3 ET)."},
+    {t:"Excedencia voluntaria de 2 años para un proyecto personal.", cat:2, fb:"La excedencia voluntaria solo da derecho preferente al reingreso en vacantes de igual o similar categoría (art. 46.5 ET)."},
+    {t:"Excedencia voluntaria de 6 meses para viajar.", cat:2, fb:"Excedencia voluntaria: derecho preferente al reingreso, sin reserva (art. 46.5 ET)."}
+  ],
+  pista:"Distinguid tres bloques: suspensiones y excedencia forzosa, excedencias por cuidado (antes y después del primer año) y excedencia voluntaria.",
+  explicacion:"La protección al volver depende de la causa. Las suspensiones y la excedencia forzosa reservan el puesto. En la excedencia por cuidado de hijos o familiares, el primer año se reserva el mismo puesto y después un puesto del mismo grupo profesional o categoría equivalente (en familias numerosas, la reserva del mismo puesto se amplía a 15 o 18 meses). La excedencia voluntaria solo da un derecho preferente al reingreso cuando haya vacantes.",
+  fundamento:"Arts. 46.1, 46.3, 46.5 y 48.1 ET." },
+
+{ id:"M4-03", mision:4, criterio:"RA3.e", dificultad:1, puntos:15, tipo:"test",
+  titulo:"Efectos de la incapacidad temporal",
+  enunciado:"Ana, TSID, lleva tres semanas de baja por incapacidad temporal (IT) por enfermedad común. ¿Cuál es el efecto de esta situación sobre su contrato?",
+  opciones:[
+    {t:"La clínica debe seguir pagándole su salario completo como si trabajara.", ok:false, fb:"Durante la suspensión cesa la obligación de remunerar el trabajo; Ana percibe, si cumple los requisitos, la prestación de IT."},
+    {t:"El contrato se extingue automáticamente si la baja supera 3 meses.", ok:false, fb:"La IT es causa de suspensión, no de extinción; no hay extinción automática a los 3 meses."},
+    {t:"El contrato queda suspendido: se interrumpen las obligaciones de trabajar y de remunerar el trabajo, Ana conserva su puesto y percibe, si reúne los requisitos, la prestación de la Seguridad Social.", ok:true, fb:"Correcto."},
+    {t:"Ana debe pedir una excedencia para no perder el puesto.", ok:false, fb:"No: la IT ya es causa de suspensión con reserva del puesto."}
+  ],
+  pista:"Art. 45.2 ET: ¿qué dos obligaciones quedan en pausa?",
+  explicacion:"La suspensión exonera de las obligaciones recíprocas de trabajar y remunerar el trabajo, pero el contrato sigue vivo y se reserva el puesto. Durante la IT, la persona percibe la prestación económica de la Seguridad Social si cumple los requisitos (la empresa la abona normalmente en pago delegado).",
+  fundamento:"Arts. 45.1.c, 45.2 y 48.1 ET; LGSS (prestación de IT)." },
+
+{ id:"M4-04", mision:4, criterio:"RA3.e", dificultad:3, puntos:30, tipo:"test",
+  titulo:"Embarazo en radiología intervencionista",
+  enunciado:"Sara, TSID de radiología intervencionista, comunica a la clínica que está embarazada. ¿Cuál es el orden correcto de actuación?",
+  opciones:[
+    {t:"Suspender directamente su contrato y dejar de pagarle hasta el parto.", ok:false, fb:"La suspensión es el último recurso, y no deja a la trabajadora sin protección económica."},
+    {t:"1) Evaluar el riesgo y adaptar sus condiciones o tiempo de trabajo; 2) si no es posible, cambiarla a un puesto o funciones compatibles; 3) si tampoco es posible, suspender el contrato por riesgo durante el embarazo, con prestación de la Seguridad Social.", ok:true, fb:"Correcto."},
+    {t:"Despedirla por ineptitud sobrevenida.", ok:false, fb:"El embarazo no es ineptitud; un despido así sería nulo."},
+    {t:"Pedirle que solicite una excedencia voluntaria.", ok:false, fb:"La ley prevé una protección específica que no exige a la trabajadora renunciar a su puesto ni a sus ingresos."}
+  ],
+  pista:"La Ley de Prevención de Riesgos Laborales establece una escalera de medidas: adaptar, cambiar y, en último lugar, suspender.",
+  explicacion:"Ante un riesgo para la embarazada o el feto, la empresa debe adaptar las condiciones o el tiempo de trabajo; si no es posible, cambiar de puesto o funciones compatibles; y si tampoco es posible, el contrato se suspende por riesgo durante el embarazo y la trabajadora percibe la prestación de la Seguridad Social. La normativa de protección radiológica añade una protección específica del feto una vez comunicado el embarazo.",
+  fundamento:"Art. 26 Ley 31/1995 (LPRL); arts. 45.1.d y 48.8 ET; LGSS (prestación por riesgo durante el embarazo)." },
+
+{ id:"M4-05", mision:4, criterio:"RA3.e", dificultad:2, puntos:25, tipo:"test",
+  titulo:"Una pausa de tres meses",
+  enunciado:"Iván, TSID, lleva **8 meses** en la clínica y quiere una excedencia voluntaria de **3 meses** para un voluntariado. ¿Tiene derecho?",
+  opciones:[
+    {t:"Sí, con reserva de su puesto de trabajo.", ok:false, fb:"La excedencia voluntaria no tiene reserva de puesto, y además Iván no cumple los requisitos."},
+    {t:"Sí, porque el mínimo es de 1 mes.", ok:false, fb:"La duración mínima legal es de 4 meses."},
+    {t:"No tiene derecho a exigirla: necesita al menos 1 año de antigüedad y la excedencia debe durar entre 4 meses y 5 años. Podría pactar con la clínica otra solución.", ok:true, fb:"Correcto."},
+    {t:"No: necesita 5 años de antigüedad.", ok:false, fb:"La antigüedad exigida es de 1 año; 5 años es la duración máxima."}
+  ],
+  pista:"Dos números del art. 46.2 ET: antigüedad mínima y duración mínima.",
+  explicacion:"La excedencia voluntaria exige una antigüedad de al menos 1 año y dura entre 4 meses y 5 años. Solo puede volver a ejercerse pasados 4 años desde el final de la anterior. Al terminar, da derecho preferente al reingreso en vacantes de igual o similar categoría. Al margen de la ley, empresa y trabajador pueden acordar una suspensión por mutuo acuerdo (art. 45.1.a ET).",
+  fundamento:"Arts. 45.1.a, 46.2 y 46.5 ET." },
+
+{ id:"M4-06", mision:4, criterio:"RA3.e", dificultad:2, puntos:25, tipo:"test",
+  titulo:"Nacimiento en el servicio",
+  enunciado:"Paula (TSID) y su pareja, que también trabaja por cuenta ajena, van a tener un bebé. Según el Estatuto vigente, ¿cómo se organiza la suspensión por nacimiento y cuidado de menor de **cada** progenitor?",
+  opciones:[
+    {t:"16 semanas solo para la madre; el otro progenitor tiene 2 días de permiso.", ok:false, fb:"Esa regulación es antigua: hoy cada progenitor tiene su propio periodo de suspensión."},
+    {t:"19 semanas que deben disfrutarse siempre seguidas desde el parto.", ok:false, fb:"Solo las 6 primeras semanas son obligatorias e ininterrumpidas tras el parto; el resto admite flexibilidad."},
+    {t:"Un total de 38 semanas que la pareja puede repartirse libremente.", ok:false, fb:"El derecho es individual de cada progenitor y no puede transferirse."},
+    {t:"19 semanas cada uno: 6 obligatorias e ininterrumpidas tras el parto a jornada completa, 11 hasta que el bebé cumpla 12 meses y 2 que pueden disfrutarse hasta que cumpla 8 años.", ok:true, fb:"Correcto."}
+  ],
+  pista:"El RDL 9/2025 amplió la duración. Recordad: es un derecho individual e intransferible.",
+  explicacion:"Tras el RDL 9/2025, la suspensión por nacimiento y cuidado de menor es de 19 semanas para cada progenitor (32 semanas en familias monoparentales). Las 6 primeras semanas son obligatorias, ininterrumpidas y a jornada completa tras el parto; 11 semanas pueden disfrutarse hasta que el menor cumpla 12 meses; y 2 semanas hasta que cumpla 8 años. Es un derecho individual que no puede transferirse al otro progenitor.",
+  fundamento:"Art. 48.4 ET (redacción del RDL 9/2025, de 29 de julio)." },
+
+/* ============================ MISIÓN 5 ============================ */
+{ id:"M5-01", mision:5, criterio:"RA3.e", dificultad:2, puntos:25, tipo:"test", caso:"rios",
+  titulo:"¿Qué ha pasado?",
+  enunciado:"Primer paso del análisis: ¿qué tipo de extinción ha comunicado la clínica a Alberto?",
+  opciones:[
+    {t:"Despido colectivo, porque afecta a varias personas.", ok:false, fb:"Con 60 personas en plantilla, el umbral del despido colectivo es de 10 extinciones en 90 días. Aquí hay 4."},
+    {t:"Despido disciplinario.", ok:false, fb:"No se imputa a Alberto ningún incumplimiento grave y culpable."},
+    {t:"Despido objetivo por causas técnicas y organizativas.", ok:true, fb:"Correcto."},
+    {t:"Extinción por voluntad del trabajador.", ok:false, fb:"La decisión es de la empresa, no de Alberto."}
+  ],
+  pista:"Contad: ¿cuántas extinciones en 90 días y cuántas personas tiene la clínica? Comparadlo con los umbrales del art. 51.1 ET.",
+  explicacion:"Las causas económicas, técnicas, organizativas o de producción pueden justificar un despido objetivo (art. 52.c ET) cuando el número de extinciones no alcanza los umbrales del despido colectivo: en empresas de menos de 100 personas, 10 extinciones en un período de 90 días.",
+  fundamento:"Arts. 49.1.l, 51.1 y 52.c ET." },
+
+{ id:"M5-02", mision:5, criterio:"RA3.e", dificultad:2, puntos:25, tipo:"test", caso:"rios",
+  titulo:"La carta de Alberto",
+  enunciado:"Para que la forma del despido sea correcta, ¿qué debe cumplir la clínica?",
+  opciones:[
+    {t:"Basta con comunicarlo verbalmente con 30 días de antelación.", ok:false, fb:"El despido objetivo exige comunicación escrita."},
+    {t:"Carta y una indemnización de 33 días por año de servicio.", ok:false, fb:"33 días por año es la indemnización del despido improcedente."},
+    {t:"Solo necesita la autorización de la autoridad laboral.", ok:false, fb:"El despido objetivo no requiere autorización administrativa."},
+    {t:"Comunicación escrita con la causa, poner a disposición a la vez 20 días por año (máx. 12 mensualidades) y preaviso de 15 días (o pagarlo); durante el preaviso, licencia de 6 horas semanales para buscar empleo.", ok:true, fb:"Correcto."}
+  ],
+  pista:"Art. 53.1 ET: tres requisitos (a, b y c).",
+  explicacion:"El despido objetivo exige: comunicación escrita expresando la causa; poner a disposición de la persona, simultáneamente a la entrega de la carta, la indemnización de 20 días por año de servicio (prorrateando por meses los períodos inferiores al año, con un máximo de 12 mensualidades); y un preaviso de 15 días, que puede sustituirse por su abono. Durante el preaviso hay derecho a una licencia retribuida de 6 horas semanales para buscar empleo.",
+  fundamento:"Art. 53.1 y 53.2 ET." },
+
+{ id:"M5-03", mision:5, criterio:"RA3.e", dificultad:3, puntos:40, tipo:"test", caso:"rios",
+  titulo:"Calcular la indemnización",
+  enunciado:"Con los datos del expediente (4 años de antigüedad y 70 € de salario diario), ¿qué indemnización debe ponerse a disposición de Alberto con la carta?",
+  opciones:[
+    {t:"9.240 €", ok:false, fb:"Esa es la cantidad del despido improcedente: 33 × 4 × 70."},
+    {t:"3.360 €", ok:false, fb:"Esa es la cantidad de 12 días por año: la del fin de un contrato temporal."},
+    {t:"5.600 €", ok:true, fb:"Correcto: 20 días × 4 años × 70 € = 5.600 €."},
+    {t:"2.800 €", ok:false, fb:"Revisad los días por año: 2.800 € correspondería a 10 días por año."}
+  ],
+  pista:"Indemnización = días por año × años de servicio × salario diario.",
+  explicacion:"Despido objetivo: 20 días × 4 años × 70 € = **5.600 €** (dentro del tope de 12 mensualidades). Si después un tribunal lo declarase **improcedente**, la clínica tendría 5 días para elegir entre readmitir a Alberto (con salarios de tramitación) o pagarle 33 días por año: 33 × 4 × 70 = 9.240 €, descontando la indemnización ya percibida.",
+  fundamento:"Arts. 53.1.b, 53.5 y 56.1 ET." },
+
+{ id:"M5-04", mision:5, criterio:"RA3.e", dificultad:3, puntos:30, tipo:"test", caso:"rios",
+  titulo:"Vías de reclamación",
+  enunciado:"Alberto cree que la causa no es real: la sala cerrada se ha reabierto con personal nuevo. ¿Qué debe hacer y en qué plazo?",
+  opciones:[
+    {t:"Tiene 1 año para reclamar, como en cualquier deuda laboral.", ok:false, fb:"El plazo de 1 año es de prescripción para reclamar cantidades; la acción contra el despido caduca a los 20 días hábiles."},
+    {t:"Presentar papeleta de conciliación ante el servicio administrativo de mediación y conciliación y, sin acuerdo, demanda ante la Sección de lo Social del Tribunal de Instancia; plazo de caducidad de 20 días hábiles desde el despido (la papeleta lo suspende).", ok:true, fb:"Correcto."},
+    {t:"Presentar una denuncia en un juzgado de lo penal.", ok:false, fb:"Los conflictos individuales de trabajo corresponden a la jurisdicción social."},
+    {t:"Denunciar ante la Inspección de Trabajo, que puede anular el despido.", ok:false, fb:"La Inspección vigila el cumplimiento de la normativa, pero no anula despidos: eso corresponde a la jurisdicción social."}
+  ],
+  pista:"Plazo de caducidad del despido: art. 59.3 ET. Requisito previo a la demanda: art. 63 LRJS.",
+  explicacion:"La acción contra el despido caduca a los 20 días hábiles siguientes a su efectividad. Antes de la demanda es obligatorio intentar la conciliación ante el servicio administrativo correspondiente (en Andalucía, el CMAC de la Junta de Andalucía). Presentar la papeleta suspende el plazo, que se reanuda al día siguiente de intentarse la conciliación o, como máximo, transcurridos 15 días hábiles sin celebrarse. Sin acuerdo, se presenta demanda ante la Sección de lo Social del Tribunal de Instancia (antes «Juzgado de lo Social»). Algunas materias no exigen conciliación previa, como la movilidad geográfica, la modificación sustancial o la tutela de derechos fundamentales.",
+  fundamento:"Art. 59.3 ET; arts. 63, 64 y 65.1 LRJS (Ley 36/2011); LO 1/2025 (Tribunales de Instancia)." },
+
+{ id:"M5-05", mision:5, criterio:"RA3.e", dificultad:3, puntos:30, tipo:"test", caso:"rios",
+  titulo:"El caso de Nerea",
+  enunciado:"En la misma tanda, la clínica despide por la misma causa a Nerea, que está disfrutando de su suspensión por nacimiento y cuidado de menor. ¿Qué calificación puede tener su despido?",
+  opciones:[
+    {t:"Será nulo salvo que se declare procedente por motivos no relacionados con el nacimiento; si es nulo, readmisión inmediata y abono de los salarios dejados de percibir.", ok:true, fb:"Correcto."},
+    {t:"Está prohibido despedirla en cualquier caso, aunque la causa sea real y ajena al nacimiento.", ok:false, fb:"No es una prohibición absoluta: si la causa es real y ajena al nacimiento, el despido puede declararse procedente."},
+    {t:"Solo podrá ser improcedente, con 33 días por año.", ok:false, fb:"La ley prevé la nulidad en este caso salvo que se declare la procedencia."},
+    {t:"Debe esperar a reincorporarse para impugnarlo.", ok:false, fb:"El plazo de 20 días hábiles corre desde el despido; esperar haría que caducara la acción."}
+  ],
+  pista:"Algunos colectivos tienen una protección reforzada: buscad los arts. 53.4 y 55.5 ET.",
+  explicacion:"Es nulo el despido de personas durante la suspensión por nacimiento, riesgo durante el embarazo, etc., salvo que se declare procedente por motivos no relacionados con esas situaciones. Un despido nulo obliga a readmitir inmediatamente a la persona y abonar los salarios dejados de percibir.",
+  fundamento:"Arts. 53.4, 55.5 y 55.6 ET." },
+
+{ id:"M5-06", mision:5, criterio:"RA3.e", dificultad:1, puntos:15, tipo:"test",
+  titulo:"Hugo se va",
+  convenio:"**Convenio colectivo (extracto ficticio para este juego). Art. 30. Cese voluntario.** El personal de los grupos I y II deberá preavisar con **30 días**; el resto, con 15 días. Si no se respeta el preaviso, la empresa podrá descontar de la liquidación un día de salario por cada día de retraso.",
+  enunciado:"Hugo, TSID del Grupo II, presenta su baja voluntaria con **10 días** de preaviso para incorporarse a otra clínica. ¿Qué es correcto?",
+  opciones:[
+    {t:"Tiene derecho a 20 días de salario por año trabajado.", ok:false, fb:"La dimisión no genera indemnización."},
+    {t:"No recibe indemnización; debía preavisar 30 días y la clínica puede descontar 20 días de salario de la liquidación, pero sí cobra el finiquito. Esta dimisión no es situación legal de desempleo.", ok:true, fb:"Correcto."},
+    {t:"Puede cobrar la prestación por desempleo porque ha trabajado más de un año.", ok:false, fb:"La baja voluntaria no es situación legal de desempleo."},
+    {t:"Basta un preaviso de 15 días en todos los casos.", ok:false, fb:"El preaviso lo fijan el convenio o la costumbre del lugar; aquí son 30 días para el Grupo II."}
+  ],
+  pista:"Leed el extracto del convenio y contad los días de preaviso que faltan.",
+  explicacion:"La dimisión (art. 49.1.d ET) exige el preaviso que señalen los convenios o la costumbre del lugar y no da derecho a indemnización ni constituye situación legal de desempleo. El finiquito (salario pendiente, parte proporcional de pagas extraordinarias y vacaciones no disfrutadas) se debe siempre. Aquí faltan 20 días de preaviso.",
+  fundamento:"Art. 49.1.d ET; art. 267 LGSS (situación legal de desempleo); convenio colectivo aplicable." },
+
+{ id:"M5-07", mision:5, criterio:"RA3.e", dificultad:3, puntos:30, tipo:"test",
+  titulo:"Curiosidad que sale cara",
+  enunciado:"Lorena, TSID, accedió sin necesidad asistencial a las imágenes y al historial de un futbolista atendido en la clínica y lo comentó en redes sociales. La clínica la despide disciplinariamente mediante carta con los hechos y la fecha de efectos. **Si el despido se declara procedente**, ¿qué consecuencias tiene?",
+  opciones:[
+    {t:"Tiene derecho a 20 días de salario por año.", ok:false, fb:"El despido disciplinario procedente no genera indemnización."},
+    {t:"Pierde también el finiquito.", ok:false, fb:"El finiquito (salarios y vacaciones devengados) se debe siempre."},
+    {t:"La clínica debe readmitirla.", ok:false, fb:"La readmisión es una consecuencia del despido nulo, o una opción en el improcedente."},
+    {t:"Extinción sin indemnización ni salarios de tramitación; aun así, el despido es situación legal de desempleo y podría pedir la prestación si cumple los requisitos.", ok:true, fb:"Correcto."}
+  ],
+  pista:"Separad dos preguntas: qué le debe la clínica y qué le corresponde a Lorena ante el SEPE.",
+  explicacion:"Acceder sin justificación a datos de salud y difundirlos puede constituir una transgresión de la buena fe contractual (art. 54.2.d ET). El despido debe comunicarse por escrito con los hechos y la fecha de efectos. Si es procedente, extingue el contrato sin indemnización ni salarios de tramitación; aun así, el despido es situación legal de desempleo. Según la jurisprudencia reciente del Tribunal Supremo (STS de 18 de noviembre de 2024), antes de un despido disciplinario por la conducta de la persona debe darse audiencia previa para que pueda defenderse.",
+  fundamento:"Arts. 54.2.d, 55.1 y 55.7 ET; art. 267 LGSS; STS (Pleno) 1250/2024, de 18 de noviembre." },
+
+{ id:"M5-08", mision:5, criterio:"RA3.e", dificultad:3, puntos:40, tipo:"test", caso:"rios",
+  titulo:"¿Y si fueran doce?",
+  enunciado:"Supongamos que la clínica (60 personas en plantilla) quisiera extinguir **12 contratos** en 90 días por las mismas causas. ¿Qué cambiaría?",
+  opciones:[
+    {t:"Nada: serían 12 despidos objetivos individuales sin más trámites.", ok:false, fb:"Se superaría el umbral de 10 extinciones en 90 días para empresas de menos de 100 personas."},
+    {t:"Sería un despido colectivo: período de consultas con la representación legal (máx. 30 días naturales, por tener 50 o más personas), comunicación a la autoridad laboral e indemnización mínima de 20 días por año (máx. 12 mensualidades).", ok:true, fb:"Correcto."},
+    {t:"Necesitaría la autorización previa de la autoridad laboral.", ok:false, fb:"La autorización administrativa previa se suprimió en 2012; hoy se comunica a la autoridad laboral y se negocia con la representación."},
+    {t:"La indemnización sería de 45 días por año.", ok:false, fb:"La indemnización legal mínima del despido colectivo es de 20 días por año, con un máximo de 12 mensualidades."}
+  ],
+  pista:"Art. 51.1 ET (umbrales) y 51.2 ET (consultas).",
+  explicacion:"Hay despido colectivo cuando, en 90 días, las extinciones por causas económicas, técnicas, organizativas o de producción afectan al menos a 10 personas en empresas de menos de 100. Exige un período de consultas con la representación legal (máximo 30 días naturales, o 15 en empresas de menos de 50), comunicación a la autoridad laboral y una indemnización mínima de 20 días por año con un máximo de 12 mensualidades. Las personas trabajadoras pueden impugnarlo individualmente y la representación, colectivamente.",
+  fundamento:"Art. 51.1, 51.2 y 51.4 ET; art. 124 LRJS." }
+];
+</script>
+
+<!-- =====================================================================
+     LÓGICA DEL JUEGO (no es necesario modificarla para cambiar retos)
+     ===================================================================== -->
+<script>
+(function(){
+"use strict";
+const STORE = "misionContrato.v1";
+const LETTERS = "ABCDEFGH";
+const DIFF = {1:"Baja",2:"Media",3:"Alta"};
+const app = document.getElementById("app");
+const modalRoot = document.getElementById("modal-root");
+const live = document.getElementById("live");
+
+/* ---------- utilidades ---------- */
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\n/g, "<br>");
+const plain = s => String(s ?? "").replace(/\*\*/g, "");
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const range = n => Array.from({length:n}, (_, i) => i);
+const say = msg => { live.textContent = ""; setTimeout(() => live.textContent = msg, 30); };
+const retosDe = m => RETOS.filter(r => r.mision === m);
+const totalBase = () => RETOS.reduce((s, r) => s + r.puntos, 0);
+const maxMision = m => retosDe(m).reduce((s, r) => s + r.puntos, 0);
+function toast(msg){ const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2600); }
+
+const ICON = {
+  logo:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="18" rx="3" fill="none" stroke="#19c3b5" stroke-width="2"/><path d="M9 14h4l2-4 3 8 2-4h3" fill="none" stroke="#e9b44c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 27h8M16 23v4" stroke="#19c3b5" stroke-width="2" stroke-linecap="round"/></svg>',
+  lock:'<svg class="lockicon" viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="28" width="40" height="28" rx="6" fill="rgba(233,180,76,.15)" stroke="#e9b44c" stroke-width="3"/><path d="M20 28v-8a12 12 0 0 1 24 0" fill="none" stroke="#e9b44c" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="41" r="4" fill="#e9b44c"/><path d="M32 45v5" stroke="#e9b44c" stroke-width="3" stroke-linecap="round"/></svg>',
+  unlock:'<svg class="lockicon" viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="28" width="40" height="28" rx="6" fill="rgba(25,195,181,.18)" stroke="#19c3b5" stroke-width="3"/><path d="M20 28v-8a12 12 0 0 1 23-4" fill="none" stroke="#19c3b5" stroke-width="3" stroke-linecap="round"/><path d="M25 42l5 5 9-10" fill="none" stroke="#e9b44c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+};
+const SCANNER = `<svg viewBox="0 0 200 204" aria-hidden="true">
+  <defs><radialGradient id="g1" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#19c3b5" stop-opacity=".35"/><stop offset="100%" stop-color="#19c3b5" stop-opacity="0"/></radialGradient></defs>
+  <circle cx="100" cy="100" r="96" fill="url(#g1)"/>
+  <circle cx="100" cy="100" r="78" fill="none" stroke="#7fe3da" stroke-width="3"/>
+  <circle cx="100" cy="100" r="46" fill="#061328" stroke="#19c3b5" stroke-width="3"/>
+  <circle cx="100" cy="100" r="62" fill="none" stroke="#e9b44c" stroke-width="1.5" stroke-dasharray="4 8"><animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="18s" repeatCount="indefinite"/></circle>
+  <rect x="70" y="80" width="60" height="44" rx="5" fill="#0f2a52" stroke="#7fe3da" stroke-width="2"/>
+  <path d="M77 104h12l5-10 8 18 5-8h16" fill="none" stroke="#e9b44c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M86 132h28" stroke="#7fe3da" stroke-width="2" stroke-linecap="round"/>
+  <text x="100" y="195" text-anchor="middle" font-size="10" fill="#a9bbd6" font-family="monospace" letter-spacing="2">HORIZONTE · DX</text>
+</svg>`;
+
+/* ---------- sonido (Web Audio, sin archivos) ---------- */
+let actx = null;
+function tone(freqs, dur = .12, type = "sine", gap = .09){
+  if (!state.settings.sound) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    freqs.forEach((f, i) => {
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = type; o.frequency.value = f;
+      const t0 = actx.currentTime + i * gap;
+      g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(.18, t0 + .01); g.gain.exponentialRampToValueAtTime(.0001, t0 + dur);
+      o.connect(g).connect(actx.destination); o.start(t0); o.stop(t0 + dur + .02);
+    });
+  } catch(e){}
+}
+const sfx = {
+  ok: () => tone([660, 880], .14),
+  bad: () => tone([220, 170], .18, "square", .12),
+  unlock: () => tone([523, 659, 784, 1046], .18, "triangle", .11),
+  win: () => tone([523, 659, 784, 1046, 784, 1046, 1318], .22, "triangle", .13),
+  click: () => tone([440], .04)
+};
+
+/* ---------- estado ---------- */
+function freshState(prev){
+  const settings = prev?.settings || {sound:true, reduce:false};
+  const timerCfg = prev?.timerCfg || {enabled: CONFIG.cronometroActivo, minutes: CONFIG.duracionMin};
+  return {
+    v:1, screen:"start", mode:"solo",
+    teams:[], turn:0,
+    cur:{m:1, i:0},
+    results:{}, pending:{}, order:{},
+    missionDone:[false,false,false,false,false],
+    codeSolved:false, unlockedAll:false,
+    startedAt:null, finishedAt:null,
+    timerCfg, settings
+  };
+}
+let state = load() || freshState();
+function load(){ try { const s = JSON.parse(localStorage.getItem(STORE)); return s && s.v === 1 ? s : null; } catch(e){ return null; } }
+function save(){ try { localStorage.setItem(STORE, JSON.stringify(state)); } catch(e){} }
+function hasGame(){ return state.teams.length > 0 && state.screen !== "start"; }
+function applySettings(){ document.body.classList.toggle("reduce", !!state.settings.reduce); }
+
+/* ---------- puntuación ---------- */
+const team = () => state.teams[state.turn] || state.teams[0];
+function teamScore(ti){
+  let s = 0, b = 0;
+  Object.values(state.results).forEach(r => { if (r.team === ti){ s += r.points; b += r.bonus; } });
+  return {base:s, bonus:b, total:s + b};
+}
+function resolvedCount(){ return Object.keys(state.results).length; }
+function missionUnlocked(m){ return state.unlockedAll || m === 1 || state.missionDone[m - 2]; }
+function computePoints(reto, attempts, hint, revealed){
+  if (revealed) return 0;
+  const f = CONFIG.factorIntentos[Math.min(attempts - 1, CONFIG.factorIntentos.length - 1)];
+  return Math.max(0, Math.round(reto.puntos * Math.max(0, f - (hint ? CONFIG.penalizacionPista : 0))));
+}
+function resolveReto(reto, revealed){
+  const p = state.pending[reto.id] || {attempts:1, hint:false};
+  const ti = state.turn;
+  const t = state.teams[ti];
+  const points = computePoints(reto, p.attempts, p.hint, revealed);
+  let bonus = 0;
+  const perfect = !revealed && p.attempts === 1 && !p.hint;
+  if (perfect){
+    t.streak = (t.streak || 0) + 1;
+    if (t.streak >= CONFIG.rachaMinima){
+      const used = teamScore(ti).bonus;
+      bonus = Math.max(0, Math.min(CONFIG.bonusPorRacha, CONFIG.bonusMax - used));
+    }
+  } else t.streak = 0;
+  state.results[reto.id] = {team:ti, attempts:p.attempts, hint:p.hint, revealed:!!revealed, points, bonus, max:reto.puntos, at:Date.now()};
+  delete state.pending[reto.id];
+  save();
+  return {points, bonus, perfect, streak:t.streak};
+}
+
+/* ---------- cronómetro ---------- */
+let timerHandle = null;
+function timerText(){
+  if (!state.timerCfg.enabled || !state.startedAt) return null;
+  const end = state.finishedAt || Date.now();
+  const left = state.timerCfg.minutes * 60 - Math.floor((end - state.startedAt) / 1000);
+  const a = Math.abs(left), mm = String(Math.floor(a / 60)).padStart(2, "0"), ss = String(a % 60).padStart(2, "0");
+  return {txt:(left < 0 ? "+" : "") + mm + ":" + ss, over:left < 0};
+}
+function tickTimer(){
+  const el = document.getElementById("hud-timer");
+  if (!el) return;
+  const t = timerText();
+  if (!t){ el.hidden = true; return; }
+  el.hidden = false;
+  el.classList.toggle("over", t.over);
+  el.querySelector("b").textContent = t.txt;
+  el.querySelector("span").textContent = t.over ? "Tiempo cumplido" : "Tiempo";
+}
+function startTimerLoop(){ clearInterval(timerHandle); timerHandle = setInterval(tickTimer, 1000); }
+
+/* ---------- HUD ---------- */
+function hud(){
+  const total = RETOS.length, done = resolvedCount();
+  const pct = Math.round(done / total * 100);
+  const sc = state.mode === "solo" ? teamScore(0) : null;
+  const t = timerText();
+  const frags = MISIONES.map((m, i) => `<span class="frag ${state.missionDone[i] ? "on" : ""}" title="Fragmento ${i + 1}${state.missionDone[i] ? ": " + m.fragmento : " (bloqueado)"}">${state.missionDone[i] ? esc(m.fragmento) : "·"}</span>`).join("");
+  const scoreHtml = state.mode === "solo"
+    ? `<div class="stat"><span>Puntos</span><b class="gold">${sc.total}</b></div><div class="stat"><span>Racha</span><b>${state.teams[0]?.streak || 0}</b></div>`
+    : state.teams.map((tm, i) => `<div class="stat" ${i === state.turn ? 'style="color:var(--gold)"' : ""}><span>${esc(tm.name)}${i === state.turn ? " ◀" : ""}</span><b>${teamScore(i).total}</b></div>`).join("");
+  return `<header class="hud ${state.mode === "turnos" ? "turnos" : ""}"><div class="hud-inner">
+    <div class="brand">${ICON.logo}<span>CÓDIGO LABORAL</span></div>
+    ${state.mode === "solo" ? `<div class="stat"><span>Equipo</span><b>${esc(state.teams[0]?.name || "")}</b></div>` : ""}
+    ${scoreHtml}
+    <div class="progress" aria-label="Progreso"><div class="bar"><div class="fill" style="width:${pct}%"></div></div><div class="lbl">${done}/${total} retos · ${pct}%</div></div>
+    <div class="frags" role="img" aria-label="Fragmentos del código recuperados: ${state.missionDone.filter(Boolean).length} de 5">${frags}</div>
+    <div class="stat timer ${t && t.over ? "over" : ""}" id="hud-timer" ${t ? "" : "hidden"}><span>${t && t.over ? "Tiempo cumplido" : "Tiempo"}</span><b>${t ? t.txt : ""}</b></div>
+    <button class="icon-btn" data-act="toggleSound" aria-pressed="${state.settings.sound}" title="Sonido">${state.settings.sound ? "🔊" : "🔇"}<span class="sr-only">Sonido</span></button>
+    <button class="icon-btn" data-act="help" title="Instrucciones">?<span class="sr-only">Instrucciones</span></button>
+    <button class="icon-btn" data-act="goMap" title="Panel de misiones">☰ <span class="lbltxt">Misiones</span></button>
+  </div></header>`;
+}
+function turnBanner(){
+  if (state.mode !== "turnos") return "";
+  return `<div class="turn-banner" role="status">Turno de: ${esc(team().name)}. Debatid en equipo y responded; los demás equipos esperan su turno.</div>`;
+}
+
+/* ---------- render principal ---------- */
+function render(){
+  applySettings();
+  const s = state.screen;
+  const views = {start:viewStart, setup:viewSetup, map:viewMap, intro:viewIntro, reto:viewReto, missionDone:viewMissionDone, code:viewCode, victory:viewVictory, results:viewResults};
+  (views[s] || viewStart)();
+  startTimerLoop();
+  const h = app.querySelector("main h1, main h2");
+  if (h && !app.contains(document.activeElement)) { h.setAttribute("tabindex", "-1"); h.focus({preventScroll:true}); }
+  window.scrollTo({top:0});
+}
+function go(screen){ state.screen = screen; save(); render(); }
+
+/* ---------- pantallas ---------- */
+function viewStart(){
+  const can = state.teams.length > 0 && state.screen === "start" && (resolvedCount() > 0 || state.startedAt);
+  app.innerHTML = `<main>
+    <section class="hero">
+      <div>
+        <div class="kicker">IPE I · UD5 · Actividad A13</div>
+        <h1><span class="accent">MISIÓN CONTRATO:</span><br><span class="accent2">CÓDIGO LABORAL</span></h1>
+        <div class="terminal" role="img" aria-label="Aviso del sistema">
+          <div>&gt; Clínica Horizonte Diagnóstico · sistema RR. HH.</div>
+          <div class="err">&gt; ERROR 0x41: expedientes laborales BLOQUEADOS</div>
+          <div>&gt; Integridad de datos: comprometida</div>
+          <div class="ok">&gt; Se requiere equipo de asesoría laboral<span class="blink">_</span></div>
+        </div>
+        <p style="margin-top:1em">Un fallo informático ha bloqueado los expedientes laborales de la clínica y algunos contienen errores. Vuestro equipo de asesoría laboral debe superar <strong>cinco misiones</strong> y recuperar <strong>cinco fragmentos</strong> del código de desbloqueo.</p>
+        <div class="row" style="margin-top:1.2em">
+          <button class="btn gold" data-act="newGame">▶ Nueva partida</button>
+          ${can ? `<button class="btn" data-act="continue">⟳ Continuar partida</button>` : ""}
+          <button class="btn ghost" data-act="help">Instrucciones</button>
+          <button class="btn ghost" data-act="teacher">🔑 Modo docente</button>
+        </div>
+      </div>
+      <div class="scanner">${SCANNER}</div>
+    </section>
+  </main>`;
+}
+
+function viewSetup(){
+  const mode = state.mode;
+  const n = mode === "turnos" ? 4 : 1;
+  const names = state.teams.length ? state.teams.map(t => t.name) : [];
+  const defaults = ["Equipo Rayos X", "Equipo Resonancia", "Equipo Ecografía", "Equipo Gamma"];
+  app.innerHTML = `<main>
+    <h2>Configurar la partida</h2>
+    <div class="card" style="max-width:760px">
+      <div class="form-grid">
+        <div>
+          <span class="lbl" id="modelbl">¿Cómo vais a jugar?</span>
+          <div class="seg" role="group" aria-labelledby="modelbl">
+            <button data-act="setMode" data-mode="solo" aria-pressed="${mode === "solo"}">Un equipo en este ordenador</button>
+            <button data-act="setMode" data-mode="turnos" aria-pressed="${mode === "turnos"}">Proyector: 4 equipos por turnos</button>
+          </div>
+          <p class="muted" style="font-size:.85em">${mode === "solo" ? "Recomendado: cada equipo de 3 personas juega en su propio ordenador." : "Los retos se reparten por turnos entre los 4 equipos; cada uno acumula sus propios puntos."}</p>
+        </div>
+        ${range(n).map(i => `<div><label class="lbl" for="tn${i}">Nombre del equipo${n > 1 ? " " + (i + 1) : ""}</label>
+          <input type="text" id="tn${i}" maxlength="28" value="${esc(names[i] || (n > 1 ? defaults[i] : ""))}" placeholder="${esc(defaults[i])}" autocomplete="off"></div>`).join("")}
+        <div class="row">
+          <button class="btn gold" data-act="startGame">Comenzar misión ▶</button>
+          <button class="btn ghost" data-act="toStart">Volver</button>
+        </div>
+      </div>
+    </div>
+  </main>`;
+  setTimeout(() => document.getElementById("tn0")?.focus(), 30);
+}
+
+function viewMap(){
+  const allDone = state.missionDone.every(Boolean);
+  app.innerHTML = hud() + `<main>
+    <div class="row"><h2 style="margin:0">Panel de misiones</h2><span class="spacer"></span>
+      ${allDone ? `<button class="btn gold" data-act="toCode">🔐 Introducir el código final</button>` : ""}
+      <button class="btn ghost small" data-act="toStart" title="Volver a la pantalla inicial (modo docente)">⌂ Inicio</button></div>
+    <p class="muted">Completad las misiones en orden. Cada misión desbloquea un fragmento del código.</p>
+    <div class="missions">
+      ${MISIONES.map((m, i) => {
+        const unlocked = missionUnlocked(m.id), done = state.missionDone[i];
+        const nDone = retosDe(m.id).filter(r => state.results[r.id]).length, nTot = retosDe(m.id).length;
+        const status = done ? `<span class="chip gold">✔ Completada · fragmento ${esc(m.fragmento)}</span>`
+          : unlocked ? `<span class="chip teal">▶ Disponible · ${nDone}/${nTot}</span>` : `<span class="chip">🔒 Bloqueada</span>`;
+        return `<button class="mission ${done ? "done" : ""}" data-act="openMission" data-m="${m.id}" ${unlocked ? "" : "disabled"} aria-label="Misión ${m.id}: ${esc(m.titulo)}. ${done ? "Completada" : unlocked ? "Disponible" : "Bloqueada"}">
+          <span class="num">0${m.id}</span><span class="t">${esc(m.titulo)}</span><span class="th">${esc(m.tema)}</span>
+          <span class="th">${nTot} retos · ${maxMision(m.id)} pts</span><span class="status">${status}</span></button>`;
+      }).join("")}
+    </div>
+    <h3 style="margin-top:28px">Instrucciones para los equipos</h3>
+    ${howtoHtml()}
+  </main>`;
+}
+function howtoHtml(){
+  return `<div class="howto">
+    <div><b>1. Leed y debatid.</b> Antes de pulsar, poneos de acuerdo y justificad la respuesta con la norma.</div>
+    <div><b>2. Comprobad.</b> Acierto a la primera: 100 % de los puntos; 2.º intento: 60 %; después: 30 %.</div>
+    <div><b>3. Pista.</b> Disponible siempre: resta un ${Math.round(CONFIG.penalizacionPista * 100)} % de los puntos del reto.</div>
+    <div><b>4. Racha.</b> Desde ${CONFIG.rachaMinima} aciertos seguidos a la primera y sin pista: +${CONFIG.bonusPorRacha} puntos (máx. ${CONFIG.bonusMax}).</div>
+    <div><b>5. Nadie se queda atascado.</b> Tras ${CONFIG.intentosParaSolucion} errores podéis ver la solución (0 puntos) y seguir.</div>
+    <div><b>6. Objetivo.</b> 5 fragmentos → código final → expedientes recuperados. Máximo: 1000 puntos.</div>
+  </div>`;
+}
+
+function viewIntro(){
+  const m = MISIONES[state.cur.m - 1];
+  app.innerHTML = hud() + `<main>
+    <div class="card unlock" style="max-width:820px;margin:20px auto">
+      <span class="chip teal">Misión ${m.id} de 5</span>
+      <h2>${esc(m.titulo)}</h2>
+      <p class="muted" style="font-size:1.05em">${esc(m.tema)}</p>
+      <p style="font-size:1.1em;max-width:620px">${esc(m.briefing)}</p>
+      <p class="muted">${retosDe(m.id).length} retos · ${maxMision(m.id)} puntos en juego</p>
+      <div class="row center"><button class="btn gold" data-act="beginMission">Empezar ▶</button><button class="btn ghost" data-act="goMap">Volver al panel</button></div>
+    </div>
+  </main>`;
+}
+
+/* ---------- reto ---------- */
+let ui = {}; // estado efímero de la interacción en curso
+function currentReto(){ return retosDe(state.cur.m)[state.cur.i]; }
+function pending(reto){ return state.pending[reto.id] || (state.pending[reto.id] = {attempts:0, hint:false}); }
+function orderFor(reto, key, n){
+  const k = reto.id + ":" + key;
+  if (!state.order[k] || state.order[k].length !== n){ state.order[k] = shuffle(range(n)); save(); }
+  return state.order[k];
+}
+function initUi(reto){
+  ui = {id:reto.id, phase:0, sel:null, sel2:null, disabled:new Set(), disabled2:new Set(), marks:{}, place:{}, wrongIdx:new Set(), solved:false, feedback:null, lastWrongFb:null};
+}
+function viewReto(){
+  const reto = currentReto();
+  if (!reto){ go("map"); return; }
+  if (ui.id !== reto.id) initUi(reto);
+  if (state.results[reto.id] && !ui.feedback){
+    const x = state.results[reto.id];
+    ui.feedback = feedbackHtml("info", `Reto ya resuelto: ${x.points} puntos${x.revealed ? " (solución consultada)" : ""}`, explanationBlock(reto)) + nextButton();
+  }
+  const list = retosDe(state.cur.m), m = MISIONES[state.cur.m - 1];
+  const p = pending(reto);
+  const res = state.results[reto.id];
+  const head = `<div class="reto-head">
+      <span class="chip teal">Misión ${m.id} · Reto ${state.cur.i + 1}/${list.length}</span>
+      <span class="chip">${esc(reto.id)}</span>
+      <span class="chip" title="${esc(CRITERIOS[reto.criterio] || "")}">${esc(reto.criterio)}</span>
+      <span class="chip">Dificultad: ${DIFF[reto.dificultad]}</span>
+      <span class="chip gold">${reto.puntos} pts</span>
+      ${p.attempts ? `<span class="chip">Intentos: ${p.attempts}</span>` : ""}
+    </div>`;
+  const ctx = (reto.caso ? `<div class="context"><div class="panel-title">📁 Expediente del caso</div>${fmt(CASOS[reto.caso])}</div>` : "")
+    + (reto.convenio ? `<div class="context convenio"><div class="panel-title">📄 Extracto de convenio</div>${fmt(reto.convenio)}</div>` : "");
+  let body = "";
+  if (reto.tipo === "test") body = renderTest(reto);
+  else if (reto.tipo === "justificar") body = renderJustify(reto);
+  else if (reto.tipo === "contrato") body = renderContrato(reto);
+  else if (reto.tipo === "clasificar") body = renderClasificar(reto);
+  const solved = !!res || ui.solved;
+  const canReveal = !solved && p.attempts >= CONFIG.intentosParaSolucion;
+  const actions = solved ? "" : `<div class="actions">
+      <button class="btn" data-act="check">Comprobar</button>
+      <button class="btn ghost" data-act="hint" ${p.hint ? "disabled" : ""}>💡 Pista (−${Math.round(CONFIG.penalizacionPista * 100)} %)</button>
+      ${canReveal ? `<button class="btn ghost" data-act="reveal">Ver solución (0 pts)</button>` : ""}
+      <span class="spacer"></span>
+      <button class="btn ghost small" data-act="goMap">Pausa: volver al panel</button>
+    </div>`;
+  const hint = p.hint ? `<div class="hint" role="note"><strong>💡 Pista:</strong> ${fmt(reto.pista)}</div>` : "";
+  app.innerHTML = hud() + `<main>
+    ${turnBanner()}
+    <section class="card" aria-labelledby="ttl">
+      ${head}
+      <h2 id="ttl">${esc(reto.titulo)}</h2>
+      ${ctx}
+      <p class="enunciado">${fmt(reto.enunciado)}</p>
+      ${body}
+      ${hint}
+      ${actions}
+      <div id="fb">${ui.feedback || ""}</div>
+    </section>
+  </main>`;
+  if (reto.tipo === "clasificar" && !solved) wireDnD();
+}
+
+function optButton(o, idx, letter, opts){
+  const {pressed, wrong, right, disabled, act, showFb} = opts;
+  return `<button class="opt ${wrong ? "wrong" : ""} ${right ? "right" : ""}" data-act="${act}" data-i="${idx}" aria-pressed="${!!pressed}" ${disabled ? "disabled" : ""}>
+    <span class="letter" aria-hidden="true">${letter}</span>
+    <span>${fmt(o.t)}${wrong ? `<span class="sr-only"> (incorrecta)</span>` : ""}${right ? `<span class="sr-only"> (correcta)</span>` : ""}
+    ${showFb && o.fb ? `<span class="fbline">${right ? "✔" : "✗"} ${reto_isDecision ? "<strong>Consecuencia:</strong> " : ""}${fmt(o.fb)}</span>` : ""}</span></button>`;
+}
+let reto_isDecision = false;
+function renderTest(reto){
+  reto_isDecision = reto.estilo === "decision";
+  const ord = orderFor(reto, "o", reto.opciones.length);
+  const solved = state.results[reto.id] || ui.solved;
+  return `<div class="options" role="group" aria-label="Opciones">${ord.map((idx, k) => {
+    const o = reto.opciones[idx];
+    const wrong = ui.disabled.has(idx), right = solved && o.ok;
+    return optButton(o, idx, LETTERS[k], {pressed:ui.sel === idx, wrong, right, disabled:solved || wrong, act:"pick", showFb:wrong || right});
+  }).join("")}</div>`;
+}
+function renderJustify(reto){
+  reto_isDecision = false;
+  const ordA = orderFor(reto, "o", reto.opciones.length);
+  const ordB = orderFor(reto, "j", reto.justificaciones.length);
+  const solved = state.results[reto.id] || ui.solved;
+  const phaseB = solved || ui.phase === 1;
+  let h = `<div class="phase">Paso 1 · Modalidad</div><div class="options">${ordA.map((idx, k) => {
+    const o = reto.opciones[idx];
+    const right = phaseB && o.ok, wrong = ui.disabled.has(idx);
+    return optButton(o, idx, LETTERS[k], {pressed:ui.sel === idx || right, wrong, right, disabled:phaseB || wrong, act:"pick", showFb:wrong});
+  }).join("")}</div>`;
+  if (phaseB){
+    h += `<div class="phase">Paso 2 · Justificación</div><div class="options">${ordB.map((idx, k) => {
+      const o = reto.justificaciones[idx];
+      const right = solved && o.ok, wrong = ui.disabled2.has(idx);
+      return optButton(o, idx, LETTERS[k], {pressed:ui.sel2 === idx, wrong, right, disabled:solved || wrong, act:"pick2", showFb:wrong});
+    }).join("")}</div>`;
+  }
+  return h;
+}
+function renderContrato(reto){
+  const solved = state.results[reto.id] || ui.solved;
+  return `<div class="doc ${solved ? "solved" : ""}">
+    <h3>${esc(reto.doc || "Contrato de trabajo")}</h3>
+    <div class="docsub">Clínica Horizonte Diagnóstico · Documento ficticio con fines didácticos</div>
+    ${reto.campos.map((c, i) => {
+      const mk = solved ? c.ok : ui.marks[i];
+      const wrong = !solved && ui.wrongIdx.has(i);
+      return `<div class="doc-row ${wrong ? "wrong" : ""}">
+        <div class="k">${esc(c.k)}${wrong ? ' <span aria-label="mal clasificado">✗</span>' : ""}</div>
+        <div class="v">${fmt(c.v)}</div>
+        <div class="tg" role="group" aria-label="Valoración de ${esc(c.k)}">
+          <button class="okb" data-act="mark" data-i="${i}" data-v="1" aria-pressed="${mk === true}" ${solved ? "disabled" : ""}>✔ Correcto</button>
+          <button class="rvb" data-act="mark" data-i="${i}" data-v="0" aria-pressed="${mk === false}" ${solved ? "disabled" : ""}>⚠ Revisar</button>
+        </div>
+        ${solved ? `<div class="rowfb">${c.ok ? "✔" : "⚠"} ${fmt(c.fb)}</div>` : ""}
+      </div>`;
+    }).join("")}
+  </div>`;
+}
+function renderClasificar(reto){
+  const solved = state.results[reto.id] || ui.solved;
+  const ord = orderFor(reto, "c", reto.tarjetas.length);
+  const card = idx => {
+    const c = reto.tarjetas[idx];
+    const where = solved ? c.cat : ui.place[idx];
+    const wrong = !solved && ui.wrongIdx.has(idx);
+    return `<div class="ccard ${wrong ? "wrong" : ""} ${solved ? "right" : ""}" draggable="${!solved}" data-card="${idx}">
+      <div>${wrong ? "✗ " : ""}${fmt(c.t)}</div>
+      ${solved ? `<div class="muted" style="font-size:.85em;margin-top:6px">✔ ${fmt(c.fb)}</div>` :
+      `<div class="cbtns" role="group" aria-label="Clasificar">${reto.categorias.map((cat, ci) =>
+        `<button data-act="place" data-c="${idx}" data-cat="${ci}" aria-pressed="${where === ci}">${esc(cat)}</button>`).join("")}
+        ${where !== undefined ? `<button data-act="place" data-c="${idx}" data-cat="-1" title="Devolver a la bandeja">↩</button>` : ""}</div>`}
+    </div>`;
+  };
+  const pool = ord.filter(idx => (solved ? false : ui.place[idx] === undefined));
+  return `<div class="classify">
+    ${solved ? "" : `<div class="pool" data-bin="-1" aria-label="Bandeja de expedientes sin clasificar">${pool.length ? pool.map(card).join("") : '<span class="muted">Todas las tarjetas están clasificadas. Pulsad «Comprobar».</span>'}</div>`}
+    <div class="bins">${reto.categorias.map((cat, ci) => {
+      const inBin = ord.filter(idx => (solved ? reto.tarjetas[idx].cat : ui.place[idx]) === ci);
+      return `<div class="bin" data-bin="${ci}"><h4><span>${esc(cat)}</span><span class="muted">${inBin.length}</span></h4>${inBin.map(card).join("")}</div>`;
+    }).join("")}</div>
+  </div>`;
+}
+function wireDnD(){
+  app.querySelectorAll(".ccard[draggable=true]").forEach(el => {
+    el.addEventListener("dragstart", e => { e.dataTransfer.setData("text/plain", el.dataset.card); el.classList.add("dragging"); });
+    el.addEventListener("dragend", () => el.classList.remove("dragging"));
+  });
+  app.querySelectorAll("[data-bin]").forEach(bin => {
+    bin.addEventListener("dragover", e => { e.preventDefault(); bin.classList.add("over"); });
+    bin.addEventListener("dragleave", () => bin.classList.remove("over"));
+    bin.addEventListener("drop", e => {
+      e.preventDefault(); bin.classList.remove("over");
+      const idx = +e.dataTransfer.getData("text/plain"), cat = +bin.dataset.bin;
+      if (Number.isNaN(idx)) return;
+      if (cat < 0) delete ui.place[idx]; else ui.place[idx] = cat;
+      ui.wrongIdx.delete(idx); sfx.click(); viewReto();
+    });
+  });
+}
+
+/* ---------- comprobación ---------- */
+function feedbackHtml(kind, title, html){
+  return `<div class="feedback ${kind}" role="alert"><div class="fb-title">${title}</div>${html}</div>`;
+}
+function explanationBlock(reto){
+  return `<p>${fmt(reto.explicacion)}</p><div class="fund"><strong>Fundamento:</strong> ${esc(reto.fundamento)}</div>`;
+}
+function check(){
+  const reto = currentReto(); const p = pending(reto);
+  let result = null; // {ok, msg}
+  if (reto.tipo === "test"){
+    if (ui.sel === null) return toast("Elegid una opción antes de comprobar.");
+    const o = reto.opciones[ui.sel];
+    result = {ok:o.ok, msg:o.fb};
+    if (!o.ok){ ui.disabled.add(ui.sel); ui.sel = null; }
+  } else if (reto.tipo === "justificar"){
+    if (ui.phase === 0){
+      if (ui.sel === null) return toast("Elegid una modalidad.");
+      const o = reto.opciones[ui.sel];
+      if (o.ok){ ui.phase = 1; ui.feedback = feedbackHtml("info", "✔ Modalidad correcta", "<p>Ahora elegid la justificación jurídica.</p>"); sfx.ok(); say("Modalidad correcta. Elegid la justificación."); viewReto(); return; }
+      result = {ok:false, msg:o.fb}; ui.disabled.add(ui.sel); ui.sel = null;
+    } else {
+      if (ui.sel2 === null) return toast("Elegid una justificación.");
+      const o = reto.justificaciones[ui.sel2];
+      result = {ok:o.ok, msg:o.fb};
+      if (!o.ok){ ui.disabled2.add(ui.sel2); ui.sel2 = null; }
+    }
+  } else if (reto.tipo === "contrato"){
+    const missing = reto.campos.filter((c, i) => ui.marks[i] === undefined).length;
+    if (missing) return toast(`Faltan ${missing} elemento(s) por valorar.`);
+    const wrong = reto.campos.map((c, i) => ui.marks[i] !== c.ok ? i : -1).filter(i => i >= 0);
+    result = {ok:!wrong.length, msg: wrong.length ? `${wrong.length} elemento(s) mal valorado(s).` : ""};
+    ui.wrongIdx = new Set(p.attempts >= 1 ? wrong : []); // en el 2.º fallo se señalan
+    result.count = wrong.length;
+  } else if (reto.tipo === "clasificar"){
+    const missing = reto.tarjetas.filter((c, i) => ui.place[i] === undefined).length;
+    if (missing) return toast(`Quedan ${missing} tarjeta(s) sin clasificar.`);
+    const wrong = reto.tarjetas.map((c, i) => ui.place[i] !== c.cat ? i : -1).filter(i => i >= 0);
+    result = {ok:!wrong.length, msg: wrong.length ? `${wrong.length} tarjeta(s) mal clasificada(s).` : ""};
+    ui.wrongIdx = new Set(p.attempts >= 1 ? wrong : []);
+    result.count = wrong.length;
+  }
+  p.attempts++; save();
+  if (result.ok){
+    ui.solved = true;
+    const r = resolveReto(reto, false);
+    sfx.ok();
+    const extra = (r.bonus ? `<p class="gold"><strong>🔥 Racha de ${r.streak}: +${r.bonus} puntos extra</strong></p>` : "");
+    ui.feedback = feedbackHtml("ok", `✔ ¡Correcto! +${r.points} puntos`, extra + explanationBlock(reto)) + nextButton();
+    say(`Correcto. ${r.points} puntos.`);
+  } else {
+    sfx.bad();
+    const left = p.attempts >= CONFIG.intentosParaSolucion ? " Si lo necesitáis, ya podéis ver la solución." : "";
+    let body = "";
+    if (reto.tipo === "contrato" || reto.tipo === "clasificar"){
+      body = `<p>${esc(result.msg)} ${p.attempts >= 2 ? "Os los hemos marcado con ✗." : "Revisadlo y volved a intentarlo."}${left}</p>`;
+    } else {
+      body = `<p>${reto.estilo === "decision" ? "<strong>Consecuencia:</strong> " : ""}${fmt(result.msg || "Esa opción no es correcta.")}</p><p>Podéis volver a intentarlo.${left}</p>`;
+    }
+    ui.feedback = feedbackHtml("bad", "✗ Todavía no", body);
+    say("Respuesta incorrecta. Podéis volver a intentarlo.");
+  }
+  viewReto();
+  const fb = document.getElementById("fb");
+  if (fb){ fb.scrollIntoView({behavior: state.settings.reduce ? "auto" : "smooth", block:"nearest"}); if (!result.ok) app.querySelector(".card")?.classList.add("shake"); }
+  if (result.ok) document.querySelector("[data-act=next]")?.focus();
+}
+function nextButton(){
+  const last = state.cur.i >= retosDe(state.cur.m).length - 1;
+  return `<div class="actions"><button class="btn gold" data-act="next">${last ? "Recuperar fragmento 🔓" : "Siguiente reto ▶"}</button></div>`;
+}
+function reveal(){
+  const reto = currentReto();
+  ui.solved = true;
+  resolveReto(reto, true);
+  let sol = "";
+  if (reto.tipo === "contrato") sol = "<ul>" + reto.campos.map(c => `<li><strong>${esc(c.k)}:</strong> ${c.ok ? "Correcto" : "Revisar"}</li>`).join("") + "</ul>";
+  if (reto.tipo === "clasificar") sol = "<ul>" + reto.tarjetas.map(c => `<li>${fmt(c.t)} → <strong>${esc(reto.categorias[c.cat])}</strong></li>`).join("") + "</ul>";
+  ui.feedback = feedbackHtml("info", "Solución (0 puntos en este reto)", sol + explanationBlock(reto)) + nextButton();
+  viewReto();
+}
+function next(){
+  const list = retosDe(state.cur.m);
+  if (state.cur.i < list.length - 1){
+    // saltar a siguiente reto no resuelto
+    let i = state.cur.i + 1;
+    while (i < list.length && state.results[list[i].id]) i++;
+    if (i < list.length){ state.cur.i = i; ui = {}; go("reto"); return; }
+  }
+  // comprobar si toda la misión está resuelta
+  const pendingIdx = list.findIndex(r => !state.results[r.id]);
+  if (pendingIdx >= 0){ state.cur.i = pendingIdx; ui = {}; go("reto"); return; }
+  state.missionDone[state.cur.m - 1] = true;
+  save(); sfx.unlock();
+  go("missionDone");
+}
+
+function viewMissionDone(){
+  const m = MISIONES[state.cur.m - 1];
+  const got = retosDe(m.id).reduce((s, r) => s + (state.results[r.id]?.points || 0), 0);
+  const isLast = state.missionDone.every(Boolean);
+  app.innerHTML = hud() + `<main>
+    <div class="card unlock" style="max-width:820px;margin:20px auto">
+      ${ICON.unlock}
+      <span class="chip teal">Misión ${m.id} completada</span>
+      <h2>Fragmento recuperado</h2>
+      <div class="bigfrag" aria-label="Fragmento ${esc(m.fragmento)}">${esc(m.fragmento)}</div>
+      <p class="muted">Pista para el código final: <strong>${esc(m.etiqueta)}</strong></p>
+      <p>Puntos de la misión: <strong class="gold">${got}</strong> / ${maxMision(m.id)}</p>
+      <div class="row center">
+        ${isLast ? `<button class="btn gold" data-act="toCode">🔐 Ir al código final</button>` : `<button class="btn gold" data-act="goMap">Volver al panel de misiones</button>`}
+      </div>
+    </div>
+  </main>`;
+  confetti(40);
+}
+
+/* ---------- código final ---------- */
+let codeSeq = [], codeErrors = 0;
+function viewCode(){
+  const ord = orderFor({id:"CODE"}, "t", MISIONES.length);
+  app.innerHTML = hud() + `<main>
+    <div class="card unlock" style="max-width:900px;margin:10px auto">
+      ${ICON.lock}
+      <h2>Código de desbloqueo</h2>
+      <p style="max-width:680px">Ordenad los cinco fragmentos siguiendo el <strong>ciclo de vida de un contrato de trabajo</strong>: desde que nace hasta que termina.</p>
+      <div class="slots" aria-label="Código introducido">${range(5).map(i => `<div class="slot ${codeSeq[i] !== undefined ? "filled" : ""}">${codeSeq[i] !== undefined ? esc(MISIONES[codeSeq[i]].fragmento) : ""}</div>`).join("")}</div>
+      <div class="tiles">${ord.map(i => `<button class="tile" data-act="codeTile" data-i="${i}" ${codeSeq.includes(i) ? "disabled" : ""}><b>${esc(MISIONES[i].fragmento)}</b><span>${esc(MISIONES[i].etiqueta)}</span></button>`).join("")}</div>
+      ${codeErrors ? `<div class="hint">💡 Pista: cada fragmento es el número de un artículo del Estatuto de los Trabajadores. El orden del ciclo de vida coincide con el orden de los artículos.</div>` : ""}
+      <div class="row center" style="margin-top:16px">
+        <button class="btn ghost" data-act="codeClear">Borrar</button>
+        <button class="btn gold" data-act="codeCheck" ${codeSeq.length < 5 ? "disabled" : ""}>Desbloquear</button>
+      </div>
+      <div id="fb"></div>
+    </div>
+  </main>`;
+}
+function codeCheck(){
+  const ok = codeSeq.every((v, i) => v === i);
+  if (ok){
+    state.codeSolved = true; state.finishedAt = state.finishedAt || Date.now(); save();
+    sfx.win(); go("victory");
+  } else {
+    codeErrors++; sfx.bad(); codeSeq = []; viewCode();
+    document.getElementById("fb").innerHTML = feedbackHtml("bad", "✗ Código incorrecto", "<p>El sistema rechaza la secuencia. Pensad en qué ocurre primero en la vida de un contrato. Podéis intentarlo de nuevo sin penalización.</p>");
+  }
+}
+
+function viewVictory(){
+  const code = MISIONES.map(m => m.fragmento).join("-");
+  const scoreLine = state.mode === "solo"
+    ? `<div class="big-score">${teamScore(0).total}</div><p class="muted">de 1000 puntos posibles</p>`
+    : `<table style="max-width:520px;margin:auto"><tbody>${rankTeams().map((r, k) => `<tr><td>${k + 1}.º</td><td>${esc(r.name)}</td><td class="gold"><strong>${r.total}</strong> pts</td></tr>`).join("")}</tbody></table>`;
+  app.innerHTML = hud() + `<main>
+    <div class="card unlock" style="max-width:900px;margin:10px auto">
+      ${ICON.unlock}
+      <span class="chip gold">ACCESO CONCEDIDO · ${esc(code)}</span>
+      <h1 style="font-size:clamp(1.8rem,4vw,2.8rem)">¡Expedientes recuperados!</h1>
+      <p style="max-width:640px">El sistema de la Clínica Horizonte Diagnóstico vuelve a funcionar. Vuestra asesoría ha revisado contratos, elegido modalidades, gestionado cambios, pausas y extinciones con rigor jurídico.</p>
+      ${scoreLine}
+      <div class="row center"><button class="btn gold" data-act="toResults">Ver resultados por misión ▶</button></div>
+    </div>
+  </main>`;
+  confetti(120);
+}
+function rankTeams(){ return state.teams.map((t, i) => ({name:t.name, ...teamScore(i)})).sort((a, b) => b.total - a.total); }
+
+/* ---------- resultados ---------- */
+function viewResults(){
+  const teamsIdx = state.mode === "solo" ? [0] : range(state.teams.length);
+  const rows = MISIONES.map(m => {
+    const rs = retosDe(m.id);
+    const got = rs.reduce((s, r) => s + (state.results[r.id]?.points || 0), 0);
+    const max = maxMision(m.id);
+    const pct = max ? Math.round(got / max * 100) : 0;
+    const errs = rs.filter(r => { const x = state.results[r.id]; return x && (x.attempts > 1 || x.revealed || x.hint); }).length;
+    return {m, got, max, pct, errs};
+  });
+  const errors = RETOS.filter(r => { const x = state.results[r.id]; return x && (x.attempts > 1 || x.revealed || x.hint); });
+  const weak = rows.filter(r => r.pct < 75);
+  const byCrit = Object.keys(CRITERIOS).map(c => {
+    const rs = RETOS.filter(r => r.criterio === c);
+    const got = rs.reduce((s, r) => s + (state.results[r.id]?.points || 0), 0), max = rs.reduce((s, r) => s + r.puntos, 0);
+    return {c, got, max, pct: max ? Math.round(got / max * 100) : 0};
+  });
+  const bonus = teamsIdx.reduce((s, i) => s + teamScore(i).bonus, 0);
+  app.innerHTML = hud() + `<main>
+    <div class="row"><h2 style="margin:0">Resultados</h2><span class="spacer"></span>
+      <button class="btn ghost" data-act="exportCsv">⬇ Exportar CSV</button>
+      <button class="btn ghost" data-act="toStart">Pantalla inicial</button></div>
+    <p class="muted">${state.mode === "solo" ? "Equipo: <strong>" + esc(state.teams[0].name) + "</strong> · Total: <strong class='gold'>" + teamScore(0).total + "</strong> / 1000" : "Clasificación: " + rankTeams().map(r => esc(r.name) + " (" + r.total + ")").join(" · ")}</p>
+    <div class="card" style="overflow-x:auto">
+      <table><thead><tr><th>Misión</th><th>Puntos</th><th>Rendimiento</th><th>Retos con errores o pista</th></tr></thead><tbody>
+      ${rows.map(r => `<tr><td><strong>${r.m.id}. ${esc(r.m.titulo)}</strong><br><span class="muted" style="font-size:.85em">${esc(r.m.tema)}</span></td><td>${r.got} / ${r.max}</td>
+        <td><div class="meter" role="img" aria-label="${r.pct} %"><i class="${r.pct < 75 ? "low" : ""}" style="width:${r.pct}%"></i></div><span style="font-size:.85em">${r.pct} %</span></td><td>${r.errs}</td></tr>`).join("")}
+      <tr><td><strong>Bonus por rachas</strong></td><td>${bonus} / ${CONFIG.bonusMax * teamsIdx.length}</td><td></td><td></td></tr>
+      </tbody></table>
+    </div>
+    <div class="card" style="margin-top:16px;overflow-x:auto">
+      <div class="panel-title">Por criterio de evaluación</div>
+      <table><tbody>${byCrit.map(b => `<tr><td><strong>${esc(b.c)}</strong> <span class="muted" style="font-size:.85em">${esc(CRITERIOS[b.c])}</span></td><td>${b.got} / ${b.max}</td><td style="width:30%"><div class="meter"><i class="${b.pct < 75 ? "low" : ""}" style="width:${b.pct}%"></i></div><span style="font-size:.85em">${b.pct} %</span></td></tr>`).join("")}</tbody></table>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <div class="panel-title">Recomendaciones de repaso para la prueba A14</div>
+      ${weak.length ? `<ul>${weak.map(r => `<li><strong>Misión ${r.m.id} (${r.pct} %):</strong> ${esc(r.m.repaso)}</li>`).join("")}</ul>` : `<p>¡Muy buen trabajo! Rendimiento igual o superior al 75 % en todas las misiones. Repasad igualmente los retos de la lista inferior.</p>`}
+    </div>
+    <div class="card" style="margin-top:16px">
+      <div class="panel-title">Resumen de errores (${errors.length})</div>
+      ${errors.length ? `<ul>${errors.map(r => { const x = state.results[r.id]; return `<li><strong>${esc(r.id)} · ${esc(r.titulo)}</strong> — ${x.revealed ? "solución consultada" : x.attempts + " intento(s)"}${x.hint ? ", con pista" : ""}. <span class="muted">Clave: ${esc(r.fundamento)}</span></li>`; }).join("")}</ul>` : "<p>Sin errores. ¡Expediente impecable!</p>"}
+    </div>
+  </main>`;
+}
+
+/* ---------- CSV ---------- */
+function csvCell(v){ v = String(v ?? ""); return /[;"\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+function download(name, text){
+  const blob = new Blob(["﻿" + text], {type:"text/csv;charset=utf-8"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+function exportResults(){
+  const rows = [["Equipo","Misión","Reto","Título","Criterio","Dificultad","Puntos máx.","Intentos","Pista","Solución vista","Puntos obtenidos","Bonus racha"]];
+  RETOS.forEach(r => {
+    const x = state.results[r.id];
+    rows.push([x ? state.teams[x.team]?.name : "", r.mision, r.id, r.titulo, r.criterio, DIFF[r.dificultad], r.puntos, x ? x.attempts : "", x ? (x.hint ? "Sí" : "No") : "", x ? (x.revealed ? "Sí" : "No") : "", x ? x.points : "", x ? x.bonus : ""]);
+  });
+  rows.push([]);
+  state.teams.forEach((t, i) => { const s = teamScore(i); rows.push(["TOTAL " + t.name, "", "", "", "", "", "", "", "", "", s.base, s.bonus, "Total: " + s.total]); });
+  if (state.startedAt) rows.push(["Inicio", new Date(state.startedAt).toLocaleString("es-ES")]);
+  if (state.finishedAt) rows.push(["Fin", new Date(state.finishedAt).toLocaleString("es-ES")]);
+  const name = "resultados_" + (state.teams.map(t => t.name).join("_") || "partida").replace(/[^\wáéíóúñÁÉÍÓÚÑ-]+/g, "_") + "_" + new Date().toISOString().slice(0, 10) + ".csv";
+  download(name, rows.map(r => r.map(csvCell).join(";")).join("\r\n"));
+}
+function correctText(r){
+  if (r.tipo === "test") return plain(r.opciones.find(o => o.ok).t);
+  if (r.tipo === "justificar") return plain(r.opciones.find(o => o.ok).t) + " — " + plain(r.justificaciones.find(o => o.ok).t);
+  if (r.tipo === "contrato") return r.campos.map(c => c.k + ": " + (c.ok ? "Correcto" : "Revisar")).join(" | ");
+  if (r.tipo === "clasificar") return r.tarjetas.map(c => plain(c.t) + " → " + r.categorias[c.cat]).join(" | ");
+  return "";
+}
+function interactionText(r){
+  return {test: r.estilo === "decision" ? "Decisión con consecuencias" : "Elección única", justificar:"Modalidad + justificación", contrato:"Revisión de contrato", clasificar:"Clasificación (arrastrar o botones)"}[r.tipo];
+}
+function exportBank(){
+  const rows = [["ID","Misión","Criterio","Dificultad","Puntos","Interacción","Título","Enunciado","Respuesta correcta","Explicación","Fundamento"]];
+  RETOS.forEach(r => rows.push([r.id, r.mision, r.criterio, DIFF[r.dificultad], r.puntos, interactionText(r), r.titulo, plain(r.enunciado), correctText(r), plain(r.explicacion), r.fundamento]));
+  download("banco_retos_mision_contrato.csv", rows.map(r => r.map(csvCell).join(";")).join("\r\n"));
+}
+
+/* ---------- confeti ---------- */
+function confetti(n){
+  if (state.settings.reduce || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const box = document.createElement("div"); box.className = "confetti"; box.setAttribute("aria-hidden", "true");
+  const cols = ["#19c3b5", "#e9b44c", "#ffffff", "#7fe3da", "#f6d892"];
+  for (let i = 0; i < n; i++){
+    const c = document.createElement("i");
+    c.style.left = Math.random() * 100 + "vw"; c.style.background = cols[i % cols.length];
+    c.style.animationDuration = 2 + Math.random() * 2.5 + "s"; c.style.animationDelay = Math.random() * .8 + "s";
+    box.appendChild(c);
+  }
+  document.body.appendChild(box); setTimeout(() => box.remove(), 5000);
+}
+
+/* ---------- modales ---------- */
+let lastFocus = null;
+function openModal(html, wide){
+  lastFocus = document.activeElement;
+  modalRoot.innerHTML = `<div class="modal-back" data-act="closeModalBack"><div class="modal ${wide ? "wide" : ""}" role="dialog" aria-modal="true" aria-labelledby="mttl">${html}</div></div>`;
+  setTimeout(() => (modalRoot.querySelector("input, select, button:not([data-act=closeModal])") || modalRoot.querySelector("button"))?.focus(), 20);
+}
+function closeModal(){ modalRoot.innerHTML = ""; lastFocus?.focus?.(); }
+function helpModal(){
+  openModal(`<h2 id="mttl">Instrucciones</h2>
+    <p>Sois un equipo de asesoría laboral. Superad las 5 misiones para recuperar los 5 fragmentos del código.</p>
+    ${howtoHtml()}
+    <h3 style="margin-top:16px">Controles</h3>
+    <p class="muted" style="font-size:.9em">Todo funciona con ratón, pantalla táctil o teclado (Tab para moverse, Intro o Espacio para pulsar, Esc para cerrar ventanas). En la clasificación podéis arrastrar las tarjetas o usar sus botones.</p>
+    <div class="row"><label class="row" style="gap:8px"><input type="checkbox" data-act="toggleReduce" ${state.settings.reduce ? "checked" : ""} style="width:22px;height:22px"> Reducir animaciones</label></div>
+    <div class="row end" style="margin-top:12px"><button class="btn" data-act="closeModal">Entendido</button></div>`);
+}
+let teacherTab = "retos", fM = "", fC = "";
+function teacherModal(){
+  openModal(`<h2 id="mttl">🔑 Modo docente</h2>
+    <p class="muted">Contiene las soluciones. Introducid el PIN docente (por defecto <em>se indica en la guía docente</em>).</p>
+    <form data-form="pin" class="form-grid"><div><label class="lbl" for="pin">PIN</label><input type="password" id="pin" autocomplete="off"></div>
+    <div class="row"><button class="btn" type="submit">Entrar</button><button class="btn ghost" type="button" data-act="closeModal">Cancelar</button></div></form>`);
+}
+function teacherPanel(){
+  const base = totalBase();
+  const tabs = [["retos","Retos y soluciones"],["partida","Partida y resultados"],["config","Configuración"],["criterios","Criterios"]];
+  let body = "";
+  if (teacherTab === "retos"){
+    const list = RETOS.filter(r => (!fM || r.mision === +fM) && (!fC || r.criterio === fC));
+    body = `<div class="row no-print" style="margin-bottom:10px">
+      <label>Misión <select data-change="fM" style="width:auto">${["", 1, 2, 3, 4, 5].map(v => `<option value="${v}" ${String(fM) === String(v) ? "selected" : ""}>${v || "Todas"}</option>`).join("")}</select></label>
+      <label>Criterio <select data-change="fC" style="width:auto">${["", ...Object.keys(CRITERIOS)].map(v => `<option value="${v}" ${fC === v ? "selected" : ""}>${v || "Todos"}</option>`).join("")}</select></label>
+      <span class="spacer"></span><button class="btn small ghost" data-act="exportBank">⬇ Banco en CSV</button><button class="btn small ghost" data-act="print">🖨 Imprimir</button></div>
+      <p class="muted" style="font-size:.85em">${list.length} retos · Suma de puntos del banco: <strong>${base}</strong> ${base === 900 ? "✔ (+100 de bonus = 1000)" : "⚠ debería ser 900 para que el máximo sea 1000"}</p>
+      <div style="overflow-x:auto"><table class="tbank"><thead><tr><th>ID</th><th>Crit.</th><th>Dif.</th><th>Pts</th><th>Reto</th><th>Respuesta correcta</th><th>Explicación y fundamento</th></tr></thead><tbody>
+      ${list.map(r => `<tr><td><strong>${r.id}</strong><br><span class="muted">${interactionText(r)}</span></td><td>${r.criterio}</td><td>${DIFF[r.dificultad]}</td><td>${r.puntos}</td>
+        <td class="wide"><strong>${esc(r.titulo)}</strong><br>${fmt(r.enunciado)}</td><td class="wide">${esc(correctText(r)).replace(/ \| /g, "<br>")}</td>
+        <td class="wide">${fmt(r.explicacion)}<br><em class="muted">${esc(r.fundamento)}</em></td></tr>`).join("")}
+      </tbody></table></div>`;
+  } else if (teacherTab === "partida"){
+    body = `<p>Partida actual: ${state.teams.length ? state.teams.map((t, i) => `<strong>${esc(t.name)}</strong> (${teamScore(i).total} pts)`).join(", ") : "<em>sin iniciar</em>"} · Retos resueltos: ${resolvedCount()}/${RETOS.length}</p>
+      <div class="row"><button class="btn" data-act="exportCsv">⬇ Exportar resultados (CSV)</button>
+      <button class="btn ghost" data-act="unlockAll">🔓 ${state.unlockedAll ? "Volver a bloquear en orden" : "Desbloquear todas las misiones"}</button>
+      <button class="btn danger" data-act="resetGame">⟲ Reiniciar partida</button></div>
+      <p class="muted" style="font-size:.85em;margin-top:12px">«Reiniciar» borra el progreso guardado en este navegador (los ajustes de cronómetro y sonido se conservan). Exportad antes el CSV si queréis conservar los resultados.</p>`;
+  } else if (teacherTab === "config"){
+    body = `<form data-form="config" class="form-grid" style="max-width:520px">
+      <label class="row" style="gap:10px"><input type="checkbox" id="cfgTimer" ${state.timerCfg.enabled ? "checked" : ""} style="width:22px;height:22px"> Mostrar cronómetro</label>
+      <div><label class="lbl" for="cfgMin">Duración (minutos)</label><input type="number" id="cfgMin" min="5" max="180" value="${state.timerCfg.minutes}"></div>
+      <p class="muted" style="font-size:.85em">El cronómetro es orientativo: al terminar el tiempo se avisa, pero no se bloquea la partida.</p>
+      <label class="row" style="gap:10px"><input type="checkbox" id="cfgSound" ${state.settings.sound ? "checked" : ""} style="width:22px;height:22px"> Sonidos</label>
+      <label class="row" style="gap:10px"><input type="checkbox" id="cfgReduce" ${state.settings.reduce ? "checked" : ""} style="width:22px;height:22px"> Reducir animaciones</label>
+      <div class="row"><button class="btn" type="submit">Guardar</button>${state.startedAt ? `<button class="btn ghost" type="button" data-act="restartTimer">Reiniciar cronómetro</button>` : ""}</div></form>`;
+  } else {
+    body = `<table><thead><tr><th>Criterio</th><th>Descripción (orientativa)</th><th>Retos</th><th>Puntos</th></tr></thead><tbody>
+      ${Object.keys(CRITERIOS).map(c => { const rs = RETOS.filter(r => r.criterio === c); return `<tr><td><strong>${c}</strong></td><td>${esc(CRITERIOS[c])}</td><td>${rs.map(r => r.id).join(", ")}</td><td>${rs.reduce((s, r) => s + r.puntos, 0)}</td></tr>`; }).join("")}
+      </tbody></table><p class="muted" style="font-size:.85em">Las descripciones se editan en el bloque CRITERIOS del archivo index.html.</p>`;
+  }
+  openModal(`<div class="row"><h2 id="mttl" style="margin:0">🔑 Panel docente</h2><span class="spacer"></span><button class="btn ghost small no-print" data-act="closeModal">Cerrar ✕</button></div>
+    <div class="tabs no-print" role="tablist">${tabs.map(([k, l]) => `<button role="tab" aria-selected="${teacherTab === k}" data-act="tTab" data-t="${k}">${l}</button>`).join("")}</div>
+    ${body}`, true);
+}
+
+/* ---------- eventos ---------- */
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-act]");
+  if (!el) return;
+  const act = el.dataset.act;
+  if (act === "closeModalBack"){ if (e.target === el) closeModal(); return; }
+  const reto = state.screen === "reto" ? currentReto() : null;
+  switch (act){
+    case "newGame":
+      if (state.teams.length && resolvedCount() && !confirm("Hay una partida guardada. ¿Empezar una nueva y borrar la anterior?")) return;
+      state = freshState(state); state.screen = "setup"; save(); render(); break;
+    case "continue": go(state.missionDone.every(Boolean) ? (state.codeSolved ? "results" : "code") : "map"); break;
+    case "toStart": go("start"); break;
+    case "setMode": {
+      const names = range(4).map(i => document.getElementById("tn" + i)?.value).filter(Boolean);
+      state.mode = el.dataset.mode; state.teams = names.map(n => ({name:n})); viewSetup(); break; }
+    case "startGame": {
+      const n = state.mode === "turnos" ? 4 : 1;
+      const names = range(n).map(i => (document.getElementById("tn" + i).value || "").trim());
+      if (names.some(x => !x)){ toast("Escribid el nombre de cada equipo."); document.getElementById("tn" + names.findIndex(x => !x))?.focus(); return; }
+      state.teams = names.map(name => ({name, streak:0})); state.turn = 0;
+      state.startedAt = Date.now(); state.finishedAt = null;
+      sfx.unlock(); go("map"); break; }
+    case "goMap": closeModal(); if (state.teams.length) go("map"); else go("start"); break;
+    case "openMission": {
+      const m = +el.dataset.m;
+      if (!missionUnlocked(m)) return;
+      state.cur = {m, i:0};
+      const idx = retosDe(m).findIndex(r => !state.results[r.id]);
+      if (idx < 0){ state.cur.i = 0; ui = {}; go("reto"); return; }
+      state.cur.i = idx; ui = {};
+      go(idx === 0 && !Object.keys(state.pending).some(k => k.startsWith("M" + m)) ? "intro" : "reto"); break; }
+    case "beginMission": ui = {}; go("reto"); break;
+    case "pick": if (!reto) return; ui.sel = +el.dataset.i; sfx.click(); viewReto(); app.querySelector(`[data-act=pick][data-i="${ui.sel}"]`)?.focus(); break;
+    case "pick2": if (!reto) return; ui.sel2 = +el.dataset.i; sfx.click(); viewReto(); app.querySelector(`[data-act=pick2][data-i="${ui.sel2}"]`)?.focus(); break;
+    case "mark": { const i = +el.dataset.i; ui.marks[i] = el.dataset.v === "1"; ui.wrongIdx.delete(i); sfx.click(); viewReto(); app.querySelector(`[data-act=mark][data-i="${i}"][data-v="${el.dataset.v}"]`)?.focus(); break; }
+    case "place": { const c = +el.dataset.c, cat = +el.dataset.cat; if (cat < 0) delete ui.place[c]; else ui.place[c] = cat; ui.wrongIdx.delete(c); sfx.click(); viewReto(); (app.querySelector(`[data-act=place][data-c="${c}"][data-cat="${cat}"]`) || app.querySelector(`[data-act=place][data-c="${c}"]`))?.focus(); break; }
+    case "check": check(); break;
+    case "hint": { const p = pending(reto); p.hint = true; save(); viewReto(); say("Pista: " + plain(reto.pista)); break; }
+    case "reveal": if (confirm("¿Ver la solución? Este reto sumará 0 puntos.")) reveal(); break;
+    case "next": if (state.mode === "turnos") state.turn = (state.turn + 1) % state.teams.length; ui = {}; next(); break;
+    case "toCode": codeSeq = []; go("code"); break;
+    case "codeTile": { const i = +el.dataset.i; if (!codeSeq.includes(i) && codeSeq.length < 5){ codeSeq.push(i); sfx.click(); viewCode(); app.querySelector(".tile:not([disabled])")?.focus() || app.querySelector("[data-act=codeCheck]")?.focus(); } break; }
+    case "codeClear": codeSeq = []; viewCode(); break;
+    case "codeCheck": codeCheck(); break;
+    case "toResults": go("results"); break;
+    case "exportCsv": if (!state.teams.length) return toast("No hay partida que exportar."); exportResults(); break;
+    case "exportBank": exportBank(); break;
+    case "print": window.print(); break;
+    case "toggleSound": state.settings.sound = !state.settings.sound; save(); render(); break;
+    case "toggleReduce": state.settings.reduce = el.checked; save(); applySettings(); break;
+    case "help": helpModal(); break;
+    case "teacher": teacherModal(); break;
+    case "closeModal": closeModal(); break;
+    case "tTab": teacherTab = el.dataset.t; teacherPanel(); modalRoot.querySelector(`[data-t="${teacherTab}"]`)?.focus(); break;
+    case "unlockAll": state.unlockedAll = !state.unlockedAll; save(); teacherPanel(); if (state.screen === "map") viewMap(); toast(state.unlockedAll ? "Todas las misiones desbloqueadas." : "Orden de misiones restaurado."); break;
+    case "resetGame":
+      if (!confirm("¿Reiniciar la partida? Se borrará el progreso de este navegador.")) return;
+      state = freshState(state); save(); ui = {}; codeSeq = []; codeErrors = 0; closeModal(); render(); toast("Partida reiniciada."); break;
+    case "restartTimer": if (state.startedAt){ state.startedAt = Date.now(); state.finishedAt = null; save(); toast("Cronómetro reiniciado."); tickTimer(); } break;
+  }
+});
+document.addEventListener("submit", e => {
+  const f = e.target.closest("[data-form]");
+  if (!f) return;
+  e.preventDefault();
+  if (f.dataset.form === "pin"){
+    const v = document.getElementById("pin").value.trim();
+    if (v.toUpperCase() === String(CONFIG.pinDocente).toUpperCase()){ teacherTab = "retos"; teacherPanel(); }
+    else { toast("PIN incorrecto."); document.getElementById("pin").select(); }
+  }
+  if (f.dataset.form === "config"){
+    state.timerCfg.enabled = document.getElementById("cfgTimer").checked;
+    state.timerCfg.minutes = Math.max(5, Math.min(180, +document.getElementById("cfgMin").value || CONFIG.duracionMin));
+    state.settings.sound = document.getElementById("cfgSound").checked;
+    state.settings.reduce = document.getElementById("cfgReduce").checked;
+    save(); applySettings(); toast("Configuración guardada.");
+    if (state.screen !== "start" && state.screen !== "setup") render(); teacherPanel();
+  }
+});
+document.addEventListener("change", e => {
+  const s = e.target.closest("[data-change]");
+  if (!s) return;
+  if (s.dataset.change === "fM") fM = s.value;
+  if (s.dataset.change === "fC") fC = s.value;
+  teacherPanel();
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && modalRoot.innerHTML) closeModal();
+  if (e.key === "Enter" && e.target.id && /^tn\d$/.test(e.target.id)){ e.preventDefault(); document.querySelector("[data-act=startGame]")?.click(); }
+});
+
+/* ---------- arranque ---------- */
+if (!state.teams.length) state.screen = "start";
+window.__juego = { get state(){ return state; }, RETOS, MISIONES, CRITERIOS, correctText, interactionText, totalBase };
+render();
+})();
+</script>
+</body>
+</html>

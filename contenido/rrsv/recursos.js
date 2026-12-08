@@ -1,0 +1,407 @@
+/* Recursos del módulo (materiales de la profesora). Generado con herramientas/copiar_recursos.py
+   a partir de herramientas/recursos_def.py: para añadir o quitar un recurso, edita ese catálogo y vuelve a ejecutarlo. */
+CAMPUS.recursos.rrsv = [
+ {
+  "ud": 0,
+  "apartado": "presentacion",
+  "tipo": "canva",
+  "titulo": "Primera sesión · SEGURVIAL LAB",
+  "detalle": "Presentación en Canva",
+  "enlace": "https://www.canva.com/design/DAHUmCA_qZc/view",
+  "oculto": true
+ },
+ {
+  "ud": 0,
+  "apartado": "practica",
+  "tipo": "actividad",
+  "titulo": "Segurvial Lab · El sabotaje del plan de movilidad",
+  "detalle": "Hoja de trabajo del caso en equipo",
+  "archivo": "recursos/rrsv/segurvial-lab-hoja-alumnado.pdf"
+ },
+ {
+  "ud": 0,
+  "apartado": "juega",
+  "tipo": "juego",
+  "titulo": "RUTA CERO",
+  "detalle": "Juego de mesa de seguridad vial: imprime el tablero, las cartas y las fichas.",
+  "archivos": [
+   {
+    "t": "Tablero (A3)",
+    "archivo": "recursos/rrsv/ruta-cero/tablero-a3.pdf"
+   },
+   {
+    "t": "60 cartas",
+    "archivo": "recursos/rrsv/ruta-cero/cartas.pdf"
+   },
+   {
+    "t": "Fichas",
+    "archivo": "recursos/rrsv/ruta-cero/fichas.pdf"
+   },
+   {
+    "t": "Instrucciones",
+    "archivo": "recursos/rrsv/ruta-cero/instrucciones.pdf"
+   }
+  ],
+  "imagen": "img/juegos/ruta-cero.svg"
+ },
+ {
+  "ud": 1,
+  "apartado": "aprende",
+  "tipo": "apuntes",
+  "titulo": "Tema 1 · El factor humano en la conducción",
+  "detalle": "Apuntes de la unidad",
+  "archivo": "recursos/rrsv/ud1-tema.pdf"
+ },
+ {
+  "ud": 2,
+  "apartado": "aprende",
+  "tipo": "apuntes",
+  "titulo": "Tema 2 · Factores de riesgo en la conducción",
+  "detalle": "Apuntes de la unidad",
+  "archivo": "recursos/rrsv/ud2-tema.pdf"
+ },
+ {
+  "ud": [
+   1,
+   2
+  ],
+  "apartado": "aprende",
+  "tipo": "apuntes",
+  "titulo": "Tema de estudio del RA 1",
+  "detalle": "Apuntes",
+  "archivo": "recursos/rrsv/ra1-tema-estudio.pdf"
+ },
+ {
+  "ud": [
+   1,
+   2
+  ],
+  "apartado": "aprende",
+  "tipo": "apuntes",
+  "titulo": "Manual de estudio: el factor humano",
+  "detalle": "Apuntes",
+  "archivo": "recursos/rrsv/ra1-manual-estudio.pdf"
+ },
+ {
+  "ud": [
+   1,
+   2
+  ],
+  "apartado": "aprende",
+  "tipo": "comic",
+  "titulo": "Manual de estudio en cómic",
+  "detalle": "Cómic",
+  "archivo": "recursos/rrsv/ra1-manual-comic.pdf"
+ },
+ {
+  "ud": [
+   1,
+   2
+  ],
+  "apartado": "presentacion",
+  "tipo": "presentacion",
+  "titulo": "El factor humano: presentación visual",
+  "detalle": "Presentación",
+  "archivo": "recursos/rrsv/ra1-presentacion-visual.pdf"
+ },
+ {
+  "ud": [
+   1,
+   2
+  ],
+  "apartado": "presentacion",
+  "tipo": "presentacion",
+  "titulo": "SEGURVIAL LAB",
+  "detalle": "Presentación",
+  "archivo": "recursos/rrsv/ra1-segurvial-lab.pdf"
+ },
+ {
+  "ud": [
+   1,
+   2
+  ],
+  "apartado": "aprende",
+  "tipo": "comic",
+  "titulo": "Cómics del factor humano",
+  "detalle": "Cómic",
+  "archivo": "recursos/rrsv/ra1-comics-factor-humano.pdf"
+ },
+ {
+  "ud": [
+   1,
+   2
+  ],
+  "apartado": "aprende",
+  "tipo": "comic",
+  "titulo": "Segurvial Lab · cómic",
+  "detalle": "Cómic",
+  "archivo": "recursos/rrsv/ra1-comic.pdf"
+ },
+ {
+  "ud": 1,
+  "apartado": "aprende",
+  "tipo": "comic",
+  "titulo": "El expediente Carlos",
+  "detalle": "Cómic",
+  "archivo": "recursos/rrsv/ud1-expediente-carlos.pdf"
+ },
+ {
+  "ud": [
+   1,
+   2
+  ],
+  "apartado": "practica",
+  "tipo": "actividad",
+  "titulo": "Cuaderno de actividades del RA 1",
+  "detalle": "Descárgalo y complétalo",
+  "archivos": [
+   {
+    "t": "Cuaderno (Word)",
+    "archivo": "recursos/rrsv/ra1-cuaderno-actividades.docx"
+   },
+   {
+    "t": "Cuaderno (PDF)",
+    "archivo": "recursos/rrsv/ra1-cuaderno-actividades.pdf"
+   }
+  ]
+ },
+ {
+  "ud": [
+   1,
+   2
+  ],
+  "apartado": "practica",
+  "tipo": "actividad",
+  "titulo": "Cuaderno de actividades prácticas",
+  "detalle": "Actividades",
+  "archivo": "recursos/rrsv/ra1-cuaderno-practicas.pdf"
+ },
+ {
+  "ud": [
+   1,
+   2
+  ],
+  "apartado": "practica",
+  "tipo": "actividad",
+  "titulo": "Ejemplos de carteles de sensibilización",
+  "detalle": "Ideas para tu cartel",
+  "archivo": "recursos/rrsv/ra1-ejemplos-carteles.pdf"
+ },
+ {
+  "ud": [
+   1,
+   2
+  ],
+  "apartado": "practica",
+  "tipo": "casos",
+  "titulo": "Diez casos: la frenada",
+  "detalle": "Casos prácticos",
+  "archivo": "recursos/rrsv/ra1-casos-frenada.pdf"
+ },
+ {
+  "ud": [
+   1,
+   2
+  ],
+  "apartado": "practica",
+  "tipo": "casos",
+  "titulo": "Cuaderno de casos prácticos",
+  "detalle": "Casos prácticos",
+  "archivo": "recursos/rrsv/ra1-cuaderno-casos.pdf"
+ },
+ {
+  "ud": [
+   1,
+   2
+  ],
+  "apartado": "aprende",
+  "tipo": "casos",
+  "titulo": "Casos resueltos y glosario",
+  "detalle": "Para estudiar con ejemplos",
+  "archivo": "recursos/rrsv/ra1-casos-resueltos.pdf"
+ },
+ {
+  "ud": 3,
+  "apartado": "aprende",
+  "tipo": "apuntes",
+  "titulo": "Tema 3 · El vehículo como equipo de trabajo",
+  "detalle": "Apuntes de la unidad",
+  "archivo": "recursos/rrsv/ud3-tema.pdf"
+ },
+ {
+  "ud": 4,
+  "apartado": "aprende",
+  "tipo": "apuntes",
+  "titulo": "Tema 4 · El tacógrafo",
+  "detalle": "Apuntes de la unidad",
+  "archivo": "recursos/rrsv/ud4-tema.pdf"
+ },
+ {
+  "ud": [
+   3,
+   4
+  ],
+  "apartado": "aprende",
+  "tipo": "apuntes",
+  "titulo": "Manual completo del RA 2",
+  "detalle": "Apuntes (131 páginas)",
+  "archivo": "recursos/rrsv/ra2-manual-completo.pdf"
+ },
+ {
+  "ud": 3,
+  "apartado": "aprende",
+  "tipo": "apuntes",
+  "titulo": "Vehículo: normativa, formación y documentación",
+  "detalle": "Apuntes",
+  "archivo": "recursos/rrsv/ud3-normativa-documentacion.pdf"
+ },
+ {
+  "ud": 3,
+  "apartado": "aprende",
+  "tipo": "apuntes",
+  "titulo": "Resumen: normativa, formación y documentación",
+  "detalle": "Resumen",
+  "archivo": "recursos/rrsv/ud3-resumen.pdf"
+ },
+ {
+  "ud": 3,
+  "apartado": "aprende",
+  "tipo": "apuntes",
+  "titulo": "Mantenimiento, ITV y evaluación de la flota",
+  "detalle": "Apuntes",
+  "archivo": "recursos/rrsv/ud3-mantenimiento-itv-flota.pdf"
+ },
+ {
+  "ud": 4,
+  "apartado": "aprende",
+  "tipo": "apuntes",
+  "titulo": "Tacógrafos, datos y sanciones",
+  "detalle": "Apuntes",
+  "archivo": "recursos/rrsv/ud4-tacografos.pdf"
+ },
+ {
+  "ud": 3,
+  "apartado": "presentacion",
+  "tipo": "presentacion",
+  "titulo": "El vehículo como equipo de trabajo",
+  "detalle": "Presentación con actividades y casos",
+  "archivo": "recursos/rrsv/ud3-presentacion.pdf"
+ },
+ {
+  "ud": [
+   3,
+   4
+  ],
+  "apartado": "aprende",
+  "tipo": "apuntes",
+  "titulo": "Manual de estudio: el vehículo como equipo de trabajo",
+  "detalle": "Apuntes",
+  "archivo": "recursos/rrsv/ra2-manual-estudio.pdf"
+ },
+ {
+  "ud": [
+   3,
+   4
+  ],
+  "apartado": "aprende",
+  "tipo": "apuntes",
+  "titulo": "El vehículo y la tecnología de flotas",
+  "detalle": "Unidad completa del RA 2",
+  "archivo": "recursos/rrsv/ra2-unidad-completa.pdf"
+ },
+ {
+  "ud": [
+   3,
+   4
+  ],
+  "apartado": "aprende",
+  "tipo": "casos",
+  "titulo": "Casos resueltos del RA 2",
+  "detalle": "Para estudiar con ejemplos",
+  "archivo": "recursos/rrsv/ra2-casos-resueltos.pdf"
+ },
+ {
+  "ud": 3,
+  "apartado": "practica",
+  "tipo": "actividad",
+  "titulo": "Auditoría de sistemas ADAS en flotas",
+  "detalle": "Plantilla",
+  "archivo": "recursos/rrsv/ud3-auditoria-adas.pdf"
+ },
+ {
+  "ud": 3,
+  "apartado": "aprende",
+  "tipo": "video",
+  "titulo": "El vehículo como equipo de trabajo",
+  "detalle": "Vídeo",
+  "archivo": "recursos/rrsv/ud3-vehiculo-equipo.mp4"
+ },
+ {
+  "ud": 3,
+  "apartado": "aprende",
+  "tipo": "infografia",
+  "titulo": "Revisión del vehículo: neumáticos",
+  "detalle": "Imagen",
+  "archivo": "recursos/rrsv/ud3-revision-neumaticos.jpg"
+ },
+ {
+  "ud": 3,
+  "apartado": "aprende",
+  "tipo": "infografia",
+  "titulo": "Revisión del vehículo: lista de comprobación",
+  "detalle": "Imagen",
+  "archivo": "recursos/rrsv/ud3-revision-checklist.jpg"
+ },
+ {
+  "ud": [
+   3,
+   4
+  ],
+  "apartado": "juega",
+  "tipo": "juego",
+  "titulo": "Centro de Control: Misión RA 2",
+  "detalle": "Supervisa la flota desde el centro de control y resuelve las incidencias.",
+  "archivo": "recursos/rrsv/juegos/centro-control/index.html",
+  "imagen": "img/juegos/centro-control.svg"
+ },
+ {
+  "ud": 5,
+  "apartado": "aprende",
+  "tipo": "apuntes",
+  "titulo": "Tema 5 · La vía y las rutas seguras",
+  "detalle": "Apuntes de la unidad",
+  "archivo": "recursos/rrsv/ud5-tema.pdf"
+ },
+ {
+  "ud": 6,
+  "apartado": "aprende",
+  "tipo": "apuntes",
+  "titulo": "Tema 6 · Normativa y responsabilidades",
+  "detalle": "Apuntes de la unidad",
+  "archivo": "recursos/rrsv/ud6-tema.pdf"
+ },
+ {
+  "ud": 7,
+  "apartado": "aprende",
+  "tipo": "apuntes",
+  "titulo": "Tema 7 · Investigación de accidentes",
+  "detalle": "Apuntes de la unidad",
+  "archivo": "recursos/rrsv/ud7-tema.pdf"
+ },
+ {
+  "ud": 8,
+  "apartado": "aprende",
+  "tipo": "apuntes",
+  "titulo": "Tema 8 · Reconstrucción e informe pericial",
+  "detalle": "Apuntes de la unidad",
+  "archivo": "recursos/rrsv/ud8-tema.pdf"
+ },
+ {
+  "ud": 9,
+  "apartado": "aprende",
+  "tipo": "apuntes",
+  "titulo": "Tema 9 · Gestión de la seguridad vial",
+  "detalle": "Apuntes de la unidad",
+  "archivo": "recursos/rrsv/ud9-tema.pdf"
+ }
+];

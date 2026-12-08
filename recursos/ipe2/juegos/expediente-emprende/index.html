@@ -1,0 +1,2080 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="description" content="EXPEDIENTE EMPRENDE — Juego individual de preparación del examen. IPE II, Unidad 4: El cliente y la idea." />
+<title>Expediente Emprende</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='14' width='52' height='40' rx='5' fill='%23e3bf7a'/%3E%3Crect x='6' y='9' width='22' height='10' rx='3' fill='%23e3bf7a'/%3E%3Ctext x='20' y='45' font-size='26' font-weight='700' fill='%23d64545' font-family='sans-serif'%3E%3F%3C/text%3E%3Ctext x='36' y='45' font-size='26' font-weight='700' fill='%232fa36b' font-family='sans-serif'%3E!%3C/text%3E%3C/svg%3E" />
+<style>
+:root{
+  --bg:#f3eee4; --panel:#fffdf8; --panel2:#f8f3e9; --ink:#1f2430; --muted:#5b6270; --line:#e0d6c3;
+  --accent:#2f5d8a; --accent-ink:#fff; --ok:#23895a; --ok-bg:#e3f4ea; --ko:#c93d3d; --ko-bg:#fbe7e5;
+  --warn:#b8741a; --warn-bg:#fdf0dc; --folder:#e3bf7a; --folder-dk:#c9a258; --shadow:0 2px 10px rgba(40,30,10,.08);
+  --radius:14px; --fs:16px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15181e; --panel:#1f232b; --panel2:#262b34; --ink:#ecebe6; --muted:#a6acb8; --line:#363d4a;
+    --accent:#7fb0e0; --accent-ink:#0f1720; --ok:#4cc48a; --ok-bg:#163527; --ko:#ff7b7b; --ko-bg:#3a1c1c;
+    --warn:#f0b35c; --warn-bg:#3a2c16; --folder:#7a6236; --folder-dk:#5f4b28; --shadow:0 2px 10px rgba(0,0,0,.35);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15181e; --panel:#1f232b; --panel2:#262b34; --ink:#ecebe6; --muted:#a6acb8; --line:#363d4a;
+  --accent:#7fb0e0; --accent-ink:#0f1720; --ok:#4cc48a; --ok-bg:#163527; --ko:#ff7b7b; --ko-bg:#3a1c1c;
+  --warn:#f0b35c; --warn-bg:#3a2c16; --folder:#7a6236; --folder-dk:#5f4b28; --shadow:0 2px 10px rgba(0,0,0,.35);
+  color-scheme: dark;
+}
+:root.contrast{ --line:#000; --muted:#222; --ink:#000; --panel:#fff; --panel2:#fff; --bg:#fff; --accent:#003f8a; --ok:#006b35; --ko:#b00000; }
+:root.contrast[data-theme="dark"], :root.contrast.dark-contrast{ --line:#fff; --muted:#eee; --ink:#fff; --panel:#000; --panel2:#000; --bg:#000; --accent:#9cd0ff; --ok:#6dff9e; --ko:#ff8a8a; }
+:root[data-text="2"]{ --fs:19px } :root[data-text="3"]{ --fs:22px }
+:root.reduce *{ animation:none !important; transition:none !important; scroll-behavior:auto !important }
+
+*{ box-sizing:border-box }
+html{ font-size:var(--fs) }
+body{ margin:0; background:var(--bg); color:var(--ink); font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; line-height:1.5; min-height:100vh }
+button, input, select, textarea{ font:inherit; color:inherit }
+button{ cursor:pointer }
+:focus-visible{ outline:3px solid var(--accent); outline-offset:2px }
+a{ color:var(--accent) }
+.wrap{ max-width:980px; margin:0 auto; padding:16px }
+h1,h2,h3{ line-height:1.2; margin:.2em 0 .5em }
+h1{ font-size:2rem } h2{ font-size:1.45rem } h3{ font-size:1.15rem }
+p{ margin:.4em 0 .8em }
+.muted{ color:var(--muted) }
+.small{ font-size:.88rem }
+.q-sign{ color:var(--ko); font-weight:800 } .e-sign{ color:var(--ok); font-weight:800 }
+
+.btn{ display:inline-flex; align-items:center; justify-content:center; gap:.45em; border:2px solid var(--line); background:var(--panel); padding:.6em 1.05em; border-radius:12px; font-weight:600; min-height:44px; text-align:left }
+.btn:hover{ border-color:var(--accent) }
+.btn.primary{ background:var(--accent); color:var(--accent-ink); border-color:var(--accent) }
+.btn.ghost{ background:transparent }
+.btn.danger{ border-color:var(--ko); color:var(--ko) }
+.btn:disabled{ opacity:.45; cursor:not-allowed }
+.btn-row{ display:flex; flex-wrap:wrap; gap:10px; margin-top:14px }
+.card{ background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:18px; box-shadow:var(--shadow) }
+.card + .card{ margin-top:14px }
+.grid{ display:grid; gap:14px }
+.g2{ grid-template-columns:repeat(auto-fit,minmax(260px,1fr)) }
+.g3{ grid-template-columns:repeat(auto-fit,minmax(220px,1fr)) }
+.chip{ display:inline-flex; align-items:center; gap:.3em; border:1px solid var(--line); border-radius:999px; padding:.1em .65em; font-size:.82rem; background:var(--panel2); white-space:nowrap }
+.chip.ce{ font-weight:700; color:var(--accent); border-color:var(--accent) }
+.chip.ok{ color:var(--ok); border-color:var(--ok); background:var(--ok-bg) }
+.chip.ko{ color:var(--ko); border-color:var(--ko); background:var(--ko-bg) }
+.chip.warn{ color:var(--warn); border-color:var(--warn); background:var(--warn-bg) }
+
+/* Portada */
+.hero{ text-align:center; padding:26px 10px 8px }
+.logo{ display:inline-flex; align-items:flex-end; gap:12px; font-weight:900; letter-spacing:.02em; font-size:clamp(1.9rem,6vw,3.1rem); line-height:1 }
+.logo .folder{ position:relative; width:1.6em; height:1.15em; background:var(--folder); border-radius:.12em; display:flex; align-items:center; justify-content:center; gap:.08em; font-size:.8em }
+.logo .folder::before{ content:""; position:absolute; top:-.18em; left:0; width:.65em; height:.25em; background:var(--folder); border-radius:.08em .08em 0 0 }
+.tagline{ font-size:1.1rem; color:var(--muted); margin-top:10px }
+.menu-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:12px; margin-top:22px }
+.menu-grid .btn{ flex-direction:column; align-items:flex-start; padding:16px; min-height:96px }
+.menu-grid .btn b{ font-size:1.08rem }
+.menu-grid .btn span{ font-weight:400; color:var(--muted); font-size:.9rem }
+.menu-grid .btn.primary span{ color:inherit; opacity:.9 }
+
+/* Barra superior */
+.topbar{ position:sticky; top:0; z-index:20; background:var(--panel); border-bottom:1px solid var(--line); box-shadow:var(--shadow) }
+.topbar .wrap{ display:flex; align-items:center; gap:8px; padding:8px 16px; flex-wrap:wrap }
+.ind{ display:flex; align-items:center; gap:6px; border:1px solid var(--line); background:var(--panel2); border-radius:10px; padding:4px 8px; min-height:40px }
+.ind .bar{ width:46px; height:6px; background:var(--line); border-radius:3px; overflow:hidden }
+.ind .bar i{ display:block; height:100%; background:var(--accent) }
+.ind b{ font-variant-numeric:tabular-nums; font-size:.92rem }
+.ind.flash{ animation:flash .9s }
+@keyframes flash{ 0%{ box-shadow:0 0 0 0 var(--accent) } 100%{ box-shadow:0 0 0 8px transparent } }
+.tb-spacer{ flex:1 }
+.tb-btn{ min-height:40px; padding:.35em .7em }
+.timer{ font-variant-numeric:tabular-nums; font-weight:800; font-size:1.1rem }
+.timer.low{ color:var(--ko) }
+
+/* Mapa */
+.map{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px }
+.station{ position:relative; text-align:left; border:2px solid var(--line); background:var(--panel); border-radius:16px; padding:14px; min-height:120px; display:flex; flex-direction:column; gap:4px }
+.station .ico{ font-size:1.8rem }
+.station .num{ font-size:.8rem; color:var(--muted); font-weight:700; text-transform:uppercase; letter-spacing:.06em }
+.station.locked{ opacity:.55 }
+.station.next{ border-color:var(--ok); box-shadow:0 0 0 4px var(--ok-bg) }
+.station .badge{ position:absolute; top:10px; right:12px; font-weight:900; font-size:1.3rem }
+.station.next .badge{ color:var(--ok); animation:bob 1.4s ease-in-out infinite }
+@keyframes bob{ 50%{ transform:translateY(-4px) } }
+
+/* Expediente (carpeta) */
+.folder-card{ position:relative; background:var(--folder); border-radius:6px 16px 16px 16px; padding:20px; margin-top:18px; color:#2a2210 }
+:root[data-theme="dark"] .folder-card{ color:#f4ead6 }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .folder-card{ color:#f4ead6 } }
+.folder-card::before{ content:attr(data-tab); position:absolute; top:-26px; left:0; background:var(--folder); padding:4px 16px; border-radius:10px 10px 0 0; font-weight:800; font-size:.85rem; letter-spacing:.05em; text-transform:uppercase }
+.folder-card .paper{ background:var(--panel); color:var(--ink); border-radius:10px; padding:16px; box-shadow:var(--shadow) }
+
+/* Preguntas */
+.item-head{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:8px }
+.ctx{ background:var(--panel2); border-left:4px solid var(--folder-dk); padding:10px 14px; border-radius:8px; margin:8px 0 12px }
+.ctx ul{ margin:.3em 0; padding-left:1.2em }
+.q{ font-size:1.12rem; font-weight:700; margin:.3em 0 .8em }
+.opts{ display:grid; gap:8px }
+.opt{ display:flex; gap:10px; align-items:flex-start; width:100%; border:2px solid var(--line); background:var(--panel); border-radius:12px; padding:.7em .9em; text-align:left; font-weight:500 }
+.opt:hover:not(:disabled){ border-color:var(--accent) }
+.opt[aria-pressed="true"], .opt.sel{ border-color:var(--accent); background:color-mix(in srgb, var(--accent) 10%, var(--panel)) }
+.opt .mark{ flex:none; width:1.6em; height:1.6em; border-radius:50%; border:2px solid var(--line); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:.85rem }
+.opt.sel .mark, .opt[aria-pressed="true"] .mark{ border-color:var(--accent); background:var(--accent); color:var(--accent-ink) }
+.opt.right{ border-color:var(--ok); background:var(--ok-bg) }
+.opt.wrong{ border-color:var(--ko); background:var(--ko-bg) }
+.opt .why{ display:block; font-size:.88rem; color:var(--muted); margin-top:3px }
+.opt:disabled{ cursor:default }
+.cls-row{ display:grid; grid-template-columns:1fr; gap:6px; border:1px solid var(--line); border-radius:12px; padding:10px 12px; background:var(--panel) }
+.cls-row .seg{ display:flex; flex-wrap:wrap; gap:6px }
+.cls-row .seg button{ border:2px solid var(--line); background:var(--panel2); border-radius:999px; padding:.3em .8em; min-height:38px; font-size:.92rem }
+.cls-row .seg button[aria-pressed="true"]{ border-color:var(--accent); background:var(--accent); color:var(--accent-ink) }
+.cls-row select{ border:2px solid var(--line); border-radius:10px; padding:.45em; background:var(--panel2); min-height:42px; max-width:100% }
+.cls-row.right{ border-color:var(--ok); background:var(--ok-bg) }
+.cls-row.wrong{ border-color:var(--ko); background:var(--ko-bg) }
+.fix{ font-size:.88rem; font-weight:700 }
+.ord-row{ display:flex; align-items:center; gap:8px; border:1px solid var(--line); border-radius:12px; padding:8px 10px; background:var(--panel) }
+.ord-row .n{ width:1.8em; height:1.8em; border-radius:50%; background:var(--panel2); display:flex; align-items:center; justify-content:center; font-weight:800 }
+.ord-row .t{ flex:1 }
+.ord-row button{ min-width:40px; min-height:40px; border:2px solid var(--line); background:var(--panel2); border-radius:10px }
+.ord-row.right{ border-color:var(--ok); background:var(--ok-bg) } .ord-row.wrong{ border-color:var(--ko); background:var(--ko-bg) }
+.num-in{ font-size:1.3rem; padding:.4em .6em; width:10em; border:2px solid var(--line); border-radius:10px; background:var(--panel2) }
+.feedback{ margin-top:14px; border-radius:12px; padding:12px 14px; border:2px solid var(--line); background:var(--panel2) }
+.feedback.ok{ border-color:var(--ok); background:var(--ok-bg) }
+.feedback.ko{ border-color:var(--ko); background:var(--ko-bg) }
+.feedback.mid{ border-color:var(--warn); background:var(--warn-bg) }
+.feedback h3{ margin:0 0 .3em }
+.fx-list{ list-style:none; padding:0; margin:.4em 0 0; display:flex; flex-wrap:wrap; gap:6px }
+.meter{ height:12px; background:var(--line); border-radius:6px; overflow:hidden; margin:6px 0 }
+.meter i{ display:block; height:100%; background:var(--ok); transition:width .6s }
+.meter.low i{ background:var(--ko) }
+.bubble{ border:1px solid var(--line); background:var(--panel); border-radius:12px 12px 12px 2px; padding:8px 12px; margin:6px 0 }
+.bubble .k{ font-size:.8rem; font-weight:700 }
+.pitch-part{ border:1px solid var(--line); border-radius:12px; padding:10px 12px; background:var(--panel) }
+.pitch-part + .pitch-part{ margin-top:10px }
+.pitch-part h4{ margin:0 0 6px }
+.pitch-part details{ margin-top:6px }
+.pitch-part textarea, textarea.refl{ width:100%; min-height:3.2em; border:2px solid var(--line); border-radius:10px; padding:.5em; background:var(--panel2) }
+.progress{ display:flex; gap:4px; flex-wrap:wrap; margin:6px 0 12px }
+.progress i{ width:22px; height:8px; border-radius:4px; background:var(--line) }
+.progress i.done{ background:var(--accent) } .progress i.cur{ background:var(--warn) }
+.speak{ margin-left:auto }
+
+/* Fichas */
+.ficha{ border-left:6px solid var(--accent) }
+.ficha ul{ padding-left:1.2em; margin:.3em 0 }
+.ficha li{ margin:.35em 0 }
+
+/* Modal */
+.modal-back{ position:fixed; inset:0; background:rgba(0,0,0,.45); z-index:50; display:flex; align-items:flex-start; justify-content:center; padding:5vh 12px; overflow:auto }
+.modal{ background:var(--panel); color:var(--ink); border-radius:16px; max-width:720px; width:100%; padding:20px; box-shadow:0 10px 40px rgba(0,0,0,.3) }
+.modal h2{ margin-top:0 }
+.log{ list-style:none; padding:0; margin:0 }
+.log li{ display:flex; gap:10px; padding:7px 0; border-bottom:1px solid var(--line) }
+.log .d{ font-weight:800; min-width:4.2em; font-variant-numeric:tabular-nums }
+.log .d.up{ color:var(--ok) } .log .d.down{ color:var(--ko) }
+
+/* Tablas e informe */
+table{ width:100%; border-collapse:collapse; font-size:.92rem }
+th,td{ text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); vertical-align:top }
+th{ background:var(--panel2) }
+.tbl-wrap{ overflow-x:auto }
+.lvl{ font-weight:800 }
+.lvl-0{ color:var(--ko) } .lvl-1{ color:var(--warn) } .lvl-2{ color:var(--accent) } .lvl-3{ color:var(--ok) }
+.cebar{ height:10px; background:var(--line); border-radius:5px; overflow:hidden; min-width:80px }
+.cebar i{ display:block; height:100%; background:var(--accent) }
+.ending{ text-align:center; padding:26px 16px }
+.ending .big{ font-size:3.5rem }
+.ending .letter{ display:inline-block; font-weight:900; font-size:1.2rem; border:3px solid var(--ink); border-radius:10px; padding:2px 12px; margin-bottom:8px }
+.tabs{ display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 }
+.tabs button{ border:2px solid var(--line); background:var(--panel); border-radius:999px; padding:.35em .9em; min-height:40px; font-weight:600 }
+.tabs button[aria-selected="true"]{ background:var(--accent); color:var(--accent-ink); border-color:var(--accent) }
+.avatars{ display:flex; flex-wrap:wrap; gap:8px }
+.avatars button{ font-size:1.7rem; width:56px; height:56px; border-radius:14px; border:2px solid var(--line); background:var(--panel2) }
+.avatars button[aria-pressed="true"]{ border-color:var(--accent); box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent) }
+.biz-card{ text-align:left; border:2px solid var(--line); background:var(--panel); border-radius:14px; padding:14px; display:flex; flex-direction:column; gap:6px }
+.biz-card[aria-pressed="true"]{ border-color:var(--accent); box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent) }
+.biz-card .ico{ font-size:2rem }
+.biz-card .hyp{ font-size:.9rem; color:var(--muted) }
+.biz-card .hyp::before{ content:"? "; color:var(--ko); font-weight:900 }
+input.text{ border:2px solid var(--line); border-radius:10px; padding:.55em .7em; background:var(--panel2); width:100%; max-width:420px }
+label.lbl{ display:block; font-weight:700; margin:.8em 0 .3em }
+.toggle-row{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 0; border-bottom:1px solid var(--line) }
+.toast{ position:fixed; left:50%; bottom:20px; transform:translateX(-50%); background:var(--ink); color:var(--bg); padding:10px 16px; border-radius:10px; z-index:60; max-width:90vw }
+.sr-only{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap }
+.print-only{ display:none }
+
+@media (max-width:640px){
+  h1{ font-size:1.6rem }
+  .ind .bar{ display:none }
+  .topbar .wrap{ gap:5px }
+  .ind{ padding:3px 6px }
+}
+@media print{
+  body{ background:#fff; color:#000 }
+  .no-print, .topbar{ display:none !important }
+  .print-only{ display:block }
+  .card{ box-shadow:none; border:1px solid #bbb; break-inside:avoid }
+  .wrap{ max-width:none; padding:0 }
+  th{ background:#eee }
+  textarea.refl{ border:1px solid #999; min-height:5em }
+  @page{ margin:14mm }
+}
+</style>
+</head>
+<body>
+<div id="app" aria-live="polite"></div>
+<div id="modal-root"></div>
+<script>
+/* ============================================================
+   EXPEDIENTE EMPRENDE · Datos del juego
+   IPE II · Unidad 4 · RA 4 · CE a), b), c), d), g)
+   ============================================================ */
+
+const CE = {
+  a: { short: 'a)', name: 'Problemas de las personas destinatarias', text: 'Se han identificado los problemas de las personas destinatarias potenciales del proyecto emprendedor como paso previo a la propuesta de soluciones que se conviertan en oportunidades.' },
+  b: { short: 'b)', name: 'Proceso creativo e idea con valor', text: 'Se ha puesto en práctica el proceso creativo con el fin de conseguir una idea emprendedora que aporte valor económico, social y/o cultural.' },
+  c: { short: 'c)', name: 'Modelo de negocio', text: 'Se ha diseñado un modelo de negocio y/o gestión derivado de la idea emprendedora.' },
+  d: { short: 'd)', name: 'Valores éticos y balance social', text: 'Se han incorporado valores éticos y sociales a la idea emprendedora analizando modelos de balance social.' },
+  g: { short: 'g)', name: 'Entrevistas de problema', text: 'Se han realizado entrevistas de problema para validar el perfil y el problema de las personas destinatarias de la idea emprendedora.' }
+};
+const RA4 = 'Identifica, define y valida ideas de emprendimiento generadoras de nuevas oportunidades a partir de estrategias de análisis del entorno socio-productivo utilizando metodologías ágiles para el emprendimiento.';
+
+const LEVELS = [
+  { name: 'Inicial', from: 0 },
+  { name: 'En desarrollo', from: 40 },
+  { name: 'Logrado', from: 65 },
+  { name: 'Destacado', from: 85 }
+];
+
+const RUBRIC = {
+  a: ['Elige cliente y problema por intuición; propone la solución antes de investigar.', 'Investiga algo, pero justifica con razones débiles (tamaño, gusto) y confunde suposiciones con problemas.', 'Investiga y compara segmentos; identifica un problema respaldado por observaciones y entrevistas.', 'Identifica con precisión el problema y a quién afecta, sin estereotipos, y detecta early adopters.'],
+  b: ['Propone una única idea sin alternativas ni criterios.', 'Genera pocas alternativas y las valora sin relacionarlas con el problema.', 'Varias alternativas combinando ideas; elige con criterios de valor, coste y factibilidad.', 'Alternativas diversas evaluadas con criterios contrastados; justifica el valor económico, social o cultural.'],
+  c: ['Bloques incompletos o mezclados entre herramientas.', 'Completa los bloques, pero con contradicciones importantes (ingresos, costes, canales).', 'Modelo coherente en Lean Canvas y BMC, derivado de la idea y de las evidencias.', 'Modelo coherente y viable, métricas útiles, contradicciones resueltas y decisiones basadas en la validación.'],
+  d: ['Toma decisiones que perjudican a personas o al entorno sin valorarlo.', 'Considera aspectos éticos de forma aislada o solo cuando no cuestan dinero.', 'Valora consecuencias económicas, éticas y sociales e incorpora valores.', 'Analiza el balance social completo y propone medidas de mejora coherentes.'],
+  g: ['Preguntas inductivas o hipotéticas; toma opiniones como evidencias.', 'Mezcla preguntas abiertas y sesgadas; distingue parcialmente evidencias y opiniones.', 'Entrevistas de problema con preguntas abiertas sobre experiencias; distingue evidencias de opiniones.', 'Entrevista con neutralidad, profundiza, acepta evidencias en contra y valida el perfil del cliente.']
+};
+
+const RECOMMEND = {
+  a: 'Antes de proponer soluciones, investiga varios segmentos y busca señales del problema (observación, datos y conversaciones). Justifica el cliente con lo comprobado, no con el tamaño o el gusto.',
+  b: 'Genera más alternativas combinando y transformando ideas, evalúalas con criterios (problema, valor, coste, factibilidad y diferenciación) contrastados con las evidencias y elige con argumentos.',
+  c: 'Repasa los nueve bloques del Lean Canvas y del BMC sin mezclarlos y comprueba que segmento, propuesta de valor, canales, ingresos y costes encajan entre sí. Practica el cálculo del punto de equilibrio.',
+  d: 'Analiza a quién afecta cada decisión (clientela, plantilla, entorno, barrio) y elabora un balance social con efectos positivos, negativos y medidas de mejora.',
+  g: 'Repasa los tipos de pregunta: abiertas sobre experiencias reales sí; inductivas, hipotéticas, de precio o presentar la idea no. Separa hechos (evidencias) de opiniones.'
+};
+
+const MISSIONS = [
+  { n: 1, title: '¿Quién es mi cliente?', place: 'Plaza Mayor', icon: '🧭', ce: ['a'], ficha: 'Ficha 1' },
+  { n: 2, title: 'Detective de problemas', place: 'Cafetería La Taza', icon: '🔎', ce: ['g', 'a'], ficha: 'Fichas 2 y 3' },
+  { n: 3, title: 'En su lugar', place: 'Estudio En su lugar', icon: '🫶', ce: ['a', 'g'], ficha: 'Ficha 4' },
+  { n: 4, title: 'Laboratorio de ideas', place: 'Lab de Ideas', icon: '🧪', ce: ['b'], ficha: 'Ficha 6' },
+  { n: 5, title: 'Construye tu modelo', place: 'Coworking Canvas', icon: '🧩', ce: ['c'], ficha: 'Fichas 5 y 8' },
+  { n: 6, title: 'La prueba de fuego', place: 'Mercado de Pruebas', icon: '🔥', ce: ['b', 'c'], ficha: 'Ficha 7' },
+  { n: 7, title: '¿Todo vale?', place: 'Centro Cívico', icon: '⚖️', ce: ['d'], ficha: 'Ficha 9' },
+  { n: 8, title: 'El gran lanzamiento', place: 'Auditorio Lanzadera', icon: '🎤', ce: ['a', 'b', 'c', 'd', 'g'], ficha: 'Ficha 10' }
+];
+
+/* Fichas de repaso: teoría mínima para el examen, una por misión */
+const FICHAS = {
+  1: { title: 'Segmentar y elegir cliente', points: [
+    'Un <b>segmento</b> es un grupo de personas con características y, sobre todo, <b>un problema en común</b>.',
+    'Se elige el cliente objetivo por <b>evidencias</b>: que tenga el problema, que ya improvise soluciones, que nadie se lo resuelva bien y que podamos llegar a él.',
+    'Razones <b>débiles</b>: «es el grupo más grande», «nos gusta», «es para todo el mundo».',
+    'Investigar barato y fiable: <b>observar</b>, <b>consultar datos públicos</b> y <b>charlar</b> sobre su experiencia. Pagar estudios genéricos o contar «me gusta» no valida el problema.',
+    'La idea de partida es una <b>hipótesis</b>: se puede mantener, modificar, pivotar o descartar.',
+    'Segmentar sin estereotipos: «ser joven no significa no tener dinero».'
+  ] },
+  2: { title: 'La entrevista de problema', points: [
+    'Objetivo: <b>validar el perfil y el problema</b>, no vender la idea.',
+    'Preguntas útiles: <b>abiertas sobre una experiencia real</b> («Cuéntame qué hiciste la última vez que…»), <b>abiertas y neutrales</b> («¿Qué es lo más complicado de…?») y sobre <b>soluciones y gasto actual</b> («¿Qué has probado ya y cuánto te gastas?»).',
+    'Preguntas que sesgan: <b>inductivas</b> («¿Verdad que…?»), <b>hipotéticas</b> («¿Comprarías…?»), <b>presentar la idea</b> y <b>precio hipotético</b> («¿Cuánto pagarías?»).',
+    'Cuando la pregunta sesga, la persona responde <b>por cortesía</b>: lo que diga son opiniones.',
+    '<b>Evidencia</b> = hecho comprobable (lo que hizo, gastó o le pasó). <b>Opinión</b> = lo que cree, opina o haría.',
+    '<b>Early adopter</b>: tiene el problema, lo sabe y <b>ya intenta resolverlo</b> por su cuenta.',
+    'Una evidencia que contradice la hipótesis es valiosa: aceptarla a tiempo ahorra tiempo y dinero.'
+  ] },
+  3: { title: 'El mapa de empatía', points: [
+    'Seis cuadrantes: <b>piensa y siente</b>, <b>ve</b>, <b>oye</b>, <b>dice y hace</b>, <b>esfuerzos</b> (frustraciones, obstáculos) y <b>resultados deseados</b> (lo que quiere conseguir).',
+    'Lo que habla de <b>nuestro producto</b> no es del cliente y no va en el mapa.',
+    'Cada tarjeta indica su <b>origen</b>: entrevista, observación o suposición. Un buen mapa se apoya en evidencias.',
+    'Se construye para el grupo en el que <b>las entrevistas mostraron el problema</b>; cambiar de grupo con evidencias es un pivote razonable.',
+    '<b>Esfuerzos</b> y <b>resultados deseados</b> son la materia prima para generar soluciones.'
+  ] },
+  4: { title: 'El proceso creativo', points: [
+    'Generar <b>varias alternativas</b> antes de elegir: <b>fluidez</b> (cantidad) y <b>flexibilidad</b> (variedad de tipos).',
+    'Técnicas: <b>combinar</b> dos ideas semilla y <b>transformar</b> con operadores: eliminar, adaptar, sustituir, ampliar, reorganizar, darle otro uso.',
+    'Evaluar con criterios: <b>problema que resuelve</b>, <b>valor para el cliente</b>, <b>coste</b>, <b>factibilidad</b> y <b>diferenciación</b>.',
+    'Contrastar la valoración propia con las <b>evidencias</b>: si ya hay 14 cafeterías, la diferenciación no es un 5.',
+    'Elegir con razones: que ataque un <b>problema validado</b> y sea <b>asumible</b>. Lo más ambicioso suele ser caro y lento de validar.',
+    'Una idea puede aportar valor <b>económico</b>, <b>social</b> y/o <b>cultural</b>.'
+  ] },
+  5: { title: 'Lean Canvas y Business Model Canvas', points: [
+    '<b>Lean Canvas</b> (9): problema, segmentos de clientes, propuesta única de valor, solución, canales, flujos de ingresos, estructura de costes, métricas clave y ventaja injusta (diferencial).',
+    '<b>BMC</b> (9): segmentos de clientes, propuesta de valor, canales, relaciones con clientes, fuentes de ingresos, recursos clave, actividades clave, socios clave y estructura de costes.',
+    'Solo Lean: problema, solución, métricas clave, ventaja injusta. Solo BMC: relaciones, recursos, actividades y socios clave.',
+    '<b>Punto de equilibrio</b> = costes fijos ÷ (precio − coste variable unitario).',
+    'Contradicciones típicas: gratis sin ingresos ni financiación, canales que no llegan al segmento, precio por debajo del coste, propuesta que no responde al problema, <b>métricas de vanidad</b> (likes, seguidores), ventajas fáciles de copiar, dos lienzos con clientes distintos.',
+    'Recorrido de la propuesta de valor: problema → solución → cliente → canales → ingresos y costes.'
+  ] },
+  6: { title: 'Prototipar y validar', points: [
+    'Un <b>prototipo / producto mínimo viable</b> sirve para aprender con el menor coste: folleto, preventa, piloto…',
+    'El folleto o los «me gusta» solo miden <b>interés declarado</b>. La <b>intención de compra verificada</b> exige compromiso real: pago, reserva con señal, compra repetida.',
+    '«Me interesa» no es «compro». Una muestra pequeña reduce la incertidumbre, <b>no promete el éxito</b>.',
+    'Probar con el grupo equivocado da resultados del grupo equivocado.',
+    'Gastar mucho sin evidencias (inversión grande) multiplica el riesgo.',
+    'Tras la prueba: <b>mantener</b>, <b>modificar</b>, <b>investigar más</b>, <b>cambiar de segmento</b> (pivotar) o <b>abandonar</b>, según los datos.'
+  ] },
+  7: { title: 'Ética y balance social', points: [
+    'Antes de decidir: <b>¿a quién afecta?</b> Clientela, plantilla, proveedores, vecindario, medio ambiente, sociedad.',
+    'Dilemas típicos: materiales y residuos, <b>datos personales</b> (RGPD), <b>condiciones laborales</b> (contrato y alta en la Seguridad Social) y <b>accesibilidad</b>.',
+    'Que algo sea legal no lo convierte automáticamente en justo.',
+    'La ética no siempre resta dinero: el vaso retornable ahorra a medio plazo, la accesibilidad amplía clientela. Lo poco ético tiene riesgos: sanciones y pérdida de confianza.',
+    '<b>Balance social</b>: identificar efectos positivos y negativos de la actividad sobre las personas y el entorno y proponer <b>medidas de mejora</b>.'
+  ] },
+  8: { title: 'El pitch', points: [
+    'Siete partes: <b>problema</b>, <b>cliente</b>, <b>solución</b>, <b>propuesta de valor</b>, <b>evidencias</b>, <b>modelo de negocio</b> y <b>aspectos éticos y sociales</b>.',
+    'Un pitch honesto <b>solo afirma lo que puede demostrar</b> con su historial.',
+    'La solución debe recoger <b>lo aprendido</b> en la prueba.',
+    'Exageraciones que restan credibilidad: «para todo el mundo», «éxito seguro», «gratis y el dinero ya llegará», «una app con IA que lo resuelve todo».'
+  ] }
+};
+
+const BUSINESSES = {
+  cafe: {
+    id: 'cafe', icon: '☕', name: 'Cafetería para trabajadores', founder: 'Héctor',
+    hypothesis: 'No tienen tiempo para desayunar: si abrimos una cafetería de café rápido en el centro, los trabajadores comprarán un café para llevar.',
+    intro: 'Héctor quiere abrir una cafetería de café rápido. Está convencido de que «la gente que trabaja no tiene tiempo para desayunar». Tiene 1.000 € y mucha prisa.'
+  },
+  sost: {
+    id: 'sost', icon: '🌱', name: 'Productos sostenibles para estudiantes', founder: 'Noa',
+    hypothesis: 'Lo sostenible es caro: si ofrecemos una caja mensual de productos sostenibles a buen precio, los estudiantes se suscribirán.',
+    intro: 'Noa quiere lanzar una caja mensual de productos sostenibles para estudiantes. Su publicación tiene 300 «me gusta» y cree que ya está todo hecho.'
+  },
+  seg: {
+    id: 'seg', icon: '🔄', name: 'Compraventa de segunda mano', founder: 'Julián',
+    hypothesis: 'Los vecinos tienen muchas cosas que ya no usan: si creamos una aplicación de compraventa de segunda mano para el barrio, la usarán para vender y comprar.',
+    intro: 'Julián quiere crear «la app de segunda mano del barrio». Ya ha pedido presupuesto a un programador y quiere gastarse casi todo el capital.'
+  }
+};
+
+const IND = {
+  cap: { icon: '💶', name: 'Capital disponible', desc: 'Dinero virtual del proyecto. Investigar y probar cuesta. No es una nota.' },
+  conf: { icon: '🤝', name: 'Confianza de clientes', desc: 'Sube con respeto, honestidad y buen servicio; baja con promesas vacías o decisiones poco éticas.' },
+  val: { icon: '🔎', name: 'Validación', desc: 'Lo que el proyecto sabe con evidencias, no con suposiciones.' },
+  via: { icon: '📈', name: 'Viabilidad', desc: 'Probabilidad de que la idea funcione tal como está diseñada.' },
+  imp: { icon: '🌱', name: 'Impacto ético y social', desc: 'Efectos de las decisiones en personas y entorno.' }
+};
+const IND_START = { cap: 1000, conf: 50, val: 10, via: 40, imp: 50 };
+
+/* Efectos por defecto de cada misión sobre el expediente (consejo acertado / erróneo) */
+const MFX = {
+  1: { ok: { val: 4, via: 2 }, ko: { via: -4 } },
+  2: { ok: { val: 5, conf: 1 }, ko: { val: -3 } },
+  3: { ok: { val: 3 }, ko: { val: -2 } },
+  4: { ok: { via: 4 }, ko: { via: -3 } },
+  5: { ok: { via: 5 }, ko: { via: -5 } },
+  6: { ok: { val: 4, via: 3 }, ko: { via: -4 } },
+  7: { ok: { imp: 6, conf: 3 }, ko: { imp: -8, conf: -5 } },
+  8: { ok: { conf: 3 }, ko: { conf: -6 } }
+};
+
+const ENDINGS = {
+  A: { title: 'Idea prometedora', icon: '🚀', text: 'El proyecto mantiene su hipótesis con pago verificado y un modelo coherente. Ojo: una prueba pequeña reduce la incertidumbre, no la elimina.' },
+  B: { title: 'Necesita pivotar', icon: '↪️', text: 'Los datos piden modificar el servicio o cambiar de segmento. Has sabido leerlos y reorientar el proyecto sin tirar lo aprendido.' },
+  C: { title: 'Negocio en riesgo', icon: '⚠️', text: 'Se han tomado decisiones costosas sin evidencias, hay incoherencias graves, afirmaciones sin respaldo o decisiones éticas inaceptables.' },
+  D: { title: 'Gran aprendizaje', icon: '🎓', text: 'Se decide investigar más o descartar la idea con responsabilidad. Detectar a tiempo que una idea no funciona también es una competencia emprendedora.' }
+};
+
+const REFLECTION = [
+  '¿Qué suposición inicial del expediente resultó ser falsa y cómo lo descubriste?',
+  '¿Qué evidencia te hizo cambiar de opinión con más fuerza?',
+  'Si tuvieras que aconsejar de nuevo, ¿qué harías antes de gastar el primer euro?',
+  '¿Qué diferencia hay entre que alguien diga que compraría y que pague por adelantado?',
+  '¿Qué efectos positivos y negativos tendría este negocio en su entorno?'
+];
+const REFLECTION_END = {
+  A: '¿Qué podría hacer fracasar todavía la idea aunque la prueba haya salido bien?',
+  B: '¿Qué dato concreto justificó el cambio de rumbo?',
+  C: '¿Qué decisión expuso al proyecto a más riesgo y qué evidencia faltaba para tomarla?',
+  D: '¿Qué has aprendido que te servirá para tu propio proyecto aunque esta idea no siga adelante?'
+};
+
+const LEAN = ['Problema', 'Segmentos de clientes', 'Propuesta única de valor', 'Solución', 'Canales', 'Flujos de ingresos', 'Estructura de costes', 'Métricas clave', 'Ventaja injusta'];
+const EMPATHY = ['Piensa y siente', 'Ve', 'Oye', 'Dice y hace', 'Esfuerzos', 'Resultados deseados', 'No es del cliente'];
+
+/* ============================================================
+   BANCO DE PREGUNTAS
+   t: mcq | tf | multi | classify | order | num | dec | interview | pitch
+   biz: '*' (común) | cafe | sost | seg
+   ============================================================ */
+const ITEMS = [
+/* ---------------- MISIÓN 1 · ¿Quién es mi cliente? ---------------- */
+{ id: 'g1a', m: 1, ce: 'a', biz: '*', t: 'mcq', tag: 'Criterio para elegir el cliente objetivo',
+  q: '¿Cuál es la MEJOR razón para elegir un segmento como cliente objetivo?',
+  o: ['Es el grupo más numeroso del barrio.', 'Al equipo le gusta trabajar con ese grupo.', 'Hemos observado que tiene el problema y ya improvisa soluciones.', 'Así el producto sirve para todo el mundo.'], a: 2,
+  ex: 'El tamaño o el gusto no prueban que exista el problema. Que el grupo ya improvise soluciones es una señal de problema real y de posibles early adopters.' },
+{ id: 'g1b', m: 1, ce: 'a', biz: '*', t: 'classify', tag: 'Formas de investigar el entorno',
+  q: 'El expediente propone estas acciones para investigar. Clasifícalas.',
+  cats: ['Investigación útil y barata', 'Gasto que no valida el problema'],
+  it: [['Observar 15 minutos dónde está el grupo', 0], ['Consultar datos públicos del ayuntamiento', 0], ['Charlar con personas del grupo sobre su última experiencia', 0], ['Pagar 350 € por un estudio genérico de una agencia', 1], ['Pagar 120 € por un anuncio para contar «me gusta»', 1], ['Preguntar a las amistades si la idea les parece buena', 1]],
+  ex: 'Observar, consultar datos y conversar sobre experiencias reales es barato y da evidencias. Un estudio genérico o los «me gusta» no dicen si ese grupo tiene el problema; las amistades responden por cortesía.' },
+{ id: 'g1c', m: 1, ce: 'a', biz: '*', t: 'multi', tag: 'Señales de un buen segmento',
+  q: 'Marca TODAS las señales de que un segmento es un buen candidato.',
+  o: ['Tienen el problema con frecuencia.', 'Ya intentan resolverlo por su cuenta.', 'Nadie les ofrece todavía una buena solución.', 'Son muchos, aunque no sepamos si tienen el problema.', 'Podemos llegar a ellos con facilidad.', 'Al equipo le resultan simpáticos.'], a: [0, 1, 2, 4],
+  ex: 'Problema frecuente, soluciones improvisadas, mercado mal atendido y accesibilidad son señales. El número de personas sin problema o la simpatía no lo son.' },
+{ id: 'g1d', m: 1, ce: 'a', biz: '*', t: 'mcq', tag: 'Hipótesis de problema',
+  q: '¿Cuál de estas frases es una hipótesis de PROBLEMA (y no de solución o de ventas)?',
+  o: ['Si lanzamos una app, la descargarán.', 'Quienes entran a trabajar a las 6:00 no encuentran dónde desayunar.', 'Venderemos 100 cafés al día.', 'Nuestro producto será el mejor del barrio.'], a: 1,
+  ex: 'Una hipótesis de problema describe una dificultad de las personas destinatarias. Las demás hablan de nuestra solución o de nuestras ventas.' },
+{ id: 'g1e', m: 1, ce: 'a', biz: '*', t: 'tf', tag: '«Todo el mundo» como cliente',
+  q: '«Todo el mundo» es un buen cliente objetivo para una idea nueva.', o: ['Verdadero', 'Falso'], a: 1,
+  ex: 'Falso. Si el cliente es «todo el mundo», no sabemos a quién dirigirnos, qué problema resolvemos ni por qué canal llegar. Hay que empezar por un segmento concreto.' },
+
+{ id: 'cafe1a', m: 1, ce: 'a', biz: 'cafe', t: 'dec', tag: 'Elección del cliente objetivo', pts: 4,
+  ctx: 'Notas de investigación de Héctor:<ul><li><b>Oficinas del centro</b>: 14 cafeterías en tres calles y cafetera en cada oficina.</li><li><b>Turno de mañana del polígono</b>: nada abierto antes de las 7:00, la máquina lleva un mes averiada, la gente trae termos y los viernes comparten desayuno.</li><li><b>Sanitarios del turno de noche</b>: al salir de la guardia buscan algo sano y solo encuentran bollería.</li><li><b>Repartidores</b>: no pueden aparcar en el centro para comprar un café.</li><li><b>Universitarios</b>: una encuesta online dice que «les encanta el café de especialidad».</li></ul>',
+  q: '¿Qué cliente objetivo le recomiendas a Héctor?',
+  o: [
+    { t: 'El turno de mañana del polígono.', q: 3, fx: { val: 6, via: 6 }, why: 'Cliente con el problema observado y soluciones improvisadas.' },
+    { t: 'Los sanitarios del turno de noche.', q: 2, fx: { val: 3, via: 3 }, why: 'Alternativa razonable: hay una señal de problema.' },
+    { t: 'Los repartidores.', q: 2, fx: { val: 3, via: 3 }, why: 'Alternativa razonable: problema de aparcamiento observado.' },
+    { t: 'Las oficinas del centro, porque son las que más gente reúnen.', q: 0, fx: { via: -8 }, why: 'Se elige por tamaño un grupo que ya tiene el problema resuelto.' },
+    { t: 'Los universitarios, porque les encanta el café.', q: 0, fx: { via: -6 }, why: 'Se elige por una opinión («les encanta»), no por un problema.' },
+    { t: 'Todo el mundo: el café le gusta a cualquiera.', q: 0, fx: { via: -8 }, why: '«Todo el mundo» no es un segmento.' }
+  ],
+  ex: 'El turno de mañana muestra el problema (nada abierto, máquina rota) y ya improvisa soluciones (termos, desayunos compartidos). Sanitarios y repartidores son alternativas razonables. Las oficinas ya tienen el problema resuelto.' },
+{ id: 'cafe1b', m: 1, ce: 'a', biz: 'cafe', t: 'mcq', tag: 'Contrastar la hipótesis inicial',
+  ctx: 'Hipótesis de Héctor: «No tienen tiempo para desayunar: comprarán un café rápido en el centro».',
+  q: '¿Por qué la hipótesis encaja mal con las oficinas del centro?',
+  o: ['Porque los oficinistas no toman café.', 'Porque ya tienen 14 cafeterías cerca y cafetera en la oficina: su necesidad ya está cubierta.', 'Porque el café rápido es demasiado barato.', 'No encaja mal: es la hipótesis perfecta.'], a: 1,
+  ex: 'Los datos muestran que ese grupo ya tiene el problema resuelto. La hipótesis no se descarta por gusto, sino porque las evidencias la contradicen.' },
+
+{ id: 'sost1a', m: 1, ce: 'a', biz: 'sost', t: 'dec', tag: 'Elección del cliente objetivo', pts: 4,
+  ctx: 'Notas de investigación de Noa:<ul><li><b>Estudiantes que comparten piso</b>: discusiones por quién compra lo común y montañas de envases en la basura.</li><li><b>Residencias</b>: al empezar el curso compran de todo deprisa.</li><li><b>Estudiantes internacionales</b>: gastan mucho al llegar y tiran muchas cosas al irse.</li><li><b>Publicación en redes</b>: 300 «me gusta» de estudiantes en general.</li><li><b>Familias del barrio</b>: no se ha observado nada.</li></ul>',
+  q: '¿Qué cliente objetivo le recomiendas a Noa?',
+  o: [
+    { t: 'Estudiantes que comparten piso.', q: 3, fx: { val: 6, via: 6 }, why: 'Problema observado en lo común y en los envases.' },
+    { t: 'Estudiantes de residencias.', q: 2, fx: { val: 3, via: 3 }, why: 'Alternativa razonable: gasto concentrado al inicio de curso.' },
+    { t: 'Estudiantes internacionales.', q: 2, fx: { val: 3, via: 3 }, why: 'Alternativa razonable: gasto al llegar y desperdicio al irse.' },
+    { t: 'Los estudiantes en general, porque la publicación tuvo 300 «me gusta».', q: 0, fx: { via: -6 }, why: 'Los «me gusta» son interés declarado, no un problema.' },
+    { t: 'Las familias del barrio, porque tienen más dinero.', q: 0, fx: { via: -6 }, why: 'Se elige por un prejuicio sin observar ningún problema.' },
+    { t: 'Todo el mundo: lo sostenible interesa a cualquiera.', q: 0, fx: { via: -8 }, why: '«Todo el mundo» no es un segmento.' }
+  ],
+  ex: 'En los pisos compartidos se observa el problema (conflictos por lo común y envases). Residencias e internacionales son alternativas razonables. Los «me gusta» no demuestran ningún problema.' },
+{ id: 'sost1b', m: 1, ce: 'a', biz: 'sost', t: 'mcq', tag: 'Los «me gusta» no son un problema',
+  ctx: 'Noa dice: «Con 300 me gusta, la caja mensual está validada».',
+  q: '¿Qué demuestran realmente los 300 «me gusta»?',
+  o: ['Que 300 personas se suscribirán.', 'Interés declarado: no demuestran que tengan el problema ni que vayan a pagar.', 'Que el precio es correcto.', 'Que lo sostenible es caro.'], a: 1,
+  ex: 'Un «me gusta» no cuesta nada. Es interés declarado. Ni prueba el problema ni la intención de compra.' },
+
+{ id: 'seg1a', m: 1, ce: 'a', biz: 'seg', t: 'dec', tag: 'Elección del cliente objetivo', pts: 4,
+  ctx: 'Notas de investigación de Julián:<ul><li><b>Familias con bebés y peques</b>: en el parque se intercambian bolsas de ropa; un padre tiene el trastero lleno de cosas infantiles. Unas 1.500 familias con menores de 6 años.</li><li><b>Estudiantes que dejan el piso en junio</b>: muebles abandonados en la calle.</li><li><b>Personas que se mudan a una vivienda más pequeña</b>: anuncios de muebles en el tablón que llevan semanas.</li><li><b>Quienes ya venden en grandes plataformas</b>: lo hacen sin problema.</li><li><b>Personas jubiladas</b>: no se ha observado nada.</li></ul>',
+  q: '¿Qué cliente objetivo le recomiendas a Julián?',
+  o: [
+    { t: 'Familias con bebés y peques.', q: 3, fx: { val: 6, via: 6 }, why: 'Problema observado y soluciones improvisadas (intercambios).' },
+    { t: 'Estudiantes que dejan el piso en junio.', q: 2, fx: { val: 3, via: 3 }, why: 'Alternativa razonable: lo voluminoso.' },
+    { t: 'Personas que se mudan a una vivienda más pequeña.', q: 2, fx: { val: 3, via: 3 }, why: 'Alternativa razonable: muebles difíciles de vender.' },
+    { t: 'Quienes ya venden en grandes plataformas, porque ya están acostumbrados.', q: 0, fx: { via: -8 }, why: 'Ese grupo no tiene el problema.' },
+    { t: 'Las personas jubiladas, porque tienen mucho tiempo libre.', q: 0, fx: { via: -6 }, why: 'Elección basada en un estereotipo, sin evidencias.' },
+    { t: 'Todo el barrio.', q: 0, fx: { via: -8 }, why: '«Todo el barrio» no es un segmento.' }
+  ],
+  ex: 'Las familias con peques muestran el problema (lo infantil se queda pequeño, trasteros llenos) y ya improvisan intercambios. Estudiantes y mudanzas son alternativas razonables. Quien ya vende en plataformas no tiene el problema.' },
+{ id: 'seg1b', m: 1, ce: 'a', biz: 'seg', t: 'mcq', tag: 'Contrastar la hipótesis inicial',
+  ctx: 'Hipótesis de Julián: «Una app de compraventa para el barrio».',
+  q: '¿Cuál es el principal riesgo de esa hipótesis?',
+  o: ['Que en el barrio no haya móviles.', 'Compite con plataformas enormes y quienes ya venden en ellas no tienen el problema.', 'Que las apps sean ilegales.', 'Ninguno: las apps siempre funcionan.'], a: 1,
+  ex: 'La solución se ha decidido antes de investigar. Hay que buscar a quién le falla lo que ya existe y por qué.' },
+
+/* ---------------- MISIÓN 2 · Detective de problemas ---------------- */
+{ id: 'g2a', m: 2, ce: 'g', biz: '*', t: 'classify', tag: 'Tipos de pregunta de entrevista',
+  q: 'Clasifica estas preguntas de entrevista de problema.',
+  cats: ['Útil (abierta, sobre hechos)', 'Sesga la respuesta'],
+  it: [['«Cuéntame qué hiciste la última vez que…»', 0], ['«¿Qué es lo más complicado de…?»', 0], ['«¿Qué has probado ya y cuánto te gastas?»', 0], ['«¿Verdad que es un desastre…?»', 1], ['«¿Comprarías…?»', 1], ['«Te cuento mi idea…»', 1], ['«¿Cuánto pagarías por…?»', 1]],
+  ex: 'Útiles: abiertas sobre una experiencia real, abiertas y neutrales, y sobre soluciones y gasto actual. Sesgan: inductivas, hipotéticas, presentar la idea y precio hipotético.' },
+{ id: 'g2b', m: 2, ce: 'g', biz: '*', t: 'classify', tag: 'Evidencias y opiniones',
+  q: 'Clasifica estas notas de entrevista.',
+  cats: ['Evidencia (hecho)', 'Opinión o suposición'],
+  it: [['«El mes pasado gasté 40 € en comidas fuera porque no tenía tiempo».', 0], ['«Seguro que lo usaría».', 1], ['«Quedé tres veces para vender el carrito y nadie vino».', 0], ['«Me parece una idea genial».', 1], ['«Ya organizo un bote común con mis compañeros de piso».', 0], ['«Pagaría lo que fuera».', 1]],
+  ex: 'Una evidencia es algo que la persona hizo, gastó o le pasó. Una opinión es lo que cree o haría: no prueba nada.' },
+{ id: 'g2c', m: 2, ce: 'a', biz: '*', t: 'mcq', tag: 'Qué es un early adopter',
+  q: 'Un early adopter es alguien que…',
+  o: ['dice que le encanta la idea.', 'tiene el problema, lo sabe y ya intenta resolverlo por su cuenta.', 'es el cliente con más dinero.', 'ya compra a la competencia y está satisfecho.'], a: 1,
+  ex: 'Los early adopters son los primeros que comprarán porque sufren el problema y ya buscan soluciones. Su entusiasmo verbal no basta.' },
+{ id: 'g2d', m: 2, ce: 'g', biz: '*', t: 'mcq', tag: 'Respuestas por cortesía',
+  q: 'Presentas tu idea y preguntas «¿lo comprarías?». La persona responde «sí, claro». ¿Qué sabes de verdad?',
+  o: ['Que tienes un cliente seguro.', 'Casi nada: es una respuesta hipotética, probablemente por cortesía.', 'Que el precio es correcto.', 'Que el problema está validado.'], a: 1,
+  ex: 'Presentar la idea y preguntar en hipotético baja la sinceridad: la persona contesta por cortesía. Pregunta por lo que hizo, no por lo que haría.' },
+{ id: 'g2e', m: 2, ce: 'g', biz: '*', t: 'tf', tag: 'Evidencias que contradicen la hipótesis',
+  q: 'Si una entrevista contradice tu hipótesis, lo mejor es descartarla porque será un caso raro.', o: ['Verdadero', 'Falso'], a: 1,
+  ex: 'Falso. Aceptar las evidencias en contra forma parte de validar. Ignorarlas lleva a gastar en una idea que nadie necesita.' },
+{ id: 'g2f', m: 2, ce: 'g', biz: '*', t: 'mcq', tag: 'Entrevistar dentro y fuera del segmento',
+  q: 'Entrevistas a una persona que NO tiene el problema. ¿Te sirve?',
+  o: ['No, es tiempo perdido.', 'Sí: te ayuda a delimitar a quién afecta el problema y a quién no.', 'Sí, porque así tienes más opiniones positivas.', 'Solo si dice que compraría.'], a: 1,
+  ex: 'Saber quién no tiene el problema también es información: ayuda a afinar el perfil del cliente.' },
+
+{ id: 'cafe2a', m: 2, ce: 'g', biz: 'cafe', t: 'interview', tag: 'Entrevista a Rosa', pick: 3, pts: 4,
+  ctx: '<b>Rosa ★</b> trabaja en el turno de mañana del polígono (pertenece al segmento).',
+  q: 'Elige las 3 preguntas que le harías a Rosa.',
+  o: [
+    { t: '«Cuéntame qué hiciste para desayunar la última vez que entraste a las 6».', k: 'Abierta sobre una experiencia real', good: true, r: 'Traje un termo de casa. El viernes organicé churros para todo el turno porque no hay nada abierto.' },
+    { t: '«¿Qué es lo más complicado de las mañanas en el polígono?»', k: 'Abierta y neutral', good: true, r: 'Que no hay nada abierto y la máquina lleva un mes rota.' },
+    { t: '«¿Qué habéis probado ya y cuánto os gastáis?»', k: 'Soluciones y gasto actual', good: true, r: 'Termos, bollería del súper… Entre todo el turno, unos 25 € a la semana.' },
+    { t: '«¿Verdad que es un desastre no tener cafetería?»', k: 'Inductiva', good: false, r: 'Sí, sí, claro… (asiente por cortesía)' },
+    { t: '«¿Comprarías mi café rápido?»', k: 'Hipotética', good: false, r: 'Hombre, igual sí…' },
+    { t: '«¿Cuánto pagarías por un café?»', k: 'Precio hipotético', good: false, r: 'No sé… ¿un euro?' }
+  ],
+  ex: 'Las preguntas sobre su experiencia y su gasto actual dan hechos. Las inductivas, hipotéticas o de precio bajan la sinceridad: lo que conteste son opiniones.' },
+{ id: 'cafe2b', m: 2, ce: 'g', biz: 'cafe', t: 'classify', tag: 'Notas de entrevista de la cafetería',
+  q: 'Clasifica las notas de las entrevistas de Héctor.',
+  cats: ['Evidencia (hecho)', 'Opinión'],
+  it: [['Ángel: «Llevo un año desayunando un bocadillo frío en la furgoneta».', 0], ['Marta (oficina): «Me parece buena idea, seguro que tiene éxito».', 1], ['Youssef: «Ayer di tres vueltas sin poder aparcar para comprar un café».', 0], ['Lucía: «Supongo que la gente lo compraría».', 1], ['Carmen: «Al salir de la guardia solo encuentro bollería».', 0], ['Iván: «Yo desayuno en casa tranquilamente».', 0]],
+  ex: 'Ojo con Iván: lo que dice es un hecho (evidencia) que muestra que él NO tiene el problema. Marta y Lucía opinan por cortesía.' },
+{ id: 'cafe2c', m: 2, ce: 'a', biz: 'cafe', t: 'mcq', tag: 'Detectar al early adopter',
+  q: '¿Quién es el mejor early adopter para Héctor?',
+  o: ['Marta, porque dice que la idea le encanta.', 'Rosa, porque ya organiza desayunos compartidos los viernes.', 'Iván, porque desayuna tranquilo en casa.', 'Lucía, porque supone que la gente lo compraría.'], a: 1,
+  ex: 'Rosa tiene el problema, lo sabe y ya improvisa una solución. Ángel, Youssef y Carmen también tienen el problema; Iván no; Marta y Lucía responden por cortesía.' },
+
+{ id: 'sost2a', m: 2, ce: 'g', biz: 'sost', t: 'interview', tag: 'Entrevista a Nerea', pick: 3, pts: 4,
+  ctx: '<b>Nerea ★</b> comparte piso con tres estudiantes (pertenece al segmento).',
+  q: 'Elige las 3 preguntas que le harías a Nerea.',
+  o: [
+    { t: '«Cuéntame cómo hicisteis la última compra de cosas comunes del piso».', k: 'Abierta sobre una experiencia real', good: true, r: 'Hicimos un bote común y compramos a granel, pero siempre hay alguien que no paga a tiempo.' },
+    { t: '«¿Qué es lo más complicado de compartir gastos en el piso?»', k: 'Abierta y neutral', good: true, r: 'Llevar las cuentas. Discutimos por el detergente y el papel cada mes.' },
+    { t: '«¿Qué habéis probado ya y cuánto gastáis al mes en lo común?»', k: 'Soluciones y gasto actual', good: true, r: 'Una hoja compartida y el bote. Unos 60 € al mes entre los cuatro.' },
+    { t: '«Te cuento mi idea: una caja sostenible mensual. ¿Qué te parece?»', k: 'Presentar la idea', good: false, r: '¡Qué mona! Me encanta… (sonríe por cortesía)' },
+    { t: '«¿Te suscribirías a una caja sostenible?»', k: 'Hipotética', good: false, r: 'Puede ser, sí…' },
+    { t: '«¿Verdad que lo sostenible es carísimo?»', k: 'Inductiva', good: false, r: 'Bueno… sí, supongo.' }
+  ],
+  ex: 'Las preguntas sobre lo que hicieron y gastan revelan el problema real (cuentas y compra común). Presentar la idea o preguntar en hipotético da respuestas de cortesía.' },
+{ id: 'sost2b', m: 2, ce: 'g', biz: 'sost', t: 'classify', tag: 'Notas de entrevista de productos sostenibles',
+  q: 'Clasifica las notas de las entrevistas de Noa.',
+  cats: ['Evidencia (hecho)', 'Opinión'],
+  it: [['Aitana: «En septiembre gasté 180 € en cosas para el piso que acabé tirando».', 0], ['Marc: «Sí, sí, me suscribiría a todo lo sostenible».', 1], ['Chiara: «Al irme el curso pasado tiré dos bolsas de productos sin abrir».', 0], ['Dani: «Creo que a los estudiantes les gustaría».', 1], ['Nerea: «Compro a granel con el bote común del piso».', 0], ['Ilyas: «Yo vivo con mis padres y no compro estas cosas».', 0]],
+  ex: 'Marc dice «sí» a todo, pero ya tiene el problema resuelto: su entusiasmo es opinión. Lo de Ilyas es un hecho que muestra que no tiene el problema.' },
+{ id: 'sost2c', m: 2, ce: 'a', biz: 'sost', t: 'mcq', tag: 'Detectar a la early adopter',
+  q: '¿Quién es la mejor early adopter para Noa?',
+  o: ['Marc, porque dice que se suscribiría a todo.', 'Nerea, porque ya organiza un bote común y compra a granel.', 'Dani, porque cree que a los estudiantes les gustaría.', 'Ilyas, porque vive con sus padres.'], a: 1,
+  ex: 'Nerea ya intenta resolver el problema. Aitana y Chiara también lo tienen (inicio y final de curso). Dani, Marc e Ilyas no.' },
+
+{ id: 'seg2a', m: 2, ce: 'g', biz: 'seg', t: 'interview', tag: 'Entrevista a Lorena', pick: 3, pts: 4,
+  ctx: '<b>Lorena ★</b> tiene un bebé y una niña de 4 años (pertenece al segmento).',
+  q: 'Elige las 3 preguntas que le harías a Lorena.',
+  o: [
+    { t: '«Cuéntame qué pasó la última vez que intentaste vender algo de tus hijos».', k: 'Abierta sobre una experiencia real', good: true, r: 'Puse el carrito en una app: tres citas y tres plantones. Al final lo regalé.' },
+    { t: '«¿Qué es lo más complicado de comprar cosas usadas para peques?»', k: 'Abierta y neutral', good: true, r: 'No saber si están limpias y si son seguras.' },
+    { t: '«¿Qué hacéis ahora con lo que se les queda pequeño?»', k: 'Soluciones actuales', good: true, r: 'Organizo rastrillos en el grupo de WhatsApp de la guardería.' },
+    { t: '«¿Usarías una app de segunda mano del barrio?»', k: 'Hipotética', good: false, r: 'Sería una app más… pero bueno, igual sí.' },
+    { t: '«¿Verdad que las apps grandes son un rollo?»', k: 'Inductiva', good: false, r: 'Sí, claro… (por no llevar la contraria)' },
+    { t: '«¿Cuánto pagarías de comisión?»', k: 'Precio hipotético', good: false, r: 'Pues… ¿poco?' }
+  ],
+  ex: 'Las preguntas sobre su experiencia revelan dos problemas reales: plantones y desconfianza sobre la seguridad. Además, Lorena ya organiza rastrillos: es early adopter.' },
+{ id: 'seg2b', m: 2, ce: 'g', biz: 'seg', t: 'classify', tag: 'Notas de entrevista de segunda mano',
+  q: 'Clasifica las notas de las entrevistas de Julián.',
+  cats: ['Evidencia (hecho)', 'Opinión'],
+  it: [['Pablo: «Dejé los muebles en la calle porque no tenía coche al irme».', 0], ['Bea: «Seguro que en el barrio lo usaría mucha gente».', 1], ['Amparo: «No dejé entrar a desconocidos en casa para ver el armario».', 0], ['Javier: «La usaría si me fío de lo que venden».', 1], ['Javier: «Compré el carrito nuevo por 400 €».', 0], ['Sergio: «Vendo en las plataformas grandes sin problema».', 0]],
+  ex: '«La usaría si…» es hipotético: opinión. Lo de Sergio es un hecho que muestra que no tiene el problema.' },
+{ id: 'seg2c', m: 2, ce: 'a', biz: 'seg', t: 'mcq', tag: 'Detectar a la early adopter',
+  q: '¿Quién es la mejor early adopter para Julián?',
+  o: ['Bea, porque cree que lo usaría mucha gente.', 'Lorena, porque ya organiza rastrillos en el grupo de la guardería.', 'Sergio, porque ya vende en plataformas.', 'Amparo, porque tiene muchos muebles.'], a: 1,
+  ex: 'Lorena tiene el problema y ya improvisa una solución. Javier, Pablo y Amparo tienen problemas reales; Sergio y Bea no.' },
+
+/* ---------------- MISIÓN 3 · En su lugar ---------------- */
+{ id: 'g3a', m: 3, ce: 'a', biz: '*', t: 'mcq', tag: 'Tarjetas que no son del cliente',
+  q: 'Una tarjeta del mapa de empatía dice: «Seguro que le encantaría nuestra app». ¿Dónde va?',
+  o: ['Piensa y siente.', 'Resultados deseados.', 'Fuera del mapa: habla de nuestro producto y es una suposición.', 'Dice y hace.'], a: 2,
+  ex: 'El mapa describe a la persona, no a nuestra solución. Además, es una suposición sin evidencias.' },
+{ id: 'g3b', m: 3, ce: 'g', biz: '*', t: 'mcq', tag: 'Origen de las tarjetas',
+  q: '¿Por qué conviene marcar el origen de cada tarjeta (entrevista, observación o suposición)?',
+  o: ['Para que el mapa quede más bonito.', 'Para saber qué parte del mapa está respaldada por evidencias y qué parte hay que validar.', 'Porque lo exige la ley.', 'No conviene: todas valen igual.'], a: 1,
+  ex: 'Un mapa construido con suposiciones refleja lo que pensamos nosotros, no el cliente.' },
+{ id: 'g3c', m: 3, ce: 'a', biz: '*', t: 'mcq', tag: 'Del mapa a las ideas',
+  q: '¿Qué cuadrantes del mapa de empatía son la materia prima del laboratorio de ideas?',
+  o: ['Ve y oye.', 'Esfuerzos y resultados deseados.', 'Dice y hace.', 'Ninguno: las ideas salen de la inspiración.'], a: 1,
+  ex: 'Las soluciones deben reducir los esfuerzos (frustraciones) y acercar los resultados deseados.' },
+{ id: 'g3d', m: 3, ce: 'g', biz: '*', t: 'tf', tag: 'Lo que se dice y lo que se piensa',
+  q: 'Lo que una persona «dice y hace» siempre coincide con lo que «piensa y siente».', o: ['Verdadero', 'Falso'], a: 1,
+  ex: 'Falso. Por eso el mapa los separa: la gente a veces dice una cosa por cortesía y piensa otra.' },
+
+{ id: 'cafe3a', m: 3, ce: 'a', biz: 'cafe', t: 'classify', tag: 'Mapa de empatía del turno de mañana', pts: 5, cats: EMPATHY,
+  q: 'Coloca cada tarjeta en su cuadrante del mapa de empatía del turno de mañana.',
+  it: [['Le preocupa empezar el turno sin energía.', 0], ['Ve que todo está cerrado al llegar a las 5:45.', 1], ['Sus compañeros le recomiendan traer termo.', 2], ['Comenta en el grupo que hoy tampoco ha desayunado.', 3], ['Pierde 20 minutos buscando algo caliente.', 4], ['Quiere desayunar caliente sin llegar tarde.', 5], ['Nuestro café es de comercio justo.', 6]],
+  ex: 'El último dato habla del producto, no del cliente. «Pierde tiempo» es un esfuerzo; «quiere desayunar caliente» es un resultado deseado.' },
+{ id: 'cafe3b', m: 3, ce: 'g', biz: 'cafe', t: 'mcq', tag: 'Pivote del mapa con evidencias',
+  q: 'Héctor eligió las oficinas, pero las entrevistas mostraron el problema en el turno de mañana. ¿Para quién construye el mapa?',
+  o: ['Para las oficinas: no se puede cambiar lo decidido.', 'Para el turno de mañana: es un pivote respaldado por evidencias.', 'Para los dos a la vez, mezclando tarjetas.', 'Para nadie: hay que empezar de cero.'], a: 1,
+  ex: 'Cambiar de grupo cuando las evidencias lo indican es pivotar con criterio. Mezclar grupos hace que el mapa no describa a nadie.' },
+{ id: 'sost3a', m: 3, ce: 'a', biz: 'sost', t: 'classify', tag: 'Mapa de empatía de los pisos compartidos', pts: 5, cats: EMPATHY,
+  q: 'Coloca cada tarjeta en su cuadrante del mapa de empatía de quien comparte piso.',
+  it: [['Le agobia discutir por quién compra el detergente.', 0], ['Ve el cubo de envases lleno cada dos días.', 1], ['Sus padres le dicen que compre a granel para ahorrar.', 2], ['Apunta en el grupo del piso quién debe dinero.', 3], ['Pierde tiempo cuadrando cuentas a fin de mes.', 4], ['Quiere gastar menos y convivir sin peleas.', 5], ['Nuestra caja usa cartón reciclado.', 6]],
+  ex: 'La caja de cartón reciclado habla del producto. Cuadrar cuentas es un esfuerzo; convivir sin peleas, un resultado deseado.' },
+{ id: 'sost3b', m: 3, ce: 'g', biz: 'sost', t: 'mcq', tag: 'Suposiciones en el mapa',
+  q: 'Una tarjeta dice: «A los estudiantes les encanta recibir cajas sorpresa». Nadie lo ha dicho ni se ha observado. ¿Qué es?',
+  o: ['Una evidencia, porque es muy probable.', 'Una suposición: hay que validarla antes de usarla.', 'Un resultado deseado comprobado.', 'Un dato público.'], a: 1,
+  ex: 'Sin entrevista ni observación que la respalde, es una suposición (signo ? rojo).' },
+{ id: 'seg3a', m: 3, ce: 'a', biz: 'seg', t: 'classify', tag: 'Mapa de empatía de las familias', pts: 5, cats: EMPATHY,
+  q: 'Coloca cada tarjeta en su cuadrante del mapa de empatía de las familias con peques.',
+  it: [['Le da miedo que el carrito usado no sea seguro.', 0], ['Ve el trastero lleno de cunas y tronas.', 1], ['En la guardería le cuentan plantones en las apps.', 2], ['Organiza rastrillos en el grupo de la guardería.', 3], ['No tiene coche para mover lo voluminoso.', 4], ['Quiere recuperar algo de dinero y ganar espacio.', 5], ['Nuestra app tendrá inteligencia artificial.', 6]],
+  ex: 'La app con IA habla del producto. No tener coche es un esfuerzo; ganar espacio y dinero, un resultado deseado.' },
+{ id: 'seg3b', m: 3, ce: 'g', biz: 'seg', t: 'mcq', tag: 'Pivote del mapa con evidencias',
+  q: 'Julián eligió «personas que se mudan», pero sus mejores evidencias vienen de familias con peques. ¿Qué haces?',
+  o: ['Mantener «se mudan» porque ya estaba decidido.', 'Construir el mapa de las familias con peques: hay evidencias que lo respaldan.', 'Hacer un mapa de «todo el barrio».', 'Inventar tarjetas para «se mudan».'], a: 1,
+  ex: 'Las decisiones se revisan con los datos. Inventar tarjetas convierte el mapa en suposiciones.' },
+
+/* ---------------- MISIÓN 4 · Laboratorio de ideas ---------------- */
+{ id: 'g4a', m: 4, ce: 'b', biz: '*', t: 'classify', tag: 'Operadores creativos', pts: 5,
+  q: '¿Qué operador creativo se ha aplicado en cada transformación?',
+  cats: ['Eliminar', 'Adaptar', 'Sustituir', 'Ampliar', 'Reorganizar', 'Darle otro uso'],
+  it: [['Quitar la tienda física y vender solo por encargo.', 0], ['Copiar el modelo de reparto de comida para llevar el desayuno al polígono.', 1], ['Cambiar los vasos de plástico por vasos retornables.', 2], ['Además del café, ofrecer bocadillo caliente.', 3], ['Que el cliente pague al reservar y recoja después.', 4], ['Convertir el trastero comunitario en punto de intercambio.', 5]],
+  ex: 'Eliminar quita; adaptar trae una idea de otro contexto; sustituir cambia un elemento por otro; ampliar añade; reorganizar cambia el orden; darle otro uso reutiliza algo existente.' },
+{ id: 'g4b', m: 4, ce: 'b', biz: '*', t: 'multi', tag: 'Criterios para evaluar alternativas',
+  q: 'Marca los criterios adecuados para evaluar alternativas de solución.',
+  o: ['Problema que resuelve.', 'Valor para el cliente.', 'Coste.', 'Factibilidad.', 'Diferenciación.', 'Que nos guste el nombre.', 'Que sea la más ambiciosa.'], a: [0, 1, 2, 3, 4],
+  ex: 'Se evalúa con problema, valor, coste, factibilidad y diferenciación, contrastados con las evidencias.' },
+{ id: 'g4c', m: 4, ce: 'b', biz: '*', t: 'mcq', tag: 'Fluidez y flexibilidad',
+  q: 'Generar MUCHAS alternativas mide la ____; generar alternativas de TIPOS distintos mide la ____.',
+  o: ['fluidez / flexibilidad', 'flexibilidad / fluidez', 'originalidad / elaboración', 'viabilidad / ética'], a: 0,
+  ex: 'Fluidez = cantidad de ideas. Flexibilidad = variedad (combinar ideas diferentes y transformarlas).' },
+{ id: 'g4d', m: 4, ce: 'b', biz: '*', t: 'tf', tag: 'Ambición y validación',
+  q: 'Para empezar a validar, lo mejor es elegir la alternativa más ambiciosa.', o: ['Verdadero', 'Falso'], a: 1,
+  ex: 'Falso. Lo ambicioso suele ser caro y lento de validar. Conviene empezar por lo mínimo que permite aprender.' },
+{ id: 'g4e', m: 4, ce: 'b', biz: '*', t: 'multi', tag: 'Tipos de valor de una idea',
+  q: 'Una idea emprendedora puede aportar valor… (marca todas las correctas)',
+  o: ['Económico.', 'Social.', 'Cultural.', 'Solo económico: si no da dinero no es emprender.'], a: [0, 1, 2],
+  ex: 'El CE b) habla de valor económico, social y/o cultural.' },
+
+{ id: 'cafe4a', m: 4, ce: 'b', biz: 'cafe', t: 'dec', tag: 'Elección de la alternativa',
+  q: 'Héctor ha generado estas alternativas. ¿Cuál le recomiendas probar?',
+  o: [
+    { t: 'Carrito del alba: café y bocadillo caliente en la puerta del polígono de 5:30 a 7:30, con pedido anticipado.', q: 3, fx: { via: 8 }, why: 'Ataca el problema validado y se puede probar con poco dinero.' },
+    { t: 'Menú sano para sanitarios a la salida de la guardia.', q: 2, fx: { via: 4 }, why: 'Responde a un problema observado en otro segmento.' },
+    { t: 'Máquina expendedora nueva en el polígono.', q: 1, fx: { via: 0 }, why: 'Resuelve poco: nada caliente ni sano.' },
+    { t: 'Cafetería de diseño en el centro con café de especialidad.', q: 0, fx: { via: -8, cap: -150 }, why: 'Vuelve a un mercado saturado y gasta en reforma sin evidencias.' },
+    { t: 'App de pedidos con IA para todas las cafeterías de la ciudad.', q: 0, fx: { via: -8, cap: -200 }, why: 'Ambiciosa, cara y sin relación con el problema validado.' }
+  ],
+  ex: 'La mejor alternativa nace de los esfuerzos (nada abierto, poco tiempo) y los resultados deseados (algo caliente antes de entrar), y es asumible con el capital.' },
+{ id: 'cafe4b', m: 4, ce: 'b', biz: 'cafe', t: 'mcq', tag: 'Contrastar la valoración con evidencias',
+  q: 'Héctor puntúa con 5/5 la «diferenciación» de su cafetería en el centro. ¿Qué le dices?',
+  o: ['Perfecto: si él lo cree, es así.', 'Que lo revise: hay 14 cafeterías parecidas cerca, las evidencias no apoyan ese 5.', 'Que suba también el coste a 5.', 'Que la diferenciación no importa.'], a: 1,
+  ex: 'La valoración propia debe contrastarse con las evidencias del mercado.' },
+{ id: 'sost4a', m: 4, ce: 'b', biz: 'sost', t: 'dec', tag: 'Elección de la alternativa',
+  q: 'Noa ha generado estas alternativas. ¿Cuál le recomiendas probar?',
+  o: [
+    { t: 'Compra común a granel para pisos, con el gasto repartido automáticamente entre quienes conviven.', q: 3, fx: { via: 8 }, why: 'Ataca los problemas validados: cuentas comunes y envases.' },
+    { t: 'Kit de inicio de curso con recompra de lo que no se usa al irse.', q: 3, fx: { via: 7 }, why: 'Responde al gasto al llegar y al desperdicio al irse.' },
+    { t: 'App de recetas sostenibles.', q: 1, fx: { via: 0 }, why: 'No ataca el problema validado.' },
+    { t: 'Caja mensual de suscripción premium.', q: 0, fx: { via: -8 }, why: 'Mantiene la hipótesis que las evidencias contradicen.' },
+    { t: 'Tienda ecológica en el centro.', q: 0, fx: { via: -8, cap: -200 }, why: 'Cara y sin relación con lo observado.' }
+  ],
+  ex: 'Las mejores alternativas salen de los esfuerzos observados (cuentas, envases, gasto al llegar) y se pueden probar con pocos pisos.' },
+{ id: 'sost4b', m: 4, ce: 'b', biz: 'sost', t: 'mcq', tag: 'Contrastar la valoración con evidencias',
+  q: 'Noa puntúa con 5/5 el «valor para el cliente» de la caja mensual. ¿Qué le dices?',
+  o: ['Que está bien: tuvo 300 «me gusta».', 'Que lo revise: nadie en las entrevistas mostró interés en pagar una suscripción, y el problema real es otro.', 'Que lo baje a 0 sin mirar nada.', 'Que lo importante es el diseño de la caja.'], a: 1,
+  ex: 'Los «me gusta» son interés declarado. Las entrevistas no respaldan la caja.' },
+{ id: 'seg4a', m: 4, ce: 'b', biz: 'seg', t: 'dec', tag: 'Elección de la alternativa',
+  q: 'Julián ha generado estas alternativas. ¿Cuál le recomiendas probar?',
+  o: [
+    { t: 'Punto de entrega en el barrio con revisión y garantía de los artículos infantiles.', q: 3, fx: { via: 8 }, why: 'Resuelve la desconfianza y los plantones con poco gasto.' },
+    { t: 'Recogida de voluminosos con reserva previa.', q: 2, fx: { via: 4 }, why: 'Responde al problema de transporte observado.' },
+    { t: 'Rastrillo mensual organizado con la guardería.', q: 2, fx: { via: 4 }, why: 'Aprovecha a la early adopter, aunque resuelve menos la confianza.' },
+    { t: 'App de barrio con inteligencia artificial.', q: 0, fx: { via: -8, cap: -300 }, why: 'Cara, compite con gigantes y no ataca el problema validado.' },
+    { t: 'Nave grande de segunda mano en un polígono.', q: 0, fx: { via: -6, cap: -200 }, why: 'Gasto grande sin evidencias.' }
+  ],
+  ex: 'Los servicios físicos de barrio responden a lo validado (confianza, plantones, voluminosos) y se pueden probar sin desarrollar ninguna app.' },
+{ id: 'seg4b', m: 4, ce: 'b', biz: 'seg', t: 'mcq', tag: 'Contrastar la valoración con evidencias',
+  q: 'Julián puntúa con 5/5 la «factibilidad» de la app. Le quedan 600 € y nadie del equipo programa. ¿Qué le dices?',
+  o: ['Que es factible: hoy todo se puede.', 'Que la factibilidad real es baja: no hay dinero ni conocimientos para desarrollarla.', 'Que pida un préstamo grande.', 'Que la factibilidad no cuenta.'], a: 1,
+  ex: 'La factibilidad mide si se puede hacer con los recursos disponibles.' },
+
+/* ---------------- MISIÓN 5 · Construye tu modelo ---------------- */
+{ id: 'g5a', m: 5, ce: 'c', biz: '*', t: 'classify', tag: 'Bloques del Lean Canvas y del BMC', pts: 5,
+  q: '¿En qué lienzo aparece cada bloque?',
+  cats: ['Solo Lean Canvas', 'Solo Business Model Canvas', 'En los dos'],
+  it: [['Problema', 0], ['Solución', 0], ['Métricas clave', 0], ['Ventaja injusta', 0], ['Socios clave', 1], ['Actividades clave', 1], ['Recursos clave', 1], ['Relaciones con clientes', 1], ['Segmentos de clientes', 2], ['Canales', 2], ['Estructura de costes', 2], ['Ingresos', 2]],
+  ex: 'Solo Lean: problema, solución, métricas clave y ventaja injusta. Solo BMC: socios, actividades, recursos y relaciones. Los dos: segmentos, propuesta de valor, canales, costes e ingresos.' },
+{ id: 'g5b', m: 5, ce: 'c', biz: '*', t: 'num', tag: 'Punto de equilibrio', a: 100, tol: 0, unit: 'ventas al mes',
+  q: 'Precio de venta: 5 €. Coste variable por unidad: 2 €. Costes fijos: 300 € al mes. ¿Cuántas ventas al mes se necesitan para cubrir costes?',
+  ex: 'Punto de equilibrio = costes fijos ÷ (precio − coste variable) = 300 ÷ (5 − 2) = 100 ventas al mes.' },
+{ id: 'g5c', m: 5, ce: 'c', biz: '*', t: 'multi', tag: 'Detector de contradicciones',
+  ctx: 'Lienzo a revisar:<ul><li>Segmento: turno de mañana del polígono.</li><li>Propuesta de valor: desayuno caliente antes de las 7:00.</li><li>Canales: anuncios en una red social para universitarios.</li><li>Ingresos: gratis para todos, sin financiación.</li><li>Métrica clave: número de «me gusta».</li><li>Precio 1 € con un coste de 1,50 € por desayuno.</li></ul>',
+  q: 'Marca TODAS las contradicciones del lienzo.',
+  o: ['El canal no llega al segmento.', 'Gratis sin ingresos ni financiación.', 'Métrica de vanidad.', 'Precio por debajo del coste.', 'La propuesta de valor no responde al problema.'], a: [0, 1, 2, 3],
+  ex: 'La propuesta de valor sí responde al problema. Lo demás se contradice: canal equivocado, sin ingresos, métrica que no indica avance y pérdidas en cada venta.' },
+{ id: 'g5d', m: 5, ce: 'c', biz: '*', t: 'order', tag: 'Recorrido de la propuesta de valor',
+  q: 'Ordena el recorrido de la propuesta de valor.',
+  it: ['Problema', 'Solución', 'Cliente', 'Canales', 'Ingresos y costes'],
+  ex: 'El recorrido parte del problema validado y termina en ingresos y costes: problema → solución → cliente → canales → ingresos y costes.' },
+{ id: 'g5e', m: 5, ce: 'c', biz: '*', t: 'mcq', tag: 'Métricas de vanidad',
+  q: '¿Qué es una métrica de vanidad?',
+  o: ['Un dato que hace sentir bien pero no indica si el negocio avanza (seguidores, «me gusta»).', 'El beneficio mensual.', 'El número de clientes que repiten.', 'El coste por cliente.'], a: 0,
+  ex: 'Las métricas clave útiles miden comportamientos que importan: compras, repetición, pedidos.' },
+
+{ id: 'cafe5a', m: 5, ce: 'c', biz: 'cafe', t: 'classify', tag: 'Lean Canvas de la cafetería', pts: 5, cats: LEAN,
+  q: 'Coloca cada carta en su bloque del Lean Canvas de Héctor.',
+  it: [['Nada abierto antes de las 7:00 en el polígono.', 0], ['Trabajadores del turno de mañana del polígono.', 1], ['Desayuno caliente y sano antes de entrar a trabajar.', 2], ['Carrito con pedido anticipado por mensaje.', 3], ['Grupo de mensajería de las empresas y la puerta del polígono.', 4], ['Venta de desayunos a 3,50 €.', 5], ['Alquiler del carrito, ingredientes y licencia.', 6], ['Pedidos repetidos por semana.', 7], ['Acuerdo con las empresas para avisar a los turnos.', 8]],
+  ex: 'Cada carta tiene su bloque. Fíjate en la métrica: «pedidos repetidos» indica avance real; «me gusta» sería vanidad.' },
+{ id: 'cafe5b', m: 5, ce: 'c', biz: 'cafe', t: 'num', tag: 'Punto de equilibrio de la cafetería', a: 300, tol: 0, unit: 'desayunos al mes',
+  q: 'Desayuno a 3,50 €; coste variable 1,50 € por desayuno; costes fijos 600 € al mes. ¿Cuántos desayunos al mes necesita vender Héctor para cubrir costes?',
+  ex: '600 ÷ (3,50 − 1,50) = 600 ÷ 2 = 300 desayunos al mes (unos 14 al día laborable). Es realista si el turno tiene suficientes personas.' },
+{ id: 'sost5a', m: 5, ce: 'c', biz: 'sost', t: 'classify', tag: 'Lean Canvas de productos sostenibles', pts: 5, cats: LEAN,
+  q: 'Coloca cada carta en su bloque del Lean Canvas de Noa.',
+  it: [['Discusiones por lo común y montañas de envases.', 0], ['Estudiantes que comparten piso.', 1], ['Compra común sostenible sin peleas por las cuentas.', 2], ['Pedido a granel con el gasto repartido automáticamente.', 3], ['Grupos de pisos de la universidad y tablones de residencias.', 4], ['Comisión de 3 € por pedido común.', 5], ['Envases reutilizables, transporte y plataforma de pago.', 6], ['Pisos que repiten pedido cada mes.', 7], ['Acuerdo con la asociación de estudiantes.', 8]],
+  ex: 'La métrica útil es la repetición. La ventaja injusta es algo difícil de copiar, como un acuerdo exclusivo.' },
+{ id: 'sost5b', m: 5, ce: 'c', biz: 'sost', t: 'num', tag: 'Punto de equilibrio de productos sostenibles', a: 20, tol: 0, unit: 'kits al mes',
+  q: 'Kit de inicio a 25 €; coste variable 15 € por kit; costes fijos 200 € al mes. ¿Cuántos kits al mes necesita vender Noa para cubrir costes?',
+  ex: '200 ÷ (25 − 15) = 200 ÷ 10 = 20 kits al mes.' },
+{ id: 'seg5a', m: 5, ce: 'c', biz: 'seg', t: 'classify', tag: 'Lean Canvas de segunda mano', pts: 5, cats: LEAN,
+  q: 'Coloca cada carta en su bloque del Lean Canvas de Julián.',
+  it: [['Lo infantil se queda pequeño y no se fían del estado de lo usado.', 0], ['Familias con bebés y peques del barrio.', 1], ['Segunda mano infantil revisada y con garantía, sin plantones.', 2], ['Punto de entrega con revisión del estado.', 3], ['Grupos de la guardería y del centro de salud.', 4], ['Comisión de 6 € por venta.', 5], ['Local pequeño, productos de limpieza y seguro.', 6], ['Ventas cerradas por semana.', 7], ['Confianza de la red de familias de la guardería.', 8]],
+  ex: 'La propuesta de valor responde a los dos problemas validados: plantones y desconfianza.' },
+{ id: 'seg5b', m: 5, ce: 'c', biz: 'seg', t: 'num', tag: 'Punto de equilibrio de segunda mano', a: 30, tol: 0, unit: 'ventas al mes',
+  q: 'Comisión de 6 € por venta; coste variable 1 € por venta; costes fijos 150 € al mes. ¿Cuántas ventas al mes necesita Julián para cubrir costes?',
+  ex: '150 ÷ (6 − 1) = 150 ÷ 5 = 30 ventas al mes.' },
+
+/* ---------------- MISIÓN 6 · La prueba de fuego ---------------- */
+{ id: 'g6a', m: 6, ce: 'b', biz: '*', t: 'classify', tag: 'Interés declarado e intención de compra',
+  q: 'Clasifica cada dato de una prueba.',
+  cats: ['Interés declarado', 'Intención de compra verificada'],
+  it: [['«Me encanta, avísame cuando abras».', 0], ['12 personas pagan por adelantado.', 1], ['Reserva con una señal de 5 €.', 1], ['200 «me gusta» en la publicación.', 0], ['Compra repetida la segunda semana.', 1], ['«Lo compraría seguro».', 0]],
+  ex: 'La intención de compra se verifica con un compromiso real: pago, señal o compra repetida.' },
+{ id: 'g6b', m: 6, ce: 'b', biz: '*', t: 'mcq', tag: 'Qué mide un folleto',
+  q: 'Repartes un folleto y 40 personas dicen que les interesa. Un folleto mide…',
+  o: ['Intención de compra verificada.', 'Solo interés declarado.', 'El precio óptimo.', 'La viabilidad del negocio.'], a: 1,
+  ex: 'El folleto no pide ningún compromiso: mide interés declarado. Es barato, pero informa poco.' },
+{ id: 'g6c', m: 6, ce: 'c', biz: '*', t: 'mcq', tag: 'Tamaño de la muestra',
+  q: 'En una prueba con 20 personas, 4 pagan (20 %). Si 2 personas hubieran decidido otra cosa…',
+  o: ['El porcentaje apenas cambiaría.', 'El porcentaje cambiaría mucho: con muestras pequeñas hay que ser prudente.', 'El 20 % está garantizado.', 'Habría que multiplicar por 100.'], a: 1,
+  ex: 'Con 20 personas, 2 respuestas cambian el resultado 10 puntos. Una prueba pequeña reduce la incertidumbre, pero no promete el éxito.' },
+{ id: 'g6d', m: 6, ce: 'c', biz: '*', t: 'mcq', tag: 'Probar con el grupo correcto',
+  q: 'Tu cliente es el turno de mañana, pero haces la prueba con universitarios porque es más fácil. Los resultados…',
+  o: ['Sirven igual: un cliente es un cliente.', 'Hablan de universitarios, no de tu segmento.', 'Son mejores porque hay más gente.', 'Validan el problema.'], a: 1,
+  ex: 'Probar con el grupo equivocado da resultados del grupo equivocado.' },
+{ id: 'g6e', m: 6, ce: 'b', biz: '*', t: 'mcq', tag: 'Qué es pivotar',
+  q: '¿Qué significa pivotar?',
+  o: ['Abandonar la idea.', 'Cambiar un elemento fundamental (segmento, problema o solución) a partir de lo aprendido, manteniendo lo validado.', 'Subir el precio.', 'Hacer más publicidad.'], a: 1,
+  ex: 'Pivotar es reorientar con datos. No es empezar de cero ni rendirse.' },
+
+{ id: 'cafe6a', m: 6, ce: 'b', biz: 'cafe', t: 'dec', tag: 'Diseño de la prueba',
+  q: '¿Qué prueba le recomiendas a Héctor para validar el carrito del alba?',
+  o: [
+    { t: 'Piloto de una semana en la puerta del polígono con pedido anticipado y pago (150 €).', q: 3, fx: { cap: -150, val: 8 }, why: 'Mide compra real en el segmento con un gasto asumible.' },
+    { t: 'Preventa: bonos de 5 desayunos pagados por adelantado (80 €).', q: 3, fx: { cap: -80, val: 8 }, why: 'Mide compromiso real con poco gasto.' },
+    { t: 'Folleto con encuesta de interés (40 €).', q: 1, fx: { cap: -40, val: 2 }, why: 'Barato, pero solo mide interés declarado.' },
+    { t: 'Comprar ya un local y reformarlo (900 €).', q: 0, fx: { cap: -900, via: -10 }, why: 'Gasto enorme sin evidencias de compra.' },
+    { t: 'Probar en la universidad porque hay más gente (60 €).', q: 0, fx: { cap: -60, val: -2 }, why: 'Prueba con el grupo equivocado.' }
+  ],
+  ex: 'La mejor prueba mide compromiso real (pago) en el segmento correcto con el menor gasto posible.' },
+{ id: 'cafe6b', m: 6, ce: 'b', biz: 'cafe', t: 'classify', tag: 'Interpretar los datos de la prueba',
+  ctx: '<b>Resultados del piloto</b>: pasan 120 trabajadores · 70 se acercan · 45 prueban · <b>28 pagan por adelantado</b> la semana siguiente. Comentarios: «el bocadillo frío no», «si hubiera algo salado caliente…».',
+  q: '¿Qué afirmaciones se sostienen con estos datos?',
+  cats: ['Respaldada por los datos', 'No se sostiene'],
+  it: [['28 personas han pagado: hay intención de compra verificada.', 0], ['El negocio tendrá éxito seguro.', 1], ['Como se acercaron 70, venderemos 70 al día.', 1], ['Piden algo salado y caliente: conviene ajustar la oferta.', 0], ['Una semana con 120 personas no garantiza el resultado a largo plazo.', 0], ['Al 100 % del polígono le encanta.', 1]],
+  ex: 'El pago es compromiso real. Acercarse no es comprar, y ninguna prueba garantiza el éxito.' },
+{ id: 'cafe6c', m: 6, ce: 'c', biz: 'cafe', t: 'dec', tag: 'Decisión tras la prueba', role: 'decision',
+  ctx: 'Recuerda: 28 de 45 que probaron pagaron por adelantado y piden algo salado y caliente.',
+  q: '¿Qué decisión le recomiendas a Héctor?',
+  o: [
+    { t: 'Modificar el servicio: añadir un bocadillo caliente y mantener el pedido anticipado.', q: 3, end: 'B', fx: { via: 8, val: 4 }, why: 'Los datos muestran compra real y una mejora clara.' },
+    { t: 'Mantener la idea tal cual: ya hay pago verificado.', q: 2, end: 'A', fx: { via: 4 }, why: 'Hay pago verificado, aunque se ignora una petición repetida.' },
+    { t: 'Investigar más antes de decidir.', q: 2, end: 'D', fx: { val: 2 }, why: 'Prudente, aunque los datos ya eran bastante claros.' },
+    { t: 'Cambiar de segmento a los sanitarios.', q: 1, end: 'B', fx: { via: -2 }, why: 'Los datos del segmento actual son buenos: el cambio no está justificado.' },
+    { t: 'Abandonar: no todo el mundo pagó.', q: 0, end: 'D', fx: { via: -6 }, why: 'Se descarta una idea con evidencias favorables.' }
+  ],
+  ex: 'Con pago verificado y una petición clara, lo más coherente es modificar el servicio. Mantenerlo es defendible, pero ignora lo aprendido.' },
+
+{ id: 'sost6a', m: 6, ce: 'b', biz: 'sost', t: 'dec', tag: 'Diseño de la prueba',
+  q: '¿Qué prueba le recomiendas a Noa para validar la compra común?',
+  o: [
+    { t: 'Primer pedido común con 3–5 pisos y señal de 10 € por piso (80 €).', q: 3, fx: { cap: -80, val: 8 }, why: 'Mide compromiso real con pocos pisos.' },
+    { t: 'Piloto de un mes con 10 pisos (150 €).', q: 3, fx: { cap: -150, val: 8 }, why: 'Mide uso y repetición en el segmento.' },
+    { t: 'Más publicaciones para conseguir «me gusta» (40 €).', q: 1, fx: { cap: -40, val: 0 }, why: 'Solo interés declarado, otra vez.' },
+    { t: 'Comprar stock para 500 cajas (900 €).', q: 0, fx: { cap: -900, via: -10 }, why: 'Gasto enorme sin evidencias de compra.' },
+    { t: 'Probar con familias del barrio (60 €).', q: 0, fx: { cap: -60, val: -2 }, why: 'Prueba con el grupo equivocado.' }
+  ],
+  ex: 'La mejor prueba pide un compromiso real a pocos pisos del segmento.' },
+{ id: 'sost6b', m: 6, ce: 'b', biz: 'sost', t: 'classify', tag: 'Interpretar los datos de la prueba',
+  ctx: '<b>Resultados</b>: 40 pisos contactados · 22 dicen que les interesa · <b>9 pagan la señal</b> del primer pedido común. Caja mensual (prueba paralela): 0 suscripciones. Comentario: «lo mejor es no tener que cuadrar cuentas».',
+  q: '¿Qué afirmaciones se sostienen con estos datos?',
+  cats: ['Respaldada por los datos', 'No se sostiene'],
+  it: [['9 pisos han pagado: hay intención de compra verificada.', 0], ['Como 22 dijeron que les interesa, tendremos 22 clientes.', 1], ['La caja mensual no ha generado compromiso.', 0], ['Lo que más valoran es repartir el gasto sin discusiones.', 0], ['Todos los estudiantes de la ciudad lo comprarán.', 1], ['Con 40 pisos ya está garantizado el éxito.', 1]],
+  ex: 'El interés declarado (22) no es compra. La caja sin suscripciones es una evidencia en contra de la hipótesis inicial.' },
+{ id: 'sost6c', m: 6, ce: 'c', biz: 'sost', t: 'dec', tag: 'Decisión tras la prueba', role: 'decision',
+  ctx: 'Recuerda: 9 pisos pagaron la señal de la compra común; la caja mensual tuvo 0 suscripciones.',
+  q: '¿Qué decisión le recomiendas a Noa?',
+  o: [
+    { t: 'Modificar: abandonar la caja mensual y centrarse en la compra común repartida.', q: 3, end: 'B', fx: { via: 8, val: 4 }, why: 'Se sigue lo que los datos respaldan.' },
+    { t: 'Investigar más con otro grupo de pisos.', q: 2, end: 'D', fx: { val: 2 }, why: 'Prudente; los datos ya apuntaban una dirección.' },
+    { t: 'Mantener la caja mensual: tuvo 300 «me gusta».', q: 0, end: 'A', fx: { via: -8 }, why: 'Se mantiene una idea con datos en contra.' },
+    { t: 'Cambiar de segmento a residencias.', q: 1, end: 'B', fx: { via: -1 }, why: 'Cambio no justificado por los datos.' },
+    { t: 'Abandonar el proyecto entero.', q: 0, end: 'D', fx: { via: -6 }, why: 'Se descarta también lo que sí funcionó.' }
+  ],
+  ex: 'Los datos validan la compra común y desmienten la caja: hay que pivotar hacia lo validado.' },
+
+{ id: 'seg6a', m: 6, ce: 'b', biz: 'seg', t: 'dec', tag: 'Diseño de la prueba',
+  q: '¿Qué prueba le recomiendas a Julián para validar el punto de entrega?',
+  o: [
+    { t: 'Jornada piloto de un sábado con punto de entrega y revisión (150 €).', q: 3, fx: { cap: -150, val: 8 }, why: 'Mide uso real con un gasto asumible.' },
+    { t: 'Reservas con señal de 3 € para la primera jornada (80 €).', q: 3, fx: { cap: -80, val: 8 }, why: 'Mide compromiso real antes de abrir.' },
+    { t: 'Encuesta online sobre si usarían la app (40 €).', q: 1, fx: { cap: -40, val: 1 }, why: 'Hipotética: solo interés declarado.' },
+    { t: 'Pagar al programador para desarrollar la app (900 €).', q: 0, fx: { cap: -900, via: -10 }, why: 'Gasto enorme sin evidencias.' },
+    { t: 'Probar con quienes ya venden en plataformas (60 €).', q: 0, fx: { cap: -60, val: -2 }, why: 'Grupo sin el problema.' }
+  ],
+  ex: 'Antes de desarrollar ninguna app hay que comprobar con poco dinero que las familias usan y pagan el servicio.' },
+{ id: 'seg6b', m: 6, ce: 'b', biz: 'seg', t: 'classify', tag: 'Interpretar los datos de la prueba',
+  ctx: '<b>Resultados de la jornada</b>: pasan 200 vecinos · 82 se interesan · 60 lo prueban · <b>40 dejan artículos o pagan</b>. Muchas familias piden garantía de limpieza.',
+  q: '¿Qué afirmaciones se sostienen con estos datos?',
+  cats: ['Respaldada por los datos', 'No se sostiene'],
+  it: [['Hay personas que han pagado: intención de compra verificada.', 0], ['Como el 41 % se interesó, venderemos al 41 % del barrio.', 1], ['La garantía de limpieza es importante para las familias.', 0], ['El negocio tendrá éxito seguro.', 1], ['Una jornada no basta para saber si repetirán.', 0], ['Ya se puede desarrollar la app con IA.', 1]],
+  ex: 'Interés no es compra. Una sola jornada reduce la incertidumbre, pero no la elimina.' },
+{ id: 'seg6c', m: 6, ce: 'c', biz: 'seg', t: 'dec', tag: 'Decisión tras la prueba', role: 'decision',
+  ctx: 'Recuerda: 40 de 60 que probaron dejaron artículos o pagaron; piden garantía de limpieza.',
+  q: '¿Qué decisión le recomiendas a Julián?',
+  o: [
+    { t: 'Modificar: añadir la garantía de limpieza y repetir la jornada cada mes.', q: 3, end: 'B', fx: { via: 8, val: 4 }, why: 'Se incorpora lo aprendido.' },
+    { t: 'Mantener el punto de entrega tal cual.', q: 2, end: 'A', fx: { via: 4 }, why: 'Hay pago verificado, aunque se ignora una petición repetida.' },
+    { t: 'Investigar más antes de seguir.', q: 2, end: 'D', fx: { val: 2 }, why: 'Prudente, aunque los datos ya eran claros.' },
+    { t: 'Volver a la app de barrio.', q: 0, end: 'C', fx: { via: -10 }, why: 'Se abandona lo validado por la idea inicial sin evidencias.' },
+    { t: 'Abandonar el proyecto.', q: 0, end: 'D', fx: { via: -6 }, why: 'Se descarta con datos favorables.' }
+  ],
+  ex: 'Con compra verificada y una petición clara (limpieza), modificar el servicio es lo más coherente.' },
+
+/* ---------------- MISIÓN 7 · ¿Todo vale? ---------------- */
+{ id: 'g7a', m: 7, ce: 'd', biz: '*', t: 'classify', tag: 'Balance social',
+  q: 'Clasifica estos efectos de un pequeño negocio de barrio para su balance social.',
+  cats: ['Efecto positivo', 'Efecto negativo'],
+  it: [['Crea empleo en el barrio.', 0], ['Genera residuos de envases.', 1], ['Reduce lo que acaba en la basura.', 0], ['Aumenta el tráfico de furgonetas.', 1], ['Ofrece un servicio accesible para todas las personas.', 0], ['Hace ruido a primera hora.', 1]],
+  ex: 'Todo negocio tiene efectos positivos y negativos. El balance social ayuda a verlos y a proponer medidas para reducir los negativos.' },
+{ id: 'g7b', m: 7, ce: 'd', biz: '*', t: 'multi', tag: 'Partes afectadas',
+  q: 'Un negocio contrata a personas sin darlas de alta en la Seguridad Social. ¿A quién afecta? (marca todas)',
+  o: ['A la plantilla: sin protección ante accidentes, paro o jubilación.', 'A la sociedad: cotizaciones e impuestos que no se pagan.', 'A las empresas que sí cumplen: competencia desleal.', 'A nadie: es un asunto interno.'], a: [0, 1, 2],
+  ex: 'Además de ser ilegal, perjudica a la plantilla, a la sociedad y a la competencia que cumple.' },
+{ id: 'g7c', m: 7, ce: 'd', biz: '*', t: 'tf', tag: 'Ética y dinero',
+  q: 'La ética siempre resta dinero a un negocio.', o: ['Verdadero', 'Falso'], a: 1,
+  ex: 'Falso. Hay opciones éticas que ahorran a medio plazo (vaso retornable), que cuestan menos de lo que parece (empresas de inserción) o que amplían clientela (accesibilidad). Lo poco ético tiene riesgos: sanciones y pérdida de confianza.' },
+{ id: 'g7d', m: 7, ce: 'd', biz: '*', t: 'mcq', tag: 'Qué es un balance social',
+  q: '¿Qué es un balance social?',
+  o: ['El balance contable de fin de año.', 'El análisis de los efectos positivos y negativos de la actividad sobre las personas y el entorno, con medidas de mejora.', 'Una lista de donaciones a ONG.', 'El número de seguidores en redes.'], a: 1,
+  ex: 'El balance social mira más allá del dinero: personas, entorno y medidas para mejorar.' },
+{ id: 'g7e', m: 7, ce: 'd', biz: '*', t: 'mcq', tag: 'Legal y justo',
+  q: 'Una opción es legal, pero perjudica a un colectivo. ¿Qué conclusión es correcta?',
+  o: ['Si es legal, es ético.', 'Que algo sea legal no lo convierte automáticamente en justo: hay que valorar a quién afecta.', 'Solo importa si da dinero.', 'Hay que hacerlo antes de que lo prohíban.'], a: 1,
+  ex: 'La pregunta clave: «¿es legal? Y aunque lo fuera, ¿sería justo?»' },
+
+{ id: 'cafe7a', m: 7, ce: 'd', biz: 'cafe', t: 'dec', tag: 'Dilema: los vasos', ethic: true,
+  q: '¿Qué vasos le recomiendas a Héctor para el carrito?',
+  o: [
+    { t: 'Vaso retornable con fianza de 1 €.', q: 3, fx: { cap: -40, imp: 8, conf: 3 }, why: 'Cuesta al principio y ahorra a medio plazo; menos residuos.' },
+    { t: 'Vasos compostables, algo más caros.', q: 2, fx: { cap: -20, imp: 4 }, why: 'Mejora el impacto, aunque sigue generando residuos.' },
+    { t: 'Vasos de plástico de un solo uso, los más baratos.', q: 0, fx: { imp: -8, conf: -3 }, why: 'Más residuos en el polígono.', law: 'La normativa de residuos limita cada vez más los plásticos de un solo uso.' }
+  ],
+  ex: 'La opción ética (retornable) además ahorra a medio plazo.' },
+{ id: 'cafe7b', m: 7, ce: 'd', biz: 'cafe', t: 'dec', tag: 'Dilema: los datos de los clientes', ethic: true,
+  q: 'Una marca de bebidas energéticas ofrece 200 € por la lista de teléfonos de los clientes del carrito. ¿Qué le recomiendas?',
+  o: [
+    { t: 'Usar los datos solo para gestionar pedidos, con consentimiento y opción de baja.', q: 3, fx: { imp: 6, conf: 6 }, why: 'Respeta la privacidad y la confianza.' },
+    { t: 'Preguntar a cada cliente si quiere recibir ofertas de la marca.', q: 2, fx: { imp: 2, conf: 2 }, why: 'Con consentimiento expreso; mejor no mezclarlo con el servicio.' },
+    { t: 'Vender la lista: nadie se enterará.', q: 0, fx: { cap: 200, imp: -10, conf: -12 }, why: 'Comercia con datos personales sin consentimiento.', law: 'El RGPD exige consentimiento para ceder datos personales; cederlos sin él es una infracción.' }
+  ],
+  ex: 'Los datos personales no se ceden sin consentimiento (RGPD). La confianza del cliente vale más que 200 €.' },
+{ id: 'cafe7c', m: 7, ce: 'd', biz: 'cafe', t: 'dec', tag: 'Dilema: quién atiende a las 5:30', ethic: true,
+  q: 'Héctor necesita a alguien para atender el carrito de 5:30 a 7:30. ¿Qué le recomiendas?',
+  o: [
+    { t: 'Contrato con alta en la Seguridad Social y horario respetando los descansos.', q: 3, fx: { cap: -60, imp: 6, conf: 2 }, why: 'Trabajo con derechos.' },
+    { t: 'Contratar a través de una empresa de inserción laboral.', q: 3, fx: { cap: -40, imp: 8, conf: 3 }, why: 'Trabajo con derechos e impacto social; puede costar menos de lo que parece.' },
+    { t: 'Pagar en negro a un estudiante.', q: 0, fx: { imp: -10, conf: -6 }, why: 'Sin derechos ni protección.', law: 'Trabajar sin alta en la Seguridad Social es ilegal y deja a la persona sin protección.' }
+  ],
+  ex: 'Las condiciones laborales dignas son parte del modelo de negocio.' },
+{ id: 'cafe7d', m: 7, ce: 'd', biz: 'cafe', t: 'dec', tag: 'Dilema: accesibilidad del carrito', ethic: true,
+  q: 'El carrito más barato tiene un mostrador muy alto y una carta con letra pequeña. ¿Qué recomiendas?',
+  o: [
+    { t: 'Mostrador a dos alturas y carta grande y clara.', q: 3, fx: { cap: -30, imp: 6, conf: 3 }, why: 'Accesible para todas las personas; amplía clientela.' },
+    { t: 'Dejarlo como está: casi todos son de pie.', q: 0, fx: { imp: -8, conf: -3 }, why: 'Excluye a personas usuarias de silla de ruedas o con baja visión.', law: 'La normativa de accesibilidad exige condiciones básicas de acceso a los servicios abiertos al público.' }
+  ],
+  ex: 'La accesibilidad no es un extra: es un derecho y además amplía la clientela.' },
+
+{ id: 'sost7a', m: 7, ce: 'd', biz: 'sost', t: 'dec', tag: 'Dilema: los envases', ethic: true,
+  q: 'Para el pedido común, ¿qué envases le recomiendas a Noa?',
+  o: [
+    { t: 'Envases reutilizables que se recogen en el siguiente pedido.', q: 3, fx: { cap: -40, imp: 8, conf: 3 }, why: 'Coherente con la propuesta sostenible; ahorra a medio plazo.' },
+    { t: 'Cartón reciclado de un solo uso.', q: 2, fx: { cap: -20, imp: 3 }, why: 'Mejor que plástico, aunque genera residuos.' },
+    { t: 'Bolsas de plástico baratas: total, el producto es sostenible.', q: 0, fx: { imp: -8, conf: -6 }, why: 'Contradice la propuesta de valor y genera residuos.', law: 'Presentar como sostenible algo que no lo es puede ser publicidad engañosa.' }
+  ],
+  ex: 'Un negocio sostenible debe serlo de verdad: si no, pierde la confianza (y puede incurrir en publicidad engañosa).' },
+{ id: 'sost7b', m: 7, ce: 'd', biz: 'sost', t: 'dec', tag: 'Dilema: los datos de consumo', ethic: true,
+  q: 'Un supermercado ofrece pagar por los datos de consumo de cada piso. ¿Qué le recomiendas?',
+  o: [
+    { t: 'No cederlos; usar solo datos agregados y anónimos para mejorar el servicio.', q: 3, fx: { imp: 6, conf: 6 }, why: 'Respeta la privacidad.' },
+    { t: 'Pedir consentimiento expreso a cada piso antes de cederlos.', q: 2, fx: { imp: 2, conf: 1 }, why: 'Legal con consentimiento, aunque arriesga la confianza.' },
+    { t: 'Venderlos sin avisar.', q: 0, fx: { cap: 150, imp: -10, conf: -12 }, why: 'Comercia con datos personales.', law: 'El RGPD exige consentimiento para ceder datos personales.' }
+  ],
+  ex: 'Los datos personales no se ceden sin consentimiento.' },
+{ id: 'sost7c', m: 7, ce: 'd', biz: 'sost', t: 'dec', tag: 'Dilema: el reparto', ethic: true,
+  q: 'Noa necesita a alguien que reparta los pedidos. ¿Qué le recomiendas?',
+  o: [
+    { t: 'Contrato a tiempo parcial con alta y bicicleta de carga de la empresa.', q: 3, fx: { cap: -60, imp: 8, conf: 2 }, why: 'Trabajo con derechos y bajo impacto.' },
+    { t: 'Colaborar con una cooperativa de reparto en bicicleta.', q: 3, fx: { cap: -50, imp: 7, conf: 2 }, why: 'Economía social y entrega sostenible.' },
+    { t: 'Que reparta como «autónomo» aunque trabaje solo para ella y con su horario.', q: 0, fx: { imp: -10, conf: -5 }, why: 'Falso autónomo.', law: 'Si hay dependencia y horario fijado por la empresa, es una relación laboral: el falso autónomo es ilegal.' }
+  ],
+  ex: 'La figura del falso autónomo encubre una relación laboral sin derechos.' },
+{ id: 'sost7d', m: 7, ce: 'd', biz: 'sost', t: 'dec', tag: 'Dilema: la web de pedidos', ethic: true,
+  q: 'La plantilla de web más barata no funciona con lectores de pantalla. ¿Qué recomiendas?',
+  o: [
+    { t: 'Usar una plantilla accesible, aunque cueste un poco más.', q: 3, fx: { cap: -30, imp: 6, conf: 3 }, why: 'Accesible para todas las personas.' },
+    { t: 'La barata: las personas ciegas pueden pedir por teléfono.', q: 0, fx: { imp: -8, conf: -3 }, why: 'Excluye a parte de la clientela.', law: 'La normativa de accesibilidad exige condiciones básicas de acceso a los servicios.' }
+  ],
+  ex: 'Diseñar accesible desde el principio es más barato que adaptar después.' },
+
+{ id: 'seg7a', m: 7, ce: 'd', biz: 'seg', t: 'dec', tag: 'Dilema: limpiar los artículos infantiles', ethic: true,
+  q: '¿Cómo recomiendas limpiar los artículos infantiles?',
+  o: [
+    { t: 'Limpieza con productos aptos para bebés y etiqueta de revisión.', q: 3, fx: { cap: -40, imp: 6, conf: 6 }, why: 'Seguro y genera confianza.' },
+    { t: 'Que cada familia limpie lo que trae, con una guía.', q: 2, fx: { imp: 2, conf: 1 }, why: 'Barato, pero menos garantía.' },
+    { t: 'Desinfectante industrial barato.', q: 0, fx: { imp: -10, conf: -8 }, why: 'Puede dejar residuos químicos en productos que usarán bebés.', law: 'Los productos para la infancia deben cumplir requisitos de seguridad.' }
+  ],
+  ex: 'La seguridad de los bebés no se negocia, y además es la razón de confianza de las familias.' },
+{ id: 'seg7b', m: 7, ce: 'd', biz: 'seg', t: 'dec', tag: 'Dilema: las fotos de las casas', ethic: true,
+  q: 'Para recoger muebles, el equipo hace fotos en casa de los clientes. Un portal inmobiliario quiere comprarlas. ¿Qué recomiendas?',
+  o: [
+    { t: 'No cederlas: usarlas solo para el servicio y borrarlas después.', q: 3, fx: { imp: 6, conf: 8 }, why: 'Respeta la intimidad.' },
+    { t: 'Venderlas al portal.', q: 0, fx: { cap: 150, imp: -10, conf: -12 }, why: 'Comercia con la intimidad de los clientes.', law: 'El RGPD protege las imágenes que identifican a personas o viviendas: cederlas sin consentimiento es una infracción.' }
+  ],
+  ex: 'Las imágenes de una vivienda son datos personales protegidos.' },
+{ id: 'seg7c', m: 7, ce: 'd', biz: 'seg', t: 'dec', tag: 'Dilema: quién carga los muebles', ethic: true,
+  q: '¿Quién carga los muebles voluminosos?',
+  o: [
+    { t: 'Contratar por horas los sábados, con alta y formación en carga segura.', q: 3, fx: { cap: -60, imp: 6, conf: 3 }, why: 'Trabajo con derechos y seguridad.' },
+    { t: 'Voluntarios del barrio a cambio de nada.', q: 1, fx: { imp: -2 }, why: 'Trabajo sin retribución ni protección en una actividad de riesgo.' },
+    { t: 'Chicos jóvenes sin contrato, pagando en efectivo.', q: 0, fx: { imp: -10, conf: -5 }, why: 'Sin derechos ni seguro ante lesiones.', law: 'Trabajar sin alta en la Seguridad Social es ilegal.' }
+  ],
+  ex: 'Cargar muebles tiene riesgo: formación y alta son imprescindibles.' },
+{ id: 'seg7d', m: 7, ce: 'd', biz: 'seg', t: 'dec', tag: 'Dilema: el punto de entrega', ethic: true,
+  q: 'Hay dos locales: uno con escalones (gratis) y otro a pie de calle (30 € al mes). ¿Cuál recomiendas?',
+  o: [
+    { t: 'El local a pie de calle.', q: 3, fx: { cap: -30, imp: 6, conf: 4 }, why: 'Accesible para movilidad reducida… y para quien lleva un carrito.' },
+    { t: 'El de escalones porque es gratis.', q: 0, fx: { imp: -8, conf: -4 }, why: 'Paradójico: el cliente principal (familias con carrito) tiene problemas para entrar.', law: 'La normativa de accesibilidad exige condiciones básicas de acceso a los servicios abiertos al público.' }
+  ],
+  ex: 'La accesibilidad amplía clientela: aquí, además, es tu cliente principal.' },
+
+/* ---------------- MISIÓN 8 · El gran lanzamiento ---------------- */
+{ id: 'g8a', m: 8, ce: 'c', biz: '*', t: 'order', tag: 'Partes del pitch',
+  q: 'Ordena las siete partes del pitch.',
+  it: ['Problema', 'Cliente', 'Solución', 'Propuesta de valor', 'Evidencias', 'Modelo de negocio', 'Aspectos éticos y sociales'],
+  ex: 'Problema → cliente → solución → propuesta de valor → evidencias → modelo de negocio → aspectos éticos y sociales.' },
+{ id: 'g8b', m: 8, ce: 'g', biz: '*', t: 'classify', tag: 'Afirmaciones honestas',
+  q: 'El jurado contrasta cada frase con el historial. Clasifícalas.',
+  cats: ['Respaldada por evidencias', 'Sin respaldo / exageración'],
+  it: [['«12 de 40 personas pagaron por adelantado en el piloto».', 0], ['«El negocio tendrá éxito seguro».', 1], ['«Entrevistamos a 5 personas del segmento y 4 describieron el problema».', 0], ['«Todo el mundo lo necesita».', 1], ['«Como el 41 % dijo que le interesaba, venderemos al 41 % del barrio».', 1], ['«Ajustamos el horario tras la prueba».', 0]],
+  ex: 'Un pitch honesto solo afirma lo que puede demostrar.' },
+
+{ id: 'cafe8a', m: 8, ce: 'a', biz: 'cafe', t: 'pitch', tag: 'Pitch de la cafetería', pts: 7,
+  q: 'Elige, para cada parte del pitch de Héctor, la frase que mejor puede defender ante el jurado.',
+  parts: [
+    { p: 'Problema', ce: 'a', o: [['Quienes entran a las 6:00 en el polígono no tienen dónde desayunar caliente.', 2], ['La gente no tiene tiempo para nada.', 0], ['Faltan cafeterías en la ciudad.', 1]] },
+    { p: 'Cliente', ce: 'a', o: [['Trabajadores del turno de mañana del polígono.', 2], ['Cualquier persona que tome café.', 0], ['Trabajadores en general.', 1]] },
+    { p: 'Solución', ce: 'b', o: [['Carrito del alba con pedido anticipado y bocadillo caliente, como pidieron en el piloto.', 2], ['Una cadena de cafeterías con app propia.', 0], ['Un carrito de café.', 1]] },
+    { p: 'Propuesta de valor', ce: 'b', o: [['Desayuno caliente y sano antes de entrar, sin perder tiempo.', 2], ['El mejor café del mundo.', 0], ['Café rápido.', 1]] },
+    { p: 'Evidencias', ce: 'g', o: [['Entrevistas a 4 personas del turno y 28 pagos por adelantado en una semana.', 2], ['A todo el mundo le encanta.', 0], ['Mucha gente se acercó al carrito.', 1]] },
+    { p: 'Modelo de negocio', ce: 'c', o: [['Desayuno a 3,50 €; necesitamos 300 al mes para cubrir costes.', 2], ['Será gratis al principio y el dinero ya llegará.', 0], ['Venderemos mucho.', 1]] },
+    { p: 'Aspectos éticos y sociales', ce: 'd', o: [['Vaso retornable, contrato con derechos y carrito accesible.', 2], ['Somos sostenibles porque lo decimos.', 0], ['Intentaremos contaminar poco.', 1]] }
+  ],
+  ex: 'Las frases con más peso son concretas y salen del historial. Las exageraciones restan credibilidad.' },
+{ id: 'sost8a', m: 8, ce: 'a', biz: 'sost', t: 'pitch', tag: 'Pitch de productos sostenibles', pts: 7,
+  q: 'Elige, para cada parte del pitch de Noa, la frase que mejor puede defender ante el jurado.',
+  parts: [
+    { p: 'Problema', ce: 'a', o: [['En los pisos compartidos se discute por lo común y se generan montañas de envases.', 2], ['Lo sostenible es caro.', 0], ['Los estudiantes contaminan.', 1]] },
+    { p: 'Cliente', ce: 'a', o: [['Estudiantes que comparten piso.', 2], ['Todos los jóvenes concienciados.', 0], ['Estudiantes.', 1]] },
+    { p: 'Solución', ce: 'b', o: [['Compra común a granel con el gasto repartido automáticamente.', 2], ['Caja mensual sorpresa para todo el mundo.', 0], ['Productos ecológicos.', 1]] },
+    { p: 'Propuesta de valor', ce: 'b', o: [['Comprar sostenible y más barato sin peleas por las cuentas.', 2], ['Salvaremos el planeta.', 0], ['Productos bonitos.', 1]] },
+    { p: 'Evidencias', ce: 'g', o: [['Entrevistas en pisos y 9 pisos pagaron la señal; la caja tuvo 0 suscripciones.', 2], ['300 «me gusta» lo demuestran.', 0], ['Mucha gente dijo que le interesaba.', 1]] },
+    { p: 'Modelo de negocio', ce: 'c', o: [['Comisión por pedido común; 20 kits al mes cubren costes.', 2], ['Gratis y luego ya veremos.', 0], ['Cobraremos algo.', 1]] },
+    { p: 'Aspectos éticos y sociales', ce: 'd', o: [['Envases reutilizables, reparto en bici con contrato y web accesible.', 2], ['Todo es eco.', 0], ['Reciclaremos.', 1]] }
+  ],
+  ex: 'Las frases con más peso son concretas y salen del historial. Las exageraciones restan credibilidad.' },
+{ id: 'seg8a', m: 8, ce: 'a', biz: 'seg', t: 'pitch', tag: 'Pitch de segunda mano', pts: 7,
+  q: 'Elige, para cada parte del pitch de Julián, la frase que mejor puede defender ante el jurado.',
+  parts: [
+    { p: 'Problema', ce: 'a', o: [['Lo infantil se queda pequeño enseguida y no se fían del estado de lo usado.', 2], ['La gente tiene demasiadas cosas.', 0], ['Vender es difícil.', 1]] },
+    { p: 'Cliente', ce: 'a', o: [['Familias con bebés y peques del barrio.', 2], ['Cualquier persona: es para todo el mundo.', 0], ['Familias.', 1]] },
+    { p: 'Solución', ce: 'b', o: [['Punto de entrega con revisión y garantía de limpieza, como pidieron en la jornada.', 2], ['Una app con inteligencia artificial que lo resuelve todo.', 0], ['Un sitio para vender.', 1]] },
+    { p: 'Propuesta de valor', ce: 'b', o: [['Segunda mano infantil revisada, sin plantones.', 2], ['La mejor plataforma del mundo.', 0], ['Comprar barato.', 1]] },
+    { p: 'Evidencias', ce: 'g', o: [['Entrevistas a 4 familias y 40 personas que dejaron artículos o pagaron en la jornada.', 2], ['El 41 % del barrio nos comprará.', 0], ['A la gente le pareció bien.', 1]] },
+    { p: 'Modelo de negocio', ce: 'c', o: [['Comisión de 6 € por venta; 30 ventas al mes cubren costes.', 2], ['Será gratis para todos y el dinero ya llegará.', 0], ['Ganaremos con publicidad.', 1]] },
+    { p: 'Aspectos éticos y sociales', ce: 'd', o: [['Limpieza segura, local accesible, contratos con derechos y fotos que no se ceden.', 2], ['Somos buena gente.', 0], ['Reutilizar es bueno.', 1]] }
+  ],
+  ex: 'Las frases con más peso son concretas y salen del historial. Las exageraciones restan credibilidad.' }
+];
+
+const DEFAULT_PTS = { mcq: 2, tf: 1, multi: 3, classify: 4, order: 3, num: 3, dec: 3, interview: 4, pitch: 7 };
+const TYPE_NAME = { mcq: 'Opción única', tf: 'Verdadero o falso', multi: 'Respuesta múltiple', classify: 'Clasificar', order: 'Ordenar', num: 'Cálculo', dec: 'Decisión de consultoría', interview: 'Entrevista', pitch: 'Pitch' };
+
+/* ============================================================
+   EXPEDIENTE EMPRENDE · Lógica del juego
+   ============================================================ */
+const TEACHER_CODE = 'IPE2';
+const STORE_KEY = 'expediente_emprende_v1';
+const EXAM_PER_CE = 4;
+const CAMP_GENERIC_PER_MISSION = 3;
+const OK_RATIO = 0.6;
+const AVATARS = ['🦊', '🐼', '🦉', '🐙', '🦁', '🐢', '🐝', '🦄', '🐧', '🐸', '🌵', '🚀'];
+const ITEM_BY_ID = Object.fromEntries(ITEMS.map(it => [it.id, it]));
+
+/* ---------- Utilidades ---------- */
+const $ = (sel, el = document) => el.querySelector(sel);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const strip = s => String(s ?? '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const fmtDate = ts => new Date(ts).toLocaleString('es-ES', { dateStyle: 'short', timeStyle: 'short' });
+const fmtMin = s => Math.max(1, Math.round((s || 0) / 60)) + ' min';
+const fmtClock = s => { s = Math.max(0, Math.ceil(s)); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
+const ptsOf = it => it.pts || DEFAULT_PTS[it.t];
+const levelIdx = pct => { let i = 0; LEVELS.forEach((l, k) => { if (pct >= l.from) i = k; }); return i; };
+const modeName = m => ({ camp: 'Expediente (campaña)', exam: 'Simulacro de examen', review: 'Repaso de errores' }[m]);
+
+/* ---------- Almacenamiento ---------- */
+let canStore = true;
+function loadStore() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    const s = raw ? JSON.parse(raw) : null;
+    if (s && s.v === 1) return s;
+  } catch (e) { canStore = false; }
+  return { v: 1, settings: { text: 1, contrast: false, motion: false, sound: true, voice: false, theme: 'auto' }, attempts: [], review: {} };
+}
+let S = loadStore();
+function save() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); } catch (e) { canStore = false; }
+}
+function curAttempt() { return S.attempts.find(a => a.id === S.current); }
+
+/* ---------- Ajustes y accesibilidad ---------- */
+function applySettings() {
+  const r = document.documentElement, st = S.settings;
+  r.dataset.text = st.text;
+  r.classList.toggle('contrast', !!st.contrast);
+  r.classList.toggle('reduce', !!st.motion || matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if (st.theme === 'light' || st.theme === 'dark') r.dataset.theme = st.theme;
+  else if (st.contrast && matchMedia('(prefers-color-scheme: dark)').matches) r.dataset.theme = 'dark';
+  else delete r.dataset.theme;
+}
+let audioCtx = null;
+function beep(ok) {
+  if (!S.settings.sound) return;
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const notes = ok ? [523, 784] : [330, 247];
+    notes.forEach((f, i) => {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.frequency.value = f; o.type = 'sine';
+      g.gain.setValueAtTime(0.0001, audioCtx.currentTime + i * 0.12);
+      g.gain.exponentialRampToValueAtTime(0.12, audioCtx.currentTime + i * 0.12 + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + i * 0.12 + 0.18);
+      o.connect(g).connect(audioCtx.destination); o.start(audioCtx.currentTime + i * 0.12); o.stop(audioCtx.currentTime + i * 0.12 + 0.2);
+    });
+  } catch (e) { }
+}
+function speak(text) {
+  try {
+    if (!('speechSynthesis' in window)) return toast('Este navegador no tiene voz disponible.');
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(strip(text));
+    u.lang = 'es-ES';
+    const v = speechSynthesis.getVoices().find(v => v.lang && v.lang.startsWith('es'));
+    if (v) u.voice = v;
+    speechSynthesis.speak(u);
+  } catch (e) { }
+}
+function toast(msg) {
+  const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = msg;
+  document.body.appendChild(t); setTimeout(() => t.remove(), 2600);
+}
+
+/* ---------- Modal ---------- */
+function openModal(html, onMount) {
+  const root = $('#modal-root');
+  root.innerHTML = `<div class="modal-back" role="dialog" aria-modal="true"><div class="modal">${html}<div class="btn-row"><button class="btn" data-close>Cerrar</button></div></div></div>`;
+  const back = root.firstElementChild;
+  const close = () => { root.innerHTML = ''; document.removeEventListener('keydown', onKey); };
+  const onKey = e => { if (e.key === 'Escape') close(); };
+  document.addEventListener('keydown', onKey);
+  back.addEventListener('click', e => { if (e.target === back || e.target.hasAttribute('data-close')) close(); });
+  const f = back.querySelector('button, input, textarea, select'); if (f) f.focus();
+  if (onMount) onMount(back.firstElementChild, close);
+  return close;
+}
+
+/* ---------- Navegación ---------- */
+let timerId = null;
+function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
+function render(html) {
+  stopTimer();
+  try { speechSynthesis.cancel(); } catch (e) { }
+  $('#app').innerHTML = html;
+  window.scrollTo(0, 0);
+  const h = $('#app h1, #app h2'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+}
+function startClock(a, onTick) {
+  let last = Date.now(), n = 0;
+  timerId = setInterval(() => {
+    const now = Date.now(); a.elapsed = (a.elapsed || 0) + (now - last) / 1000; last = now;
+    if (onTick) onTick();
+    if (++n % 10 === 0) save();
+  }, 1000);
+}
+
+/* ============================================================
+   PORTADA
+   ============================================================ */
+function screenHome() {
+  S.current = null; save();
+  const open = S.attempts.filter(a => !a.finished);
+  render(`
+  <div class="wrap">
+    <div class="hero">
+      <div class="logo" aria-label="Expediente Emprende"><span class="folder" aria-hidden="true"><span class="q-sign">?</span><span class="e-sign">!</span></span><span>EXPEDIENTE<br>EMPRENDE</span></div>
+      <p class="tagline">Consultoría individual · Prepara el examen de la <b>Unidad 4: El cliente y la idea</b></p>
+      <p class="small muted">IPE II · RA 4 · Criterios a), b), c), d) y g) · Sin conexión ni cuentas</p>
+    </div>
+    ${canStore ? '' : '<div class="card" style="border-color:var(--ko)"><b>Este navegador no permite guardar.</b> Sal del modo incógnito o revisa que no bloquea el almacenamiento local.</div>'}
+    <div class="menu-grid">
+      <button class="btn primary" data-go="camp"><b>📁 Nuevo expediente</b><span>Asesora a una persona emprendedora a lo largo de las 8 misiones. Con explicaciones.</span></button>
+      <button class="btn" data-go="exam"><b>📝 Simulacro de examen</b><span>20 preguntas de todos los criterios, con tiempo opcional. La corrección, al final.</span></button>
+      <button class="btn" data-go="review"><b>🔁 Repaso de errores</b><span>Vuelve a las preguntas que fallaste hasta dominarlas.</span></button>
+      <button class="btn" data-go="fichas"><b>📚 Fichas de repaso</b><span>La teoría imprescindible de las 8 misiones.</span></button>
+      ${open.length ? `<button class="btn" data-go="continue"><b>▶️ Continuar</b><span>${open.length} partida(s) sin terminar en este ordenador.</span></button>` : ''}
+      <button class="btn" data-go="how"><b>❓ Cómo se juega</b><span>Los signos, los indicadores y la nota.</span></button>
+      <button class="btn" data-go="settings"><b>⚙️ Ajustes y accesibilidad</b><span>Texto, contraste, movimiento, sonido y voz.</span></button>
+      <button class="btn ghost" data-go="teacher"><b>🔐 Modo docente</b><span>Respuestas, rúbrica y resultados de este ordenador.</span></button>
+    </div>
+    <p class="small muted" style="margin-top:24px;text-align:center">Los <span class="q-sign">?</span> rojos marcan suposiciones e incertidumbre; los <span class="e-sign">!</span> verdes, evidencias y aciertos.</p>
+  </div>`);
+  $('#app').querySelectorAll('[data-go]').forEach(b => b.onclick = () => {
+    const g = b.dataset.go;
+    if (g === 'camp' || g === 'exam' || g === 'review') screenSetup(g);
+    else if (g === 'fichas') screenFichas();
+    else if (g === 'continue') screenContinue();
+    else if (g === 'how') showHow();
+    else if (g === 'settings') showSettings();
+    else if (g === 'teacher') screenTeacherLogin();
+  });
+}
+
+function showHow() {
+  openModal(`<h2>Cómo se juega</h2>
+  <p><b>Eres consultor/a junior</b> en la incubadora Lanzadera. Llega el expediente de una persona emprendedora con una idea que todavía es una <span class="q-sign">?</span> hipótesis. Tus respuestas son tus consejos: cambian el negocio y deciden su final.</p>
+  <h3>Tres modos</h3>
+  <ul><li><b>Expediente</b>: 8 misiones (las mismas del juego por equipos) con una ficha de repaso al empezar cada una y explicación tras cada respuesta.</li>
+  <li><b>Simulacro de examen</b>: 20 preguntas variadas, 4 por criterio. Sin pistas hasta el final.</li>
+  <li><b>Repaso de errores</b>: las preguntas que fallaste vuelven hasta que las aciertes.</li></ul>
+  <h3>Los cinco indicadores del expediente</h3>
+  <ul>${Object.values(IND).map(i => `<li><b>${i.icon} ${i.name}</b>: ${i.desc}</li>`).join('')}</ul>
+  <p>Pulsa cualquier indicador para ver su <b>historial</b>: cada subida o bajada tiene su motivo. Nada es aleatorio.</p>
+  <h3>El dinero no es la nota</h3>
+  <p>El resultado del negocio y tu evaluación son <b>dos sistemas separados</b>. Tu nota se calcula por criterio de evaluación (Inicial, En desarrollo, Logrado, Destacado). Un expediente puede «fracasar» y tú demostrar un aprendizaje excelente.</p>
+  <h3>Controles</h3>
+  <p>No hace falta arrastrar: pulsa una opción y después «Comprobar». Todo funciona con el teclado (Tab, Intro y espacio). El botón 🔈 lee la pregunta en voz alta.</p>`);
+}
+
+function showSettings(after) {
+  const st = S.settings;
+  openModal(`<h2>Ajustes y accesibilidad</h2>
+  <div class="toggle-row"><span><b>Tamaño del texto</b></span><span class="seg" role="group" aria-label="Tamaño del texto">
+    ${[1, 2, 3].map(n => `<button class="btn tb-btn" data-text="${n}" aria-pressed="${st.text == n}">${['Normal', 'Grande', 'Muy grande'][n - 1]}</button>`).join(' ')}</span></div>
+  <div class="toggle-row"><span><b>Tema</b></span><span>${['auto', 'light', 'dark'].map(t => `<button class="btn tb-btn" data-theme="${t}" aria-pressed="${st.theme === t}">${{ auto: 'Automático', light: 'Claro', dark: 'Oscuro' }[t]}</button>`).join(' ')}</span></div>
+  ${[['contrast', 'Alto contraste', 'Paneles opacos y colores intensos.'], ['motion', 'Movimiento reducido', 'Sin animaciones ni destellos.'], ['sound', 'Sonido', 'Señal sonora al comprobar (solo apoyo).'], ['voice', 'Leer en voz alta automáticamente', 'Usa la voz en español del navegador, si la tiene.']].map(([k, n, d]) =>
+    `<label class="toggle-row"><span><b>${n}</b><br><span class="small muted">${d}</span></span><input type="checkbox" data-k="${k}" ${st[k] ? 'checked' : ''} style="width:24px;height:24px"></label>`).join('')}
+  `, (m) => {
+    m.querySelectorAll('[data-text]').forEach(b => b.onclick = () => { st.text = +b.dataset.text; m.querySelectorAll('[data-text]').forEach(x => x.setAttribute('aria-pressed', x === b)); applySettings(); save(); });
+    m.querySelectorAll('[data-theme]').forEach(b => b.onclick = () => { st.theme = b.dataset.theme; m.querySelectorAll('[data-theme]').forEach(x => x.setAttribute('aria-pressed', x === b)); applySettings(); save(); });
+    m.querySelectorAll('[data-k]').forEach(c => c.onchange = () => { st[c.dataset.k] = c.checked; applySettings(); save(); if (after) after(); });
+  });
+}
+
+/* ============================================================
+   NUEVA PARTIDA
+   ============================================================ */
+function screenSetup(mode) {
+  let avatar = AVATARS[Math.floor(Math.random() * AVATARS.length)], biz = null, timed = true;
+  const title = { camp: '📁 Nuevo expediente', exam: '📝 Simulacro de examen', review: '🔁 Repaso de errores' }[mode];
+  render(`<div class="wrap">
+    <button class="btn ghost no-print" data-back>← Portada</button>
+    <h1>${title}</h1>
+    <div class="card">
+      <label class="lbl" for="alias">Tu alias</label>
+      <input id="alias" class="text" maxlength="24" autocomplete="off" placeholder="Por ejemplo: Consultora Lince">
+      <p class="small muted">Usa un alias inventado, no tu nombre completo. Es el que aparecerá en tu informe.${mode === 'review' ? ' Usa el mismo alias con el que jugaste para recuperar tus errores.' : ''}</p>
+      <label class="lbl">Tu avatar</label>
+      <div class="avatars" role="group" aria-label="Avatar">${AVATARS.map(a => `<button data-av="${a}" aria-pressed="${a === avatar}" aria-label="Avatar ${a}">${a}</button>`).join('')}</div>
+    </div>
+    ${mode === 'camp' ? `<div class="card"><h2>Elige el expediente</h2><p class="muted">Cada idea se presenta como una <span class="q-sign">?</span> hipótesis. Ninguna es la mejor tal como llega.</p>
+      <div class="grid g3">${Object.values(BUSINESSES).map(b => `<button class="biz-card" data-biz="${b.id}" aria-pressed="false"><span class="ico">${b.icon}</span><b>${b.name}</b><span class="small">Expediente de <b>${b.founder}</b></span><span class="hyp">${esc(b.hypothesis)}</span></button>`).join('')}</div></div>` : ''}
+    ${mode === 'exam' ? `<div class="card"><h2>Condiciones</h2>
+      <p>20 preguntas: 4 de cada criterio (a, b, c, d, g), de los tres negocios. No verás si aciertas hasta el final, como en un examen.</p>
+      <label class="toggle-row"><span><b>Con tiempo (30 minutos)</b><br><span class="small muted">Si se acaba, las preguntas sin responder cuentan 0.</span></span><input type="checkbox" id="timed" checked style="width:24px;height:24px"></label></div>` : ''}
+    ${mode === 'review' ? `<div class="card" id="rv-info"><p class="muted">Escribe tu alias para ver cuántas preguntas tienes pendientes.</p></div>` : ''}
+    <div class="btn-row"><button class="btn primary" id="go" disabled>Empezar</button></div>
+  </div>`);
+  const alias = $('#alias'), go = $('#go');
+  const check = () => {
+    let okk = alias.value.trim().length >= 2;
+    if (mode === 'camp') okk = okk && !!biz;
+    if (mode === 'review') {
+      const list = S.review[alias.value.trim().toLowerCase()] || [];
+      $('#rv-info').innerHTML = alias.value.trim().length < 2 ? '<p class="muted">Escribe tu alias para ver cuántas preguntas tienes pendientes.</p>'
+        : list.length ? `<p><span class="q-sign">?</span> Tienes <b>${list.length}</b> pregunta(s) pendiente(s) de repasar.</p>`
+          : '<p>No hay errores guardados con ese alias en este ordenador. Juega un expediente o un simulacro primero.</p>';
+      okk = okk && list.length > 0;
+    }
+    go.disabled = !okk;
+  };
+  alias.oninput = check; alias.focus();
+  $('#app').querySelectorAll('[data-av]').forEach(b => b.onclick = () => { avatar = b.dataset.av; $('#app').querySelectorAll('[data-av]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+  $('#app').querySelectorAll('[data-biz]').forEach(b => b.onclick = () => { biz = b.dataset.biz; $('#app').querySelectorAll('[data-biz]').forEach(x => x.setAttribute('aria-pressed', x === b)); check(); });
+  $('[data-back]').onclick = screenHome;
+  go.onclick = () => {
+    if (mode === 'exam') timed = $('#timed').checked;
+    const a = newAttempt(mode, alias.value.trim(), avatar, biz, timed);
+    S.attempts.push(a); S.current = a.id; save();
+    if (mode === 'camp') screenIntro(); else screenRun();
+  };
+}
+
+function campaignItems(biz, m) {
+  const gen = ITEMS.filter(it => it.m === m && it.biz === '*').slice(0, CAMP_GENERIC_PER_MISSION);
+  const own = ITEMS.filter(it => it.m === m && it.biz === biz);
+  return [...gen, ...own].map(it => it.id);
+}
+function examItems() {
+  const chosen = [];
+  ['a', 'b', 'c', 'd', 'g'].forEach(ce => {
+    const pool = shuffle(ITEMS.filter(it => it.ce === ce && it.t !== 'pitch'));
+    // Evita repetir el mismo «tipo» de pregunta de distintos negocios
+    const tags = new Set();
+    for (const it of pool) {
+      if (chosen.length && chosen.filter(x => ITEM_BY_ID[x].ce === ce).length >= EXAM_PER_CE) break;
+      if (tags.has(it.tag)) continue;
+      tags.add(it.tag); chosen.push(it.id);
+    }
+  });
+  return shuffle(chosen).sort((x, y) => ITEM_BY_ID[x].m - ITEM_BY_ID[y].m);
+}
+function newAttempt(mode, alias, avatar, biz, timed) {
+  const a = { id: uid(), mode, alias, avatar, biz: biz || null, created: Date.now(), finished: null, elapsed: 0, answers: [], pos: 0 };
+  if (mode === 'camp') {
+    a.mission = 1; a.missionItems = {}; for (let m = 1; m <= 8; m++) a.missionItems[m] = campaignItems(biz, m);
+    a.ind = { ...IND_START }; a.log = []; a.notes = { ev: [], sup: [], dec: [], err: [] }; a.fichaSeen = {};
+    a.notes.sup.push({ m: 0, t: 'Hipótesis inicial: ' + BUSINESSES[biz].hypothesis });
+  } else if (mode === 'exam') {
+    a.queue = examItems(); a.limit = timed ? 30 * 60 : 0;
+  } else {
+    a.queue = shuffle(S.review[alias.toLowerCase()] || []).filter(id => ITEM_BY_ID[id]).slice(0, 15);
+  }
+  a.reflections = {};
+  return a;
+}
+
+function screenContinue() {
+  const open = S.attempts.filter(a => !a.finished).sort((x, y) => y.created - x.created);
+  render(`<div class="wrap"><button class="btn ghost" data-back>← Portada</button><h1>Continuar</h1>
+  <div class="grid g2">${open.map(a => `<div class="card"><div style="font-size:1.6rem">${a.avatar}</div><b>${esc(a.alias)}</b><div class="small muted">${modeName(a.mode)}${a.biz ? ' · ' + BUSINESSES[a.biz].name : ''}<br>Empezada: ${fmtDate(a.created)}${a.mode === 'camp' ? ' · Misión ' + a.mission + ' de 8' : ' · ' + a.pos + ' de ' + a.queue.length}</div>
+    <div class="btn-row"><button class="btn primary" data-open="${a.id}">Continuar</button><button class="btn danger" data-del="${a.id}">Borrar</button></div></div>`).join('')}</div></div>`);
+  $('[data-back]').onclick = screenHome;
+  $('#app').querySelectorAll('[data-open]').forEach(b => b.onclick = () => { S.current = b.dataset.open; save(); const a = curAttempt(); a.mode === 'camp' ? screenMap() : screenRun(); });
+  $('#app').querySelectorAll('[data-del]').forEach(b => b.onclick = () => { if (confirm('¿Borrar esta partida? No se puede deshacer.')) { S.attempts = S.attempts.filter(x => x.id !== b.dataset.del); save(); S.attempts.some(x => !x.finished) ? screenContinue() : screenHome(); } });
+}
+
+/* ============================================================
+   CAMPAÑA: introducción, barra superior y mapa
+   ============================================================ */
+function screenIntro() {
+  const a = curAttempt(), b = BUSINESSES[a.biz];
+  render(`<div class="wrap">
+    <div class="folder-card" data-tab="Expediente nº ${a.id.slice(-4).toUpperCase()}">
+      <div class="paper">
+        <div style="font-size:2.4rem">${b.icon}</div>
+        <h1>${b.name}</h1>
+        <p>${esc(b.intro)}</p>
+        <p class="ctx"><span class="q-sign">?</span> <b>Hipótesis inicial</b>: «${esc(b.hypothesis)}»</p>
+        <p>${a.avatar} <b>${esc(a.alias)}</b>, eres su consultor/a. En cada uno de los ocho lugares de la ciudad responderás a sus dudas. <b>Tus respuestas son tus consejos</b>: cambian los indicadores del negocio y deciden su final.</p>
+        <p class="small muted">Recuerda: el resultado del negocio no es tu nota. Tu nota se calcula aparte, por criterio de evaluación.</p>
+        <div class="btn-row"><button class="btn primary" id="go">Abrir el mapa de la ciudad</button>${S.settings.voice ? '' : '<button class="btn" id="rd">🔈 Leer</button>'}</div>
+      </div>
+    </div></div>`);
+  $('#go').onclick = screenMap;
+  const rd = $('#rd'); if (rd) rd.onclick = () => speak(b.intro + '. Hipótesis inicial: ' + b.hypothesis);
+  if (S.settings.voice) speak(b.intro);
+}
+
+function topbar(a) {
+  const b = BUSINESSES[a.biz];
+  const pct = k => k === 'cap' ? clamp(a.ind.cap / 10, 0, 100) : a.ind[k];
+  return `<div class="topbar no-print"><div class="wrap">
+    <span title="${esc(b.name)}" style="font-size:1.4rem">${b.icon}</span>
+    ${Object.entries(IND).map(([k, i]) => `<button class="ind" data-ind="${k}" title="${i.name}: ver historial" aria-label="${i.name}: ${k === 'cap' ? a.ind.cap + ' euros' : a.ind[k] + ' de 100'}. Ver historial"><span aria-hidden="true">${i.icon}</span><b>${k === 'cap' ? a.ind.cap + ' €' : a.ind[k]}</b><span class="bar" aria-hidden="true"><i style="width:${pct(k)}%"></i></span></button>`).join('')}
+    <span class="tb-spacer"></span>
+    <button class="btn tb-btn" data-tb="notes" title="Cuaderno de campo">📓<span class="sr-only">Cuaderno de campo</span></button>
+    <button class="btn tb-btn" data-tb="sound" title="Sonido" aria-pressed="${S.settings.sound}">${S.settings.sound ? '🔊' : '🔇'}<span class="sr-only">Sonido</span></button>
+    <button class="btn tb-btn" data-tb="menu" title="Menú">☰<span class="sr-only">Menú</span></button>
+  </div></div>`;
+}
+function bindTopbar(a, rerender) {
+  document.querySelectorAll('[data-ind]').forEach(b => b.onclick = () => showIndHistory(a, b.dataset.ind));
+  document.querySelectorAll('[data-tb]').forEach(b => b.onclick = () => {
+    const k = b.dataset.tb;
+    if (k === 'notes') showNotebook(a);
+    else if (k === 'sound') { S.settings.sound = !S.settings.sound; save(); b.textContent = S.settings.sound ? '🔊' : '🔇'; }
+    else if (k === 'menu') showGameMenu(a, rerender);
+  });
+}
+function showIndHistory(a, k) {
+  const i = IND[k], rows = a.log.filter(l => l.k === k).slice().reverse();
+  openModal(`<h2>${i.icon} ${i.name}</h2><p class="muted">${i.desc}</p>
+  <p>Valor actual: <b>${k === 'cap' ? a.ind.cap + ' €' : a.ind[k] + ' / 100'}</b> (empezó en ${k === 'cap' ? IND_START.cap + ' €' : IND_START[k]})</p>
+  ${rows.length ? `<ul class="log">${rows.map(l => `<li><span class="d ${l.d > 0 ? 'up' : 'down'}">${l.d > 0 ? '+' : ''}${l.d}${k === 'cap' ? ' €' : ''}</span><span><span class="small muted">Misión ${l.m}</span><br>${esc(l.why)}</span></li>`).join('')}</ul>` : '<p class="muted">Todavía no hay cambios.</p>'}`);
+}
+function showNotebook(a) {
+  const sec = (t, arr, sign) => `<h3>${sign} ${t} (${arr.length})</h3>${arr.length ? `<ul>${arr.map(n => `<li><span class="small muted">${n.m ? 'M' + n.m : 'Inicio'}</span> · ${esc(n.t)}</li>`).join('')}</ul>` : '<p class="muted small">Nada todavía.</p>'}`;
+  openModal(`<h2>📓 Cuaderno de campo</h2>
+  ${sec('Evidencias y aprendizajes', a.notes.ev, '<span class="e-sign">!</span>')}
+  ${sec('Suposiciones por validar', a.notes.sup, '<span class="q-sign">?</span>')}
+  ${sec('Decisiones', a.notes.dec, '🧭')}
+  ${sec('Errores detectados', a.notes.err, '<span class="q-sign">✖</span>')}`);
+}
+function showGameMenu(a, rerender) {
+  openModal(`<h2>Menú</h2><div class="grid">
+    <button class="btn" data-m="fichas">📚 Fichas de repaso</button>
+    <button class="btn" data-m="settings">⚙️ Ajustes y accesibilidad</button>
+    <button class="btn" data-m="exit">💾 Guardar y salir</button>
+    <button class="btn danger" data-m="reset">↺ Reiniciar esta partida</button></div>`, (m, close) => {
+    m.querySelector('[data-m="fichas"]').onclick = () => { close(); showFichasModal(); };
+    m.querySelector('[data-m="settings"]').onclick = () => { close(); showSettings(rerender); };
+    m.querySelector('[data-m="exit"]').onclick = () => { close(); save(); toast('Partida guardada en este ordenador.'); screenHome(); };
+    m.querySelector('[data-m="reset"]').onclick = () => {
+      if (!confirm('¿Reiniciar la partida? Se pierde todo lo hecho en ella.')) return;
+      close();
+      const n = newAttempt(a.mode, a.alias, a.avatar, a.biz, !!a.limit);
+      n.id = a.id; Object.keys(a).forEach(k => delete a[k]); Object.assign(a, n); save();
+      a.mode === 'camp' ? screenIntro() : screenRun();
+    };
+  });
+}
+
+function missionScore(a, m) {
+  let p = 0, mx = 0; a.answers.filter(x => x.m === m).forEach(x => { p += x.pts; mx += x.max; }); return { p, mx };
+}
+function screenMap() {
+  const a = curAttempt();
+  if (a.mission > 8) return screenEnding();
+  render(`${topbar(a)}<div class="wrap">
+    <h1>La ciudad</h1>
+    <p class="muted">Expediente de <b>${BUSINESSES[a.biz].founder}</b> · ${BUSINESSES[a.biz].name}. El <span class="e-sign">!</span> verde marca la siguiente misión; los candados, las bloqueadas.</p>
+    <div class="map">${MISSIONS.map(M => {
+      const st = M.n < a.mission ? 'done' : M.n === a.mission ? 'next' : 'locked';
+      const sc = missionScore(a, M.n);
+      return `<button class="station ${st}" data-m="${M.n}" ${st === 'next' ? '' : 'aria-disabled="true"'}>
+        <span class="badge" aria-hidden="true">${st === 'done' ? '✔' : st === 'next' ? '!' : '🔒'}</span>
+        <span class="ico" aria-hidden="true">${M.icon}</span><span class="num">Misión ${M.n} · ${M.place}</span><b>${M.title}</b>
+        <span>${M.ce.map(c => `<span class="chip ce">CE ${c})</span>`).join(' ')} <span class="chip">${M.ficha}</span></span>
+        ${st === 'done' ? `<span class="small muted">${sc.p}/${sc.mx} puntos</span>` : ''}</button>`;
+    }).join('')}</div>
+    <div class="btn-row"><button class="btn primary" id="enter">Entrar en: ${MISSIONS[a.mission - 1].place} →</button></div>
+  </div>`);
+  bindTopbar(a, screenMap);
+  $('#enter').onclick = () => screenMission();
+  $('#app').querySelectorAll('.station').forEach(b => b.onclick = () => {
+    const n = +b.dataset.m;
+    if (n === a.mission) screenMission();
+    else if (n < a.mission) toast('Misión terminada. Las decisiones no se pueden deshacer.');
+    else toast('Misión bloqueada: termina antes la misión ' + a.mission + '.');
+  });
+}
+
+/* ============================================================
+   MISIÓN Y PREGUNTAS (campaña, examen y repaso)
+   ============================================================ */
+function fichaHTML(m) {
+  const f = FICHAS[m], M = MISSIONS[m - 1];
+  return `<div class="card ficha"><div class="item-head"><span class="chip">${M.icon} Misión ${m}</span>${M.ce.map(c => `<span class="chip ce">CE ${c})</span>`).join('')}<span class="chip">${M.ficha}</span></div>
+  <h3>${f.title}</h3><ul>${f.points.map(p => `<li>${p}</li>`).join('')}</ul></div>`;
+}
+function screenMission() {
+  const a = curAttempt(), m = a.mission, M = MISSIONS[m - 1];
+  if (!a.fichaSeen[m]) {
+    render(`${topbar(a)}<div class="wrap">
+      <p class="small muted">${M.place}</p><h1>${M.icon} Misión ${m}: ${M.title}</h1>
+      <p>Antes de asesorar, repasa la ficha. Es lo que más se pregunta en el examen.</p>
+      ${fichaHTML(m)}
+      <div class="btn-row"><button class="btn primary" id="go">Empezar la misión</button><button class="btn" id="rd">🔈 Leer la ficha</button><button class="btn ghost" id="map">← Mapa</button></div></div>`);
+    bindTopbar(a, screenMission);
+    $('#go').onclick = () => { a.fichaSeen[m] = true; a.pos = 0; save(); screenMission(); };
+    $('#rd').onclick = () => speak(FICHAS[m].title + '. ' + FICHAS[m].points.join('. '));
+    $('#map').onclick = screenMap;
+    return;
+  }
+  const ids = a.missionItems[m];
+  if (a.pos >= ids.length) return screenMissionEnd();
+  runItem(a, ITEM_BY_ID[ids[a.pos]], ids.length, true);
+}
+
+function screenRun() {
+  const a = curAttempt();
+  if (a.pos >= a.queue.length) return finishAttempt();
+  runItem(a, ITEM_BY_ID[a.queue[a.pos]], a.queue.length, a.mode === 'review');
+}
+
+function runItem(a, it, total, feedback) {
+  const M = MISSIONS[it.m - 1];
+  const head = a.mode === 'camp' ? topbar(a) : `<div class="topbar no-print"><div class="wrap"><span style="font-size:1.3rem">${a.avatar}</span><b>${modeName(a.mode)}</b><span class="tb-spacer"></span>${a.limit ? `<span class="timer" id="timer" aria-label="Tiempo restante">${fmtClock(a.limit - a.elapsed)}</span>` : ''}<button class="btn tb-btn" data-tb2="menu">☰<span class="sr-only">Menú</span></button></div></div>`;
+  const prog = Array.from({ length: total }, (_, i) => `<i class="${i < a.pos ? 'done' : i === a.pos ? 'cur' : ''}"></i>`).join('');
+  const bizChip = it.biz !== '*' && a.mode !== 'camp' ? `<span class="chip">${BUSINESSES[it.biz].icon} Caso: ${BUSINESSES[it.biz].name}</span>` : '';
+  render(`${head}<div class="wrap">
+    <p class="small muted">${a.mode === 'camp' ? `${M.icon} Misión ${it.m} · ${M.place} — ${M.title}` : `Pregunta ${a.pos + 1} de ${total}`}</p>
+    <div class="progress" aria-hidden="true">${prog}</div>
+    <div class="card" id="item">
+      <div class="item-head"><span class="chip ce">CE ${it.ce})</span><span class="chip">${TYPE_NAME[it.t]}</span>${a.mode !== 'camp' ? `<span class="chip">${M.icon} M${it.m}</span>` : ''}${bizChip}<span class="chip">${ptsOf(it)} pt</span>
+      <button class="btn tb-btn speak" id="speak" title="Leer en voz alta">🔈<span class="sr-only">Leer en voz alta</span></button></div>
+      ${it.ctx ? `<div class="ctx">${it.ctx}</div>` : ''}
+      <p class="q" id="qtext">${esc(it.q)}</p>
+      <div id="body"></div>
+      <div id="fb"></div>
+      <div class="btn-row"><button class="btn primary" id="check" disabled>Comprobar</button></div>
+    </div>
+  </div>`);
+  if (a.mode === 'camp') bindTopbar(a, () => runItem(a, it, total, feedback));
+  else {
+    $('[data-tb2]').onclick = () => openModal(`<h2>Menú</h2><div class="grid"><button class="btn" data-m="settings">⚙️ Ajustes y accesibilidad</button><button class="btn" data-m="exit">💾 Guardar y salir</button>${a.mode === 'exam' ? '' : '<button class="btn" data-m="fichas">📚 Fichas de repaso</button>'}</div>`, (m, close) => {
+      m.querySelector('[data-m="settings"]').onclick = () => { close(); showSettings(); };
+      m.querySelector('[data-m="exit"]').onclick = () => { close(); save(); screenHome(); };
+      const f = m.querySelector('[data-m="fichas"]'); if (f) f.onclick = () => { close(); showFichasModal(); };
+    });
+  }
+  const speakAll = () => speak((it.ctx ? strip(it.ctx) + '. ' : '') + it.q + '. ' + optionTexts(it).join('. '));
+  $('#speak').onclick = speakAll;
+  if (S.settings.voice) speakAll();
+
+  const ctl = buildItem(it, $('#body'), ready => { $('#check').disabled = !ready; });
+  if (a.mode !== 'camp' && a.limit) {
+    startClock(a, () => {
+      const left = a.limit - a.elapsed, t = $('#timer');
+      if (t) { t.textContent = fmtClock(left); t.classList.toggle('low', left < 120); }
+      if (left <= 0) { stopTimer(); toast('Se ha acabado el tiempo.'); finishAttempt(true); }
+    });
+  } else startClock(a);
+
+  $('#check').onclick = () => {
+    const res = ctl.grade();
+    const ans = { id: it.id, m: it.m, ce: it.ce, t: it.t, pts: res.pts, max: res.max, ok: res.pts / res.max >= OK_RATIO, resp: res.resp, sub: res.sub || null, at: Date.now() };
+    a.answers.push(ans);
+    trackReview(a, it, ans);
+    let fxs = [];
+    if (a.mode === 'camp') fxs = applyCampaignEffects(a, it, res, ans);
+    a.pos++; save();
+    if (!feedback) { nextStep(a); return; }
+    beep(ans.ok);
+    ctl.reveal();
+    $('#check').remove();
+    const ratio = res.pts / res.max, cls = ratio >= 0.85 ? 'ok' : ratio >= OK_RATIO ? 'mid' : 'ko';
+    const title = ratio >= 0.85 ? '<span class="e-sign">!</span> ¡Bien visto!' : ratio >= OK_RATIO ? '<span class="e-sign">!</span> Casi: revisa los detalles' : '<span class="q-sign">?</span> Todavía no';
+    $('#fb').innerHTML = `<div class="feedback ${cls}" role="status"><h3>${title} · ${res.pts}/${res.max} pt</h3>${res.extra || ''}<p>${esc(it.ex)}</p>
+      ${fxs.length ? `<ul class="fx-list" aria-label="Efectos en el expediente">${fxs.map(f => `<li class="chip ${f.d > 0 ? 'ok' : 'ko'}">${IND[f.k].icon} ${f.d > 0 ? '+' : ''}${f.d}${f.k === 'cap' ? ' €' : ''} ${IND[f.k].name.toLowerCase()}</li>`).join('')}</ul>` : ''}</div>
+      <div class="btn-row"><button class="btn primary" id="next">Siguiente →</button></div>`;
+    if (a.mode === 'camp') {
+      // refrescar la barra superior sin rehacer la pantalla
+      const tb = document.querySelector('.topbar'); tb.outerHTML = topbar(a); bindTopbar(a, () => { });
+      fxs.forEach(f => { const el = document.querySelector(`[data-ind="${f.k}"]`); if (el) el.classList.add('flash'); });
+    }
+    $('#next').focus();
+    $('#next').onclick = () => nextStep(a);
+  };
+}
+function nextStep(a) { a.mode === 'camp' ? screenMission() : screenRun(); }
+
+function trackReview(a, it, ans) {
+  const key = a.alias.toLowerCase();
+  const list = new Set(S.review[key] || []);
+  if (ans.ok && a.mode === 'review') list.delete(it.id);
+  if (!ans.ok) list.add(it.id);
+  S.review[key] = [...list];
+}
+
+/* ---------- Efectos sobre el expediente (cada cambio con su motivo) ---------- */
+function addFx(a, k, d, why, m, out) {
+  if (!d) return;
+  const before = a.ind[k];
+  a.ind[k] = k === 'cap' ? Math.max(0, before + d) : clamp(before + d, 0, 100);
+  const real = a.ind[k] - before; if (!real) return;
+  a.log.push({ k, d: real, why, m }); out.push({ k, d: real });
+}
+function applyCampaignEffects(a, it, res, ans) {
+  const out = [], ratio = res.pts / res.max;
+  if (it.t === 'dec') {
+    const o = it.o[res.resp];
+    Object.entries(o.fx || {}).forEach(([k, d]) => addFx(a, k, d, `${it.tag}: «${strip(o.t)}». ${o.why}`, it.m, out));
+    a.notes.dec.push({ m: it.m, t: `${it.tag}: ${strip(o.t)}` });
+    if (o.q >= 2) a.notes.ev.push({ m: it.m, t: o.why });
+    else a.notes.err.push({ m: it.m, t: `${it.tag}: ${o.why}${o.law ? ' ' + o.law : ''}` });
+    if (it.role === 'decision') a.decision = { end: o.end, t: strip(o.t), q: o.q };
+    if (it.ethic && o.q === 0) a.ethicsBad = (a.ethicsBad || 0) + 1;
+    if (it.m === 1 && o.q === 3) a.notes.ev.push({ m: 1, t: 'Cliente objetivo: ' + strip(o.t) });
+  } else {
+    const fx = MFX[it.m];
+    if (ratio >= 0.75) Object.entries(fx.ok).forEach(([k, d]) => addFx(a, k, d, `Consejo acertado sobre «${it.tag}» (${res.pts}/${res.max}).`, it.m, out));
+    else if (ratio < 0.5) Object.entries(fx.ko).forEach(([k, d]) => addFx(a, k, d, `Consejo erróneo sobre «${it.tag}» (${res.pts}/${res.max}).`, it.m, out));
+    if (ans.ok) a.notes.ev.push({ m: it.m, t: it.tag + ': ' + firstSentence(it.ex) });
+    else a.notes.err.push({ m: it.m, t: it.tag + ': ' + firstSentence(it.ex) });
+    if (it.t === 'pitch') {
+      a.pitchUnsupported = res.unsupported;
+      if (res.unsupported) addFx(a, 'conf', -4 * res.unsupported, `El pitch incluye ${res.unsupported} afirmación(es) sin respaldo.`, it.m, out);
+    }
+    if (it.t === 'interview' && res.biased) a.notes.sup.push({ m: it.m, t: `${it.tag}: ${res.biased} pregunta(s) sesgada(s); sus respuestas son opiniones por cortesía.` });
+  }
+  return out;
+}
+const firstSentence = s => { const m = String(s).match(/^.*?[.!?](\s|$)/); return (m ? m[0] : s).trim(); };
+
+/* ---------- Construcción de cada tipo de pregunta ---------- */
+function optionTexts(it) {
+  if (it.t === 'mcq' || it.t === 'tf' || it.t === 'multi') return it.o;
+  if (it.t === 'dec' || it.t === 'interview') return it.o.map(o => o.t);
+  if (it.t === 'classify') return it.it.map(x => x[0]).concat(['Categorías: ' + it.cats.join(', ')]);
+  if (it.t === 'order') return it.it;
+  if (it.t === 'pitch') return it.parts.map(p => p.p);
+  return [];
+}
+function buildItem(it, el, setReady) {
+  const max = ptsOf(it);
+  const letters = 'ABCDEFGH';
+  /* Opción única: mcq, tf, dec */
+  if (it.t === 'mcq' || it.t === 'tf' || it.t === 'dec') {
+    const order = it.t === 'tf' ? it.o.map((_, i) => i) : shuffle(it.o.map((_, i) => i));
+    let sel = null;
+    el.innerHTML = `<div class="opts" role="radiogroup" aria-labelledby="qtext">${order.map((oi, k) => `<button class="opt" role="radio" aria-checked="false" data-i="${oi}"><span class="mark">${letters[k]}</span><span>${esc(it.t === 'dec' ? it.o[oi].t : it.o[oi])}<span class="why" hidden></span></span></button>`).join('')}</div>`;
+    const btns = [...el.querySelectorAll('.opt')];
+    btns.forEach(b => b.onclick = () => { sel = +b.dataset.i; btns.forEach(x => { x.classList.toggle('sel', x === b); x.setAttribute('aria-checked', x === b); }); setReady(true); });
+    return {
+      grade() {
+        if (it.t === 'dec') { const q = it.o[sel].q; return { pts: Math.round(max * q / 3), max, resp: sel }; }
+        return { pts: sel === it.a ? max : 0, max, resp: sel };
+      },
+      reveal() {
+        btns.forEach(b => {
+          const i = +b.dataset.i; b.disabled = true;
+          if (it.t === 'dec') {
+            const o = it.o[i], w = b.querySelector('.why');
+            w.hidden = false; w.innerHTML = `${'★'.repeat(o.q)}${'☆'.repeat(3 - o.q)} · ${esc(o.why)}${o.law ? ' <b>' + esc(o.law) + '</b>' : ''}`;
+            if (o.q === 3) b.classList.add('right'); else if (i === sel) b.classList.add('wrong');
+          } else {
+            if (i === it.a) b.classList.add('right'); else if (i === sel) b.classList.add('wrong');
+          }
+        });
+      }
+    };
+  }
+  /* Respuesta múltiple */
+  if (it.t === 'multi') {
+    const order = shuffle(it.o.map((_, i) => i)), sel = new Set();
+    el.innerHTML = `<p class="small muted">Puedes marcar varias.</p><div class="opts">${order.map(oi => `<button class="opt" aria-pressed="false" data-i="${oi}"><span class="mark">✓</span><span>${esc(it.o[oi])}</span></button>`).join('')}</div>`;
+    const btns = [...el.querySelectorAll('.opt')];
+    btns.forEach(b => b.onclick = () => { const i = +b.dataset.i; sel.has(i) ? sel.delete(i) : sel.add(i); b.setAttribute('aria-pressed', sel.has(i)); b.classList.toggle('sel', sel.has(i)); setReady(sel.size > 0); });
+    return {
+      grade() {
+        let good = 0, bad = 0; sel.forEach(i => it.a.includes(i) ? good++ : bad++);
+        return { pts: Math.round(max * clamp((good - bad) / it.a.length, 0, 1)), max, resp: [...sel] };
+      },
+      reveal() { btns.forEach(b => { const i = +b.dataset.i; b.disabled = true; if (it.a.includes(i)) b.classList.add('right'); else if (sel.has(i)) b.classList.add('wrong'); }); }
+    };
+  }
+  /* Clasificar */
+  if (it.t === 'classify') {
+    const order = shuffle(it.it.map((_, i) => i)), ans = {};
+    const useSel = it.cats.length > 3;
+    el.innerHTML = `<div class="grid">${order.map(ii => `<div class="cls-row" data-i="${ii}"><span>${esc(it.it[ii][0])}</span>
+      ${useSel ? `<select aria-label="Categoría para: ${esc(it.it[ii][0])}"><option value="">— Elige —</option>${it.cats.map((c, ci) => `<option value="${ci}">${esc(c)}</option>`).join('')}</select>`
+        : `<span class="seg" role="radiogroup" aria-label="Categoría para: ${esc(it.it[ii][0])}">${it.cats.map((c, ci) => `<button role="radio" aria-checked="false" aria-pressed="false" data-c="${ci}">${esc(c)}</button>`).join('')}</span>`}
+      <span class="fix" hidden></span></div>`).join('')}</div>`;
+    const rows = [...el.querySelectorAll('.cls-row')];
+    const upd = () => setReady(Object.keys(ans).length === it.it.length);
+    rows.forEach(r => {
+      const ii = +r.dataset.i;
+      if (useSel) r.querySelector('select').onchange = e => { if (e.target.value === '') delete ans[ii]; else ans[ii] = +e.target.value; upd(); };
+      else r.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { ans[ii] = +b.dataset.c; r.querySelectorAll('[data-c]').forEach(x => { x.setAttribute('aria-pressed', x === b); x.setAttribute('aria-checked', x === b); }); upd(); });
+    });
+    return {
+      grade() { const n = it.it.filter((x, i) => ans[i] === x[1]).length; return { pts: Math.round(max * n / it.it.length), max, resp: { ...ans }, extra: `<p>${n} de ${it.it.length} bien clasificadas.</p>` }; },
+      reveal() {
+        rows.forEach(r => {
+          const ii = +r.dataset.i, okk = ans[ii] === it.it[ii][1];
+          r.classList.add(okk ? 'right' : 'wrong');
+          r.querySelectorAll('button, select').forEach(x => x.disabled = true);
+          const f = r.querySelector('.fix'); f.hidden = false; f.textContent = okk ? '✔ Correcto' : '✖ Va en: ' + it.cats[it.it[ii][1]];
+        });
+      }
+    };
+  }
+  /* Ordenar */
+  if (it.t === 'order') {
+    let cur = shuffle(it.it.map((_, i) => i));
+    if (cur.every((v, i) => v === i)) cur.reverse();
+    const draw = () => {
+      el.innerHTML = `<p class="small muted">Usa las flechas para subir o bajar cada elemento.</p><div class="grid" style="gap:6px">${cur.map((ii, k) => `<div class="ord-row" data-k="${k}"><span class="n">${k + 1}</span><span class="t">${esc(it.it[ii])}</span>
+        <button data-up="${k}" ${k === 0 ? 'disabled' : ''} aria-label="Subir ${esc(it.it[ii])}">↑</button><button data-dn="${k}" ${k === cur.length - 1 ? 'disabled' : ''} aria-label="Bajar ${esc(it.it[ii])}">↓</button></div>`).join('')}</div>`;
+      el.querySelectorAll('[data-up]').forEach(b => b.onclick = () => { const k = +b.dataset.up;[cur[k - 1], cur[k]] = [cur[k], cur[k - 1]]; draw(); el.querySelector(`[data-up="${k - 1}"]`)?.focus(); });
+      el.querySelectorAll('[data-dn]').forEach(b => b.onclick = () => { const k = +b.dataset.dn;[cur[k + 1], cur[k]] = [cur[k], cur[k + 1]]; draw(); el.querySelector(`[data-dn="${k + 1}"]`)?.focus(); });
+    };
+    draw(); setReady(true);
+    return {
+      grade() { const n = cur.filter((v, i) => v === i).length; return { pts: Math.round(max * n / cur.length), max, resp: cur.slice(), extra: `<p>${n} de ${cur.length} en su posición. Orden correcto: <b>${it.it.map(esc).join(' → ')}</b>.</p>` }; },
+      reveal() { el.querySelectorAll('.ord-row').forEach((r, k) => { r.classList.add(cur[k] === k ? 'right' : 'wrong'); r.querySelectorAll('button').forEach(b => b.disabled = true); }); }
+    };
+  }
+  /* Cálculo */
+  if (it.t === 'num') {
+    el.innerHTML = `<label class="lbl" for="numin">Tu resultado</label><input id="numin" class="num-in" inputmode="decimal" autocomplete="off"> <span>${esc(it.unit || '')}</span><p class="small muted">Puedes usar la calculadora. Fórmula en la ficha de la misión 5.</p>`;
+    const inp = $('#numin', el);
+    const val = () => parseFloat(inp.value.replace(',', '.'));
+    inp.oninput = () => setReady(!isNaN(val()));
+    inp.onkeydown = e => { if (e.key === 'Enter' && !isNaN(val())) $('#check').click(); };
+    return {
+      grade() { const v = val(); return { pts: Math.abs(v - it.a) <= (it.tol || 0) ? max : 0, max, resp: v }; },
+      reveal() { inp.disabled = true; inp.style.borderColor = Math.abs(val() - it.a) <= (it.tol || 0) ? 'var(--ok)' : 'var(--ko)'; }
+    };
+  }
+  /* Entrevista */
+  if (it.t === 'interview') {
+    const order = shuffle(it.o.map((_, i) => i)), sel = new Set();
+    el.innerHTML = `<p class="small muted">Elige exactamente ${it.pick}. Cuidado con el <b>medidor de sinceridad</b>: las preguntas sesgadas hacen que la persona responda por cortesía.</p>
+      <div class="opts">${order.map(oi => `<button class="opt" aria-pressed="false" data-i="${oi}"><span class="mark">?</span><span>${esc(it.o[oi].t)}<span class="why" hidden></span></span></button>`).join('')}</div><div id="iv"></div>`;
+    const btns = [...el.querySelectorAll('.opt')];
+    btns.forEach(b => b.onclick = () => {
+      const i = +b.dataset.i;
+      if (sel.has(i)) sel.delete(i); else if (sel.size < it.pick) sel.add(i); else return toast(`Solo puedes elegir ${it.pick}.`);
+      btns.forEach(x => { const on = sel.has(+x.dataset.i); x.classList.toggle('sel', on); x.setAttribute('aria-pressed', on); });
+      setReady(sel.size === it.pick);
+    });
+    let biased = 0;
+    return {
+      grade() { const good = [...sel].filter(i => it.o[i].good).length; biased = sel.size - good; return { pts: Math.round(max * good / it.pick), max, resp: [...sel], biased }; },
+      reveal() {
+        let sinc = 100;
+        const name = (it.tag.match(/a (\S+)$/) || [, 'La persona'])[1];
+        const lines = [...sel].map(i => { const o = it.o[i]; if (!o.good) sinc -= 30; return `<div class="bubble"><div class="k ${o.good ? 'e-sign' : 'q-sign'}">${o.good ? '!' : '?'} ${esc(o.k)}</div><b>Tú:</b> ${esc(o.t)}<br><b>${esc(name)}:</b> ${esc(o.r)}</div>`; }).join('');
+        sinc = clamp(sinc, 0, 100);
+        $('#iv').innerHTML = `<h3 style="margin-top:14px">La entrevista</h3>${lines}<p class="small"><b>Medidor de sinceridad: ${sinc}</b>${sinc < 45 ? ' — por debajo de 45 responde por cortesía: todo son opiniones.' : ''}</p><div class="meter ${sinc < 45 ? 'low' : ''}"><i style="width:${sinc}%"></i></div>`;
+        btns.forEach(b => { const o = it.o[+b.dataset.i]; b.disabled = true; const w = b.querySelector('.why'); w.hidden = false; w.textContent = o.k + (o.good ? ' · útil' : ' · sesga'); if (o.good) b.classList.add('right'); else if (sel.has(+b.dataset.i)) b.classList.add('wrong'); });
+      }
+    };
+  }
+  /* Pitch */
+  if (it.t === 'pitch') {
+    const ans = {}, own = {};
+    el.innerHTML = it.parts.map((p, pi) => `<div class="pitch-part" data-p="${pi}"><h4>${pi + 1}. ${esc(p.p)} <span class="chip ce">CE ${p.ce})</span></h4>
+      <div class="opts" role="radiogroup" aria-label="${esc(p.p)}">${shuffle(p.o.map((_, i) => i)).map(oi => `<button class="opt" role="radio" aria-checked="false" data-o="${oi}"><span class="mark">•</span><span>${esc(p.o[oi][0])}<span class="why" hidden></span></span></button>`).join('')}</div>
+      <details><summary class="small">Redáctalo con tus palabras (opcional, aparece en el informe)</summary><textarea aria-label="${esc(p.p)} con tus palabras" maxlength="300"></textarea></details></div>`).join('');
+    el.querySelectorAll('.pitch-part').forEach(box => {
+      const pi = +box.dataset.p;
+      box.querySelectorAll('.opt').forEach(b => b.onclick = () => { ans[pi] = +b.dataset.o; box.querySelectorAll('.opt').forEach(x => { x.classList.toggle('sel', x === b); x.setAttribute('aria-checked', x === b); }); setReady(Object.keys(ans).length === it.parts.length); });
+      box.querySelector('textarea').oninput = e => { own[pi] = e.target.value; };
+    });
+    return {
+      grade() {
+        let sum = 0, uns = 0; const sub = [];
+        it.parts.forEach((p, pi) => { const q = p.o[ans[pi]][1]; sum += q; if (q === 0) uns++; sub.push({ ce: p.ce, pts: q / 2, max: 1, part: p.p }); });
+        const pts = Math.round(max * sum / (2 * it.parts.length));
+        return { pts, max, resp: { ans: { ...ans }, own: { ...own } }, sub, unsupported: uns, extra: `<p>Coherencia con el historial: <b>${Math.round(100 * sum / (2 * it.parts.length))}/100</b>. ${uns ? `<span class="q-sign">?</span> ${uns} afirmación(es) sin respaldo.` : '<span class="e-sign">!</span> Ninguna afirmación sin respaldo.'}</p>` };
+      },
+      reveal() {
+        el.querySelectorAll('.pitch-part').forEach(box => {
+          const pi = +box.dataset.p;
+          box.querySelectorAll('.opt').forEach(b => { const q = it.parts[pi].o[+b.dataset.o][1]; b.disabled = true; const w = b.querySelector('.why'); w.hidden = false; w.textContent = ['Sin respaldo', 'Poco respaldada', 'Respaldada'][q]; if (q === 2) b.classList.add('right'); else if (+b.dataset.o === ans[pi]) b.classList.add('wrong'); });
+          box.querySelector('textarea').disabled = true;
+        });
+      }
+    };
+  }
+}
+
+/* ---------- Fin de misión ---------- */
+function screenMissionEnd() {
+  const a = curAttempt(), m = a.mission, M = MISSIONS[m - 1];
+  const ans = a.answers.filter(x => x.m === m);
+  const byCe = {}; ans.forEach(x => (x.sub || [x]).forEach(s => { byCe[s.ce] = byCe[s.ce] || { p: 0, mx: 0 }; byCe[s.ce].p += s.pts; byCe[s.ce].mx += s.max; }));
+  const logs = a.log.filter(l => l.m === m);
+  render(`${topbar(a)}<div class="wrap">
+    <h1>${M.icon} Misión ${m} completada</h1>
+    <div class="card"><h2>Tu aprendizaje en esta misión</h2>
+      <div class="tbl-wrap"><table><tr><th>CE</th><th>Puntos</th><th></th></tr>${Object.entries(byCe).map(([c, v]) => `<tr><td><b>${c})</b> ${CE[c].name}</td><td>${fmtPts(v.p)}/${v.mx}</td><td style="width:40%"><div class="cebar"><i style="width:${Math.round(100 * v.p / v.mx)}%"></i></div></td></tr>`).join('')}</table></div>
+    </div>
+    <div class="card"><h2>Efectos en el expediente</h2>${logs.length ? `<ul class="log">${logs.map(l => `<li><span class="d ${l.d > 0 ? 'up' : 'down'}">${IND[l.k].icon} ${l.d > 0 ? '+' : ''}${l.d}</span><span>${esc(l.why)}</span></li>`).join('')}</ul>` : '<p class="muted">Sin cambios.</p>'}
+    <p class="small muted">Recuerda: estos indicadores son del negocio simulado, no tu nota.</p></div>
+    <div class="btn-row"><button class="btn primary" id="go">${m < 8 ? 'Volver al mapa →' : 'Ver el final del expediente →'}</button></div></div>`);
+  bindTopbar(a, screenMissionEnd);
+  $('#go').onclick = () => { a.mission = m + 1; a.pos = 0; save(); m < 8 ? screenMap() : screenEnding(); };
+}
+const fmtPts = p => Number.isInteger(p) ? p : p.toFixed(1).replace('.', ',');
+
+/* ============================================================
+   FINALES Y CIERRE
+   ============================================================ */
+function computeEnding(a) {
+  const r = [], bad = [];
+  if (a.ind.cap < 200) bad.push(`Al proyecto le quedan solo ${a.ind.cap} € de capital: se gastó sin suficientes evidencias.`);
+  if ((a.ethicsBad || 0) >= 2) bad.push(`${a.ethicsBad} decisiones éticas perjudicaban a personas o al entorno y suponían riesgos legales.`);
+  if ((a.pitchUnsupported || 0) >= 2) bad.push(`El pitch incluía ${a.pitchUnsupported} afirmaciones sin respaldo.`);
+  const dec = a.decision || { end: 'D', t: 'Sin decisión' };
+  if (dec.end === 'A' && a.ind.val < 50) bad.push('Se mantiene la idea con datos débiles (validación por debajo de 50).');
+  if (dec.end === 'C') bad.push(`Decisión tras la prueba: «${dec.t}», sin evidencias que la respalden.`);
+  if (a.ind.via < 25) bad.push('La viabilidad del modelo es muy baja por contradicciones acumuladas.');
+  if (bad.length) return { letter: 'C', reasons: bad };
+  r.push(`Decisión tras la prueba: «${dec.t}».`);
+  if (a.ind.val >= 60) r.push(`El proyecto se apoya en evidencias (validación ${a.ind.val}/100).`);
+  if (!(a.ethicsBad)) r.push('Todas las decisiones éticas fueron aceptables.');
+  if (!(a.pitchUnsupported)) r.push('El pitch solo afirma lo que puede demostrar.');
+  return { letter: dec.end, reasons: r };
+}
+function screenEnding() {
+  const a = curAttempt();
+  if (!a.ending) { a.ending = computeEnding(a); save(); }
+  const E = ENDINGS[a.ending.letter];
+  render(`${topbar(a)}<div class="wrap"><div class="card ending">
+    <div class="big" aria-hidden="true">${E.icon}</div><div class="letter">Final ${a.ending.letter}</div>
+    <h1>${E.title}</h1><p>${E.text}</p>
+    <ul style="text-align:left;max-width:640px;margin:0 auto">${a.ending.reasons.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+    <p class="small muted" style="margin-top:14px">${a.ending.letter === 'D' ? 'El final D no es un suspenso: detectar a tiempo que una idea no funciona también es una competencia emprendedora.' : a.ending.letter === 'A' ? 'Un final A no garantiza el éxito: una prueba pequeña reduce la incertidumbre, no la elimina.' : 'El final del negocio no es tu nota: mira tu evaluación por criterios en el informe.'}</p>
+    <div class="btn-row" style="justify-content:center"><button class="btn primary" id="go">Ver mi informe →</button></div></div></div>`);
+  bindTopbar(a, screenEnding);
+  $('#go').onclick = () => finishAttempt();
+}
+function finishAttempt(timeout) {
+  const a = curAttempt();
+  if (!a.finished) {
+    if (a.mode !== 'camp' && a.queue) {
+      // preguntas sin responder (fin de tiempo) cuentan 0
+      for (let i = a.pos; i < a.queue.length; i++) {
+        const it = ITEM_BY_ID[a.queue[i]];
+        const ans = { id: it.id, m: it.m, ce: it.ce, t: it.t, pts: 0, max: ptsOf(it), ok: false, resp: null, sub: null, unanswered: true };
+        a.answers.push(ans); trackReview(a, it, ans);
+      }
+      a.pos = a.queue.length;
+      if (timeout) a.timeout = true;
+    }
+    a.finished = Date.now(); save();
+  }
+  screenReport(a);
+}
+
+/* ============================================================
+   EVALUACIÓN E INFORME
+   ============================================================ */
+function ceScores(a) {
+  const r = {}; Object.keys(CE).forEach(c => r[c] = { p: 0, mx: 0 });
+  a.answers.forEach(x => (x.sub || [x]).forEach(s => { r[s.ce].p += s.pts; r[s.ce].mx += s.max; }));
+  Object.values(r).forEach(v => { v.pct = v.mx ? Math.round(100 * v.p / v.mx) : null; v.lvl = v.pct === null ? null : levelIdx(v.pct); });
+  return r;
+}
+function totalPct(a) { let p = 0, mx = 0; a.answers.forEach(x => { p += x.pts; mx += x.max; }); return mx ? Math.round(100 * p / mx) : 0; }
+
+function answerText(it) {
+  switch (it.t) {
+    case 'mcq': case 'tf': return it.o[it.a];
+    case 'multi': return it.a.map(i => it.o[i]).join(' · ');
+    case 'dec': return it.o.filter(o => o.q === 3).map(o => strip(o.t)).join(' / ') + ' (★★★)';
+    case 'classify': return it.it.map(x => `${x[0]} → ${it.cats[x[1]]}`).join(' · ');
+    case 'order': return it.it.join(' → ');
+    case 'num': return `${it.a} ${it.unit || ''}`;
+    case 'interview': return it.o.filter(o => o.good).map(o => o.t).join(' · ');
+    case 'pitch': return it.parts.map(p => `${p.p}: ${p.o.find(o => o[1] === 2)[0]}`).join(' · ');
+  }
+}
+function respText(it, r) {
+  if (r === null || r === undefined) return '— Sin responder';
+  switch (it.t) {
+    case 'mcq': case 'tf': return it.o[r];
+    case 'multi': return r.map(i => it.o[i]).join(' · ') || '—';
+    case 'dec': return strip(it.o[r].t) + ' (' + '★'.repeat(it.o[r].q) + '☆'.repeat(3 - it.o[r].q) + ')';
+    case 'classify': return it.it.map((x, i) => `${x[0]} → ${it.cats[r[i]] ?? '—'}${r[i] === x[1] ? ' ✔' : ' ✖'}`).join(' · ');
+    case 'order': return r.map(i => it.it[i]).join(' → ');
+    case 'num': return String(r).replace('.', ',') + ' ' + (it.unit || '');
+    case 'interview': return r.map(i => it.o[i].t + (it.o[i].good ? ' ✔' : ' ✖')).join(' · ');
+    case 'pitch': return it.parts.map((p, i) => `${p.p}: ${p.o[r.ans[i]][0]}`).join(' · ');
+  }
+}
+
+function screenReport(a, opts = {}) {
+  const ce = ceScores(a), b = a.biz ? BUSINESSES[a.biz] : null, E = a.ending ? ENDINGS[a.ending.letter] : null;
+  const failed = a.answers.filter(x => !x.ok);
+  const decs = a.mode === 'camp' ? a.answers.filter(x => x.t === 'dec').map(x => ({ it: ITEM_BY_ID[x.id], x })) : [];
+  const pitchAns = a.answers.find(x => x.t === 'pitch');
+  const learn = new Set(failed.map(x => firstSentence(ITEM_BY_ID[x.id].ex)));
+  const refl = REFLECTION.concat(a.ending ? [REFLECTION_END[a.ending.letter]] : []);
+  render(`<div class="wrap">
+    <div class="btn-row no-print" style="margin-top:0">
+      ${opts.sample ? '<button class="btn" id="back">← Modo docente</button>' : opts.teacher ? '<button class="btn" id="back">← Resultados</button>' : '<button class="btn" id="back">← Portada</button>'}
+      <button class="btn primary" id="print">🖨️ Imprimir o guardar en PDF</button>
+      <button class="btn" id="csv1">CSV resumen</button><button class="btn" id="csv2">CSV detalle</button>
+      ${!opts.sample && !opts.teacher && failed.length ? '<button class="btn" id="rev">🔁 Repasar mis errores</button>' : ''}
+    </div>
+    ${opts.sample ? '<div class="card no-print" style="border-color:var(--warn)"><b>Informe de ejemplo.</b> Partida de muestra generada al azar: no se guarda.</div>' : ''}
+    <div class="card">
+      <p class="small muted" style="margin:0">EXPEDIENTE EMPRENDE · INFORME INDIVIDUAL · IPE II · Unidad 4: El cliente y la idea</p>
+      <h1 style="margin-top:.3em">${a.avatar} ${esc(a.alias)}</h1>
+      <p class="small"><b>RA 4.</b> ${RA4}</p>
+      <div class="tbl-wrap"><table>
+        <tr><th>Modo</th><td>${modeName(a.mode)}</td></tr>
+        ${b ? `<tr><th>Expediente</th><td>${b.icon} ${b.name} — hipótesis inicial: «${esc(b.hypothesis)}»</td></tr>` : ''}
+        <tr><th>Fecha y duración</th><td>${fmtDate(a.finished || Date.now())} · ${fmtMin(a.elapsed)} de juego${a.timeout ? ' · <b>se agotó el tiempo</b>' : ''}</td></tr>
+        <tr><th>Resultado global</th><td><b>${totalPct(a)} %</b> de los puntos (${a.answers.length} preguntas)</td></tr>
+        ${a.decision ? `<tr><th>Decisión tras la prueba</th><td>${esc(a.decision.t)}</td></tr>` : ''}
+        ${E ? `<tr><th>Final del expediente</th><td><b>${a.ending.letter} · ${E.title}.</b> ${E.text} ${a.ending.reasons.map(esc).join(' ')}</td></tr>` : ''}
+      </table></div>
+    </div>
+
+    <div class="card"><h2>Evaluación educativa por criterio (RA 4)</h2>
+      <div class="tbl-wrap"><table><tr><th>CE</th><th>Criterio de evaluación</th><th>Logro</th><th>Nivel</th><th>Descriptor de la rúbrica</th></tr>
+      ${Object.entries(ce).map(([c, v]) => `<tr><td><b>${c})</b></td><td class="small">${CE[c].text}</td><td>${v.pct === null ? '—' : `${v.pct} % (${fmtPts(v.p)}/${v.mx})<div class="cebar"><i style="width:${v.pct}%"></i></div>`}</td><td class="lvl lvl-${v.lvl}">${v.lvl === null ? 'Sin datos' : LEVELS[v.lvl].name}</td><td class="small">${v.lvl === null ? '' : RUBRIC[c][v.lvl]}</td></tr>`).join('')}
+      </table></div>
+      <p class="small muted">Niveles: Inicial desde 0 %, En desarrollo desde 40 %, Logrado desde 65 %, Destacado desde 85 %. El nivel es una evidencia objetiva de lo realizado; la calificación la decide el docente.</p>
+    </div>
+
+    ${a.mode === 'camp' ? `<div class="card"><h2>Resultado empresarial simulado</h2>
+      <div class="tbl-wrap"><table><tr>${Object.values(IND).map(i => `<th>${i.icon} ${i.name}</th>`).join('')}</tr><tr>${Object.keys(IND).map(k => `<td><b>${k === 'cap' ? a.ind.cap + ' €' : a.ind[k]}</b></td>`).join('')}</tr></table></div>
+      <p class="small muted">Simulación del juego: el dinero virtual y estos indicadores no forman parte de la calificación.</p></div>` : ''}
+
+    <div class="card"><h2>Evidencias de desempeño (${a.answers.length})</h2>
+      <div class="tbl-wrap"><table><tr><th>CE</th><th>Misión</th><th>Evidencia de desempeño</th><th>Puntos</th></tr>
+      ${a.answers.map(x => { const it = ITEM_BY_ID[x.id]; return (x.sub ? x.sub.map(s => `<tr><td>${s.ce})</td><td>${x.m} · ${MISSIONS[x.m - 1].title}</td><td>${esc(it.tag)}: ${esc(s.part)}</td><td>${fmtPts(s.pts)}/${s.max}</td></tr>`).join('') : `<tr><td>${x.ce})</td><td>${x.m} · ${MISSIONS[x.m - 1].title}</td><td>${esc(it.tag)}${it.biz !== '*' && a.mode !== 'camp' ? ` <span class="small muted">(${BUSINESSES[it.biz].name})</span>` : ''}${x.unanswered ? ' <span class="small muted">— sin responder</span>' : ''}</td><td>${x.pts}/${x.max} ${x.ok ? '<span class="e-sign">!</span>' : '<span class="q-sign">?</span>'}</td></tr>`); }).join('')}
+      </table></div></div>
+
+    ${decs.length ? `<div class="card"><h2>Decisiones principales</h2><div class="tbl-wrap"><table><tr><th>Misión</th><th>Decisión</th><th>Valoración y consecuencias</th></tr>
+      ${decs.map(({ it, x }) => { const o = it.o[x.resp]; return `<tr><td>${it.m}</td><td><b>${esc(it.tag)}</b>: ${esc(strip(o.t))}</td><td>${'★'.repeat(o.q)}${'☆'.repeat(3 - o.q)} ${esc(o.why)}${o.law ? ' ' + esc(o.law) : ''}</td></tr>`; }).join('')}</table></div></div>` : ''}
+
+    ${pitchAns && pitchAns.resp ? (() => { const it = ITEM_BY_ID[pitchAns.id]; return `<div class="card"><h2>Pitch final</h2><div class="tbl-wrap"><table><tr><th>Parte</th><th>Afirmación elegida</th><th>Respaldo</th><th>Con sus palabras</th></tr>
+      ${it.parts.map((p, i) => { const o = p.o[pitchAns.resp.ans[i]]; return `<tr><td>${esc(p.p)}</td><td>${esc(o[0])}</td><td>${['<span class="q-sign">Sin respaldo</span>', 'Poco respaldada', '<span class="e-sign">Respaldada</span>'][o[1]]}</td><td>${esc(pitchAns.resp.own[i] || '—')}</td></tr>`; }).join('')}</table></div></div>`; })() : ''}
+
+    ${a.mode === 'camp' ? `<div class="card"><h2>Cuaderno de campo</h2>
+      <h3><span class="e-sign">!</span> Evidencias y aprendizajes (${a.notes.ev.length})</h3><ul class="small">${a.notes.ev.map(n => `<li>M${n.m} · ${esc(n.t)}</li>`).join('')}</ul>
+      <h3><span class="q-sign">?</span> Suposiciones por validar (${a.notes.sup.length})</h3><ul class="small">${a.notes.sup.map(n => `<li>${n.m ? 'M' + n.m : 'Inicio'} · ${esc(n.t)}</li>`).join('')}</ul></div>` : ''}
+
+    <div class="card"><h2>Errores detectados (${failed.length})</h2>
+      ${failed.length ? `<div class="tbl-wrap"><table><tr><th>M</th><th>Pregunta</th><th>Tu respuesta</th><th>Respuesta esperada</th><th>Por qué</th></tr>
+      ${failed.map(x => { const it = ITEM_BY_ID[x.id]; return `<tr><td>${it.m}</td><td class="small"><b>${esc(it.tag)}</b><br>${esc(it.q)}</td><td class="small">${esc(respText(it, x.resp))}</td><td class="small">${esc(answerText(it))}</td><td class="small">${esc(it.ex)}</td></tr>`; }).join('')}</table></div>` : '<p><span class="e-sign">!</span> Ningún error. ¡Enhorabuena!</p>'}
+    </div>
+
+    ${learn.size ? `<div class="card"><h2>Aprendizajes</h2><ul>${[...learn].map(l => `<li>${esc(l)}</li>`).join('')}</ul></div>` : ''}
+
+    ${Object.entries(ce).some(([, v]) => v.lvl !== null && v.lvl < 2) ? `<div class="card"><h2>Recomendaciones para el examen</h2><ul>${Object.entries(ce).filter(([, v]) => v.lvl !== null && v.lvl < 2).map(([c]) => `<li><b>CE ${c}).</b> ${RECOMMEND[c]} <span class="small muted">(Repasa: ${MISSIONS.filter(M => M.ce.includes(c) && M.n < 8).map(M => 'ficha de la misión ' + M.n).join(', ')}.)</span></li>`).join('')}</ul></div>` : ''}
+
+    <div class="card"><h2>Preguntas de reflexión</h2>
+      ${refl.map((q, i) => `<p style="margin-bottom:.3em"><b>${i + 1}.</b> ${esc(q)}</p><textarea class="refl" data-r="${i}" aria-label="Respuesta a la pregunta ${i + 1}" ${opts.sample || opts.teacher ? 'readonly' : ''}>${esc((a.reflections || {})[i] || '')}</textarea>`).join('')}
+    </div>
+
+    <div class="card"><h2>Valoración del docente</h2>
+      <div class="tbl-wrap"><table><tr><th>CE</th><th>Nivel según el juego</th><th>Calificación o ajuste del docente</th><th>Observaciones</th></tr>
+      ${Object.entries(ce).map(([c, v]) => `<tr><td>${c})</td><td>${v.lvl === null ? '—' : LEVELS[v.lvl].name}</td><td style="height:2.2em"></td><td></td></tr>`).join('')}</table></div>
+      <p><b>Comentario para la retroalimentación</b></p><div style="min-height:5em;border:1px solid var(--line);border-radius:8px"></div>
+    </div>
+  </div>`);
+  $('#back').onclick = opts.sample ? () => screenTeacher('sample0') : opts.teacher ? () => screenTeacher('results') : screenHome;
+  $('#print').onclick = () => window.print();
+  $('#csv1').onclick = () => downloadCSV(`expediente_resumen_${slug(a.alias)}.csv`, csvSummary([a]));
+  $('#csv2').onclick = () => downloadCSV(`expediente_detalle_${slug(a.alias)}.csv`, csvDetail([a]));
+  const rev = $('#rev'); if (rev) rev.onclick = () => { const n = newAttempt('review', a.alias, a.avatar); if (!n.queue.length) return toast('No hay errores pendientes.'); S.attempts.push(n); S.current = n.id; save(); screenRun(); };
+  if (!opts.sample && !opts.teacher) $('#app').querySelectorAll('textarea.refl').forEach(t => t.oninput = () => { a.reflections = a.reflections || {}; a.reflections[t.dataset.r] = t.value; save(); });
+}
+
+/* ---------- CSV (separador «;» para Excel en español) ---------- */
+const slug = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || 'partida';
+const csvCell = v => { const s = String(v ?? ''); return /[;"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+const csvJoin = rows => '﻿' + rows.map(r => r.map(csvCell).join(';')).join('\r\n');
+function csvSummary(list) {
+  const head = ['alias', 'modo', 'negocio', 'fecha', 'duracion_min', 'preguntas', 'total_pct', 'final', 'decision', 'capital', 'confianza', 'validacion', 'viabilidad', 'impacto'];
+  Object.keys(CE).forEach(c => head.push(`ce_${c}_pct`, `ce_${c}_nivel`));
+  const rows = [head];
+  list.forEach(a => {
+    const ce = ceScores(a);
+    const r = [a.alias, modeName(a.mode), a.biz ? BUSINESSES[a.biz].name : '', fmtDate(a.finished || a.created), Math.round((a.elapsed || 0) / 60), a.answers.length, totalPct(a), a.ending ? a.ending.letter + ' · ' + ENDINGS[a.ending.letter].title : '', a.decision ? a.decision.t : '',
+      a.ind ? a.ind.cap : '', a.ind ? a.ind.conf : '', a.ind ? a.ind.val : '', a.ind ? a.ind.via : '', a.ind ? a.ind.imp : ''];
+    Object.keys(CE).forEach(c => r.push(ce[c].pct ?? '', ce[c].lvl === null ? '' : LEVELS[ce[c].lvl].name));
+    rows.push(r);
+  });
+  return csvJoin(rows);
+}
+function csvDetail(list) {
+  const rows = [['alias', 'modo', 'negocio', 'fecha', 'mision', 'ce', 'pregunta_id', 'evidencia', 'tipo', 'puntos', 'maximo', 'superada', 'respuesta']];
+  list.forEach(a => a.answers.forEach(x => {
+    const it = ITEM_BY_ID[x.id];
+    (x.sub || [x]).forEach(s => rows.push([a.alias, modeName(a.mode), a.biz ? BUSINESSES[a.biz].name : (it.biz !== '*' ? BUSINESSES[it.biz].name : ''), fmtDate(a.finished || a.created), x.m, s.ce, it.id, it.tag + (s.part ? ': ' + s.part : ''), TYPE_NAME[it.t], String(s.pts).replace('.', ','), s.max, (x.sub ? s.pts / s.max >= OK_RATIO : x.ok) ? 'sí' : 'no', respText(it, x.resp)]));
+  }));
+  return csvJoin(rows);
+}
+/* En claude.ai la descarga pasa por la capacidad «downloads»; en el archivo local, por un enlace */
+let dlCap;
+const dlReady = (window.claude && window.claude.use) ? window.claude.use('downloads').then(d => { dlCap = d; }).catch(() => { dlCap = null; }) : Promise.resolve();
+async function downloadCSV(name, text) {
+  await dlReady;
+  if (dlCap) {
+    try { await dlCap.save({ filename: name, data: new Blob([text], { type: 'text/csv;charset=utf-8' }) }); }
+    catch (e) { if (e && e.code !== 'declined') toast('No se ha podido descargar el archivo aquí.'); }
+    return;
+  }
+  const blob = new Blob([text], { type: 'text/csv;charset=utf-8' });
+  const url = URL.createObjectURL(blob), l = document.createElement('a');
+  l.href = url; l.download = name; document.body.appendChild(l); l.click(); l.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+
+/* ============================================================
+   FICHAS DE REPASO
+   ============================================================ */
+function screenFichas() {
+  render(`<div class="wrap"><div class="btn-row no-print" style="margin-top:0"><button class="btn" data-back>← Portada</button><button class="btn" id="print">🖨️ Imprimir las fichas</button></div>
+    <h1>📚 Fichas de repaso</h1><p class="muted">La teoría imprescindible de la Unidad 4, misión a misión.</p>
+    ${MISSIONS.map(M => `<h2 style="margin-top:20px">${M.icon} Misión ${M.n}: ${M.title}</h2>${fichaHTML(M.n)}`).join('')}
+    <div class="card"><h2>Preguntas de entrevista (resumen)</h2><div class="tbl-wrap"><table><tr><th>Tipo</th><th>Ejemplo</th><th>¿Útil?</th></tr>
+    ${[['Abierta sobre una experiencia real', '«Cuéntame qué hiciste la última vez que…»', 1], ['Abierta y neutral', '«¿Qué es lo más complicado de…?»', 1], ['Soluciones y gasto actual', '«¿Qué has probado ya y cuánto te gastas?»', 1], ['Inductiva', '«¿Verdad que es un desastre…?»', 0], ['Hipotética', '«¿Comprarías / usarías…?»', 0], ['Presentar la idea', '«Te cuento mi idea…»', 0], ['Precio hipotético', '«¿Cuánto pagarías?»', 0]].map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2] ? '<span class="e-sign">✔ Sí</span>' : '<span class="q-sign">✖ Sesga</span>'}</td></tr>`).join('')}</table></div></div>
+  </div>`);
+  $('[data-back]').onclick = screenHome;
+  $('#print').onclick = () => window.print();
+}
+function showFichasModal() {
+  openModal(`<h2>📚 Fichas de repaso</h2>${MISSIONS.map(M => fichaHTML(M.n)).join('')}`);
+}
+
+/* ============================================================
+   MODO DOCENTE
+   ============================================================ */
+let teacherOK = false;
+function screenTeacherLogin() {
+  if (teacherOK) return screenTeacher('instr');
+  render(`<div class="wrap"><button class="btn ghost" data-back>← Portada</button><h1>🔐 Modo docente</h1>
+    <div class="card"><label class="lbl" for="code">Código del modo docente</label><input id="code" class="text" autocomplete="off" style="max-width:200px">
+    <p class="small muted">El código solo evita que el alumnado vea por casualidad las respuestas; no es una medida de seguridad.</p>
+    <div class="btn-row"><button class="btn primary" id="go">Entrar</button></div><p id="err" class="q-sign" role="alert"></p></div></div>`);
+  $('[data-back]').onclick = screenHome;
+  const go = () => { if ($('#code').value.trim().toUpperCase() === TEACHER_CODE) { teacherOK = true; screenTeacher('instr'); } else $('#err').textContent = 'Código incorrecto.'; };
+  $('#go').onclick = go; $('#code').onkeydown = e => { if (e.key === 'Enter') go(); }; $('#code').focus();
+}
+function screenTeacher(tab) {
+  const tabs = [['instr', 'Instrucciones'], ['ce', 'Misiones y CE'], ['bank', 'Respuestas esperadas'], ['rubric', 'Rúbrica'], ['results', 'Resultados'], ['games', 'Partidas'], ['sample', 'Informe de ejemplo'], ['settings', 'Sonido y accesibilidad']];
+  if (tab === 'sample0') tab = 'instr';
+  render(`<div class="wrap"><div class="btn-row no-print" style="margin-top:0"><button class="btn" data-back>← Portada</button><button class="btn" id="print">🖨️ Imprimir esta pestaña</button></div>
+    <h1>Modo docente</h1>
+    <div class="tabs no-print" role="tablist">${tabs.map(([k, n]) => `<button role="tab" aria-selected="${k === tab}" data-tab="${k}">${n}</button>`).join('')}</div>
+    <div id="tab"></div></div>`);
+  $('[data-back]').onclick = screenHome;
+  $('#print').onclick = () => window.print();
+  $('#app').querySelectorAll('[data-tab]').forEach(b => b.onclick = () => screenTeacher(b.dataset.tab));
+  const T = $('#tab');
+  if (tab === 'instr') T.innerHTML = teacherInstr();
+  if (tab === 'ce') T.innerHTML = teacherCE();
+  if (tab === 'rubric') T.innerHTML = `<div class="card"><h2>Rúbrica de los cinco criterios</h2><div class="tbl-wrap"><table><tr><th>CE</th>${LEVELS.map(l => `<th>${l.name} (desde ${l.from} %)</th>`).join('')}</tr>${Object.keys(CE).map(c => `<tr><td><b>${c})</b></td>${RUBRIC[c].map(t => `<td class="small">${t}</td>`).join('')}</tr>`).join('')}</table></div></div>`;
+  if (tab === 'bank') teacherBank(T);
+  if (tab === 'results') teacherResults(T);
+  if (tab === 'games') teacherGames(T);
+  if (tab === 'sample') { const a = sampleAttempt(); screenReport(a, { sample: true }); return; }
+  if (tab === 'settings') { T.innerHTML = '<div class="card"><p>Los ajustes se guardan en este ordenador y se aplican a todas las partidas.</p><button class="btn primary" id="st">Abrir ajustes</button></div>'; $('#st').onclick = () => showSettings(); }
+}
+function teacherInstr() {
+  return `<div class="card"><h2>Qué es</h2>
+  <p><b>Expediente Emprende</b> es la versión <b>individual</b> de <i>Emprende o Fracasa</i> para preparar el examen de la Unidad 4. Conserva el RA 4, los criterios a), b), c), d) y g), las ocho misiones con sus lugares y fichas del libro, los tres negocios, los cinco indicadores con historial, los cuatro finales, la separación entre resultado empresarial y evaluación, la rúbrica con sus umbrales, el informe imprimible, los CSV y la accesibilidad.</p>
+  <p>Cambia el género: en lugar de una simulación por equipos, el alumno o la alumna es <b>consultor/a</b> y resuelve, en solitario, preguntas tipo examen (opción única, múltiple, clasificar, ordenar, cálculo, entrevista, decisiones y pitch). Cada respuesta es un consejo que cambia el negocio.</p></div>
+  <div class="card"><h2>Lo imprescindible</h2><ul>
+  <li>Abrir <b>EXPEDIENTE_EMPRENDE.html</b> con doble clic (Chrome o Edge). No necesita internet ni cuentas.</li>
+  <li>Código del modo docente: <b>${TEACHER_CODE}</b>.</li>
+  <li>Una persona por ordenador. La partida se guarda sola en ese navegador (no usar modo incógnito).</li>
+  <li>Al final, cada alumno/a imprime o guarda su informe en PDF y, si se quieren reunir datos, descarga el CSV.</li></ul></div>
+  <div class="card"><h2>Tres modos</h2><div class="tbl-wrap"><table><tr><th>Modo</th><th>Duración</th><th>Para qué</th></tr>
+  <tr><td><b>Expediente</b></td><td>35–45 min</td><td>Recorrer las 8 misiones con ficha de repaso y explicación inmediata. Unas 43 preguntas: 3 comunes por misión + las del negocio elegido. Repetible con otro negocio.</td></tr>
+  <tr><td><b>Simulacro de examen</b></td><td>30 min</td><td>20 preguntas al azar, 4 por criterio, de los tres negocios. Sin corrección hasta el final. Tiempo opcional.</td></tr>
+  <tr><td><b>Repaso de errores</b></td><td>10–15 min</td><td>Hasta 15 preguntas falladas por ese alias en ese ordenador; desaparecen al acertarlas.</td></tr></table></div></div>
+  <div class="card"><h2>Plan de sesión sugerido (50 min)</h2><div class="tbl-wrap"><table><tr><th>Minuto</th><th>Momento</th></tr>
+  <tr><td>0–3</td><td>Recordad la regla: una idea no se valida porque nos guste.</td></tr>
+  <tr><td>3–40</td><td>Cada persona juega un expediente. Circulad y usad las mismas preguntas guía del manual: «¿Esto lo sabes o lo supones?».</td></tr>
+  <tr><td>40–47</td><td>Informe y una pregunta de reflexión.</td></tr>
+  <tr><td>47–50</td><td>Para casa: un simulacro de examen y un repaso de errores.</td></tr></table></div>
+  <p class="small muted">Alternativa: tras el juego por equipos, usar el simulacro como prueba de nivel individual antes del examen.</p></div>
+  <div class="card"><h2>Evaluación</h2><p>Dos sistemas separados, como en el juego por equipos: <b>A.</b> resultado empresarial simulado (capital, confianza, validación, viabilidad, impacto) que sirve para la narrativa; <b>B.</b> evaluación educativa por criterio con los niveles Inicial (0 %), En desarrollo (40 %), Logrado (65 %) y Destacado (85 %). Cada respuesta genera una evidencia de desempeño asociada a un criterio. El nivel es una evidencia objetiva; la calificación la decide el docente.</p>
+  <p>Finales: <b>A</b> mantiene con pago verificado y modelo coherente · <b>B</b> modifica o cambia de segmento según los datos · <b>C</b> gasto sin evidencias, afirmaciones sin respaldo, ≥2 decisiones éticas inaceptables o mantener con datos débiles · <b>D</b> investiga más o descarta con responsabilidad.</p></div>
+  <div class="card"><h2>Reunir los resultados de la clase</h2><ol><li>Cada alumno/a pulsa «CSV resumen» en su informe (o el docente lo descarga en <b>Resultados</b> de ese ordenador).</li><li>Recoged los archivos (aula virtual, carpeta compartida o pendrive).</li><li>Abridlos con la hoja de cálculo y copiad las filas en un único archivo. Usan «;» como separador.</li></ol></div>
+  <div class="card"><h2>Privacidad y accesibilidad</h2><p>Todo se guarda en el navegador de cada ordenador; no se recogen datos personales. Pedid un alias inventado. Ajustes: texto grande o muy grande, alto contraste, movimiento reducido, sonido opcional y lectura en voz alta. No hace falta arrastrar: todo se pulsa y funciona con teclado.</p></div>`;
+}
+function teacherCE() {
+  return `<div class="card"><h2>Resultado de aprendizaje 4</h2><p>${RA4}</p><div class="tbl-wrap"><table><tr><th>CE</th><th>Texto</th><th>Misiones</th><th>Preguntas en el banco</th></tr>
+  ${Object.entries(CE).map(([c, v]) => `<tr><td><b>${c})</b></td><td class="small">${v.text}</td><td>${MISSIONS.filter(M => M.ce.includes(c)).map(M => M.n).join(', ')}</td><td>${ITEMS.filter(it => it.ce === c).length}</td></tr>`).join('')}</table></div></div>
+  <div class="card"><h2>Las ocho misiones</h2><div class="tbl-wrap"><table><tr><th>Misión</th><th>Lugar</th><th>CE</th><th>Ficha del libro</th><th>Tipos de pregunta</th></tr>
+  ${MISSIONS.map(M => `<tr><td>${M.icon} ${M.n} · ${M.title}</td><td>${M.place}</td><td>${M.ce.join(', ')}</td><td>${M.ficha}</td><td class="small">${[...new Set(ITEMS.filter(it => it.m === M.n).map(it => TYPE_NAME[it.t]))].join(', ')}</td></tr>`).join('')}</table></div></div>`;
+}
+function teacherBank(T) {
+  let fm = 0, fb = 'all';
+  const draw = () => {
+    const list = ITEMS.filter(it => (!fm || it.m === fm) && (fb === 'all' || it.biz === fb));
+    $('#bank').innerHTML = list.map(it => `<div class="card"><div class="item-head"><span class="chip">M${it.m}</span><span class="chip ce">CE ${it.ce})</span><span class="chip">${TYPE_NAME[it.t]}</span><span class="chip">${it.biz === '*' ? 'Común' : BUSINESSES[it.biz].icon + ' ' + BUSINESSES[it.biz].name}</span><span class="chip">${ptsOf(it)} pt</span><span class="small muted">${it.id}</span></div>
+      <b>${esc(it.tag)}</b>${it.ctx ? `<div class="ctx small">${it.ctx}</div>` : ''}<p>${esc(it.q)}</p>
+      ${bankAnswer(it)}<p class="small"><b>Explicación:</b> ${esc(it.ex)}</p></div>`).join('') || '<p class="muted">No hay preguntas con ese filtro.</p>';
+  };
+  T.innerHTML = `<div class="card no-print"><label class="lbl" for="fm">Misión</label><select id="fm" class="text" style="max-width:280px"><option value="0">Todas</option>${MISSIONS.map(M => `<option value="${M.n}">${M.n} · ${M.title}</option>`).join('')}</select>
+    <label class="lbl" for="fb">Negocio</label><select id="fb" class="text" style="max-width:280px"><option value="all">Todos</option><option value="*">Comunes</option>${Object.values(BUSINESSES).map(b => `<option value="${b.id}">${b.icon} ${b.name}</option>`).join('')}</select>
+    <p class="small muted">${ITEMS.length} preguntas en total.</p></div><div id="bank"></div>`;
+  $('#fm').onchange = e => { fm = +e.target.value; draw(); };
+  $('#fb').onchange = e => { fb = e.target.value; draw(); };
+  draw();
+}
+function bankAnswer(it) {
+  if (it.t === 'mcq' || it.t === 'tf' || it.t === 'multi') return `<ul>${it.o.map((o, i) => `<li>${(it.t === 'multi' ? it.a.includes(i) : it.a === i) ? '<b class="e-sign">✔ ' + esc(o) + '</b>' : esc(o)}</li>`).join('')}</ul>`;
+  if (it.t === 'dec') return `<ul>${it.o.map(o => `<li>${'★'.repeat(o.q)}${'☆'.repeat(3 - o.q)} ${o.end ? `<span class="chip">Final ${o.end}</span> ` : ''}<b>${esc(o.t)}</b> — ${esc(o.why)} <span class="small muted">${Object.entries(o.fx || {}).map(([k, d]) => IND[k].icon + (d > 0 ? '+' : '') + d).join(' ')}</span>${o.law ? '<br><span class="small">' + esc(o.law) + '</span>' : ''}</li>`).join('')}</ul>`;
+  if (it.t === 'classify') return `<div class="tbl-wrap"><table>${it.it.map(x => `<tr><td>${esc(x[0])}</td><td><b>${esc(it.cats[x[1]])}</b></td></tr>`).join('')}</table></div>`;
+  if (it.t === 'order') return `<p><b>${it.it.map(esc).join(' → ')}</b></p>`;
+  if (it.t === 'num') return `<p>Respuesta: <b>${it.a} ${esc(it.unit || '')}</b></p>`;
+  if (it.t === 'interview') return `<ul>${it.o.map(o => `<li>${o.good ? '<b class="e-sign">✔</b>' : '<b class="q-sign">✖</b>'} ${esc(o.t)} <span class="small muted">(${esc(o.k)}) → «${esc(o.r)}»</span></li>`).join('')}</ul>`;
+  if (it.t === 'pitch') return it.parts.map(p => `<p class="small"><b>${esc(p.p)} (CE ${p.ce})</b>: ${p.o.map(o => `${['✖', '~', '✔'][o[1]]} ${esc(o[0])}`).join(' · ')}</p>`).join('');
+  return '';
+}
+function teacherResults(T) {
+  const done = S.attempts.filter(a => a.finished).sort((x, y) => y.finished - x.finished);
+  T.innerHTML = `<div class="card"><h2>Resultados de este ordenador (${done.length})</h2>
+    <p class="small muted">El modo docente no muestra resultados de otros ordenadores: el juego no tiene servidor.</p>
+    <div class="btn-row no-print"><button class="btn primary" id="c1" ${done.length ? '' : 'disabled'}>CSV resumen (todas)</button><button class="btn" id="c2" ${done.length ? '' : 'disabled'}>CSV detalle (todas)</button></div>
+    ${done.length ? `<div class="tbl-wrap"><table><tr><th>Alias</th><th>Modo</th><th>Negocio</th><th>Fecha</th><th>Final</th>${Object.keys(CE).map(c => `<th>${c})</th>`).join('')}<th>Total</th><th class="no-print"></th></tr>
+    ${done.map(a => { const ce = ceScores(a); return `<tr><td>${a.avatar} ${esc(a.alias)}</td><td class="small">${modeName(a.mode)}</td><td class="small">${a.biz ? BUSINESSES[a.biz].icon : '—'}</td><td class="small">${fmtDate(a.finished)}</td><td>${a.ending ? a.ending.letter : '—'}</td>${Object.keys(CE).map(c => `<td class="small lvl lvl-${ce[c].lvl}">${ce[c].pct === null ? '—' : ce[c].pct + ' %'}</td>`).join('')}<td><b>${totalPct(a)} %</b></td><td class="no-print"><button class="btn tb-btn" data-see="${a.id}">Informe</button> <button class="btn tb-btn danger" data-del="${a.id}">Borrar</button></td></tr>`; }).join('')}</table></div>` : '<p class="muted">Todavía no hay partidas terminadas.</p>'}</div>`;
+  if (done.length) { $('#c1').onclick = () => downloadCSV('expediente_resumen_clase.csv', csvSummary(done)); $('#c2').onclick = () => downloadCSV('expediente_detalle_clase.csv', csvDetail(done)); }
+  T.querySelectorAll('[data-see]').forEach(b => b.onclick = () => screenReport(S.attempts.find(a => a.id === b.dataset.see), { teacher: true }));
+  T.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { if (confirm('¿Borrar este resultado?')) { S.attempts = S.attempts.filter(a => a.id !== b.dataset.del); save(); screenTeacher('results'); } });
+}
+function teacherGames(T) {
+  const all = S.attempts.slice().sort((x, y) => y.created - x.created);
+  T.innerHTML = `<div class="card"><h2>Partidas guardadas (${all.length})</h2>
+    <div class="btn-row"><button class="btn danger" id="wipe" ${all.length ? '' : 'disabled'}>Reiniciar todas las partidas y errores guardados</button></div>
+    ${all.length ? `<div class="tbl-wrap"><table><tr><th>Alias</th><th>Modo</th><th>Estado</th><th>Empezada</th><th></th></tr>${all.map(a => `<tr><td>${a.avatar} ${esc(a.alias)}</td><td>${modeName(a.mode)}</td><td>${a.finished ? 'Terminada' : 'En curso'}</td><td>${fmtDate(a.created)}</td><td><button class="btn tb-btn danger" data-del="${a.id}">Borrar</button></td></tr>`).join('')}</table></div>` : '<p class="muted">No hay partidas.</p>'}</div>`;
+  $('#wipe').onclick = () => { if (confirm('¿Borrar TODAS las partidas y la lista de errores de este ordenador? No se puede deshacer.')) { S.attempts = []; S.review = {}; save(); screenTeacher('games'); } };
+  T.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { if (confirm('¿Borrar esta partida?')) { S.attempts = S.attempts.filter(a => a.id !== b.dataset.del); save(); screenTeacher('games'); } });
+}
+/* Partida de muestra para el informe de ejemplo (no se guarda) */
+function sampleAttempt() {
+  const bizIds = Object.keys(BUSINESSES), biz = bizIds[Math.floor(Math.random() * 3)];
+  const a = newAttempt('camp', 'Ejemplo', '🦉', biz);
+  a.finished = Date.now(); a.elapsed = 38 * 60;
+  for (let m = 1; m <= 8; m++) a.missionItems[m].forEach(id => {
+    const it = ITEM_BY_ID[id], max = ptsOf(it), good = Math.random() < 0.72;
+    let resp = null, pts = good ? max : Math.round(max * Math.random() * 0.5), sub = null;
+    if (it.t === 'dec') { const opts = it.o.map((o, i) => i).sort((x, y) => it.o[y].q - it.o[x].q); resp = good ? opts[0] : opts[opts.length - 1]; pts = Math.round(max * it.o[resp].q / 3); }
+    else if (it.t === 'mcq' || it.t === 'tf') { resp = good ? it.a : (it.a + 1) % it.o.length; pts = good ? max : 0; }
+    else if (it.t === 'pitch') { resp = { ans: {}, own: {} }; sub = []; it.parts.forEach((p, i) => { const k = good || Math.random() < 0.6 ? p.o.findIndex(o => o[1] === 2) : p.o.findIndex(o => o[1] === 0); resp.ans[i] = k; sub.push({ ce: p.ce, pts: p.o[k][1] / 2, max: 1, part: p.p }); }); a.pitchUnsupported = sub.filter(s => s.pts === 0).length; }
+    else if (it.t === 'num') { resp = good ? it.a : it.a * 2; pts = good ? max : 0; }
+    else if (it.t === 'multi') resp = good ? it.a.slice() : [it.a[0]];
+    else if (it.t === 'classify') { resp = {}; it.it.forEach((x, i) => resp[i] = good || Math.random() < .6 ? x[1] : (x[1] + 1) % it.cats.length); }
+    else if (it.t === 'order') resp = it.it.map((_, i) => i);
+    else if (it.t === 'interview') resp = it.o.map((o, i) => i).filter(i => it.o[i].good === good).slice(0, it.pick);
+    const ans = { id, m, ce: it.ce, t: it.t, pts, max, ok: pts / max >= OK_RATIO, resp, sub };
+    a.answers.push(ans);
+    applyCampaignEffects(a, it, { pts, max, resp, unsupported: a.pitchUnsupported || 0, biased: 0 }, ans);
+  });
+  a.ending = computeEnding(a);
+  return a;
+}
+
+/* ---------- Arranque ---------- */
+applySettings();
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', applySettings);
+if (!canStore) console.warn('Sin almacenamiento local');
+screenHome();
+</script>
+</body>
+</html>

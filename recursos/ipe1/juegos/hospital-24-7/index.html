@@ -1,0 +1,1666 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Código Laboral — Hospital 24/7 · Unidad 4</title>
+<style id="css">:root{--navy:#0d1b24;--navy2:#163240;--ink:#14212b;--muted:#51626e;--bg:#dfe8ee;--card:#ffffff;--soft:#f2f6f8;--line:#cbd6dd;
+--acc:#0b7fa0;--acc2:#ffd36a;--ok:#1e8a4c;--okbg:#e2f5e9;--ko:#c0392b;--kobg:#fdeceb;--warn:#a46200;--warnbg:#fff3dd;--r:14px}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Arial,sans-serif;color:var(--ink);background:radial-gradient(circle at 20% 0%,#eef5f9,#d3e0e8 70%);min-height:100vh;line-height:1.45;font-size:16px}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #ffb000;outline-offset:2px}
+h1,h2,h3{margin:.3em 0;line-height:1.2}
+
+.top{position:sticky;top:0;z-index:30;background:linear-gradient(90deg,#0d1b24,#13303f);color:#e4f4fa;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.top-in{max-width:1240px;margin:0 auto;padding:8px 14px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.logo{display:flex;gap:10px;align-items:center;font-weight:900;letter-spacing:.5px;margin-right:auto}
+.logo small{display:block;font-weight:500;font-size:.72rem;color:#8fc3d6;letter-spacing:.08em}
+.tb{background:rgba(255,255,255,.06);border:1px solid #2f5566;color:#e4f4fa;border-radius:10px;padding:6px 11px;font-size:.88rem;font-weight:600}
+.tb:hover{background:#1d4152}
+.coins{background:#21404f;border-radius:10px;padding:5px 10px;font-weight:800;color:var(--acc2);font-size:.9rem}
+main{max-width:1240px;margin:0 auto;padding:14px 14px 50px}
+
+.stage{position:relative;background:#0d1b24;border-radius:var(--r);overflow:hidden;box-shadow:0 10px 30px rgba(13,27,36,.25)}
+.scene-svg{display:block;width:100%;height:auto;background:#cfdfe9}
+.fade-in{animation:fadeIn .45s ease}
+@keyframes fadeIn{from{opacity:0;transform:scale(1.015)}to{opacity:1;transform:none}}
+.stage-title{position:absolute;left:12px;top:10px;background:rgba(13,27,36,.82);color:#fff;border-radius:10px;padding:6px 12px;font-weight:800;font-size:.95rem}
+.stage-title small{display:block;color:var(--acc2);font-weight:700;font-size:.72rem;letter-spacing:.08em}
+
+.dialog{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:var(--r);padding:10px 14px;margin:12px 0;box-shadow:0 4px 14px rgba(0,0,0,.06);border-left:6px solid var(--acc)}
+.dialog .face{width:64px;height:78px;flex:none;background:linear-gradient(#e8f2f7,#cfe3ee);border-radius:12px;overflow:hidden}
+.dialog .face svg{width:100%;height:100%}
+.dialog .who{font-weight:800;font-size:.85rem;color:var(--acc)}
+.typing{animation:fadeIn .4s ease}
+
+.panel{background:var(--card);border-radius:var(--r);padding:14px 16px;box-shadow:0 4px 14px rgba(0,0,0,.06);margin:12px 0}
+.panel h2{font-size:1.2rem}
+.chips-ce{display:inline-flex;gap:4px;flex-wrap:wrap}
+.ce{font-size:.72rem;font-weight:800;border-radius:999px;padding:2px 9px;background:#dff1f6;color:#0b6e8a}
+.ce.e{background:#efe8fb;color:#5b3fa6}
+.meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:.85rem;color:var(--muted)}
+.att{display:inline-flex;gap:4px}
+.att i{width:12px;height:12px;border-radius:50%;background:#d6dee3;display:inline-block}
+.att i.used{background:var(--ko)} .att i.win{background:var(--ok)}
+.instr{font-size:1.02rem;margin:8px 0 10px;font-weight:600}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:800;box-shadow:0 3px 0 #075a72}
+.btn:active{transform:translateY(2px);box-shadow:none}
+.btn.sec{background:var(--soft);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.gold{background:var(--acc2);color:#1b2a33;box-shadow:0 3px 0 #b8902e}
+.btn.danger{background:var(--ko);box-shadow:none}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fb{margin-top:12px;border-radius:12px;padding:10px 14px;display:none;animation:fadeIn .3s ease}
+.fb.show{display:block}
+.fb.ok{background:var(--okbg);border:2px solid var(--ok)} .fb.ko{background:var(--kobg);border:2px solid var(--ko)} .fb.sol{background:var(--warnbg);border:2px solid var(--warn)} .fb.info{background:#e8f4fa;border:2px solid var(--acc)}
+.fb b.h{font-size:1.05rem}
+.hint{background:#fff8e1;border-left:5px solid #f2b705;padding:6px 10px;border-radius:8px;margin-top:6px}
+
+/* Arrastrar y soltar */
+.tray{display:flex;flex-wrap:wrap;gap:8px;min-height:56px;padding:10px;border:2px dashed var(--line);border-radius:12px;background:var(--soft);margin-bottom:12px}
+.tray-label{font-size:.78rem;color:var(--muted);font-weight:700;margin-bottom:4px}
+.chip{background:#fff;border:2px solid #9fb3c0;border-radius:10px;padding:8px 11px;font-weight:600;font-size:.92rem;box-shadow:0 2px 0 #c3d0d8;touch-action:none;user-select:none;max-width:100%;text-align:left}
+.chip:hover{border-color:var(--acc)}
+.chip.sel{border-color:#ffb000;background:#fff7e0;box-shadow:0 0 0 3px #ffd36a}
+.chip.good{border-color:var(--ok);background:var(--okbg)} .chip.bad{border-color:var(--ko);background:var(--kobg)}
+.chip.pal{background:#e8f4fa}
+.ghost{position:fixed;pointer-events:none;z-index:999;opacity:.92;transform:rotate(-3deg) scale(1.04);box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.zones{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.zone{border:3px dashed #9fb3c0;border-radius:14px;padding:10px;min-height:110px;background:#f8fbfc;display:flex;flex-direction:column;gap:6px;transition:background .15s}
+.zone .zt{font-weight:900;font-size:.95rem;color:#2c3e50;text-transform:uppercase;letter-spacing:.03em}
+.zone.over,.zone.target{background:#fff7e0;border-color:#ffb000}
+.zone.stamp-val .zt,.zone.stamp-leg .zt{color:var(--ok)} .zone.stamp-nul .zt,.zone.stamp-ile .zt,.zone.stamp-irr .zt{color:var(--ko)}
+.match{display:flex;flex-direction:column;gap:8px}
+.mrow{display:grid;grid-template-columns:1fr minmax(180px,40%);gap:10px;align-items:center;background:var(--soft);border-radius:12px;padding:8px 10px}
+.mrow .zone{min-height:48px;padding:6px}
+.slots{display:flex;flex-direction:column;gap:8px}
+.slot{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center}
+.slot .num{width:44px;height:44px;border-radius:50%;background:var(--navy);color:var(--acc2);display:grid;place-items:center;font-weight:900}
+.slot .zone{min-height:50px;padding:6px}
+
+/* Opciones */
+.step{margin:10px 0}
+.step .q{font-weight:800;margin-bottom:6px}
+.opts{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.opt{text-align:left;background:#fff;border:2px solid #b7c6cf;border-radius:12px;padding:10px 12px;font-weight:600;box-shadow:0 2px 0 #cad6dd}
+.opt:hover{border-color:var(--acc)}
+.opt.sel{border-color:#ffb000;background:#fff7e0}
+.opt.good{border-color:var(--ok);background:var(--okbg)} .opt.bad{border-color:var(--ko);background:var(--kobg)}
+.docs{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0}
+.paper{background:#fffdf4;border:1px solid #d8cfa8;border-radius:6px;padding:10px 12px;box-shadow:2px 3px 0 #e6dcb8;font-family:Georgia,serif;max-width:330px;transform:rotate(-.6deg)}
+.paper b{display:block;font-family:"Segoe UI",sans-serif;font-size:.8rem;color:#7a6320;text-transform:uppercase}
+.paper.hidden{display:none}
+
+/* Escena interactiva */
+.hot{cursor:pointer;transition:filter .15s}
+.hot:hover,.hot:focus{filter:drop-shadow(0 0 7px #ffd84d) drop-shadow(0 0 2px #ffb000);outline:none}
+.hot.sel{filter:drop-shadow(0 0 6px #19c3ff) drop-shadow(0 0 3px #19c3ff)}
+.hot.good{filter:drop-shadow(0 0 8px #2ecc71)} .hot.bad{filter:drop-shadow(0 0 8px #e74c3c)}
+.hot.flash{animation:flash 1s ease 2}
+@keyframes flash{50%{filter:drop-shadow(0 0 12px #ffd84d)}}
+.mark{animation:bounce 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.hot.sel .mark circle{fill:#19c3ff}
+@keyframes bounce{50%{transform:translateY(-5px)}}
+.bob{animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-2.5px)}}
+.blink{animation:blink 4.5s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.sway{animation:sway 5s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom center}
+@keyframes sway{50%{transform:rotate(2deg)}}
+.spin{animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.alarm{animation:alarm 1s ease-in-out infinite}
+@keyframes alarm{50%{opacity:.35}}
+.pulse{animation:pulse 2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{50%{transform:scale(1.12)}}
+.cloud{animation:cloud 18s ease-in-out infinite alternate}
+@keyframes cloud{to{transform:translateX(40px)}}
+.beam{animation:beam 2.4s ease-in-out infinite}
+@keyframes beam{50%{opacity:.08}}
+.screen{animation:screen 3s steps(2) infinite}
+@keyframes screen{50%{opacity:.85}}
+.pop{animation:pop .5s cubic-bezier(.3,1.5,.6,1);transform-box:fill-box;transform-origin:bottom left}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+.glow{animation:beam 6s ease-in-out infinite}
+.selected-list{font-size:.9rem;color:var(--muted);margin-top:6px}
+
+/* Calendario y cuadrante */
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;max-width:560px}
+.cal .dh{text-align:center;font-weight:900;font-size:.8rem;color:var(--muted)}
+.day{aspect-ratio:1.15;border-radius:10px;border:2px solid #b7c6cf;background:#fff;font-weight:800;font-size:1.05rem;position:relative}
+.day.we{background:#f6e6e6;color:#8a4a4a}
+.day.sel{background:#ffd36a;border-color:#b8902e}
+.day.good{background:var(--okbg);border-color:var(--ok)} .day.bad{background:var(--kobg);border-color:var(--ko)} .day.miss{border-style:dashed;border-color:var(--ok)}
+.day .ev{position:absolute;top:2px;right:4px;font-size:.7rem}
+.sched{display:grid;grid-template-columns:repeat(7,minmax(70px,1fr));gap:6px;overflow-x:auto}
+.sched .dh{text-align:center;font-weight:900}
+.cell{min-height:64px;border-radius:10px;border:2px dashed #9fb3c0;background:#fff;display:grid;place-items:center;font-weight:800;padding:4px;text-align:center;font-size:.85rem}
+.cell.fixed{border-style:solid;background:#eef3f6;color:#334}
+.cell.M{background:#d8f0e0} .cell.T{background:#ffe8c2} .cell.L{background:#eef1f3;color:#7a8892}
+.cell.bad{border-color:var(--ko);border-style:solid}
+
+/* Mapa, progreso, modal */
+.grid2{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.meter{height:16px;background:#d6dee3;border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,#e67e22,#f1c40f,#27ae60);transition:width .6s}
+.kpi{display:flex;gap:10px;flex-wrap:wrap}
+.kpi div{background:var(--soft);border-radius:12px;padding:8px 12px;min-width:130px}
+.kpi b{display:block;font-size:1.3rem}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dot{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);background:#fff;font-weight:900;font-size:.85rem}
+.dot.cur{border-color:var(--acc);box-shadow:0 0 0 3px #bfe6f2}
+.dot.win{background:var(--ok);color:#fff;border-color:var(--ok)} .dot.fail{background:var(--warn);color:#fff;border-color:var(--warn)}
+.modal{position:fixed;inset:0;background:rgba(5,14,20,.65);z-index:100;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal-c{background:#fff;border-radius:16px;max-width:860px;width:100%;max-height:90vh;overflow:auto;padding:18px 20px;animation:fadeIn .25s}
+.learn{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.learn div{background:var(--soft);border-left:5px solid var(--acc);border-radius:10px;padding:10px 12px}
+.learn b{display:block;margin-bottom:3px}
+.stars{font-size:1.6rem;letter-spacing:4px;color:#f1c40f}
+table.t{border-collapse:collapse;width:100%;font-size:.86rem}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+table.t th{background:var(--soft)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tab{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-weight:700}
+.tab[aria-selected="true"]{background:var(--navy);color:#fff}
+.lvl{font-weight:900;border-radius:8px;padding:2px 8px}
+.l0{background:var(--kobg);color:var(--ko)} .l1{background:var(--warnbg);color:var(--warn)} .l2{background:#e0f1f7;color:#0b6e8a} .l3{background:var(--okbg);color:var(--ok)}
+.title-hero{text-align:center;padding:18px 10px}
+.title-hero h1{font-size:2.1rem;letter-spacing:1px;color:var(--navy)}
+.title-hero .sub{color:var(--muted);font-weight:600}
+input.tx{padding:9px 10px;border:2px solid var(--line);border-radius:10px;width:100%}
+.form{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--navy);color:#fff;border-radius:12px;padding:10px 16px;z-index:200;font-weight:700;animation:fadeIn .3s}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:150;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:10px;height:14px;animation:fall 1.8s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}.mrow{grid-template-columns:1fr}.logo small{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{.top,.noprint{display:none!important}body{background:#fff}.panel{box-shadow:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="logo"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="9" fill="#e74c3c"/><rect x="16" y="8" width="8" height="24" rx="2" fill="#fff"/><rect x="8" y="16" width="24" height="8" rx="2" fill="#fff"/></svg><span>CÓDIGO LABORAL — HOSPITAL 24/7<small>UNIDAD 4 · DERECHOS LABORALES · IPE I</small></span></div>
+    <span id="teamHud" style="font-weight:700;color:#8fc3d6"></span>
+    <span class="coins" id="coinHud" title="Monedas: puntuación de juego, no es nota"></span>
+    <button class="tb" id="mapBtn" type="button">🗺 Mapa</button>
+    <button class="tb" id="gloBtn" type="button">📖 Glosario</button>
+    <button class="tb" id="sndBtn" type="button">🔇 Sonido</button>
+    <button class="tb" id="tchBtn" type="button">👩‍🏫 Docente</button>
+  </div>
+</header>
+<main id="main"></main>
+<noscript><p style="padding:20px">Este juego necesita JavaScript activado en el navegador.</p></noscript>
+<script>/* =====================================================================
+   CÓDIGO LABORAL — HOSPITAL 24/7 · DATOS
+   Unidad 4 · Derechos laborales · IPE I · CFGS Imagen para el Diagnóstico
+   y Medicina Nuclear. Todas las actividades son cerradas y autocorregibles.
+   ===================================================================== */
+const META = {
+  titulo: 'CÓDIGO LABORAL — HOSPITAL 24/7',
+  unidad: 'Unidad 4 · Derechos laborales',
+  modulo: 'Itinerario Personal para la Empleabilidad I (IPE I)',
+  ciclo: 'CFGS Imagen para el Diagnóstico y Medicina Nuclear',
+  hospital: 'Hospital Olivo Azul 24/7 (hospital privado ficticio de Jaén)',
+  version: '1.0',
+  comprobado: '28/10/2026'
+};
+
+/* RA3 y criterios seleccionados (formulación literal) */
+const RA3 = 'RA3. Analiza sus condiciones laborales como persona trabajadora por cuenta ajena identificándolas en los principales tipos de cambios y vicisitudes relevantes que se pueden presentar en la relación laboral en la normativa laboral y especialmente en el convenio colectivo del sector.';
+const CE = {
+  a: { code: 'RA3.a', txt: 'Se han analizado los derechos y obligaciones derivados de la relación laboral, así como las condiciones de trabajo pactadas en un convenio colectivo aplicable al sector profesional relacionado con el título.' },
+  e: { code: 'RA3.e', txt: 'Se han identificado los recursos laborales existentes ante las diferentes vicisitudes que se pueden dar en la relación laboral.' }
+};
+const CE_NO = 'No se evalúan RA3.b, c, d, f ni g: corresponden a contratos, nuevos entornos de trabajo, nómina, Seguridad Social y prestaciones, que no son contenidos de esta unidad. RA3.e se trabaja de forma delimitada: recursos ante vulneraciones de derechos, sanciones y conflictos.';
+
+/* Reglas de puntuación visibles */
+const REGLAS = {
+  porIntento: [10, 7, 4],
+  maxIntentos: 3,
+  texto: [
+    'Cada actividad vale de 0 a 10 puntos.',
+    'Resuelta en el 1.er intento: 10 · en el 2.º: 7 · en el 3.er: 4.',
+    'Si no se resuelve en 3 intentos: 3 × (proporción de elementos correctos en el mejor intento). En decisiones de una sola respuesta: 0.',
+    'Las pistas aparecen automáticamente tras un error; consultar la ficha «Aprende» o el glosario no resta puntos, pero se registra como ayuda.',
+    'Nota de cada criterio (0-10) = media de TODAS las actividades vinculadas a ese criterio. Las actividades no realizadas cuentan como 0.',
+    'Calificación global = media de las notas de RA3.a y RA3.e (mismo peso).',
+    'Nivel de logro: < 5 Insuficiente · 5 a 6,9 Suficiente · 7 a 8,9 Notable · ≥ 9 Sobresaliente.',
+    'Las estrellas y monedas son puntuación lúdica: no intervienen en la calificación.'
+  ]
+};
+
+const CONTENIDOS = {
+  1: 'Historia del Derecho del Trabajo', 2: 'Relación laboral, excluidas y especiales', 3: 'Trabajo autónomo',
+  4: 'Fuentes y principios de aplicación', 5: 'Derechos individuales', 6: 'Derechos colectivos y representación',
+  7: 'Sindicatos y garantías', 8: 'Huelga, cierre patronal y solución extrajudicial', 9: 'Deberes laborales',
+  10: 'Poder de dirección, vigilancia y disciplinario', 11: 'Jornada, descansos y registro', 12: 'Turnos, nocturnidad y horas extra',
+  13: 'Reducción y adaptación de jornada', 14: 'Permisos retribuidos', 15: 'Vacaciones y festivos', 16: 'Convenio colectivo e igualdad'
+};
+
+/* Personajes recurrentes (parámetros de ilustración) */
+const PJ = {
+  andres: { nombre: 'Andrés Villar', rol: 'Recursos Humanos', skin: '#e9b48f', hair: '#3b2a20', hs: 'short', top: '#2f4a6b', pants: '#2b3440', glasses: true, badge: true },
+  marta: { nombre: 'Marta Quesada', rol: 'Presidenta del comité · técnica de TC', skin: '#f1c6a6', hair: '#7a3b1c', hs: 'ponytail', scrubs: '#2f8f9d', pants: '#2f8f9d', badge: true, dosi: true },
+  elena: { nombre: 'Dra. Elena Ruiz', rol: 'Jefa de Radiodiagnóstico', skin: '#d99c73', hair: '#1f1a17', hs: 'bob', top: '#5b6b7a', coat: true, steth: true, badge: true },
+  lucia: { nombre: 'Lucía Ortega', rol: 'Técnica recién incorporada', skin: '#f3cdb0', hair: '#c9963c', hs: 'long', scrubs: '#5aa6d6', pants: '#5aa6d6', badge: true, dosi: true },
+  ivan: { nombre: 'Iván', rol: 'Técnico de RM «colaborador»', skin: '#c98d66', hair: '#211a16', hs: 'short', scrubs: '#7a8fa3', pants: '#7a8fa3' },
+  rocio: { nombre: 'Rocío', rol: 'Técnica de medicina nuclear', skin: '#b97a55', hair: '#2a1b14', hs: 'curly', scrubs: '#8c6bb1', pants: '#8c6bb1', badge: true, dosi: true },
+  hugo: { nombre: 'Hugo', rol: 'Técnico de RM', skin: '#eac0a0', hair: '#5a4632', hs: 'short', scrubs: '#5aa6d6', pants: '#5aa6d6', badge: true },
+  ramon: { nombre: 'Ramón', rol: 'Supervisor de turno', skin: '#e0a985', hair: '#8a8a8a', hs: 'bald', top: '#6b4e3d', pants: '#38302a', badge: true },
+  nuria: { nombre: 'Inspectora Nuria Prados', rol: 'Inspección de Trabajo', skin: '#e2ae8a', hair: '#4a2e22', hs: 'bun', top: '#253447', pants: '#253447', glasses: true },
+  mediadora: { nombre: 'Sara Molina', rol: 'Mediadora del SERCLA', skin: '#a8714f', hair: '#16110e', hs: 'bun', top: '#5c4a7a', pants: '#2c2638' },
+  sindical: { nombre: 'Pablo Ruiz', rol: 'Delegado sindical', skin: '#d8a07a', hair: '#2b2b2b', hs: 'short', top: '#a33b3b', pants: '#2b2b2b', badge: true }
+};
+
+/* ---------------------------------------------------------------------
+   MISIONES
+   Cada misión: escena, introducción, ficha «Aprende» y actividades.
+   Tipos: sort (arrastrar a zonas), choice (decisión en uno o varios pasos),
+   multi (seleccionar varias), hotspot (localizar en la escena),
+   calendar (marcar días), schedule (cuadrante con reglas).
+   --------------------------------------------------------------------- */
+const MISIONES = [
+/* ===================== M1 ===================== */
+{ id: 'm1', n: 1, titulo: 'Bienvenidos al hospital', escena: 'recepcion', guia: 'andres', cont: [1, 2, 3],
+  intro: 'Bienvenidos al Hospital Olivo Azul 24/7. No todas las personas que veis aquí tienen el mismo tipo de relación con el hospital. ¡Vamos a averiguarlo!',
+  aprende: [
+    ['Relación laboral', 'Hay relación laboral si el trabajo es <b>personal, voluntario, retribuido, dependiente</b> (sigues órdenes y horario) y <b>por cuenta ajena</b> (el riesgo es de la empresa).'],
+    ['Excluidas', 'Funcionariado, prestaciones obligatorias (mesa electoral), amistad o voluntariado, trabajos familiares con convivencia, socios que controlan la empresa, autónomos.'],
+    ['Especiales', 'Son laborales pero con norma propia: alta dirección, <b>residentes MIR</b>, deportistas, artistas, representantes de comercio…'],
+    ['Autónomo y TRADE', 'El autónomo trabaja por cuenta propia con sus medios. TRADE: autónomo con al menos el 75 % de ingresos de un cliente. <b>Falso autónomo</b>: factura pero trabaja como asalariado.'],
+    ['Un poco de historia', 'Siervos medievales → contrato civil en la Revolución Industrial → Ley Benot (1873) → el Estado protege a quien trabaja → Constitución (1978) y Estatuto de los Trabajadores.']
+  ],
+  acts: [
+    { id: 'a1', type: 'sort', ce: ['a'], dim: 'DO', cont: [2, 3], titulo: '¿Quién es quién?', instr: 'Toca a cada persona de la recepción para ver su ficha. Después arrastra cada tarjeta a su tipo de relación.',
+      zones: [{ id: 'com', t: 'Laboral común' }, { id: 'esp', t: 'Laboral especial' }, { id: 'exc', t: 'Excluida' }, { id: 'aut', t: 'Autónomo' }],
+      chips: [
+        { id: 'c1', t: 'Lucía · técnica con nómina y turno', z: 'com', hot: 'p_lucia', ficha: 'Contrato con el hospital, nómina mensual, turno asignado por la supervisión.', why: 'Cumple los 5 requisitos.' },
+        { id: 'c2', t: 'Dr. Gómez · residente MIR', z: 'esp', hot: 'p_mir', ficha: 'Médico residente de Radiodiagnóstico en su 2.º año.', why: 'La residencia sanitaria es una relación laboral especial.' },
+        { id: 'c3', t: 'Tomás · voluntario de una ONG', z: 'exc', hot: 'p_vol', ficha: 'Acompaña a pacientes un sábado al mes sin cobrar.', why: 'Benevolencia: no es retribuido.' },
+        { id: 'c4', t: 'Inés · ingeniera con empresa propia', z: 'aut', hot: 'p_ing', ficha: 'Mantiene equipos de RM de varios hospitales con sus herramientas y su agenda.', why: 'Trabaja por cuenta propia.' },
+        { id: 'c5', t: 'Dña. Celia · directora gerente', z: 'esp', hot: 'p_dir', ficha: 'Contratada para dirigir todo el hospital con amplia autonomía.', why: 'Alta dirección: relación laboral especial.' },
+        { id: 'c6', t: 'Paco · hermano del dueño que convive con él', z: 'exc', hot: 'p_fam', ficha: 'Ayuda en la cafetería del dueño, vive en su casa y no tiene contrato.', why: 'Trabajo familiar con convivencia: se presume no laboral.' }
+      ],
+      hints: ['Las relaciones especiales SÍ son laborales; las excluidas NO.', '¿Quién organiza el trabajo y quién asume el riesgo?'],
+      explain: 'La clave está en los cinco requisitos y en quién asume el riesgo. Lo que manda es la realidad, no el nombre del papel.' },
+    { id: 'a2', type: 'sort', layout: 'match', ce: ['a'], dim: 'DO', cont: [2, 3], titulo: 'El caso de Iván', instr: 'Iván «factura» al hospital. Arrastra cada requisito a la prueba que lo demuestra.',
+      zones: [
+        { id: 'z1', t: 'No puede mandar a otra persona si se pone enfermo' },
+        { id: 'z2', t: 'Firmó libremente con el hospital' },
+        { id: 'z3', t: 'Cobra 1.500 € fijos cada mes' },
+        { id: 'z4', t: 'El hospital le fija el turno de 15:00 a 22:00' },
+        { id: 'z5', t: 'Usa el resonador del hospital y cobra igual haya o no pacientes' }],
+      chips: [
+        { id: 'r1', t: 'Personal', z: 'z1' }, { id: 'r2', t: 'Voluntario', z: 'z2' }, { id: 'r3', t: 'Retribuido', z: 'z3' },
+        { id: 'r4', t: 'Dependiente', z: 'z4' }, { id: 'r5', t: 'Por cuenta ajena', z: 'z5' }],
+      hints: ['«Dependiente» = sigue la organización y las órdenes de la empresa.', '«Por cuenta ajena» = los medios y el riesgo son de la empresa.'],
+      explain: 'Se cumplen los cinco requisitos: Iván es un falso autónomo. En realidad tiene una relación laboral y le corresponden el Estatuto y el convenio.' },
+    { id: 'a3', type: 'sort', layout: 'slots', ce: ['a'], dim: 'DO', cont: [1], titulo: 'Línea del tiempo', instr: 'Ordena la evolución de los derechos laborales, de lo más antiguo a lo más reciente.',
+      zones: [{ id: 's1', t: '1' }, { id: 's2', t: '2' }, { id: 's3', t: '3' }, { id: 's4', t: '4' }, { id: 's5', t: '5' }],
+      chips: [
+        { id: 'h1', t: 'Siervos obligados a trabajar la tierra del señor', z: 's1' },
+        { id: 'h2', t: 'Contrato civil en las fábricas: la empresa impone condiciones', z: 's2' },
+        { id: 'h3', t: 'Ley Benot (1873) sobre trabajo infantil', z: 's3' },
+        { id: 'h4', t: 'El Estado aprueba leyes protectoras por la presión obrera', z: 's4' },
+        { id: 'h5', t: 'Constitución y Estatuto de los Trabajadores', z: 's5' }],
+      hints: ['El Derecho del Trabajo nace para proteger a la parte más débil.'],
+      explain: 'El Derecho del Trabajo es reciente: aparece cuando el Estado limita la libertad de pacto para proteger a quien trabaja.' }
+  ] },
+
+/* ===================== M2 ===================== */
+{ id: 'm2', n: 2, titulo: 'El despacho de Recursos Humanos', escena: 'rrhh', guia: 'andres', cont: [4, 16],
+  intro: 'En mi mesa hay leyes, convenios y contratos que no siempre dicen lo mismo. Necesito saber cuál manda en cada caso.',
+  aprende: [
+    ['Pirámide de fuentes', 'Normativa UE → Constitución → tratados (OIT) → leyes → reglamentos → <b>convenio colectivo</b> → contrato → costumbre.'],
+    ['Norma mínima', 'La norma superior fija un <b>mínimo</b> que la inferior puede mejorar, nunca empeorar.'],
+    ['Condición más beneficiosa', 'Si el contrato o la empresa te dan algo mejor, se respeta.'],
+    ['Irrenunciabilidad', 'No puedes renunciar a derechos de la ley o del convenio, aunque firmes.'],
+    ['Nuestro convenio', 'Convenio provincial de establecimientos sanitarios de Jaén (BOP de Jaén nº 70, 13/04/2026, vigente 2026-2028). Categoría del título: <b>Técnico/a Especialista de Radiodiagnóstico · Grupo B</b>.']
+  ],
+  acts: [
+    { id: 'b1', type: 'sort', layout: 'slots', ce: ['a'], dim: 'DO', cont: [4], titulo: 'La pirámide', instr: 'Ordena las fuentes del Derecho del Trabajo de mayor a menor rango.',
+      zones: [{ id: 's1', t: '1' }, { id: 's2', t: '2' }, { id: 's3', t: '3' }, { id: 's4', t: '4' }, { id: 's5', t: '5' }, { id: 's6', t: '6' }],
+      chips: [
+        { id: 'f1', t: 'Normativa de la Unión Europea', z: 's1' }, { id: 'f2', t: 'Constitución Española', z: 's2' },
+        { id: 'f3', t: 'Estatuto de los Trabajadores (ley)', z: 's3' }, { id: 'f4', t: 'Real Decreto del SMI (reglamento)', z: 's4' },
+        { id: 'f5', t: 'Convenio colectivo de Jaén', z: 's5' }, { id: 'f6', t: 'Contrato de Lucía', z: 's6' }],
+      hints: ['La ley la aprueban las Cortes; el reglamento, el Gobierno.', 'El contrato está por debajo del convenio.'],
+      explain: 'Cada norma inferior debe respetar a las superiores, aunque puede mejorar sus mínimos.' },
+    { id: 'b2', type: 'choice', ce: ['a'], dim: 'DO', cont: [4, 15], titulo: 'Las vacaciones de Lucía', instr: 'Abre los tres documentos de la mesa y decide.',
+      docs: [['Estatuto, art. 38', 'Vacaciones: en ningún caso inferiores a 30 días naturales.'], ['Convenio de Jaén, art. 25', 'Un mes natural, nunca menos de 30 días naturales.'], ['Contrato de Lucía', 'La trabajadora disfrutará de 32 días naturales.']],
+      steps: [
+        { q: '¿Cuántos días de vacaciones tiene Lucía?', opts: [{ t: '30 días', ok: false, why: 'Es el mínimo de la ley, pero su contrato lo mejora.' }, { t: 'Un mes natural', ok: false, why: 'El convenio también es un mínimo que el contrato puede mejorar.' }, { t: '32 días', ok: true }] },
+        { q: '¿Qué principio lo explica?', opts: [{ t: 'Jerarquía: manda siempre la norma superior', ok: false, why: 'La jerarquía no impide que la norma inferior mejore los mínimos.' }, { t: 'Norma mínima y condición más beneficiosa', ok: true }, { t: 'Costumbre local', ok: false, why: 'Hay norma escrita aplicable.' }] }],
+      hints: ['¿El contrato empeora o mejora lo que dicen las normas superiores?'],
+      explain: 'La ley y el convenio son un suelo. El contrato de Lucía lo mejora: tiene 32 días.' },
+    { id: 'b3', type: 'choice', ce: ['a'], dim: 'CV', cont: [16], titulo: 'El archivador de convenios', instr: 'Busca en el archivador el convenio que se aplica al hospital y la categoría del título.',
+      steps: [
+        { q: '¿Qué convenio se aplica a un hospital PRIVADO situado en Jaén?', opts: [
+          { t: 'Convenio estatal de técnicos de radiología', ok: false, why: 'No existe un convenio por profesión: se aplica el del sector de la empresa.' },
+          { t: 'Convenio provincial de establecimientos sanitarios de Jaén (BOP nº 70, 13/04/2026)', ok: true },
+          { t: 'Convenio de clínicas privadas de Granada', ok: false, why: 'Fuera del ámbito territorial.' },
+          { t: 'Estatuto Marco del personal estatutario', ok: false, why: 'Es para la sanidad pública; el convenio de Jaén excluye los centros públicos (art. 4).' }] },
+        { q: '¿En qué categoría y grupo está el título de Imagen para el Diagnóstico?', opts: [
+          { t: 'Grupo A1 · Enfermera/o', ok: false, why: 'Es un grado universitario.' },
+          { t: 'Grupo B · Técnico/a Especialista de Radiodiagnóstico', ok: true },
+          { t: 'Grupo C · TCAE', ok: false, why: 'Es un título de grado medio.' }] }],
+      hints: ['El convenio se elige por la actividad de la empresa, la provincia y si es pública o privada.'],
+      explain: 'Arts. 2, 3 y 4 del convenio: actividad sanitaria privada, provincia de Jaén y personal no público. Salario base 2026 del Grupo B: 1.193,33 €/mes con 3 pagas extra.' },
+    { id: 'b4', type: 'sort', ce: ['a'], dim: 'DO', cont: [4, 16], titulo: 'El sello de RR. HH.', instr: 'Arrastra cada cláusula del contrato al sello que le corresponde.',
+      zones: [{ id: 'val', t: 'VÁLIDA' }, { id: 'nul', t: 'NULA' }],
+      chips: [
+        { id: 'k1', t: '«Renuncia a los permisos retribuidos a cambio de 50 €»', z: 'nul', why: 'No se puede renunciar a derechos legales (art. 3.5 ET).' },
+        { id: 'k2', t: '«32 días naturales de vacaciones»', z: 'val', why: 'Mejora el mínimo.' },
+        { id: 'k3', t: '«Jornada de 1.800 horas al año»', z: 'nul', why: 'Empeora el convenio (1.784 h).' },
+        { id: 'k4', t: '«Plus de transporte de 30 € mensuales»', z: 'val', why: 'Es una mejora voluntaria.' },
+        { id: 'k5', t: '«Renuncia al plus de nocturnidad del convenio»', z: 'nul', why: 'Irrenunciable.' }],
+      hints: ['El contrato puede mejorar, nunca empeorar ni renunciar.'],
+      explain: 'Las cláusulas que empeoran el convenio o renuncian a derechos son nulas y se sustituyen por la norma.' }
+  ] },
+
+/* ===================== M3 ===================== */
+{ id: 'm3', n: 3, titulo: 'Alerta en Radiología', escena: 'radiologia', guia: 'elena', cont: [5, 9, 16],
+  intro: 'Algo no va bien en la sala de radiología convencional. Observad con atención: hay derechos que se están vulnerando y deberes que se incumplen.',
+  aprende: [
+    ['Derechos individuales', 'Ocupación efectiva · formación y promoción · <b>igualdad y no discriminación</b> · <b>seguridad y salud</b> · intimidad y dignidad · descanso · salario puntual.'],
+    ['Deberes', '<b>Buena fe</b> (secreto, confidencialidad de pacientes) · diligencia · productividad · no competencia desleal · <b>usar las protecciones</b> · cumplir órdenes legítimas.'],
+    ['Órdenes', 'Regla general: «obedece y reclama después». Excepción: órdenes ilegales, peligrosas o contra tu dignidad.'],
+    ['Igualdad', 'Todas las empresas deben tener protocolo frente al acoso; con 50 o más personas, plan de igualdad.']
+  ],
+  acts: [
+    { id: 'c1', type: 'hotspot', ce: ['a'], dim: 'DO', cont: [5, 9], titulo: 'Inspecciona la sala', instr: 'Toca las 5 situaciones irregulares de la sala. Después pulsa «Comprobar».',
+      targets: ['h_dosi', 'h_cartel', 'h_silla', 'h_movil', 'h_grito'], distract: ['h_colima', 'h_delantal', 'h_cafe'],
+      labels: { h_dosi: 'Técnico de medicina nuclear sin dosímetro', h_cartel: 'Oferta: «Se busca técnico varón»', h_silla: 'Rocío sin ninguna tarea desde hace semanas', h_movil: 'Hugo fotografía datos de pacientes para otra clínica', h_grito: 'El supervisor insulta a una técnica', h_colima: 'Técnica colimando correctamente', h_delantal: 'Delantales plomados en su soporte', h_cafe: 'Técnico en su pausa de 30 minutos' },
+      hints: ['Busca personas en riesgo, carteles y comportamientos.', 'La pausa de 30 minutos es un derecho del convenio, no una irregularidad.'],
+      explain: 'Dosímetro (salud), oferta discriminatoria (igualdad), inactividad forzada (ocupación efectiva), datos de pacientes (buena fe) e insultos (dignidad).' },
+    { id: 'c2', type: 'sort', layout: 'match', ce: ['a'], dim: 'DO', cont: [5, 9], titulo: '¿Qué se vulnera?', instr: 'Relaciona cada situación con el derecho o deber afectado.',
+      zones: [{ id: 'z1', t: 'Sin dosímetro en medicina nuclear' }, { id: 'z2', t: '«Se busca técnico varón»' }, { id: 'z3', t: 'Rocío sin tareas para que se vaya' }, { id: 'z4', t: 'Fotos de datos de pacientes para otra clínica' }, { id: 'z5', t: 'Insultos del supervisor' }],
+      chips: [{ id: 'd1', t: 'Seguridad y salud', z: 'z1' }, { id: 'd2', t: 'Igualdad y no discriminación', z: 'z2' }, { id: 'd3', t: 'Ocupación efectiva', z: 'z3' }, { id: 'd4', t: 'Deber de buena fe y confidencialidad', z: 'z4' }, { id: 'd5', t: 'Dignidad', z: 'z5' }],
+      hints: ['Una de las situaciones es un DEBER que incumple un trabajador.'],
+      explain: 'Detectar el derecho afectado es el paso previo para saber cómo reclamar.' },
+    { id: 'c3', type: 'choice', ce: ['a'], dim: 'DO', cont: [5, 9], titulo: 'La orden del supervisor', instr: 'Ramón ordena: «Hoy no perdáis tiempo con los delantales ni colimando, o os despido por lentas». ¿Qué hacéis?',
+      steps: [{ q: 'Elige la actuación correcta.', opts: [
+        { t: 'Obedecer: primero se cumple y luego se reclama.', ok: false, why: 'La regla general no se aplica a órdenes peligrosas para la salud.' },
+        { t: 'Seguir trabajando con las protecciones y comunicarlo por escrito.', ok: true },
+        { t: 'Abandonar el trabajo el resto del día.', ok: false, why: 'Es desproporcionado: podéis trabajar de forma segura.' }] }],
+      hints: ['¿Es una orden discutible o una orden peligrosa?'],
+      explain: 'Se puede no cumplir una orden peligrosa (ius resistentiae) y, además, usar las protecciones es un deber.' },
+    { id: 'c4', type: 'choice', ce: ['e', 'a'], dim: 'DO', cont: [5], titulo: '¿Qué puede hacer la técnica insultada?', instr: 'Elige la mejor combinación de recursos.',
+      steps: [{ q: 'Recurso adecuado y su utilidad:', opts: [
+        { t: 'Activar el protocolo de acoso y avisar al comité; si sigue, Inspección de Trabajo o demanda de tutela de derechos fundamentales en el Juzgado de lo Social.', ok: true },
+        { t: 'Esperar a la evaluación anual del supervisor.', ok: false, why: 'No protege ni detiene la conducta.' },
+        { t: 'Ir a la Comisión Paritaria del convenio.', ok: false, why: 'La Comisión Paritaria interpreta el convenio; no resuelve casos individuales de acoso.' },
+        { t: 'Convocar una huelga.', ok: false, why: 'Es una medida colectiva desproporcionada para un caso individual.' }] }],
+      hints: ['Primero una vía interna rápida; después, vías externas.'],
+      explain: 'El protocolo frena la situación dentro del hospital; la Inspección puede sancionar a la empresa; el Juzgado declara la vulneración y fija indemnización.' }
+  ] },
+
+/* ===================== M4 ===================== */
+{ id: 'm4', n: 4, titulo: 'El caos de los turnos', escena: 'planificacion', guia: 'marta', cont: [11, 12, 16],
+  intro: 'El cuadrante de esta semana lo ha hecho alguien con prisa. Ayudadme a encontrar los fallos y a corregirlo antes de publicarlo.',
+  aprende: [
+    ['Jornada', 'Estatuto: 40 h semanales de promedio. <b>Convenio de Jaén: 1.784 h al año</b>. Máximo 9 h ordinarias al día.'],
+    ['Descansos', '<b>12 horas entre jornadas</b> (en el convenio, siempre) · día y medio a la semana · pausa de <b>30 minutos</b> que cuenta como trabajo (convenio).'],
+    ['Noche', 'Trabajo nocturno: 22:00-6:00. Nadie más de 2 semanas seguidas de noche si no es voluntario. Plus del convenio: +25 % del salario base entre 22:00 y 8:00.'],
+    ['Horas extra', 'Máximo 80 al año. Prohibidas a nocturnos, tiempo parcial (salvo fuerza mayor) y contratos de práctica. Convenio: +75 % o descanso equivalente.'],
+    ['Registro', 'Hay que registrar cada día la entrada y la salida y conservarlo 4 años.']
+  ],
+  acts: [
+    { id: 'd1', type: 'hotspot', ce: ['a'], dim: 'DO', cont: [11, 12], titulo: 'Encuentra los fallos del cuadrante', instr: 'Toca las 3 casillas que incumplen las normas.',
+      board: true, targets: ['t_ana', 't_bruno', 't_felix'], distract: ['t_gema', 't_ok1', 't_ok2'],
+      labels: { t_ana: 'Ana: jueves 15-22 y viernes 8-15 (solo 10 h de descanso)', t_bruno: 'Bruno: lunes 8-20 (12 h ordinarias)', t_felix: 'Félix: trabaja domingo (7 días seguidos)', t_gema: 'Gema: tarde 15-22', t_ok1: 'Ana: lunes 8-15', t_ok2: 'Bruno: miércoles libre' },
+      hints: ['Cuenta las horas entre el final de un turno y el comienzo del siguiente.', 'Mira cuántos días seguidos trabaja cada persona.'],
+      explain: 'Ana descansa solo 10 h; Bruno hace 12 h ordinarias en un día; Félix no tiene descanso semanal.' },
+    { id: 'd2', type: 'schedule', ce: ['a'], dim: 'CV', cont: [11, 12, 16], titulo: 'Completa la semana de Lucía', instr: 'Arrastra turnos a las casillas vacías. Lucía trabaja 5 días (lunes a viernes), no hace noches y necesita 12 h entre jornadas (art. 16 del convenio).',
+      days: ['L', 'M', 'X', 'J', 'V', 'S', 'D'], fixed: ['M', 'M', 'T', null, null, 'L', 'L'],
+      palette: [{ id: 'M', t: 'Mañana 8-15', s: 8, e: 15 }, { id: 'T', t: 'Tarde 15-22', s: 15, e: 22 }, { id: 'L', t: 'Libre' }],
+      hints: ['Tras una tarde que acaba a las 22:00, ¿a qué hora puedes empezar al día siguiente?', 'Necesita trabajar jueves y viernes.'],
+      explain: 'Tras la tarde del miércoles (termina a las 22:00) no puede entrar a las 8:00 (10 h). Jueves y viernes de tarde cumplen las 12 h.' },
+    { id: 'd3', type: 'sort', ce: ['a'], dim: 'CV', cont: [12, 16], titulo: '¿Quién puede hacer horas extra?', instr: 'Arrastra cada persona a la columna correcta.',
+      zones: [{ id: 'si', t: 'Puede (voluntariamente)' }, { id: 'no', t: 'No puede' }],
+      chips: [
+        { id: 'x1', t: 'Bruno · técnico a tiempo completo', z: 'si', why: 'Puede hacerlas, con el límite de 80 al año.' },
+        { id: 'x2', t: 'Elena · técnica a tiempo parcial', z: 'no', why: 'A tiempo parcial no, salvo fuerza mayor.' },
+        { id: 'x3', t: 'David · trabajador nocturno', z: 'no', why: 'Prohibidas a los nocturnos.' },
+        { id: 'x4', t: 'Carla · contrato para la práctica profesional', z: 'no', why: 'El convenio de Jaén lo prohíbe (art. 22).' },
+        { id: 'x5', t: 'Gema · técnica de tarde a tiempo completo', z: 'si', why: 'Puede, con límites.' }],
+      hints: ['Hay tres colectivos que no pueden: nocturnos, tiempo parcial y prácticas.'],
+      explain: 'Las horas extra son voluntarias salvo pacto, con un máximo de 80 al año. En el convenio se pagan con un 75 % más o se compensan con descanso.' },
+    { id: 'd4', type: 'sort', layout: 'match', ce: ['a'], dim: 'CV', cont: [11, 12, 16], titulo: 'Lo que dice nuestro convenio', instr: 'Relaciona cada materia con lo que establece el convenio de Jaén.',
+      zones: [{ id: 'z1', t: 'Jornada anual' }, { id: 'z2', t: 'Pausa «de bocadillo»' }, { id: 'z3', t: 'Horas extraordinarias' }, { id: 'z4', t: 'Plus de nocturnidad' }, { id: 'z5', t: 'Descanso entre jornadas' }],
+      chips: [{ id: 'v1', t: '1.784 horas', z: 'z1' }, { id: 'v2', t: '30 min, tiempo de trabajo', z: 'z2' }, { id: 'v3', t: '+75 % o descanso equivalente', z: 'z3' }, { id: 'v4', t: '+25 % del salario base (22-8 h)', z: 'z4' }, { id: 'v5', t: '12 h, siempre', z: 'z5' }],
+      hints: ['Abre «Aprende» si lo necesitas: no resta puntos.'],
+      explain: 'El convenio mejora el Estatuto en jornada, pausa y descanso, y fija los pluses.' }
+  ] },
+
+/* ===================== M5 ===================== */
+{ id: 'm5', n: 5, titulo: 'Conflicto en el hospital', escena: 'reuniones', guia: 'marta', cont: [6, 7, 8],
+  intro: 'Hay tensión: la plantilla habla de huelga y la dirección de sanciones. En esta reunión necesitamos saber quién es quién y qué se puede hacer legalmente.',
+  aprende: [
+    ['Representación', '<b>Unitaria</b>: delegados de personal (menos de 50) o comité de empresa (50 o más), elegidos por toda la plantilla. <b>Sindical</b>: delegados y secciones sindicales, elegidos por la afiliación.'],
+    ['Tamaño del comité', '50-100: 5 · 101-250: 9 · 251-500: 13 · 501-750: 17 · 751-1.000: 21.'],
+    ['Garantías', 'Expediente contradictorio antes de sancionar por falta grave · si el despido es improcedente, elige la persona representante · prioridad de permanencia · crédito horario.'],
+    ['Huelga legal', 'Laboral, directa, no altera el convenio vigente y no abusiva (ni rotatoria, ni de tapón, ni de celo). Preaviso; servicios mínimos en sanidad; sin esquirolaje.'],
+    ['Solución extrajudicial', 'Conciliación → mediación → arbitraje. En Andalucía: SERCLA. Dudas del convenio: Comisión Paritaria.']
+  ],
+  acts: [
+    { id: 'e1', type: 'sort', layout: 'match', ce: ['a'], dim: 'DO', cont: [6, 7], titulo: '¿Quién es quién en la mesa?', instr: 'Arrastra cada función a la persona que la desempeña.',
+      zones: [{ id: 'z1', t: 'Marta, elegida por toda la plantilla' }, { id: 'z2', t: 'Pablo, elegido por los afiliados a su sindicato' }, { id: 'z3', t: 'Andrés, de Recursos Humanos' }, { id: 'z4', t: 'Sara, del SERCLA' }],
+      chips: [{ id: 'q1', t: 'Representación unitaria (comité de empresa)', z: 'z1' }, { id: 'q2', t: 'Representación sindical', z: 'z2' }, { id: 'q3', t: 'Parte empresarial', z: 'z3' }, { id: 'q4', t: 'Mediación: propone soluciones', z: 'z4' }],
+      hints: ['¿Quién vota a cada persona?'],
+      explain: 'La representación unitaria representa a toda la plantilla; la sindical, a su afiliación. La mediadora propone, no decide.' },
+    { id: 'e2', type: 'choice', ce: ['a'], dim: 'DO', cont: [6], titulo: 'El tamaño del comité', instr: 'El hospital tiene 140 personas en plantilla en un solo centro.',
+      steps: [{ q: '¿Cuántos miembros tiene el comité de empresa?', opts: [{ t: '5', ok: false, why: 'Es para 50-100.' }, { t: '9', ok: true }, { t: '13', ok: false, why: 'Es para 251-500.' }, { t: '3 delegados', ok: false, why: 'Es para 31-49.' }] },
+        { q: '¿Cuántas horas mensuales de crédito horario tiene cada miembro?', opts: [{ t: '15 h', ok: false, why: 'Es hasta 100 personas.' }, { t: '20 h', ok: true }, { t: '40 h', ok: false, why: 'Es para más de 750.' }] }],
+      hints: ['Mira la tabla de «Aprende»: 101-250 personas.'],
+      explain: 'Para 101-250 personas: comité de 9 miembros y 20 horas al mes cada uno (art. 68 ET y art. 57 del convenio).' },
+    { id: 'e3', type: 'sort', ce: ['a'], dim: 'DO', cont: [8], titulo: 'Las pancartas', instr: 'Arrastra cada pancarta a LEGAL o ILEGAL / ABUSIVA.',
+      zones: [{ id: 'leg', t: 'LEGAL' }, { id: 'ile', t: 'ILEGAL / ABUSIVA' }],
+      chips: [
+        { id: 'p1', t: '«Huelga para cambiar las tablas del convenio vigente hasta 2028»', z: 'ile', why: 'Altera lo pactado en un convenio en vigor.' },
+        { id: 'p2', t: '«Hoy para TC, mañana RM, pasado rayos…»', z: 'ile', why: 'Huelga rotatoria: abusiva.' },
+        { id: 'p3', t: '«Pedimos un plus de guardias que no existe en el convenio»', z: 'leg', why: 'Pide algo nuevo.' },
+        { id: 'p4', t: '«Huelga para que dimita el Gobierno»', z: 'ile', why: 'Política: no laboral.' },
+        { id: 'p5', t: '«Contra la ley que empeora nuestras condiciones laborales»', z: 'leg', why: 'Laboral, aunque se dirija a los poderes públicos.' },
+        { id: 'p6', t: '«Revisaremos cada protocolo 5 veces para retrasarlo todo»', z: 'ile', why: 'Huelga de celo: abusiva.' }],
+      hints: ['Cuatro requisitos: laboral, directa, no altera el convenio y no abusiva.'],
+      explain: 'La huelga legal es un derecho fundamental; la ilegal puede tener consecuencias disciplinarias.' },
+    { id: 'e4', type: 'multi', ce: ['a'], dim: 'DO', cont: [7], titulo: 'Las garantías de Marta', instr: 'La dirección quiere sancionar a Marta por una falta grave. Selecciona las 3 garantías que tiene como representante.',
+      tiles: [{ t: 'Expediente contradictorio: se la oye antes de sancionar', ok: true }, { t: 'Si el despido es improcedente, elige ella entre readmisión e indemnización', ok: true }, { t: 'Prioridad de permanencia en despidos colectivos', ok: true }, { t: 'No puede ser sancionada nunca', ok: false, why: 'Las garantías no dan inmunidad.' }, { t: 'Cobra doble salario', ok: false, why: 'No existe esa garantía.' }, { t: 'Puede faltar al trabajo sin justificar', ok: false, why: 'Tiene crédito horario, no ausencias libres.' }],
+      hints: ['Las garantías protegen la función, no dan inmunidad.'],
+      explain: 'Los representantes pueden ser sancionados por causas reales, pero con garantías.' },
+    { id: 'e5', type: 'sort', layout: 'slots', ce: ['e'], dim: 'DO', cont: [8, 16], titulo: 'La escalera del conflicto', instr: 'Empresa y comité discrepan sobre cómo interpretar una cláusula del convenio. Ordena las vías según el convenio de Jaén.',
+      zones: [{ id: 's1', t: '1.º' }, { id: 's2', t: '2.º' }, { id: 's3', t: '3.º' }],
+      chips: [{ id: 'g1', t: 'Comisión Paritaria del convenio (10 días hábiles)', z: 's1' }, { id: 'g2', t: 'Mediación o arbitraje en el SERCLA', z: 's2' }, { id: 'g3', t: 'Demanda de conflicto colectivo en los tribunales', z: 's3' }],
+      hints: ['El convenio tiene su propio órgano para interpretarlo.'],
+      explain: 'Arts. 12 y disposición adicional 1.ª: primero la Comisión Paritaria, después el SERCLA y, si persiste, la vía judicial.' },
+    { id: 'e6', type: 'sort', ce: ['a'], dim: 'DO', cont: [7], titulo: '¿Puede afiliarse?', instr: 'Arrastra a cada persona a su columna.',
+      zones: [{ id: 'si', t: 'Puede afiliarse' }, { id: 'no', t: 'No puede' }],
+      chips: [{ id: 'y1', t: 'Técnica con contrato', z: 'si' }, { id: 'y2', t: 'Técnico en paro', z: 'si' }, { id: 'y3', t: 'Técnica jubilada', z: 'si' }, { id: 'y4', t: 'Jueza de lo Social', z: 'no', why: 'Jueces, magistrados y fiscales no pueden.' }, { id: 'y5', t: 'Militar', z: 'no', why: 'Fuerzas Armadas: no.' }, { id: 'y6', t: 'Radióloga autónoma sin trabajadores', z: 'si' }],
+      hints: ['Solo hay excepciones muy concretas.'],
+      explain: 'La libertad sindical es amplia: afiliarse o no afiliarse.' }
+  ] },
+
+/* ===================== M6 ===================== */
+{ id: 'm6', n: 6, titulo: 'Permisos y vacaciones', escena: 'personal', guia: 'lucia', cont: [13, 14, 15, 16],
+  intro: 'Hoy me toca atender la ventanilla de personal y hay cola de solicitudes. ¿Me ayudáis a resolverlas bien?',
+  aprende: [
+    ['Permisos (convenio art. 27)', 'Matrimonio: 15 días naturales · hospitalización o intervención con reposo de familiar hasta 2.º grado: <b>5 días laborables</b> · fallecimiento: <b>2 días laborables, 4 con desplazamiento</b> · mudanza: 1 día · deber público: tiempo indispensable.'],
+    ['Mejoras del convenio', 'Acompañar a menores de 16 años y familiares de 1.er grado al médico · hijos con enfermedad infectocontagiosa · <b>3 días de asuntos propios</b>.'],
+    ['Reducción y adaptación', '<b>Reducción</b>: menos horas y menos salario (entre 1/8 y 1/2) para cuidar. <b>Adaptación</b>: mismas horas, otro horario o turno.'],
+    ['Vacaciones', 'Mínimo 30 días naturales (2,5 por mes trabajado). Fechas conocidas con <b>60 días</b> de antelación (convenio). Si enfermas, se recuperan.']
+  ],
+  acts: [
+    { id: 'f1', type: 'sort', ce: ['a'], dim: 'DO', cont: [13, 14, 15], titulo: 'La bandeja de solicitudes', instr: 'Arrastra cada solicitud a la bandeja correcta.',
+      zones: [{ id: 'per', t: 'Permiso retribuido' }, { id: 'red', t: 'Reducción de jornada' }, { id: 'ada', t: 'Adaptación de jornada' }, { id: 'exc', t: 'Excedencia' }],
+      chips: [
+        { id: 's1', t: '«Mañana operan a mi padre y necesitará reposo en casa»', z: 'per' },
+        { id: 's2', t: '«Quiero trabajar 6 de mis 8 horas, cobrando menos, por mi hijo de 5 años»', z: 'red' },
+        { id: 's3', t: '«Quiero pasar al turno de mañana sin reducir horas»', z: 'ada' },
+        { id: 's4', t: '«Quiero dejar de trabajar un año para cuidar a mi madre»', z: 'exc' },
+        { id: 's5', t: '«Me caso en junio»', z: 'per' }],
+      hints: ['¿Cambia el número de horas, su distribución o se deja de trabajar un tiempo?'],
+      explain: 'Distinguir bien la figura evita pedir lo que no corresponde.' },
+    { id: 'f2', type: 'calendar', ce: ['a'], dim: 'CV', cont: [14, 16], titulo: 'Permiso por fallecimiento', instr: 'El abuelo de Lucía fallece en Bilbao (unos 700 km) el domingo 8. Marca en el calendario los días de permiso.',
+      start: 2, len: 21, label: 'Marzo', correct: [9, 10, 11, 12],
+      hints: ['Hay desplazamiento: 4 días laborables.', 'Si el hecho ocurre en día no laborable, empieza el primer día laborable siguiente.'],
+      explain: 'Familiar de 2.º grado con desplazamiento: 4 días laborables (art. 27.C), del lunes 9 al jueves 12.' },
+    { id: 'f3', type: 'calendar', ce: ['a'], dim: 'CV', cont: [14, 16], titulo: 'Hermano hospitalizado', instr: 'El hermano de Bruno ingresa en el hospital el jueves 12 y Bruno pide el permiso desde ese día. Marca los días de permiso.',
+      start: 2, len: 21, label: 'Marzo', correct: [12, 13, 16, 17, 18],
+      hints: ['Son 5 días LABORABLES: el fin de semana no cuenta.'],
+      explain: 'Art. 27.B del convenio: 5 días laborables. Jueves 12, viernes 13 y lunes 16 a miércoles 18.' },
+    { id: 'f4', type: 'choice', ce: ['a'], dim: 'CV', cont: [15, 16], titulo: 'Las vacaciones de Juan', instr: 'Juan tiene un contrato de 10 meses.',
+      steps: [{ q: '¿Cuántos días naturales de vacaciones le corresponden?', opts: [{ t: '20', ok: false, why: '10 × 2,5 no da 20.' }, { t: '25', ok: true }, { t: '30', ok: false, why: '30 es para el año completo.' }] },
+        { q: 'La empresa le comunica el 30 de mayo sus vacaciones de junio. Según el convenio…', opts: [{ t: 'Es correcto', ok: false, why: 'El convenio exige 60 días.' }, { t: 'Incumple: debía saberlo 60 días antes', ok: true }, { t: 'Basta con 15 días', ok: false, why: 'No: 60 días.' }] }],
+      hints: ['2,5 días por mes trabajado.'],
+      explain: '10 × 2,5 = 25 días. Las fechas se conocen con al menos 60 días de antelación (art. 25 del convenio).' },
+    { id: 'f5', type: 'multi', ce: ['a'], dim: 'CV', cont: [14, 16], titulo: 'Mejoras del convenio', instr: 'Selecciona los 3 permisos que da el convenio de Jaén y que NO recoge el Estatuto.',
+      tiles: [{ t: 'Acompañar a un hijo menor de 16 años al médico', ok: true }, { t: 'Cuidar a un hijo con varicela', ok: true }, { t: '3 días de asuntos propios al año', ok: true }, { t: '15 días por matrimonio', ok: false, why: 'También está en el Estatuto.' }, { t: '1 día por mudanza', ok: false, why: 'También está en el Estatuto.' }],
+      hints: ['Busca lo que es nuevo, no lo que repite la ley.'],
+      explain: 'El convenio reproduce los permisos de la ley y añade mejoras (art. 27, letras G, H e I).' },
+    { id: 'f6', type: 'choice', ce: ['e', 'a'], dim: 'DO', cont: [13], titulo: 'Rocío reclama', instr: 'Rocío pide pasar al turno de mañana para cuidar a su hijo de 7 años. La empresa se lo niega sin negociar ni dar razones.',
+      steps: [{ q: '¿Qué recurso tiene Rocío?', opts: [
+        { t: 'Demanda urgente de derechos de conciliación en el Juzgado de lo Social (20 días hábiles desde la negativa).', ok: true },
+        { t: 'Ninguno: la empresa decide los turnos.', ok: false, why: 'La adaptación debe negociarse y justificarse.' },
+        { t: 'Pedir que el comité negocie otro convenio.', ok: false, why: 'Es lento y no resuelve su caso.' },
+        { t: 'Denunciar ante la Agencia de Protección de Datos.', ok: false, why: 'No es una cuestión de datos personales.' }] }],
+      hints: ['Los derechos de conciliación tienen un procedimiento judicial rápido.'],
+      explain: 'El procedimiento urgente de conciliación (art. 139 de la Ley reguladora de la jurisdicción social) permite resolver a tiempo.' }
+  ] },
+
+/* ===================== M7 ===================== */
+{ id: 'm7', n: 7, titulo: 'Inspección laboral', escena: 'inspeccion', guia: 'nuria', cont: [10, 11, 16],
+  intro: 'Soy la inspectora Nuria Prados. He recibido denuncias sobre este hospital. Revisemos las pruebas juntos.',
+  aprende: [
+    ['Vigilancia', 'Cámaras: informar antes; <b>nunca en vestuarios, aseos o zonas de descanso</b>; sonido solo excepcionalmente. Ordenadores: normas de uso comunicadas. Registros de taquillas: con representante presente.'],
+    ['Faltas y sanciones (convenio arts. 58-60)', 'Leves: amonestación o hasta 2 días · graves: 3 a 14 días de suspensión · muy graves: 14 días a 1 mes o despido. Siempre <b>por escrito y motivada</b>.'],
+    ['Prohibido', 'Quitar vacaciones o descansos y las <b>multas de haber</b> (quitar salario o pluses).'],
+    ['Plazos', 'Prescripción: leves 10 días, graves 20, muy graves 60. Impugnar: <b>Juzgado de lo Social en 20 días hábiles</b>, con conciliación o mediación previa.']
+  ],
+  acts: [
+    { id: 'g1', type: 'sort', ce: ['a'], dim: 'DO', cont: [10, 11], titulo: 'El tablón de pruebas', instr: 'Arrastra cada prueba a IRREGULAR o CORRECTO.',
+      zones: [{ id: 'irr', t: 'IRREGULAR' }, { id: 'ok', t: 'CORRECTO' }],
+      chips: [
+        { id: 'e1', t: 'Foto: cámara con micrófono en el vestuario', z: 'irr', why: 'Zona privada: prohibido.' },
+        { id: 'e2', t: 'Carta: «se le quitan 2 días de vacaciones por llegar tarde»', z: 'irr', why: 'Sanción prohibida.' },
+        { id: 'e3', t: 'App de fichaje: entradas y salidas guardadas 4 años', z: 'ok', why: 'Registro de jornada correcto.' },
+        { id: 'e4', t: 'Cartel y cámara en recepción, informando antes a la plantilla', z: 'ok', why: 'Vigilancia informada y proporcionada.' },
+        { id: 'e5', t: 'Programa espía que registra todo lo que se teclea', z: 'irr', why: 'Desproporcionado y oculto.' }],
+      hints: ['Pregunta: ¿se informó antes? ¿es una zona privada?'],
+      explain: 'La vigilancia es legítima si es conocida, necesaria, proporcionada y respeta los espacios privados.' },
+    { id: 'g2', type: 'sort', layout: 'match', ce: ['a'], dim: 'DO', cont: [10], titulo: 'Medidas correctoras', instr: 'Relaciona cada irregularidad con la medida que la corrige.',
+      zones: [{ id: 'z1', t: 'Cámara en el vestuario' }, { id: 'z2', t: 'Sanción quitando vacaciones' }, { id: 'z3', t: 'Programa espía' }],
+      chips: [{ id: 'm1', t: 'Retirarla de inmediato', z: 'z1' }, { id: 'm2', t: 'Anularla y, si procede, imponer una sanción válida', z: 'z2' }, { id: 'm3', t: 'Eliminarlo y fijar normas de uso con la representación', z: 'z3' }],
+      hints: ['Piensa en qué hace falta para que deje de vulnerar derechos.'],
+      explain: 'Corregir significa eliminar la conducta y, cuando cabe, sustituirla por una medida legal.' },
+    { id: 'g3', type: 'multi', ce: ['a'], dim: 'CV', cont: [10, 16], titulo: 'La sanción de Hugo', instr: 'Hugo usa su móvil particular en la sala de RM: falta grave (art. 59.2.k del convenio). Selecciona las sanciones LEGALES.',
+      tiles: [{ t: 'Suspensión de empleo y sueldo de 5 días', ok: true }, { t: 'Amonestación por escrito', ok: true, why: '' }, { t: 'Quitarle 3 días de vacaciones', ok: false, why: 'Prohibido.' }, { t: 'Descontarle el plus del mes', ok: false, why: 'Multa de haber: prohibida.' }, { t: 'Despido disciplinario', ok: false, why: 'Previsto para faltas muy graves.' }],
+      hints: ['El convenio fija sanciones máximas; se puede imponer una más leve.'],
+      explain: 'Faltas graves: hasta suspensión de 3 a 14 días (art. 60). Una sanción más leve también es posible.' },
+    { id: 'g4', type: 'choice', ce: ['e', 'a'], dim: 'DO', cont: [10], titulo: 'Hugo no está de acuerdo', instr: 'Hugo cree que la sanción es injusta.',
+      steps: [{ q: '¿Qué puede hacer y en qué plazo?', opts: [
+        { t: 'Conciliación o mediación previa y demanda ante el Juzgado de lo Social en 20 días hábiles.', ok: true },
+        { t: 'Ir a la Comisión Paritaria en 10 días.', ok: false, why: 'La Comisión Paritaria no resuelve sanciones individuales.' },
+        { t: 'Denunciar a la Inspección en 6 meses para que le devuelva el dinero.', ok: false, why: 'La Inspección no anula sanciones individuales.' },
+        { t: 'Nada: si lo dice el convenio, no se puede recurrir.', ok: false, why: 'Toda sanción puede impugnarse.' }] }],
+      hints: ['Mira el último punto de «Aprende».'],
+      explain: 'El Juzgado puede anular, reducir o confirmar la sanción. El plazo es corto: 20 días hábiles.' },
+    { id: 'g5', type: 'choice', ce: ['a'], dim: 'DO', cont: [10], titulo: '¿Ha prescrito?', instr: 'La empresa conoció el 2 de marzo una falta GRAVE de un técnico y le comunica la sanción el 15 de abril.',
+      steps: [{ q: '¿Qué ocurre?', opts: [{ t: 'Ha prescrito: las graves prescriben a los 20 días', ok: true }, { t: 'Es válida: hay 6 meses', ok: false, why: 'Los 6 meses son el límite desde que se cometió; el plazo corto cuenta desde que se conoce.' }, { t: 'Es válida: las graves prescriben a los 60 días', ok: false, why: '60 días es para las muy graves.' }] }],
+      hints: ['Leves 10 · graves 20 · muy graves 60.'],
+      explain: 'Del 2 de marzo al 15 de abril han pasado más de 20 días: la falta ha prescrito.' }
+  ] },
+
+/* ===================== M8 ===================== */
+{ id: 'm8', n: 8, titulo: 'El gran reto final', escena: 'hospital', guia: 'elena', final: true, cont: [5, 10, 11, 12, 14, 15, 16],
+  intro: '¡Crisis! Antes de la visita de la Consejería han saltado seis alarmas laborales en el hospital. Recorred el edificio y resolved cada expediente.',
+  aprende: [
+    ['Cómo resolver', 'En cada sala: 1) identifica la norma o el derecho afectado y 2) elige la medida o el recurso adecuado.'],
+    ['Recuerda', 'Convenio de Jaén: 12 h entre jornadas · 5 días laborables por hospitalización o intervención con reposo · 2 días libres por trabajar el 25 de diciembre · protección del embarazo.'],
+    ['Recursos', 'Reclamación y comité · Comisión Paritaria (dudas del convenio) · SERCLA (mediación) · Inspección de Trabajo · Agencia de Protección de Datos · Juzgado de lo Social.']
+  ],
+  acts: [
+    { id: 'x1', type: 'choice', room: 'r_urg', ce: ['a'], dim: 'CV', cont: [11, 16], titulo: 'Urgencias · TC', instr: 'Óscar terminó ayer a las 23:00 un TC urgente y hoy le han puesto a las 7:30.',
+      steps: [{ q: '¿Qué ocurre?', opts: [{ t: 'Solo descansa 8,5 h: incumple las 12 h del convenio', ok: true }, { t: 'Es correcto si lo pide la supervisión', ok: false, why: 'El descanso mínimo no depende de la supervisión.' }, { t: 'Es correcto porque fue una urgencia', ok: false, why: 'El convenio exige 12 h siempre.' }] },
+        { q: 'Medida correctora:', opts: [{ t: 'Retrasar su entrada hasta las 11:00 o cambiarle el turno', ok: true }, { t: 'Pagarle el descanso perdido', ok: false, why: 'El descanso no se sustituye por dinero.' }, { t: 'Que firme que renuncia al descanso', ok: false, why: 'Irrenunciable.' }] }],
+      hints: ['De las 23:00 a las 7:30 hay menos de 12 horas.'],
+      explain: 'Art. 16 del convenio: 12 h entre jornadas, siempre. Entre las 23:00 y las 11:00 hay 12 h.' },
+    { id: 'x2', type: 'choice', room: 'r_nuc', ce: ['a'], dim: 'CV', cont: [12, 16], titulo: 'Medicina nuclear', instr: 'Una técnica embarazada hace turnos de noche en el PET-TC. La evaluación de riesgos indica riesgo para el embarazo.',
+      steps: [{ q: '¿Qué debe hacer el hospital según el convenio (art. 45)?', opts: [
+        { t: 'Adaptar su trabajo, incluso sin noches; si no es posible, cambiarla de puesto y, en último término, suspensión por riesgo', ok: true },
+        { t: 'Mantenerla si firma que asume el riesgo', ok: false, why: 'La salud no es renunciable.' },
+        { t: 'Despedirla por no poder hacer su turno', ok: false, why: 'Sería un despido nulo.' }] }],
+      hints: ['La protección es escalonada.'],
+      explain: 'Art. 45 del convenio: adaptar condiciones o tiempo de trabajo (incluida la no realización de noches); si no, cambio de puesto; en último lugar, suspensión.' },
+    { id: 'x3', type: 'choice', room: 'r_per', ce: ['a', 'e'], dim: 'CV', cont: [14, 16], titulo: 'Oficina de personal', instr: 'RR. HH. contesta a Iván: «Su padre ha sido operado sin quedar ingresado: no hay permiso».',
+      steps: [{ q: '¿Qué le corresponde?', opts: [{ t: '5 días laborables: intervención sin hospitalización con reposo domiciliario', ok: true }, { t: 'Nada, porque no está ingresado', ok: false, why: 'El convenio incluye la intervención con reposo.' }, { t: '2 días', ok: false, why: 'Son 5 días laborables.' }] },
+        { q: 'Si RR. HH. no rectifica, Iván puede…', opts: [{ t: 'Reclamar por escrito y, si sigue, mediación previa (SERCLA) y demanda en el Juzgado de lo Social', ok: true }, { t: 'Convocar una huelga', ok: false, why: 'Desproporcionado para un caso individual.' }, { t: 'Nada', ok: false, why: 'Tiene derecho a reclamar.' }] }],
+      hints: ['Lee la letra B del art. 27 en «Aprende» de la misión 6.'],
+      explain: 'Art. 27.B del convenio y art. 37.3.b del Estatuto: 5 días por intervención sin hospitalización que precise reposo domiciliario.' },
+    { id: 'x4', type: 'choice', room: 'r_rec', ce: ['a', 'e'], dim: 'DO', cont: [5, 16], titulo: 'Recepción', instr: 'En la web del hospital: «Se busca técnico/a de PET-TC, preferiblemente varón y sin cargas familiares».',
+      steps: [{ q: '¿Qué derecho se vulnera?', opts: [{ t: 'Igualdad y no discriminación en el acceso al empleo', ok: true }, { t: 'Ocupación efectiva', ok: false, why: 'Afecta al acceso al empleo.' }, { t: 'Ninguno: la empresa elige', ok: false, why: 'No puede elegir por sexo o situación familiar.' }] },
+        { q: 'Si no se retira, ¿qué vía es la adecuada?', opts: [{ t: 'Denuncia ante la Inspección de Trabajo', ok: true }, { t: 'Comisión Paritaria', ok: false, why: 'No es una duda de interpretación del convenio.' }, { t: 'Cierre patronal', ok: false, why: 'Es una medida empresarial en caso de huelga.' }] }],
+      hints: ['Mira los arts. 20 y 51 del convenio sobre igualdad.'],
+      explain: 'La oferta discrimina por sexo y situación familiar. La Inspección puede requerir su retirada y sancionar a la empresa.' },
+    { id: 'x5', type: 'choice', room: 'r_off', ce: ['a', 'e'], dim: 'DO', cont: [10], titulo: 'Office del personal', instr: 'Gerencia ha instalado cámaras con audio en el office donde come el personal, sin avisar.',
+      steps: [{ q: 'Medida correctora:', opts: [{ t: 'Retirar la cámara del office y el audio; informar antes de cualquier cámara permitida', ok: true }, { t: 'Mantenerla pero apagar el audio', ok: false, why: 'Es zona de descanso: no se puede grabar.' }, { t: 'Mantenerla si nadie se queja', ok: false, why: 'La ley la prohíbe.' }] },
+        { q: 'Si no la retiran, el personal puede acudir a…', opts: [{ t: 'Inspección de Trabajo o Agencia Española de Protección de Datos', ok: true }, { t: 'SERCLA para fijar servicios mínimos', ok: false, why: 'No tiene relación.' }, { t: 'Nadie', ok: false, why: 'Hay vías externas de protección.' }] }],
+      hints: ['Zonas de descanso: nunca.'],
+      explain: 'Art. 89 de la ley de protección de datos: nunca en zonas de descanso. La AEPD y la Inspección pueden sancionar y ordenar el cese.' },
+    { id: 'x6', type: 'choice', room: 'r_dir', ce: ['a', 'e'], dim: 'CV', cont: [15, 16], titulo: 'Dirección', instr: 'Nota de Dirección: «Quien trabaje el 25 de diciembre tendrá un día libre». Afecta a toda la plantilla de guardia.',
+      steps: [{ q: '¿Qué dice el convenio (art. 36)?', opts: [{ t: 'Dos días libres por cada uno de esos días, o el doble del plus', ok: true }, { t: 'Un día libre, como dice la nota', ok: false, why: 'El convenio da dos.' }, { t: 'Nada: es un día normal', ok: false, why: 'Es un festivo de especial significación.' }] },
+        { q: 'Si Dirección mantiene su interpretación, el comité debe acudir primero a…', opts: [{ t: 'La Comisión Paritaria del convenio', ok: true }, { t: 'Una huelga inmediata', ok: false, why: 'El convenio exige intentar antes las vías pactadas.' }, { t: 'El Juzgado de lo Penal', ok: false, why: 'No es un asunto penal.' }] }],
+      hints: ['Es una duda sobre cómo se aplica el convenio a toda la plantilla.'],
+      explain: 'Es un conflicto colectivo de interpretación: primero la Comisión Paritaria (art. 12), después el SERCLA.' }
+  ] }
+];
+
+const GLOSARIO = [
+  ['Ajenidad', 'Los frutos y el riesgo del trabajo son de la empresa.'], ['Dependencia', 'Trabajar bajo la organización y las órdenes de la empresa.'],
+  ['Falso autónomo', 'Factura, pero trabaja como asalariado.'], ['TRADE', 'Autónomo con al menos el 75 % de ingresos de un cliente.'],
+  ['Relación especial', 'Laboral, con norma propia (MIR, alta dirección…).'], ['Personal estatutario', 'Personal de la sanidad pública, con régimen propio.'],
+  ['Norma mínima', 'La norma superior fija un suelo que la inferior puede mejorar.'], ['Condición más beneficiosa', 'Mejora concedida que debe respetarse.'],
+  ['Irrenunciabilidad', 'No se puede renunciar a derechos de la ley o del convenio.'], ['Convenio colectivo', 'Acuerdo entre representantes de trabajadores y empresas con fuerza de norma.'],
+  ['Comisión Paritaria', 'Órgano del convenio que lo interpreta.'], ['SERCLA', 'Sistema Extrajudicial de Resolución de Conflictos Laborales de Andalucía.'],
+  ['Ocupación efectiva', 'Derecho a que te den trabajo real.'], ['Ius resistentiae', 'Derecho a no cumplir órdenes ilegales, peligrosas o indignas.'],
+  ['Competencia desleal', 'Trabajar para la competencia directa sin permiso.'], ['Comité de empresa', 'Representación de toda la plantilla en centros de 50 o más.'],
+  ['Delegado sindical', 'Representa a la afiliación de un sindicato.'], ['Crédito horario', 'Horas pagadas al mes para representar.'],
+  ['Expediente contradictorio', 'Oír al representante antes de sancionarle por falta grave.'], ['Esquirolaje', 'Sustituir a huelguistas: prohibido.'],
+  ['Servicios mínimos', 'Actividad que se mantiene en servicios esenciales durante una huelga.'], ['Cierre patronal', 'Cierre del centro por la empresa en casos tasados.'],
+  ['Mediación', 'Un tercero propone soluciones.'], ['Arbitraje', 'Un tercero decide de forma obligatoria.'],
+  ['Multa de haber', 'Quitar salario como castigo: prohibido.'], ['Prescripción', 'Plazo tras el que ya no se puede sancionar.'],
+  ['Trabajo nocturno', 'Entre las 22:00 y las 6:00.'], ['Horas extraordinarias', 'Las que superan la jornada ordinaria; máximo 80 al año.'],
+  ['Reducción de jornada', 'Menos horas y menos salario para cuidar.'], ['Adaptación de jornada', 'Otra distribución sin reducir horas.'],
+  ['Excedencia', 'Dejar de trabajar un tiempo con o sin reserva de puesto.'], ['Plan de igualdad', 'Obligatorio con 50 o más personas en plantilla.'],
+  ['Inspección de Trabajo', 'Vigila el cumplimiento y sanciona a las empresas.'], ['Juzgado de lo Social', 'Resuelve los conflictos laborales.']
+];
+
+/* =====================================================================
+   AMPLIACIÓN: actividades que cubren todos los apartados de las 20 fotos
+   del libro (págs. 100-119) y tabla de cobertura para el panel docente.
+   ===================================================================== */
+(function () {
+const M = (id) => MISIONES.find(m => m.id === id);
+const add = (id, acts, aprende) => { const m = M(id); acts.forEach(a => m.acts.push(a)); (aprende || []).forEach(x => m.aprende.push(x)); };
+
+/* ---------- M1 ---------- */
+add('m1', [
+  { id: 'a4', type: 'sort', layout: 'match', ce: ['a'], dim: 'DO', cont: [2], titulo: 'El árbol familiar', instr: 'El dueño de una clínica de ecografía quiere saber el grado de parentesco con sus familiares. Arrastra cada grado a su persona.',
+    zones: [{ id: 'z1', t: 'Su padre' }, { id: 'z2', t: 'Su suegra (madre de su esposa)' }, { id: 'z3', t: 'Su hermano' }, { id: 'z4', t: 'Su cuñada (hermana de su esposa)' }, { id: 'z5', t: 'Su sobrino' }, { id: 'z6', t: 'Su primo' }],
+    chips: [{ id: 'g1', t: '1.º por consanguinidad', z: 'z1' }, { id: 'g2', t: '1.º por afinidad', z: 'z2' }, { id: 'g3', t: '2.º por consanguinidad', z: 'z3' }, { id: 'g4', t: '2.º por afinidad', z: 'z4' }, { id: 'g5', t: '3.º por consanguinidad', z: 'z5' }, { id: 'g6', t: '4.º por consanguinidad', z: 'z6' }],
+    hints: ['Afinidad = familia del cónyuge. El cónyuge no cuenta como grado.', 'Se sube hasta el antepasado común y se baja: nunca en horizontal.'],
+    explain: 'Consanguinidad es tu familia de sangre; afinidad, la de tu cónyuge. Hasta el 2.º grado con convivencia se presume trabajo familiar no laboral.' },
+  { id: 'a5', type: 'multi', ce: ['a'], dim: 'DO', cont: [3], titulo: 'Las socias de la clínica', instr: 'Silvia (60 % del capital), Inma (30 % y gerente) y Lucía (10 %, sin cargo) crean una S.L. de diagnóstico. Selecciona quiénes deben darse de alta como autónomas.',
+    tiles: [{ t: 'Silvia: tiene más del 50 % del capital', ok: true }, { t: 'Inma: es gerente y tiene al menos el 25 %', ok: true }, { t: 'Lucía: solo tiene el 10 % y no dirige', ok: false, why: 'Sin control efectivo ni gerencia, no es autónoma por ser socia.' }],
+    hints: ['Tienen control efectivo: más del 50 %, o el 33 %, o el 25 % si además ejercen la gerencia.'],
+    explain: 'Los socios con control efectivo de la sociedad cotizan como autónomos (Ejemplo 1 del libro).' },
+  { id: 'a6', type: 'choice', ce: ['a'], dim: 'DO', cont: [2, 3], titulo: 'El repartidor de informes', instr: 'Un repartidor lleva informes de radiología a domicilio. Una aplicación digital le asigna los pedidos, fija el precio y valora su trabajo.',
+    steps: [{ q: '¿Qué tipo de relación se presume?', opts: [{ t: 'Laboral por cuenta ajena (ley «rider»)', ok: true }, { t: 'Autónomo, porque usa su moto', ok: false, why: 'Desde 2021 se presume laboral cuando una plataforma organiza el trabajo.' }, { t: 'Excluida por amistad', ok: false, why: 'Cobra por su trabajo.' }] }],
+    hints: ['¿Quién organiza el trabajo: él o la plataforma?'],
+    explain: 'Desde el 12 de agosto de 2021 se presume la laboralidad de los repartidores organizados por plataformas digitales.' }
+], [['Socios y plataformas', 'Socios con control efectivo (más del 50 %, 33 %, o 25 % con gerencia): autónomos. Repartidores de plataformas digitales: se presume relación laboral.'], ['Grados de parentesco', 'Padres e hijos 1.º · hermanos, abuelos y nietos 2.º · tíos y sobrinos 3.º · primos 4.º. Afinidad: los mismos grados con la familia del cónyuge.']]);
+
+/* ---------- M2 ---------- */
+add('m2', [
+  { id: 'b5', type: 'sort', ce: ['a'], dim: 'DO', cont: [4], titulo: '¿Qué tipo de norma es?', instr: 'Arrastra cada norma a su tipo.',
+    zones: [{ id: 'org', t: 'Ley orgánica' }, { id: 'rdleg', t: 'RD Legislativo' }, { id: 'rdl', t: 'RD-ley' }, { id: 'reg', t: 'Reglamento' }, { id: 'tra', t: 'Tratado internacional' }],
+    chips: [{ id: 'n1', t: 'Ley que regula el derecho de huelga (derecho fundamental)', z: 'org', why: 'Desarrolla un derecho fundamental: mayoría absoluta.' }, { id: 'n2', t: 'Estatuto de los Trabajadores, que unifica varias leyes', z: 'rdleg' }, { id: 'n3', t: 'Norma urgente del Gobierno que convalida después el Congreso', z: 'rdl' }, { id: 'n4', t: 'Real Decreto que fija el SMI cada año', z: 'reg' }, { id: 'n5', t: 'Convenio de la OIT ratificado por España', z: 'tra' }],
+    hints: ['¿Quién la aprueba: Cortes, Gobierno por urgencia, Gobierno para concretar una ley, o un organismo internacional?'],
+    explain: 'Ley orgánica para derechos fundamentales; RD Legislativo para textos refundidos; RD-ley por urgencia; reglamentos del Gobierno para concretar las leyes; tratados ratificados.' },
+  { id: 'b6', type: 'choice', ce: ['a'], dim: 'CV', cont: [4, 16], titulo: 'El salario mínimo', instr: 'SMI 2026: 1.221 €/mes en 14 pagas (17.094 € al año). Convenio de Jaén, Grupo B: 1.193,33 €/mes con 3 pagas extra (17.900 € al año).',
+    steps: [{ q: '¿Respeta el convenio el salario mínimo?', opts: [{ t: 'Sí: se compara en cómputo anual y 17.900 € supera 17.094 €', ok: true }, { t: 'No: 1.193,33 € es menos que 1.221 €', ok: false, why: 'El SMI se compara al año: el convenio tiene 15 pagas.' }, { t: 'No importa: el convenio puede pagar menos que el SMI', ok: false, why: 'El convenio nunca puede empeorar la norma mínima.' }] },
+      { q: '¿Qué principio se aplica?', opts: [{ t: 'Norma mínima', ok: true }, { t: 'Costumbre', ok: false, why: 'Hay normas escritas.' }, { t: 'Irrenunciabilidad', ok: false, why: 'Aquí se comparan dos normas.' }] }],
+    hints: ['Multiplica por el número de pagas de cada norma.'],
+    explain: 'El SMI es un mínimo en cómputo anual. El convenio lo respeta e incluso lo mejora.' }
+], [['Tipos de normas', 'Ley orgánica (derechos fundamentales) · ley ordinaria · RD Legislativo (textos refundidos, como el ET) · RD-ley (urgencia) · reglamentos (Real Decreto, Orden) · tratados de la OIT ratificados.'], ['SMI 2026', '1.221 €/mes en 14 pagas: 17.094 € al año (RD 126/2026). Se compara en cómputo anual.']]);
+
+/* ---------- M3 ---------- */
+add('m3', [
+  { id: 'c5', type: 'choice', ce: ['a'], dim: 'CV', cont: [5, 16], titulo: 'Estudiar y trabajar', instr: 'Un técnico se matricula en un ciclo oficial por la tarde. En la sala hay turno de mañana y de tarde. La supervisión le niega el cambio.',
+    steps: [{ q: '¿Qué derecho tiene?', opts: [{ t: 'Preferencia para elegir turno y permisos para los exámenes', ok: true }, { t: 'Ninguno: estudiar es algo privado', ok: false, why: 'La promoción y formación es un derecho laboral.' }, { t: 'Dejar de trabajar sin perder el sueldo', ok: false, why: 'No existe ese derecho.' }] }],
+    hints: ['Busca «promoción y formación» en los derechos individuales.'],
+    explain: 'Art. 23 del Estatuto y art. 27.J del convenio: preferencia de turno si cursa estudios oficiales y permisos para exámenes.' },
+  { id: 'c6', type: 'choice', ce: ['a'], dim: 'DO', cont: [9], titulo: 'Dos empleos', instr: 'Laura trabaja media jornada en el hospital y quiere trabajar la otra media en una clínica privada de imagen que compite directamente.',
+    steps: [{ q: '¿Puede hacerlo?', opts: [{ t: 'En principio no: sería competencia desleal, salvo que ambas empresas lo sepan y lo acepten', ok: true }, { t: 'Sí, siempre: trabaja a tiempo parcial', ok: false, why: 'El tiempo parcial no elimina el deber de no competencia desleal.' }, { t: 'No: nunca se puede trabajar en dos empresas', ok: false, why: 'El pluriempleo está permitido si no hay competencia desleal.' }] }],
+    hints: ['¿Compiten las dos empresas por los mismos pacientes?'],
+    explain: 'Ejemplo 5 del libro: trabajar en una competidora directa es competencia desleal, salvo consentimiento de ambas.' },
+  { id: 'c7', type: 'choice', ce: ['a'], dim: 'CV', cont: [5, 16], titulo: 'Igualdad en el hospital', instr: 'El hospital tiene 140 personas en plantilla.',
+    steps: [{ q: '¿Está obligado a tener un plan de igualdad?', opts: [{ t: 'Sí: con 50 o más personas en plantilla', ok: true }, { t: 'No: solo las empresas de más de 250', ok: false, why: 'El umbral actual es 50.' }, { t: 'Solo si lo pide el comité', ok: false, why: 'Es una obligación legal.' }] },
+      { q: 'La dirección obliga a las técnicas a llevar zapatos de tacón y a los técnicos, planos. ¿Es válido?', opts: [{ t: 'No: es discriminatorio, no es necesario ni proporcionado', ok: true }, { t: 'Sí: la empresa decide el uniforme', ok: false, why: 'El poder de dirección tiene el límite de la igualdad.' }, { t: 'Sí, si lo acepta la mayoría', ok: false, why: 'La discriminación no se legaliza por mayoría.' }] }],
+    hints: ['Recuerda el caso «Obligada a llevar tacones» del libro.'],
+    explain: 'Plan de igualdad obligatorio con 50 o más personas (art. 48 del convenio). El TSJ de Madrid (2015) consideró discriminatorio obligar a las mujeres a llevar tacones.' }
+], [['Formación', 'Si estudias oficialmente: preferencia de turno y permisos para exámenes (convenio art. 27.J).'], ['Planes de igualdad', 'Obligatorios con 50 o más personas en plantilla, con diagnóstico previo. Todas las empresas: protocolo frente al acoso.']]);
+
+/* ---------- M4 ---------- */
+add('m4', [
+  { id: 'd5', type: 'choice', ce: ['a'], dim: 'DO', cont: [11], titulo: 'La bolsa de horas', instr: 'En verano hay más TC urgentes. La dirección quiere repartir la jornada de forma irregular.',
+    steps: [{ q: '¿Qué puede hacer sin pacto especial?', opts: [{ t: 'Distribuir hasta el 10 % de la jornada anual, avisando con 5 días y respetando los descansos', ok: true }, { t: 'Cambiar horarios avisando el día anterior', ok: false, why: 'El preaviso mínimo es de 5 días.' }, { t: 'Saltarse el descanso de 12 h si lo compensa después', ok: false, why: 'Los descansos mínimos se respetan siempre.' }] }],
+    hints: ['Es como una «bolsa de horas» limitada.'],
+    explain: 'Distribución irregular: hasta el 10 % de la jornada anual, con preaviso de 5 días y respetando el descanso diario y semanal.' }
+], [['Distribución irregular', 'Hasta el 10 % de la jornada anual, con 5 días de preaviso y respetando los descansos mínimos.']]);
+
+/* ---------- M5 ---------- */
+add('m5', [
+  { id: 'e7', type: 'choice', ce: ['a'], dim: 'DO', cont: [6], titulo: 'El comité conjunto', instr: 'Una clínica tiene tres centros en la provincia de Jaén: Jaén capital (40 personas), Úbeda (12) y Linares (8).',
+    steps: [{ q: '¿Qué representación corresponde?', opts: [{ t: 'Un comité de empresa conjunto de 5 miembros (suman 60)', ok: true }, { t: 'Ninguna: ningún centro llega a 50', ok: false, why: 'En la misma provincia se suman.' }, { t: 'Un comité de 9 miembros', ok: false, why: 'Es para 101-250 personas.' }] }],
+    hints: ['Centros de la misma provincia que no llegan a 50 por separado se suman.'],
+    explain: 'Comité conjunto: centros de la misma provincia (o municipios limítrofes) que separados no llegan a 50 pero sumados sí.' },
+  { id: 'e8', type: 'sort', ce: ['a'], dim: 'DO', cont: [7], titulo: 'Los más representativos', instr: 'Arrastra cada organización a su grupo.',
+    zones: [{ id: 'sin', t: 'Sindicatos más representativos' }, { id: 'emp', t: 'Asociaciones empresariales' }],
+    chips: [{ id: 'o1', t: 'UGT', z: 'sin' }, { id: 'o2', t: 'CCOO', z: 'sin' }, { id: 'o3', t: 'CEOE', z: 'emp' }, { id: 'o4', t: 'CEPYME', z: 'emp' }],
+    hints: ['Los sindicatos representan a quienes trabajan; las asociaciones empresariales, a las empresas.'],
+    explain: 'UGT y CCOO superan el 10 % de delegados a nivel estatal. CEOE y CEPYME representan a las empresas. El convenio de Jaén lo firman CCOO, UGT y la Asociación Provincial de Servicios Médicos.' },
+  { id: 'e9', type: 'sort', ce: ['a'], dim: 'DO', cont: [8], titulo: 'Durante la huelga', instr: 'Arrastra cada situación a PERMITIDO o PROHIBIDO.',
+    zones: [{ id: 'leg', t: 'PERMITIDO' }, { id: 'ile', t: 'PROHIBIDO' }],
+    chips: [{ id: 'w1', t: 'Contratar técnicos externos para sustituir a los huelguistas', z: 'ile', why: 'Esquirolaje.' }, { id: 'w2', t: 'Un piquete reparte folletos sin impedir el paso', z: 'leg' }, { id: 'w3', t: 'Quitar días de vacaciones a los huelguistas', z: 'ile' }, { id: 'w4', t: 'No pagar el salario del día de huelga', z: 'leg' }, { id: 'w5', t: 'Mantener servicios mínimos en urgencias', z: 'leg' }, { id: 'w6', t: 'Sancionar a quien hizo huelga', z: 'ile' }],
+    hints: ['El salario del día sí se descuenta; las vacaciones, no.'],
+    explain: 'Durante la huelga no se cobra el día ni se cotiza, pero no se puede sancionar, sustituir a huelguistas ni quitar vacaciones.' },
+  { id: 'e10', type: 'choice', ce: ['a'], dim: 'DO', cont: [8], titulo: 'Convocar la huelga', instr: 'La plantilla quiere convocar una huelga legal.',
+    steps: [{ q: '¿Quién NO puede convocarla?', opts: [{ t: 'La dirección del hospital', ok: true }, { t: 'El comité de empresa por mayoría', ok: false, why: 'Sí puede.' }, { t: 'Los sindicatos implantados', ok: false, why: 'Sí pueden.' }] },
+      { q: '¿Cuántos miembros puede tener como máximo el comité de huelga?', opts: [{ t: '12', ok: true }, { t: '5', ok: false, why: 'Son 12 como máximo.' }, { t: 'Sin límite', ok: false, why: 'Hay un máximo de 12.' }] }],
+    hints: ['También puede convocarla la plantilla si lo pide el 25 % y se aprueba en votación secreta.'],
+    explain: 'Convocan el comité o los delegados, los sindicatos o la propia plantilla. Hay que preavisar (5 días; 10 si afecta a servicios públicos) y se forma un comité de huelga de hasta 12 miembros.' },
+  { id: 'e11', type: 'choice', ce: ['a'], dim: 'DO', cont: [8], titulo: 'El cierre patronal', instr: 'Una huelga rotatoria impide trabajar a quien no la secunda. La empresa cierra el centro y lo comunica a la autoridad laboral 5 horas después.',
+    steps: [{ q: '¿Qué es correcto?', opts: [{ t: 'Es legal: hay causa y se comunica antes de 12 horas; mientras dure, nadie cobra', ok: true }, { t: 'Es ilegal: el cierre patronal está siempre prohibido', ok: false, why: 'Está permitido por causas tasadas.' }, { t: 'Es legal, pero debe pagar a quien no hacía huelga', ok: false, why: 'Durante el cierre no se paga a nadie.' }] }],
+    hints: ['Causas: violencia o riesgo grave, ocupación ilegal o huelga abusiva que impide trabajar.'],
+    explain: 'El cierre patronal es excepcional, con causas tasadas, y se comunica en 12 horas a la autoridad laboral.' }
+], [['Más representativos', 'UGT y CCOO (más del 10 % de delegados). Empresas: CEOE y CEPYME.'], ['Durante la huelga', 'Prohibido el esquirolaje y sancionar. Piquetes solo informativos. No se cobra el día ni se cotiza; no se quitan vacaciones. Cierre patronal: causas tasadas, comunicación en 12 h.']]);
+
+/* ---------- M6 ---------- */
+add('m6', [
+  { id: 'f7', type: 'choice', ce: ['a'], dim: 'CV', cont: [13, 16], titulo: 'La hora de lactancia', instr: 'Eva vuelve tras el permiso por nacimiento con un bebé de 4 meses.',
+    steps: [{ q: '¿Qué le corresponde?', opts: [{ t: '1 hora diaria hasta los 9 meses, o dos medias horas', ok: true }, { t: '2 horas diarias hasta el año', ok: false, why: 'Es 1 hora hasta los 9 meses.' }, { t: 'Nada: solo la madre que no trabaja', ok: false, why: 'Es un derecho de quien trabaja.' }] },
+      { q: 'Quiere acumularla en días completos. Según el convenio de Jaén…', opts: [{ t: 'Puede hacerlo por su propia voluntad y es retribuido', ok: true }, { t: 'Solo si la empresa lo acepta', ok: false, why: 'El art. 30.1 lo deja a su elección.' }, { t: 'Puede, pero sin salario', ok: false, why: 'Es retribuido.' }] }],
+    hints: ['Lee el art. 30.1 del convenio en «Aprende».'],
+    explain: 'Lactancia: 1 hora diaria hasta los 9 meses (ampliable a 12 con reducción de salario si ambos progenitores la ejercen igual). El convenio permite acumularla en jornadas completas.' },
+  { id: 'f8', type: 'choice', ce: ['a'], dim: 'CV', cont: [13, 16], titulo: 'Otras reducciones', instr: 'Dos situaciones distintas llegan a la oficina de personal.',
+    steps: [{ q: 'Una técnica víctima de violencia de género necesita cambiar su horario. Tiene derecho a…', opts: [{ t: 'Reducir su jornada con salario proporcional o reordenar su horario', ok: true }, { t: 'Nada especial', ok: false, why: 'El convenio (art. 50) y la ley la protegen.' }, { t: 'Solo una excedencia sin sueldo', ok: false, why: 'Tiene más opciones.' }] },
+      { q: 'Por una caída de actividad, la empresa reduce la jornada a toda la plantilla mediante un ERTE. ¿Qué ocurre?', opts: [{ t: 'Se reduce entre el 10 % y el 70 % y se cobra prestación por desempleo por la parte reducida', ok: true }, { t: 'La plantilla pierde ese salario sin ninguna ayuda', ok: false, why: 'Se cobra desempleo por la parte no trabajada.' }, { t: 'Es un despido colectivo', ok: false, why: 'Es una reducción temporal.' }] }],
+    hints: ['Hay reducciones por motivos personales y por causas de la empresa.'],
+    explain: 'Víctimas de violencia de género: reducción o reordenación de jornada. Causas económicas u organizativas: ERTE del 10 % al 70 %, con prestación por la parte reducida.' }
+], [['Lactancia', '1 hora diaria hasta los 9 meses; acumulable en jornadas completas por voluntad de la persona trabajadora (convenio art. 30.1); retribuida.'], ['Otras reducciones', 'Violencia de género: reducción o reordenación del tiempo de trabajo. ERTE: reducción del 10 % al 70 % con prestación por desempleo.']]);
+})();
+
+/* ---------- Tabla de cobertura del libro ---------- */
+const COBERTURA = [
+  ['IMG_0145', 100, 'Historia del Derecho del Trabajo · requisitos de la relación laboral · relaciones excluidas · repartidores de plataformas', ['a3', 'a1', 'a2', 'a6']],
+  ['IMG_0146', 101, 'Grados de parentesco · relaciones laborales especiales · ejercicios 1.º-3.º', ['a4', 'a1']],
+  ['IMG_0147', 102, 'Familiares (ej. 4.º) · Ejemplo 1: socias de una S.L. · régimen de autónomos · fuentes: UE y Constitución', ['a4', 'a5', 'a1', 'b1']],
+  ['IMG_0148', 103, 'Tratados (OIT) · tipos de leyes · reglamentos · convenios · ejercicios 5.º-6.º · «Chequea tu convenio»', ['b5', 'b1', 'b3']],
+  ['IMG_0149', 104, 'Contrato y costumbre · jerarquía, norma mínima y condición más beneficiosa · Ejemplo 2 (SMI) · ejercicios 7.º-8.º', ['b2', 'b4', 'b6']],
+  ['IMG_0150', 105, 'Derechos individuales · Ejemplo 3 · ejercicios 9.º-11.º (oferta discriminatoria, ocupación efectiva, turno por estudios)', ['c1', 'c2', 'c5']],
+  ['IMG_0151', 106, 'Derechos colectivos · libertad sindical · representación unitaria y sindical · delegados y comité', ['e1', 'e2']],
+  ['IMG_0152', 107, 'Comité conjunto · competencias y garantías · crédito horario · Ejemplo 4 · ejercicios 12.º-13.º', ['e7', 'e2', 'e4']],
+  ['IMG_0153', 108, 'Sindicatos: afiliación y más representativos · ejercicios 14.º-15.º · requisitos de la huelga', ['e6', 'e8', 'e3']],
+  ['IMG_0154', 109, 'Huelga laboral, directa, que no altere el convenio, no abusiva · convocatoria · comité de huelga · ejercicio 16.º', ['e3', 'e10']],
+  ['IMG_0155', 110, 'Desarrollo y consecuencias de la huelga · cierre patronal · solución extrajudicial · ejercicios 17.º-18.º', ['e9', 'e11', 'e5', 'e1']],
+  ['IMG_0156', 111, 'Deberes laborales · Ejemplo 5 (competencia desleal) · ejercicios 19.º-20.º', ['c2', 'c3', 'c6']],
+  ['IMG_0157', 112, 'Poder de dirección y vigilancia · poder disciplinario · «3 chequeos a tu convenio»', ['g1', 'g3', 'g5']],
+  ['IMG_0158', 113, 'Ejercicios 21.º-23.º · lectura sobre cámaras de videovigilancia', ['g1', 'g2', 'g3', 'g4', 'x5']],
+  ['IMG_0159', 114, 'Jornada ordinaria · distribución regular e irregular · registro de jornada · horario · Ejemplo 6 · ejercicio 24.º', ['d1', 'd2', 'd5', 'g1']],
+  ['IMG_0160', 115, 'Turnos · trabajo nocturno · Ejemplo 7 · horas extraordinarias · Ejemplo 8 · ejercicios 25.º-26.º', ['d3', 'd4', 'x1', 'x2']],
+  ['IMG_0161', 116, 'Reducción y adaptación · lactancia · violencia de género · causas objetivas (ERTE) · Ejemplo 9', ['f1', 'f6', 'f7', 'f8']],
+  ['IMG_0162', 117, 'Ejercicios 27.º-30.º · permisos retribuidos', ['f2', 'f3', 'f5', 'x3']],
+  ['IMG_0163', 118, 'Ejemplo 10 · ejercicios 31.º-33.º · vacaciones y festivos', ['f4', 'x6']],
+  ['IMG_0164', 119, '«8 chequeos a tu convenio» · planes de igualdad · caso «Obligada a llevar tacones»', ['d4', 'c7', 'x4']]
+];
+
+/* =====================================================================
+   ILUSTRACIONES SVG ORIGINALES (generadas por código, sin archivos externos)
+   Todas las escenas usan viewBox 0 0 1200 560.
+   ===================================================================== */
+const ART = (function () {
+'use strict';
+const W = 1200, H = 560;
+const xe = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+let uidN = 0; const uid = (p) => p + (++uidN);
+
+/* ---------- Personaje ---------- */
+function person(o) {
+  o = Object.assign({ x: 0, y: 0, s: 1, skin: '#e9b48f', hair: '#3b2a20', hs: 'short', top: '#4a6a8a', pants: '#2b3440', mood: 'ok' }, o);
+  const top = o.scrubs || o.top; const sleeve = o.coat ? '#f4f7f9' : top;
+  const sit = o.sit ? 40 : 0;
+  let p = '';
+  // sombra
+  p += `<ellipse cx="0" cy="2" rx="38" ry="7" fill="#000" opacity=".15"/>`;
+  // piernas y zapatos
+  if (o.sit) {
+    p += `<rect x="-24" y="-62" width="20" height="58" rx="7" fill="${o.pants}"/><rect x="4" y="-62" width="20" height="58" rx="7" fill="${o.pants}"/>`;
+    p += `<rect x="-30" y="-74" width="60" height="18" rx="8" fill="${o.pants}"/>`;
+  } else {
+    p += `<rect x="-22" y="-100" width="18" height="96" rx="7" fill="${o.pants}"/><rect x="4" y="-100" width="18" height="96" rx="7" fill="${o.pants}"/>`;
+  }
+  p += `<ellipse cx="-14" cy="-4" rx="14" ry="6" fill="#2a2a2a"/><ellipse cx="14" cy="-4" rx="14" ry="6" fill="#2a2a2a"/>`;
+  p += `<g transform="translate(0,${sit})">`;
+  // tronco
+  p += `<path d="M-34,-186 Q-38,-120 -31,-94 L31,-94 Q38,-120 34,-186 Q0,-200 -34,-186Z" fill="${top}"/>`;
+  if (o.scrubs) p += `<path d="M-12,-194 L0,-176 L12,-194" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="2"/><rect x="-26" y="-140" width="16" height="12" rx="2" fill="rgba(0,0,0,.12)"/>`;
+  if (o.vest) p += `<path d="M-34,-186 L-31,-100 L-10,-100 L-10,-188Z M34,-186 L31,-100 L10,-100 L10,-188Z" fill="${o.vest}"/><rect x="-30" y="-150" width="18" height="5" fill="#fff" opacity=".8"/><rect x="12" y="-150" width="18" height="5" fill="#fff" opacity=".8"/>`;
+  if (o.overall) p += `<path d="M-28,-160 L28,-160 L31,-94 L-31,-94Z" fill="${o.overall}"/><rect x="-24" y="-188" width="7" height="30" fill="${o.overall}"/><rect x="17" y="-188" width="7" height="30" fill="${o.overall}"/>`;
+  if (o.apron) p += `<path d="M-22,-170 L22,-170 L26,-80 L-26,-80Z" fill="${o.apron}"/>`;
+  if (o.suit) p += `<path d="M-6,-196 L0,-160 L6,-196Z" fill="#fff"/><path d="M-2,-188 L2,-188 L3,-150 L0,-145 L-3,-150Z" fill="${o.tie || '#b03a48'}"/>`;
+  if (o.coat) p += `<path d="M-39,-187 L-42,-68 L-6,-68 L-5,-150 Q0,-170 5,-150 L6,-68 L42,-68 L39,-187 Q0,-201 -39,-187Z" fill="#f6f9fb" stroke="#cfd8df"/><path d="M-6,-196 L-14,-160 L-5,-150 M6,-196 L14,-160 L5,-150" fill="none" stroke="#cfd8df" stroke-width="2"/><rect x="18" y="-150" width="13" height="10" rx="2" fill="none" stroke="#cfd8df"/>`;
+  // brazos
+  const armL = o.armUp ? `<g transform="rotate(-150 -40 -180)"><rect x="-48" y="-182" width="15" height="78" rx="7" fill="${sleeve}"/><circle cx="-40" cy="-100" r="8" fill="${o.skin}"/></g>` : `<rect x="-49" y="-182" width="15" height="80" rx="7" fill="${sleeve}"/><circle cx="-41" cy="-98" r="8" fill="${o.skin}"/>`;
+  p += armL + `<rect x="34" y="-182" width="15" height="80" rx="7" fill="${sleeve}"/><circle cx="41" cy="-98" r="8" fill="${o.skin}"/>`;
+  // cuello y cabeza
+  p += `<rect x="-8" y="-208" width="16" height="18" fill="${o.skin}"/>`;
+  p += hair(o, 'back');
+  p += `<circle cx="-28" cy="-232" r="6" fill="${o.skin}"/><circle cx="28" cy="-232" r="6" fill="${o.skin}"/><circle cx="0" cy="-234" r="28" fill="${o.skin}"/>`;
+  p += hair(o, 'front');
+  // cara
+  p += `<g class="blink"><ellipse cx="-10" cy="-236" rx="3" ry="3.6" fill="#222"/><ellipse cx="10" cy="-236" rx="3" ry="3.6" fill="#222"/></g>`;
+  if (o.mood === 'angry') p += `<path d="M-16,-248 L-5,-243 M16,-248 L5,-243" stroke="#2a1c14" stroke-width="3" stroke-linecap="round"/><ellipse cx="0" cy="-218" rx="7" ry="5" fill="#7a2a2a"/>`;
+  else if (o.mood === 'worried') p += `<path d="M-16,-243 L-5,-247 M16,-243 L5,-247" stroke="#2a1c14" stroke-width="2.5" stroke-linecap="round"/><path d="M-7,-215 Q0,-220 7,-215" fill="none" stroke="#6b3a2a" stroke-width="2.5" stroke-linecap="round"/>`;
+  else if (o.mood === 'happy') p += `<path d="M-16,-246 L-5,-247 M16,-246 L5,-247" stroke="#2a1c14" stroke-width="2.5" stroke-linecap="round"/><path d="M-10,-221 Q0,-209 10,-221Z" fill="#7a2a2a"/>`;
+  else p += `<path d="M-16,-246 L-5,-247 M16,-246 L5,-247" stroke="#2a1c14" stroke-width="2.5" stroke-linecap="round"/><path d="M-8,-219 Q0,-212 8,-219" fill="none" stroke="#6b3a2a" stroke-width="2.5" stroke-linecap="round"/>`;
+  p += `<circle cx="-17" cy="-224" r="4" fill="#e88" opacity=".25"/><circle cx="17" cy="-224" r="4" fill="#e88" opacity=".25"/>`;
+  if (o.glasses) p += `<g fill="none" stroke="#333" stroke-width="2"><circle cx="-10" cy="-236" r="7"/><circle cx="10" cy="-236" r="7"/><path d="M-3,-236 L3,-236"/></g>`;
+  // accesorios
+  if (o.steth) p += `<path d="M-12,-196 Q-22,-158 -4,-146 M12,-196 Q22,-158 4,-146" fill="none" stroke="#2b2b2b" stroke-width="3"/><circle cx="0" cy="-144" r="5" fill="#9aa"/>`;
+  if (o.badge) p += `<rect x="14" y="-172" width="14" height="19" rx="2" fill="#fff" stroke="#9ab"/><rect x="16" y="-169" width="10" height="7" fill="#7fb6d6"/>`;
+  if (o.dosi) p += `<rect x="-27" y="-178" width="9" height="13" rx="2" fill="#f2c230" stroke="#9a7a10"/>`;
+  if (o.clip) p += `<rect x="34" y="-120" width="22" height="30" rx="2" fill="#a77b4f"/><rect x="37" y="-116" width="16" height="23" fill="#fff"/>`;
+  if (o.phone) p += `<rect x="-58" y="-${o.armUp ? 0 : 118}" width="12" height="20" rx="2" fill="#222" ${o.armUp ? 'transform="translate(30,-230)"' : ''}/>`;
+  if (o.cup) p += `<rect x="33" y="-112" width="14" height="16" rx="2" fill="#fff" stroke="#b9a"/><path d="M38,-120 q3,-6 0,-10" fill="none" stroke="#bbb"/>`;
+  if (o.tools) p += `<rect x="40" y="-92" width="34" height="20" rx="3" fill="#c0392b"/><rect x="50" y="-98" width="14" height="8" rx="2" fill="none" stroke="#7b241c" stroke-width="3"/>`;
+  if (o.vestText) p += `<text x="0" y="-120" font-size="9" font-weight="700" text-anchor="middle" fill="#333">${xe(o.vestText)}</text>`;
+  p += `</g>`;
+  const cls = 'pj' + (o.anim === false ? '' : ' bob');
+  const delay = (o.x * 7 % 30) / 10;
+  return `<g transform="translate(${o.x},${o.y}) scale(${o.s})"><g class="${cls}" style="animation-delay:-${delay}s">${p}</g>${o.tag ? nameTag(o.tag, sit) : ''}</g>`;
+}
+function hair(o, layer) {
+  const c = o.hair, s = o.hs;
+  if (layer === 'back') {
+    if (s === 'long') return `<path d="M-32,-236 Q-36,-268 0,-268 Q36,-268 32,-236 L34,-192 L-34,-192Z" fill="${c}"/>`;
+    if (s === 'ponytail') return `<ellipse cx="30" cy="-214" rx="9" ry="22" fill="${c}"/>`;
+    if (s === 'bob') return `<path d="M-32,-236 Q-34,-268 0,-268 Q34,-268 32,-236 L32,-210 L-32,-210Z" fill="${c}"/>`;
+    return '';
+  }
+  if (s === 'short') return `<path d="M-29,-238 Q-31,-268 0,-267 Q31,-268 29,-238 Q22,-254 0,-252 Q-20,-254 -29,-238Z" fill="${c}"/>`;
+  if (s === 'long' || s === 'ponytail' || s === 'bob') return `<path d="M-29,-240 Q-30,-268 0,-266 Q30,-268 29,-240 Q14,-256 -2,-250 Q-18,-256 -29,-240Z" fill="${c}"/>`;
+  if (s === 'bun') return `<circle cx="0" cy="-268" r="11" fill="${c}"/><path d="M-29,-240 Q-30,-266 0,-265 Q30,-266 29,-240 Q14,-254 0,-252 Q-14,-254 -29,-240Z" fill="${c}"/>`;
+  if (s === 'curly') { let r = ''; for (let i = -4; i <= 4; i++) r += `<circle cx="${i * 7}" cy="${-258 + Math.abs(i) * 3}" r="10" fill="${c}"/>`; return r + `<circle cx="-27" cy="-238" r="8" fill="${c}"/><circle cx="27" cy="-238" r="8" fill="${c}"/>`; }
+  if (s === 'bald') return `<path d="M-29,-232 Q-31,-246 -25,-250 L-24,-232Z M29,-232 Q31,-246 25,-250 L24,-232Z" fill="${c}"/>`;
+  return '';
+}
+function nameTag(t, sit) {
+  const w = Math.max(70, t.length * 7.2 + 16);
+  return `<g transform="translate(0,${18})"><rect x="${-w / 2}" y="0" width="${w}" height="22" rx="11" fill="#0d1b24" opacity=".85"/><text x="0" y="15" text-anchor="middle" font-size="12" fill="#fff" font-weight="600">${xe(t)}</text></g>`;
+}
+function pj(key, extra) { return person(Object.assign({}, PJ[key], extra || {})); }
+
+/* ---------- Bocadillo ---------- */
+function bubble(x, y, text, opts) {
+  opts = opts || {}; const lines = String(text).split('\n'); const w = opts.w || Math.max(...lines.map(l => l.length)) * 7.6 + 26; const h = lines.length * 18 + 16;
+  const fill = opts.alert ? '#ffe9e6' : '#ffffff'; const stroke = opts.alert ? '#c0392b' : '#8aa';
+  return `<g transform="translate(${x},${y})"><g class="pop"><rect x="0" y="${-h}" width="${w}" height="${h}" rx="12" fill="${fill}" stroke="${stroke}" stroke-width="2"/><path d="M18,-1 L10,16 L32,-1Z" fill="${fill}" stroke="${stroke}" stroke-width="2"/><rect x="12" y="-4" width="24" height="5" fill="${fill}"/>${lines.map((l, i) => `<text x="13" y="${-h + 22 + i * 18}" font-size="14" font-weight="${opts.alert ? 700 : 500}" fill="#1b2a33">${xe(l)}</text>`).join('')}</g></g>`;
+}
+
+/* ---------- Habitación ---------- */
+function room(o) {
+  o = Object.assign({ wall: '#dfe9ef', wall2: '#cddbe4', floor: '#c8d2d9', floor2: '#b5c1c9', lights: true }, o);
+  const gid = uid('wg'), fid = uid('fg');
+  let s = `<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${o.wall2}"/><stop offset="1" stop-color="${o.wall}"/></linearGradient><linearGradient id="${fid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${o.floor2}"/><stop offset="1" stop-color="${o.floor}"/></linearGradient></defs>`;
+  s += `<rect width="${W}" height="400" fill="url(#${gid})"/><rect y="400" width="${W}" height="160" fill="url(#${fid})"/>`;
+  for (let i = -6; i <= 16; i++) { const xb = i * 100; const xt = 600 + (xb - 600) * 0.55; s += `<line x1="${xt}" y1="400" x2="${xb}" y2="560" stroke="#000" stroke-opacity=".06"/>`; }
+  [428, 462, 506].forEach(y => s += `<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="#000" stroke-opacity=".06"/>`);
+  s += `<rect y="392" width="${W}" height="10" fill="#9fb0bb"/>`;
+  if (o.stripe) s += `<rect y="250" width="${W}" height="14" fill="${o.stripe}" opacity=".7"/>`;
+  if (o.lights) for (let x = 150; x < W; x += 300) s += `<rect x="${x}" y="0" width="160" height="10" rx="3" fill="#fff"/><ellipse class="glow" cx="${x + 80}" cy="12" rx="110" ry="26" fill="#fffbe6" opacity=".35"/>`;
+  return s;
+}
+function windowJaen(x, y, w, h) {
+  const sid = uid('sky');
+  let s = `<defs><linearGradient id="${sid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ec3ea"/><stop offset="1" stop-color="#d9f0fb"/></linearGradient></defs>`;
+  s += `<rect x="${x - 8}" y="${y - 8}" width="${w + 16}" height="${h + 16}" rx="4" fill="#eef3f6" stroke="#9fb0bb" stroke-width="2"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${sid})"/>`;
+  s += `<path d="M${x},${y + h * .72} Q${x + w * .25},${y + h * .52} ${x + w * .45},${y + h * .64} T${x + w},${y + h * .58} L${x + w},${y + h} L${x},${y + h}Z" fill="#8a9a5b"/>`;
+  s += `<path d="M${x},${y + h * .82} Q${x + w * .4},${y + h * .7} ${x + w},${y + h * .8} L${x + w},${y + h} L${x},${y + h}Z" fill="#6f8046"/>`;
+  for (let i = 0; i < 9; i++) s += `<circle cx="${x + 12 + i * w / 9}" cy="${y + h * .86 + (i % 2) * 6}" r="${5 + (i % 3)}" fill="#55682f"/>`;
+  // catedral estilizada
+  const cx = x + w * .55, cy = y + h * .68;
+  s += `<rect x="${cx - 26}" y="${cy - 22}" width="52" height="22" fill="#d8c49a"/><rect x="${cx - 34}" y="${cy - 44}" width="12" height="44" fill="#cdb689"/><rect x="${cx + 22}" y="${cy - 44}" width="12" height="44" fill="#cdb689"/><path d="M${cx - 12},${cy - 22} Q${cx},${cy - 44} ${cx + 12},${cy - 22}Z" fill="#c2a877"/>`;
+  s += `<circle class="cloud" cx="${x + w * .2}" cy="${y + h * .2}" r="12" fill="#fff" opacity=".9"/><circle class="cloud" cx="${x + w * .2 + 16}" cy="${y + h * .2 - 4}" r="14" fill="#fff" opacity=".9"/>`;
+  s += `<line x1="${x + w / 2}" y1="${y}" x2="${x + w / 2}" y2="${y + h}" stroke="#eef3f6" stroke-width="6"/>`;
+  return s;
+}
+function plant(x, y, s) { s = s || 1; return `<g transform="translate(${x},${y}) scale(${s})"><path d="M-20,0 L-16,-40 L16,-40 L20,0Z" fill="#b5651d"/><g class="sway"><path d="M0,-40 Q-30,-90 -40,-110 M0,-40 Q-5,-100 0,-130 M0,-40 Q25,-95 38,-112 M0,-40 Q-18,-70 -42,-70 M0,-40 Q20,-70 44,-76" stroke="#2f7d4a" stroke-width="9" stroke-linecap="round" fill="none"/></g></g>`; }
+function clock(x, y) { return `<g transform="translate(${x},${y})"><circle r="26" fill="#fff" stroke="#3a4a55" stroke-width="4"/>${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(i => `<line x1="0" y1="-21" x2="0" y2="-17" stroke="#3a4a55" stroke-width="2" transform="rotate(${i * 30})"/>`).join('')}<line x1="0" y1="0" x2="0" y2="-12" stroke="#222" stroke-width="3" transform="rotate(60)"/><line class="spin" x1="0" y1="2" x2="0" y2="-20" stroke="#c0392b" stroke-width="1.5"/><circle r="2" fill="#222"/></g>`; }
+function desk(x, y, w) { w = w || 260; return `<g transform="translate(${x},${y})"><rect x="0" y="0" width="${w}" height="16" rx="3" fill="#a0714a"/><rect x="0" y="16" width="${w}" height="6" fill="#80583a"/><rect x="10" y="22" width="12" height="80" fill="#6d4b31"/><rect x="${w - 22}" y="22" width="12" height="80" fill="#6d4b31"/><rect x="${w - 110}" y="22" width="90" height="60" fill="#8f6544"/><rect x="${w - 100}" y="36" width="70" height="4" rx="2" fill="#5e412a"/><rect x="${w - 100}" y="60" width="70" height="4" rx="2" fill="#5e412a"/></g>`; }
+function computer(x, y, screen) { return `<g transform="translate(${x},${y})"><rect x="-46" y="-80" width="92" height="62" rx="5" fill="#26313a"/><rect class="screen" x="-40" y="-74" width="80" height="50" fill="${screen || '#3fa7d6'}"/><rect x="-36" y="-68" width="44" height="5" fill="#fff" opacity=".7"/><rect x="-36" y="-58" width="60" height="4" fill="#fff" opacity=".45"/><rect x="-36" y="-50" width="52" height="4" fill="#fff" opacity=".45"/><rect x="-6" y="-18" width="12" height="14" fill="#3b4752"/><rect x="-24" y="-5" width="48" height="5" rx="2" fill="#3b4752"/><rect x="-40" y="2" width="70" height="8" rx="2" fill="#d6dde2" transform="translate(20,0)"/></g>`; }
+function chair(x, y) { return `<g transform="translate(${x},${y})"><rect x="-24" y="-70" width="48" height="50" rx="8" fill="#2d4a5e"/><rect x="-28" y="-24" width="56" height="12" rx="5" fill="#355a73"/><rect x="-3" y="-12" width="6" height="24" fill="#555"/><path d="M-26,14 L26,14" stroke="#555" stroke-width="5" stroke-linecap="round"/></g>`; }
+function cabinet(x, y, labels, hotId) {
+  labels = labels || ['A-F', 'G-M', 'N-Z'];
+  let s = `<rect x="0" y="0" width="90" height="${labels.length * 52 + 10}" rx="4" fill="#8c9aa4" stroke="#6e7c86"/>`;
+  labels.forEach((l, i) => s += `<rect x="6" y="${6 + i * 52}" width="78" height="46" rx="3" fill="#a9b6bf"/><rect x="30" y="${16 + i * 52}" width="30" height="8" rx="3" fill="#5c6a74"/><rect x="24" y="${30 + i * 52}" width="42" height="12" fill="#fff"/><text x="45" y="${40 + i * 52}" font-size="9" text-anchor="middle" fill="#333">${xe(l)}</text>`);
+  return `<g transform="translate(${x},${y})">${s}</g>`;
+}
+function bookshelf(x, y) {
+  let s = `<rect x="0" y="0" width="180" height="230" fill="#7a5638"/>`; const cols = ['#c0392b', '#2e86c1', '#27ae60', '#f39c12', '#8e44ad', '#16a085', '#d35400', '#34495e'];
+  for (let r = 0; r < 4; r++) { s += `<rect x="8" y="${8 + r * 56}" width="164" height="50" fill="#5c3f28"/>`; for (let b = 0; b < 9; b++) s += `<rect x="${12 + b * 17}" y="${14 + r * 56 + (b % 3) * 3}" width="14" height="${42 - (b % 3) * 3}" fill="${cols[(b + r) % 8]}"/>`; }
+  return `<g transform="translate(${x},${y})">${s}</g>`;
+}
+function poster(x, y, w, h, title, sub, color) { return `<g transform="translate(${x},${y})"><rect width="${w}" height="${h}" fill="#fff" stroke="#bbb"/><rect width="${w}" height="${h * .28}" fill="${color || '#0b6e8a'}"/><text x="${w / 2}" y="${h * .19}" font-size="${Math.min(15, w / 10)}" font-weight="800" fill="#fff" text-anchor="middle">${xe(title)}</text>${(sub || '').split('\n').map((l, i) => `<text x="${w / 2}" y="${h * .45 + i * 15}" font-size="11.5" fill="#333" text-anchor="middle">${xe(l)}</text>`).join('')}</g>`; }
+function door(x, y, label, color) { return `<g transform="translate(${x},${y})"><rect x="0" y="0" width="110" height="230" fill="#e9eef1" stroke="#9fb0bb" stroke-width="3"/><rect x="8" y="8" width="94" height="214" fill="${color || '#7fa9c4'}"/><rect x="18" y="20" width="74" height="70" fill="#cfe7f5" opacity=".8"/><circle cx="88" cy="130" r="5" fill="#ddd"/>${label ? `<rect x="5" y="-34" width="100" height="24" rx="4" fill="#0d1b24"/><text x="55" y="-17" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">${xe(label)}</text>` : ''}</g>`; }
+function radSign(x, y) { return `<g transform="translate(${x},${y})"><rect x="-30" y="-30" width="60" height="60" fill="#ffd400" stroke="#222" stroke-width="2"/><circle r="5" fill="#222"/>${[0, 120, 240].map(a => `<path d="M0,0 L22,-12 A25,25 0 0,1 22,12Z" transform="rotate(${a - 90})" fill="#222"/>`).join('')}</g>`; }
+function marker(x, y) { return `<g transform="translate(${x},${y})"><g class="mark"><circle r="13" fill="#ffd36a" stroke="#0d1b24" stroke-width="2"/><text y="5" font-size="15" font-weight="900" text-anchor="middle" fill="#0d1b24">?</text></g></g>`; }
+function hot(id, label, inner, mx, my) { return `<g class="hot" data-hot="${id}" tabindex="0" role="button" aria-label="${xe(label)}">${inner}${mx != null ? marker(mx, my) : ''}</g>`; }
+
+/* ---------- ESCENAS ---------- */
+function recepcion(st) {
+  let s = room({ wall: '#e8eef2', wall2: '#d5e1e8', stripe: '#2f8f9d' });
+  s += `<rect x="330" y="40" width="540" height="64" rx="10" fill="#0d1b24"/><text x="600" y="82" font-size="30" font-weight="800" fill="#fff" text-anchor="middle" letter-spacing="3">HOSPITAL OLIVO AZUL</text><circle class="pulse" cx="840" cy="72" r="16" fill="#e74c3c"/><text x="840" y="78" font-size="14" font-weight="900" fill="#fff" text-anchor="middle">24/7</text>`;
+  s += windowJaen(40, 120, 220, 160) + door(1050, 162, 'ASCENSORES', '#9fb4c2') + clock(960, 160) + plant(300, 400, 1);
+  // mostrador
+  s += `<g transform="translate(470,260)"><rect x="0" y="40" width="300" height="100" rx="6" fill="#2f8f9d"/><rect x="0" y="30" width="300" height="16" rx="4" fill="#e7eef2"/><text x="150" y="105" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">RECEPCIÓN · INFORMACIÓN</text></g>`;
+  s += person({ x: 620, y: 330, s: .55, skin: '#e3ad8a', hair: '#2e211a', hs: 'bob', top: '#2f8f9d', badge: true, anim: true }).replace('<g transform', '<g opacity=".95" transform');
+  s += computer(540, 290, '#5ab0d9');
+  // sillas de espera
+  for (let i = 0; i < 3; i++) s += `<g transform="translate(${80 + i * 70},380)"><rect x="0" y="-30" width="56" height="44" rx="6" fill="#2d4a5e"/><rect x="0" y="10" width="56" height="10" rx="4" fill="#355a73"/><rect x="24" y="20" width="8" height="20" fill="#555"/></g>`;
+  const P = [
+    ['p_lucia', 'Lucía, técnica', pj('lucia', { tag: 'Lucía' }), 150, 520],
+    ['p_mir', 'Dr. Gómez, residente', person({ skin: '#d4a07c', hair: '#2b1d14', hs: 'short', top: '#7aa7c7', coat: true, steth: true, badge: true, pants: '#2b3440', tag: 'Dr. Gómez · MIR' }), 300, 530],
+    ['p_vol', 'Tomás, voluntario', person({ skin: '#f0c9a8', hair: '#bbbbbb', hs: 'bald', top: '#7d8c3a', vest: '#f2c230', vestText: 'VOLUNTARIO', pants: '#3e3a33', tag: 'Tomás' }), 440, 535],
+    ['p_ing', 'Inés, ingeniera', person({ skin: '#b98060', hair: '#1b130f', hs: 'ponytail', top: '#e67e22', overall: '#d35400', tools: true, pants: '#d35400', tag: 'Inés' }), 760, 535],
+    ['p_dir', 'Dña. Celia, directora gerente', person({ skin: '#f2c9ae', hair: '#5b3a29', hs: 'bun', top: '#2c3e50', suit: true, tie: '#7a2a3a', pants: '#2c3e50', tag: 'Dña. Celia' }), 900, 530],
+    ['p_fam', 'Paco, hermano del dueño', person({ skin: '#dda07a', hair: '#3a2a20', hs: 'short', top: '#9b8c7a', apron: '#f4f4f4', pants: '#4a4036', cup: true, tag: 'Paco' }), 1050, 535]
+  ];
+  P.forEach(([id, l, g, x, y]) => s += hot(id, l, `<g transform="translate(${x},${y}) scale(.78)">${g}</g>`, x + 30, y - 215));
+  return s;
+}
+
+function rrhh(st) {
+  let s = room({ wall: '#efe9df', wall2: '#e2d8c8', floor: '#b9a68f', floor2: '#a8937b' });
+  s += windowJaen(470, 60, 300, 190) + bookshelf(60, 170) + clock(860, 90) + plant(1130, 400, .9);
+  s += `<g transform="translate(250,90)">${poster(0, 0, 140, 100, 'RR. HH.', 'Recursos Humanos\nHospital Olivo Azul', '#7a5638')}</g>`;
+  s += hot('arch', 'Archivador de convenios', cabinet(930, 200, ['CONVENIOS', 'CONTRATOS', 'NÓMINAS']), 1022, 196);
+  s += desk(380, 380, 440) + computer(470, 380) + chair(640, 470);
+  s += pj('andres', { x: 640, y: 520, s: .8, tag: 'Andrés · RR. HH.', clip: true });
+  const doc = (id, l, x, title, col) => hot(id, l, `<g transform="translate(${x},350) rotate(${(x % 7) - 3})"><rect width="64" height="34" fill="#fff" stroke="#999"/><rect width="64" height="9" fill="${col}"/><text x="32" y="25" font-size="9" text-anchor="middle" font-weight="700" fill="#333">${title}</text></g>`, x + 58, 342);
+  s += doc('doc_ley', 'Estatuto de los Trabajadores', 560, 'ESTATUTO', '#b03a2e') + doc('doc_conv', 'Convenio de Jaén', 640, 'CONVENIO', '#1f6f8b') + doc('doc_con', 'Contrato de Lucía', 720, 'CONTRATO', '#4a7a2a');
+  return s;
+}
+
+function radiologia(st) {
+  const done = st && st.done;
+  let s = room({ wall: '#e3edf3', wall2: '#cfdfe9', floor: '#c4d0d8', stripe: '#5aa6d6' });
+  // cabina de control
+  s += `<g transform="translate(860,60)"><rect width="320" height="340" fill="#c9d6de"/><rect x="20" y="40" width="200" height="130" fill="#9cc6dd" stroke="#6b8a9c" stroke-width="6"/><text x="120" y="30" font-size="13" font-weight="700" text-anchor="middle" fill="#334">CABINA DE CONTROL (vidrio plomado)</text><rect x="230" y="120" width="80" height="60" fill="#26313a"/><rect x="236" y="126" width="68" height="40" fill="#111"/><path d="M250,160 Q262,130 270,150 T292,140" stroke="#ddd" fill="none"/></g>`;
+  s += `<g transform="translate(1020,40)"><circle class="${done ? '' : 'alarm'}" r="14" fill="${done ? '#7a8a94' : '#e74c3c'}"/><text x="24" y="5" font-size="13" font-weight="800" fill="#c0392b">RADIACIÓN</text></g>`;
+  // equipo de rayos: raíl, columna, tubo, mesa y bucky
+  s += `<rect x="260" y="40" width="440" height="14" fill="#9aa6ae"/><rect x="440" y="54" width="24" height="120" fill="#b7c1c8"/><g transform="translate(452,190)"><rect x="-55" y="-24" width="110" height="48" rx="10" fill="#e9eef1" stroke="#8a969e" stroke-width="3"/><rect x="-26" y="24" width="52" height="30" fill="#cfd7dc" stroke="#8a969e"/><path class="beam" d="M-20,54 L-70,190 L70,190 L20,54Z" fill="#ffe680" opacity=".22"/></g>`;
+  s += `<g transform="translate(300,380)"><rect x="0" y="0" width="320" height="26" rx="8" fill="#eef3f6" stroke="#8a969e" stroke-width="3"/><rect x="40" y="26" width="30" height="90" fill="#8a969e"/><rect x="250" y="26" width="30" height="90" fill="#8a969e"/></g>`;
+  s += `<g transform="translate(150,150)"><rect x="0" y="0" width="70" height="240" rx="6" fill="#b7c1c8"/><rect x="8" y="60" width="54" height="80" fill="#eef3f6" stroke="#8a969e"/><text x="35" y="104" font-size="9" text-anchor="middle" fill="#555">BUCKY</text></g>`;
+  s += radSign(780, 120);
+  // cartel (irregularidad) o cartel corregido
+  s += done ? poster(560, 230, 150, 110, 'IGUALDAD', 'Oferta de empleo:\ntécnico/a de RM\nsin distinción', '#27ae60')
+            : hot('h_cartel', 'Cartel de oferta de empleo', poster(560, 230, 150, 110, 'SE BUSCA', 'Técnico de RM\nSOLO VARONES\n«por la fuerza»', '#c0392b'), 700, 230);
+  // delantales (distractor)
+  s += hot('h_delantal', 'Soporte de delantales plomados', `<g transform="translate(40,170)"><rect x="0" y="0" width="90" height="10" fill="#666"/><path d="M10,10 L8,130 L38,130 L36,10Z" fill="#2e86c1"/><path d="M50,10 L48,130 L78,130 L76,10Z" fill="#16a085"/></g>`, 120, 170);
+  // personajes
+  s += hot('h_colima', 'Lucía colocando al paciente', pj('lucia', { x: 470, y: 520, s: .72, tag: 'Lucía', mood: 'happy' }), 495, 330);
+  if (!done) s += hot('h_dosi', 'Técnico de medicina nuclear', person({ x: 255, y: 540, s: .74, skin: '#e8b693', hair: '#4a3020', hs: 'short', scrubs: '#8c6bb1', pants: '#8c6bb1', badge: true, tag: 'Jorge · M. nuclear' }), 280, 345);
+  else s += pj('rocio', { x: 255, y: 540, s: .74, tag: 'Jorge, con dosímetro', dosi: true, scrubs: '#8c6bb1', hs: 'short', hair: '#4a3020', skin: '#e8b693', mood: 'happy' });
+  s += hot('h_silla', 'Rocío en una silla del pasillo', `<g transform="translate(710,505)">${chair(0, 10)}</g>` + pj('rocio', { x: 710, y: 520, s: .7, sit: !done, tag: done ? 'Rocío, trabajando' : 'Rocío', mood: done ? 'happy' : 'worried' }), 735, 350);
+  if (!done) s += hot('h_movil', 'Hugo con el móvil junto al monitor', pj('hugo', { x: 1000, y: 530, s: .74, phone: true, armUp: true, tag: 'Hugo' }) + `<g transform="translate(1060,330)"><rect width="70" height="50" fill="#26313a"/><rect x="5" y="5" width="60" height="34" fill="#9ad"/><text x="35" y="26" font-size="8" text-anchor="middle">PACIENTES</text></g>`, 1030, 345);
+  if (!done) s += hot('h_grito', 'Ramón, el supervisor', pj('ramon', { x: 880, y: 535, s: .76, mood: 'angry', tag: 'Ramón' }) + bubble(900, 300, '¡Sois unas inútiles!', { alert: true }), 905, 345);
+  else s += pj('ramon', { x: 880, y: 535, s: .76, mood: 'ok', tag: 'Ramón' }) + bubble(900, 300, 'Perdón, no volverá a pasar.');
+  s += hot('h_cafe', 'Técnico tomando café', person({ x: 1130, y: 540, s: .66, skin: '#c58b66', hair: '#1c1410', hs: 'curly', scrubs: '#2f8f9d', pants: '#2f8f9d', cup: true, badge: true, dosi: true, tag: 'Pausa 30 min' }), 1150, 360);
+  return s;
+}
+
+const BOARD = [
+  ['Ana', ['8-15', '8-15', '8-15', '15-22', '8-15', '—', '—'], { 0: 't_ok1', 4: 't_ana' }],
+  ['Bruno', ['8-20', '8-15', '—', '8-15', '8-15', '8-14', '—'], { 0: 't_bruno', 2: 't_ok2' }],
+  ['Félix', ['8-13', '8-13', '8-13', '8-13', '8-13', '8-13', '8-13'], { 6: 't_felix' }],
+  ['Gema', ['15-22', '15-22', '15-22', '15-22', '15-22', '—', '—'], { 0: 't_gema' }]
+];
+function planificacion(st) {
+  const done = st && st.done;
+  let s = room({ wall: '#eef0e6', wall2: '#e0e4d2', floor: '#bfc8bb', floor2: '#aeb8a9' });
+  s += `<g transform="translate(170,40)"><rect width="800" height="300" rx="8" fill="#fff" stroke="#556" stroke-width="5"/><rect width="800" height="40" rx="6" fill="#0d1b24"/><text x="400" y="27" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">CUADRANTE TC · SEMANA 9-15 MARZO</text>`;
+  const days = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
+  days.forEach((d, i) => s += `<text x="${180 + i * 88}" y="66" font-size="15" font-weight="800" text-anchor="middle" fill="#334">${d}</text>`);
+  BOARD.forEach(([n, cells, hots], r) => {
+    s += `<text x="20" y="${108 + r * 56}" font-size="16" font-weight="700" fill="#223">${n}</text>`;
+    cells.forEach((c, i) => {
+      const fix = done && ((n === 'Ana' && i === 4) || (n === 'Bruno' && i === 0) || (n === 'Félix' && i === 6));
+      const txt = fix ? (n === 'Ana' ? '15-22' : n === 'Bruno' ? '8-17' : '—') : c;
+      const cell = `<rect x="${140 + i * 88}" y="${80 + r * 56}" width="80" height="44" rx="6" fill="${txt === '—' ? '#eef1f3' : /^1[5-9]/.test(txt) ? '#ffe8c2' : '#d8f0e0'}" stroke="${fix ? '#27ae60' : '#9aa'}" stroke-width="${fix ? 3 : 1}"/><text x="${180 + i * 88}" y="${108 + r * 56}" font-size="15" font-weight="700" text-anchor="middle" fill="#223">${txt}</text>`;
+      s += hots[i] && !done ? hot(hots[i], n + ' ' + days[i] + ' ' + c, cell) : cell;
+    });
+  });
+  s += `</g>`;
+  s += plant(80, 400, .9) + clock(1080, 90) + `<g transform="translate(1010,250)"><rect width="80" height="140" rx="6" fill="#3b4752"/><rect x="10" y="12" width="60" height="30" fill="#111"/><circle cx="40" cy="80" r="12" fill="#6b4e3d"/><text x="40" y="128" font-size="9" fill="#fff" text-anchor="middle">CAFÉ</text></g>`;
+  s += pj('marta', { x: 1100, y: 540, s: .76, tag: 'Marta', clip: true, mood: done ? 'happy' : 'worried' });
+  s += pj('lucia', { x: 110, y: 545, s: .74, tag: 'Lucía' });
+  return s;
+}
+
+function reuniones(st) {
+  const done = st && st.done;
+  let s = room({ wall: '#e9e4ef', wall2: '#dad2e4', floor: '#b8b3c4', floor2: '#a7a1b5' });
+  s += `<g transform="translate(400,50)"><rect width="400" height="200" rx="6" fill="#fff" stroke="#888" stroke-width="5"/><text x="20" y="38" font-size="18" font-weight="800" fill="#2c3e50">ORDEN DEL DÍA</text><text x="20" y="72" font-size="15" fill="#334">1. ¿Huelga en el hospital?</text><text x="20" y="100" font-size="15" fill="#334">2. Sanción a Marta (comité)</text><text x="20" y="128" font-size="15" fill="#334">3. Interpretar el art. 36 del convenio</text><text x="20" y="168" font-size="13" fill="#888">Plantilla: 140 personas · un solo centro</text></g>`;
+  s += windowJaen(60, 70, 220, 150) + clock(1080, 100);
+  if (!done) s += `<g transform="translate(880,110) rotate(-4)"><rect width="230" height="70" fill="#f6e7c1" stroke="#b08a3c"/><text x="115" y="44" font-size="20" font-weight="900" text-anchor="middle" fill="#a33">¡HUELGA YA!</text></g>`;
+  else s += `<g transform="translate(880,110)"><rect width="230" height="70" fill="#e1f4e8" stroke="#27ae60"/><text x="115" y="44" font-size="18" font-weight="900" text-anchor="middle" fill="#1e7a44">ACUERDO EN SERCLA</text></g>`;
+  // mesa ovalada y personas detrás
+  const ppl = [['marta', 'Marta · comité', 330], ['sindical', 'Pablo · sindicato', 500], ['andres', 'Andrés · RR. HH.', 700], ['mediadora', 'Sara · SERCLA', 870]];
+  ppl.forEach(([k, t, x]) => s += pj(k, { x, y: 470, s: .78, tag: t, mood: done ? 'happy' : (k === 'marta' ? 'worried' : 'ok') }));
+  s += `<ellipse cx="600" cy="470" rx="420" ry="64" fill="#7a5638"/><ellipse cx="600" cy="462" rx="420" ry="60" fill="#9b7350"/>`;
+  [380, 560, 740, 900].forEach((x, i) => s += `<rect x="${x - 30}" y="${445 + (i % 2) * 6}" width="56" height="36" fill="#fff" stroke="#aaa" transform="rotate(${i * 3 - 4} ${x} 460)"/>`);
+  return s;
+}
+
+function personal(st) {
+  const done = st && st.done;
+  let s = room({ wall: '#e6eef0', wall2: '#d3e2e6', floor: '#c1cdd1', floor2: '#aebcc1', stripe: '#8c6bb1' });
+  s += `<g transform="translate(360,40)"><rect width="480" height="56" rx="8" fill="#0d1b24"/><text x="240" y="37" font-size="24" font-weight="800" fill="#fff" text-anchor="middle">OFICINA DE PERSONAL</text></g>`;
+  // calendario mural
+  s += `<g transform="translate(60,120)"><rect width="230" height="200" rx="6" fill="#fff" stroke="#888" stroke-width="3"/><rect width="230" height="36" rx="6" fill="#c0392b"/><text x="115" y="25" font-size="17" font-weight="800" fill="#fff" text-anchor="middle">MARZO</text>`;
+  for (let i = 0; i < 28; i++) s += `<rect x="${12 + (i % 7) * 30}" y="${48 + Math.floor(i / 7) * 36}" width="26" height="30" fill="${i % 7 > 4 ? '#f3e1e1' : '#eef3f6'}"/><text x="${25 + (i % 7) * 30}" y="${68 + Math.floor(i / 7) * 36}" font-size="11" text-anchor="middle" fill="#333">${i + 2}</text>`;
+  s += `</g>`;
+  // ventanilla
+  s += `<g transform="translate(420,150)"><rect width="360" height="250" fill="#b8c7cf"/><rect x="30" y="20" width="300" height="140" fill="#dff1f9" stroke="#8aa" stroke-width="4"/><rect x="0" y="180" width="360" height="22" fill="#eef3f6"/></g>`;
+  s += pj('lucia', { x: 600, y: 360, s: .62, tag: 'Lucía', mood: 'happy' });
+  s += `<g transform="translate(420,330)"><rect width="360" height="70" fill="#8c6bb1"/><text x="180" y="45" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">SOLICITUDES</text></g>`;
+  // bandejas y expedientes
+  s += `<g transform="translate(860,300)"><rect width="140" height="16" fill="#555"/><rect x="0" y="-40" width="140" height="16" fill="#555"/>${[0, 1, 2, 3, 4].map(i => `<rect x="${10 + i * 6}" y="${-36 - i * 4}" width="100" height="6" fill="${['#f4d03f', '#5dade2', '#58d68d', '#f5b041', '#ec7063'][i]}"/>`).join('')}</g>`;
+  const q = done ? 'happy' : 'worried';
+  s += pj('rocio', { x: 880, y: 545, s: .74, tag: 'Rocío', mood: q }) + pj('hugo', { x: 990, y: 548, s: .74, tag: 'Bruno', mood: q }) + pj('ivan', { x: 1100, y: 550, s: .74, tag: 'Iván', mood: q });
+  if (!done) s += bubble(820, 300, '¿Cuántos días me tocan?');
+  s += plant(330, 400, .9);
+  return s;
+}
+
+function inspeccion(st) {
+  const done = st && st.done;
+  let s = room({ wall: '#e4e7ec', wall2: '#cfd5de', floor: '#8a7a6a', floor2: '#7a6a5a', lights: false });
+  s += `<ellipse cx="600" cy="10" rx="300" ry="60" fill="#fffbe6" opacity=".25"/>`;
+  // tablón de corcho con pruebas
+  s += `<g transform="translate(330,50)"><rect width="540" height="270" rx="6" fill="#c89a63" stroke="#7a5638" stroke-width="8"/>`;
+  const ev = [[30, 30, 'CÁMARA EN\nVESTUARIO'], [210, 24, 'CARTA DE\nSANCIÓN'], [390, 34, 'APP DE\nFICHAJE'], [80, 150, 'CÁMARA EN\nRECEPCIÓN'], [300, 150, 'PROGRAMA\nESPÍA']];
+  ev.forEach(([x, y, t], i) => s += `<g transform="translate(${x},${y}) rotate(${(i % 3) - 1 * 2})"><rect width="130" height="96" fill="#fff" stroke="#aaa"/><rect x="8" y="8" width="114" height="52" fill="${['#9aa8b4', '#f2efe6', '#bfe3d0', '#b9d4e8', '#d8c8e8'][i]}"/>${t.split('\n').map((l, j) => `<text x="65" y="${76 + j * 12}" font-size="10" font-weight="700" text-anchor="middle" fill="#333">${l}</text>`).join('')}<circle cx="65" cy="4" r="6" fill="#c0392b"/></g>`);
+  s += `<path d="M95,34 L275,28 L455,38 M145,154 L365,154 M95,34 L145,154" stroke="#c0392b" stroke-width="2" fill="none"/></g>`;
+  if (done) s += `<g transform="translate(860,60) rotate(10)"><rect width="200" height="60" rx="8" fill="none" stroke="#27ae60" stroke-width="6"/><text x="100" y="42" font-size="26" font-weight="900" fill="#27ae60" text-anchor="middle">RESUELTO</text></g>`;
+  s += desk(380, 390, 440) + `<g transform="translate(770,300)"><path d="M0,90 L10,0 L40,0" stroke="#333" stroke-width="5" fill="none"/><path d="M28,-6 L70,-6 L60,22 L38,22Z" fill="#2c3e50"/><path d="M38,22 L60,22 L110,100 L-12,100Z" fill="#fff6c8" opacity=".35"/></g>`;
+  s += `<g transform="translate(450,360)"><rect width="80" height="26" fill="#2e86c1"/><rect x="10" y="-10" width="80" height="26" fill="#e67e22"/></g>`;
+  s += pj('nuria', { x: 600, y: 520, s: .82, tag: 'Inspectora Nuria Prados', clip: true });
+  s += bookshelf(1000, 170) + plant(120, 400, 1);
+  return s;
+}
+
+/* Edificio en sección: mapa de misiones y misión final */
+const ROOMS_MAP = [
+  { id: 'm1', x: 40, y: 380, w: 360, t: 'Recepción', ic: 'rec' }, { id: 'm2', x: 420, y: 380, w: 360, t: 'Recursos Humanos', ic: 'desk' },
+  { id: 'm3', x: 800, y: 380, w: 360, t: 'Radiología', ic: 'xray' }, { id: 'm4', x: 40, y: 230, w: 360, t: 'Planificación', ic: 'board' },
+  { id: 'm5', x: 420, y: 230, w: 360, t: 'Sala de reuniones', ic: 'table' }, { id: 'm6', x: 800, y: 230, w: 360, t: 'Oficina de personal', ic: 'cal' },
+  { id: 'm7', x: 40, y: 80, w: 360, t: 'Despacho de Inspección', ic: 'cork' }, { id: 'm8', x: 420, y: 80, w: 740, t: 'Dirección · Gran reto final', ic: 'all' }
+];
+const ROOMS_FINAL = [
+  { id: 'r_urg', x: 40, y: 380, w: 360, t: 'Urgencias · TC', ic: 'ct' }, { id: 'r_nuc', x: 420, y: 380, w: 360, t: 'Medicina nuclear', ic: 'xray' },
+  { id: 'r_per', x: 800, y: 380, w: 360, t: 'Oficina de personal', ic: 'cal' }, { id: 'r_rec', x: 40, y: 230, w: 360, t: 'Recepción', ic: 'rec' },
+  { id: 'r_off', x: 420, y: 230, w: 360, t: 'Office del personal', ic: 'coffee' }, { id: 'r_dir', x: 800, y: 230, w: 360, t: 'Dirección', ic: 'desk' }
+];
+function miniIcon(ic, x, y) {
+  const g = (b) => `<g transform="translate(${x},${y})">${b}</g>`;
+  switch (ic) {
+    case 'rec': return g(`<rect x="0" y="40" width="90" height="34" fill="#2f8f9d"/><rect x="0" y="34" width="90" height="8" fill="#e7eef2"/>`);
+    case 'desk': return g(`<rect x="0" y="50" width="100" height="8" fill="#a0714a"/><rect x="10" y="58" width="6" height="20" fill="#6d4b31"/><rect x="84" y="58" width="6" height="20" fill="#6d4b31"/><rect x="30" y="22" width="38" height="26" fill="#26313a"/><rect x="34" y="26" width="30" height="18" fill="#3fa7d6" class="screen"/>`);
+    case 'xray': return g(`<rect x="10" y="0" width="90" height="6" fill="#9aa6ae"/><rect x="48" y="6" width="10" height="30" fill="#b7c1c8"/><rect x="34" y="36" width="38" height="18" rx="4" fill="#e9eef1" stroke="#8a969e"/><rect x="10" y="64" width="90" height="10" rx="3" fill="#eef3f6" stroke="#8a969e"/>`);
+    case 'ct': return g(`<circle cx="40" cy="44" r="32" fill="#eef3f6" stroke="#8a969e" stroke-width="4"/><circle cx="40" cy="44" r="14" fill="#5a6a74"/><rect x="40" y="52" width="70" height="10" rx="4" fill="#cfd7dc"/>`);
+    case 'board': return g(`<rect x="0" y="0" width="110" height="64" fill="#fff" stroke="#556" stroke-width="3"/>${[0, 1, 2, 3].map(r => [0, 1, 2, 3, 4].map(c => `<rect x="${6 + c * 20}" y="${8 + r * 14}" width="16" height="10" fill="${(r + c) % 3 ? '#d8f0e0' : '#ffe8c2'}"/>`).join('')).join('')}`);
+    case 'table': return g(`<ellipse cx="55" cy="60" rx="56" ry="14" fill="#9b7350"/><circle cx="20" cy="36" r="9" fill="#e9b48f"/><circle cx="55" cy="32" r="9" fill="#c98d66"/><circle cx="90" cy="36" r="9" fill="#f1c6a6"/>`);
+    case 'cal': return g(`<rect x="10" y="0" width="80" height="70" fill="#fff" stroke="#888" stroke-width="2"/><rect x="10" y="0" width="80" height="14" fill="#c0392b"/>${[0, 1, 2, 3].map(r => [0, 1, 2, 3, 4, 5].map(c => `<rect x="${14 + c * 12.5}" y="${19 + r * 12}" width="10" height="9" fill="#eef3f6"/>`).join('')).join('')}`);
+    case 'cork': return g(`<rect x="0" y="0" width="110" height="64" fill="#c89a63" stroke="#7a5638" stroke-width="4"/><rect x="10" y="10" width="28" height="22" fill="#fff"/><rect x="48" y="14" width="28" height="22" fill="#fff"/><rect x="26" y="36" width="28" height="22" fill="#fff"/><path d="M24,20 L62,24 L40,46" stroke="#c0392b" fill="none" stroke-width="2"/>`);
+    case 'coffee': return g(`<rect x="10" y="10" width="44" height="64" rx="5" fill="#3b4752"/><circle cx="32" cy="50" r="8" fill="#6b4e3d"/><rect x="66" y="40" width="40" height="34" fill="#9b7350"/>`);
+    case 'all': return g(`<rect x="160" y="10" width="200" height="60" rx="6" fill="#0d1b24"/><text x="260" y="47" font-size="18" font-weight="900" fill="#ffd36a" text-anchor="middle">CRISIS LABORAL</text>`);
+  }
+  return '';
+}
+function building(rooms, status, title) {
+  let s = `<defs><linearGradient id="skyB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fb2e0"/><stop offset="1" stop-color="#cfeaf8"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#skyB)"/>`;
+  s += `<path d="M0,520 Q200,470 420,500 T860,490 T1200,500 L1200,560 L0,560Z" fill="#8a9a5b"/><circle class="cloud" cx="150" cy="40" r="20" fill="#fff" opacity=".8"/><circle class="cloud" cx="175" cy="34" r="24" fill="#fff" opacity=".8"/>`;
+  s += `<rect x="20" y="50" width="1160" height="490" rx="6" fill="#e9eef1" stroke="#7d8d97" stroke-width="6"/><rect x="20" y="30" width="1160" height="30" rx="6" fill="#0d1b24"/><text x="600" y="51" font-size="17" font-weight="800" fill="#fff" text-anchor="middle" letter-spacing="2">${xe(title)}</text>`;
+  rooms.forEach(r => {
+    const st = status[r.id] || 'todo'; const h = 140;
+    let inner = `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${h}" fill="${st === 'done' ? '#e3f4e8' : '#f7fafc'}" stroke="#9fb0bb" stroke-width="2"/><rect x="${r.x}" y="${r.y + h - 26}" width="${r.w}" height="26" fill="${st === 'done' ? '#c8e8d2' : '#dbe3e8'}"/>`;
+    inner += miniIcon(r.ic, r.x + 24, r.y + 46);
+    inner += `<text x="${r.x + 16}" y="${r.y + 26}" font-size="17" font-weight="800" fill="#1b2a33">${xe(r.t)}</text>`;
+    const sub = r.id.startsWith('m') ? (r.id === 'm8' ? 'Misión final' : 'Misión ' + r.id.slice(1)) : 'Expediente';
+    inner += `<text x="${r.x + 16}" y="${r.y + 44}" font-size="13" fill="#4f5f6b">${sub}</text>`;
+    if (st === 'done') inner += `<g transform="translate(${r.x + r.w - 40},${r.y + 40})"><circle r="20" fill="#27ae60"/><path d="M-9,0 L-2,8 L10,-8" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></g>`;
+    else if (st === 'alert') inner += `<g class="alarm" transform="translate(${r.x + r.w - 40},${r.y + 40})"><path d="M0,-20 L20,16 L-20,16Z" fill="#e74c3c"/><text y="12" font-size="20" font-weight="900" text-anchor="middle" fill="#fff">!</text></g>`;
+    else inner += `<g transform="translate(${r.x + r.w - 40},${r.y + 40})"><circle r="18" fill="#ffd36a" stroke="#0d1b24" stroke-width="2"/><text y="6" font-size="16" font-weight="900" text-anchor="middle">▶</text></g>`;
+    // gente pequeña
+    inner += `<g transform="translate(${r.x + r.w - 110},${r.y + h - 26}) scale(.32)">${person({ skin: '#e9b48f', hair: '#3b2a20', hs: 'short', scrubs: '#2f8f9d', pants: '#2f8f9d', mood: st === 'done' ? 'happy' : (st === 'alert' ? 'worried' : 'ok') })}</g>`;
+    s += hot(r.id, r.t + ' · ' + sub, inner);
+  });
+  s += `<rect x="560" y="500" width="80" height="40" fill="#7fa9c4" stroke="#556"/><text x="600" y="495" font-size="12" font-weight="700" text-anchor="middle" fill="#0d1b24">ENTRADA</text>`;
+  return s;
+}
+
+function portrait(key) {
+  const o = Object.assign({}, PJ[key], { x: 0, y: 0, s: 1, anim: false });
+  return `<svg viewBox="-45 -280 90 110" aria-hidden="true">${person(o)}</svg>`;
+}
+
+const SCENES = { recepcion, rrhh, radiologia, planificacion, reuniones, personal, inspeccion };
+function scene(name, st) { return `<svg class="scene-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Escena: ${xe(name)}">${SCENES[name](st)}</svg>`; }
+function mapSVG(status) { return `<svg class="scene-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Mapa del hospital">${building(ROOMS_MAP, status, 'HOSPITAL OLIVO AZUL 24/7 · MAPA DE MISIONES')}</svg>`; }
+function finalSVG(status) {
+  const ok = Object.values(status).filter(v => v === 'done').length;
+  let top = `<rect x="40" y="80" width="1120" height="140" fill="#f3f0e6" stroke="#9fb0bb" stroke-width="2"/><rect x="40" y="194" width="1120" height="26" fill="#e1dccb"/>`;
+  top += `<g transform="translate(330,100)"><rect width="540" height="80" rx="10" fill="${ok === 6 ? '#1e8a4c' : '#0d1b24'}"/><text x="270" y="34" font-size="20" font-weight="900" fill="#ffd36a" text-anchor="middle">${ok === 6 ? '¡HOSPITAL EN REGLA!' : 'VISITA DE LA CONSEJERÍA EN CAMINO'}</text><text x="270" y="62" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">Alarmas resueltas: ${ok} de 6 · toca una sala</text></g>`;
+  top += `<g transform="translate(150,214) scale(.5)">${pj('elena', { mood: ok === 6 ? 'happy' : 'worried' })}</g><g transform="translate(240,214) scale(.5)">${pj('andres', { mood: ok === 6 ? 'happy' : 'worried', clip: true })}</g><g transform="translate(960,214) scale(.5)">${pj('nuria', { clip: true })}</g><g transform="translate(1050,214) scale(.5)">${pj('marta', { mood: ok === 6 ? 'happy' : 'ok' })}</g>`;
+  return `<svg class="scene-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Hospital completo: expedientes">${building(ROOMS_FINAL, status, 'GRAN RETO FINAL · SEIS ALARMAS LABORALES')}${top}</svg>`;
+}
+
+return { scene, mapSVG, finalSVG, portrait, person, BOARD };
+})();
+
+/* =====================================================================
+   MOTOR DEL JUEGO · Hospital 24/7
+   ===================================================================== */
+(function () {
+'use strict';
+const KEY = 'hospital247_ud4_v1';
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const strip = (h) => String(h || '').replace(/<[^>]+>/g, '');
+const r1 = (n) => Math.round(n * 10) / 10;
+const fmt = (n) => (n == null ? '—' : r1(n).toFixed(1).replace('.', ','));
+const now = () => new Date().toISOString();
+
+/* ---------- Catálogo ---------- */
+const ACTS = [];
+MISIONES.forEach(m => m.acts.forEach((a, i) => ACTS.push(Object.assign(a, { mid: m.id, mn: m.n, idx: i }))));
+const ACT = {}; ACTS.forEach(a => ACT[a.id] = a);
+
+/* ---------- Estado ---------- */
+let S = null;
+function load() { try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.team) return d; } catch (e) { } return null; }
+function save() { if (!S) return; S.updated = now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* sin almacenamiento local: usar exportación */ } }
+function storageOK() { try { localStorage.setItem(KEY + '_t', '1'); localStorage.removeItem(KEY + '_t'); return true; } catch (e) { return false; } }
+function fresh(team, members) { return { app: 'hospital247-ud4', v: 1, team, members, created: now(), updated: now(), acts: {}, coins: 0, sound: false, seen: {} }; }
+function rec(id) { if (!S.acts[id]) S.acts[id] = { att: 0, helps: 0, done: false, solved: false, score: null, best: 0, log: [] }; return S.acts[id]; }
+
+/* ---------- Sonido (Web Audio, sin archivos) ---------- */
+let AC = null;
+function beep(kind) {
+  if (!S || !S.sound) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const seq = { ok: [[660, .09], [880, .14]], ko: [[220, .18]], tap: [[520, .04]], win: [[523, .1], [659, .1], [784, .1], [1046, .22]] }[kind] || [[440, .05]];
+    let t = AC.currentTime;
+    seq.forEach(([f, d]) => { const o = AC.createOscillator(), g = AC.createGain(); o.frequency.value = f; o.type = 'sine'; g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + d); t += d * .9; });
+  } catch (e) { }
+}
+
+/* ---------- Puntuación ---------- */
+function ceStats(c) {
+  const list = ACTS.filter(a => a.ce.indexOf(c) >= 0);
+  let sum = 0, done = 0, solved = 0, att = 0, fails = 0, helps = 0;
+  list.forEach(a => { const r = S.acts[a.id]; if (r && r.done) { done++; sum += r.score; if (r.solved) solved++; } if (r) { att += r.att; fails += r.att - (r.solved ? 1 : 0); helps += r.helps; } });
+  return { n: list.length, done, solved, att, fails, helps, score: list.length ? sum / list.length : 0, list };
+}
+function level(x) { return x < 5 ? ['Insuficiente', 'l0'] : x < 7 ? ['Suficiente', 'l1'] : x < 9 ? ['Notable', 'l2'] : ['Sobresaliente', 'l3']; }
+function globalScore() { const k = Object.keys(CE); return k.reduce((s, c) => s + ceStats(c).score, 0) / k.length; }
+function ruleText(r) {
+  if (!r || !r.done) return 'Pendiente (cuenta 0)';
+  if (r.solved) return `Resuelta en el intento ${r.att} → ${REGLAS.porIntento[r.att - 1]}`;
+  return `No resuelta en 3 intentos → 3 × ${Math.round(r.best * 100)} % de acierto en el mejor intento = ${fmt(r.score)}`;
+}
+function missionDone(m) { return m.acts.every(a => S.acts[a.id] && S.acts[a.id].done); }
+function compliance() { return Math.round(100 * ACTS.filter(a => S.acts[a.id] && S.acts[a.id].solved).length / ACTS.length); }
+
+/* ---------- Utilidades UI ---------- */
+function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role', 'status'); d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2400); }
+function confetti() { const c = document.createElement('div'); c.className = 'confetti'; const cols = ['#f1c40f', '#27ae60', '#3498db', '#e74c3c', '#9b59b6']; for (let i = 0; i < 60; i++) { const p = document.createElement('i'); p.style.left = Math.random() * 100 + '%'; p.style.background = cols[i % 5]; p.style.animationDelay = Math.random() * .6 + 's'; c.appendChild(p); } document.body.appendChild(c); setTimeout(() => c.remove(), 2600); }
+const inClaude = () => !!(window.claude && typeof window.claude.use === 'function') || window.self !== window.top;
+let DL = null;
+async function download(name, text, type, okMsg) {
+  if (inClaude()) {
+    if (!DL && window.claude && window.claude.use) { try { DL = await window.claude.use('downloads'); } catch (e) { DL = null; } }
+    if (!DL) { copyFallback(text); return; }
+    try { await DL.save({ filename: name, data: text }); toast(okMsg || 'Archivo guardado'); }
+    catch (e) { if (e && e.code === 'declined') toast('Descarga cancelada'); else if (e && e.code === 'rate_limited') toast('Espera un momento y vuelve a intentarlo'); else copyFallback(text); }
+    return;
+  }
+  const b = new Blob([text], { type }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800); toast(okMsg || 'Archivo descargado');
+}
+function copyFallback(text) {
+  modal(`<h2>No se puede descargar aquí</h2><p>Copia el contenido y pégalo en un documento o en la tarea de Classroom.</p><textarea class="tx" style="height:200px" readonly>${esc(text)}</textarea><div class="row" style="margin-top:10px"><button class="btn" id="cpy">Copiar</button><button class="btn sec" data-close>Cerrar</button></div>`, (m) => {
+    $('#cpy', m).addEventListener('click', async () => { try { await navigator.clipboard.writeText(text); toast('Copiado'); } catch (e) { const t = $('textarea', m); t.select(); toast('Selecciona y copia con Ctrl+C'); } });
+  });
+}
+function askConfirm(msg, input) {
+  return new Promise(res => {
+    let done = false;
+    const close = modal(`<h2>Confirmar</h2><p>${esc(msg)}</p>${input ? `<input class="tx" id="cfIn" aria-label="Confirmación" placeholder="${esc(input)}">` : ''}<div class="row" style="margin-top:12px"><button class="btn" id="cfOk">Aceptar</button><button class="btn sec" id="cfNo">Cancelar</button></div>`, (m, cl) => {
+      $('#cfOk', m).addEventListener('click', () => { if (input && $('#cfIn', m).value.trim().toUpperCase() !== input) { toast('Escribe ' + input + ' para confirmar'); return; } done = true; cl(); res(true); });
+      $('#cfNo', m).addEventListener('click', () => { done = true; cl(); res(false); });
+    });
+    void close;
+  });
+}
+const slug = (s) => String(s || 'equipo').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-zA-Z0-9]+/g, '_').slice(0, 40);
+function modal(html, onReady) {
+  const m = document.createElement('div'); m.className = 'modal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true');
+  m.innerHTML = `<div class="modal-c">${html}</div>`; document.body.appendChild(m);
+  const close = () => { m.remove(); document.removeEventListener('keydown', onKey); };
+  const onKey = (e) => { if (e.key === 'Escape') close(); };
+  document.addEventListener('keydown', onKey);
+  m.addEventListener('click', e => { if (e.target === m || e.target.closest('[data-close]')) close(); });
+  if (onReady) onReady(m, close);
+  const f = $('button,[tabindex]', m); if (f) f.focus();
+  return close;
+}
+function ceChips(a) { return `<span class="chips-ce">${a.ce.map(c => `<span class="ce ${c}" title="${esc(CE[c].txt)}">${CE[c].code}</span>`).join('')}</span>`; }
+
+/* ---------- Pantallas ---------- */
+let view = { v: 'start' };
+let activeAct = null;
+function go(v) { view = v; activeAct = null; render(); window.scrollTo(0, 0); }
+function render() {
+  $('#coinHud').textContent = S ? '🪙 ' + S.coins : '';
+  $('#teamHud').textContent = S ? S.team : '';
+  $('#sndBtn').textContent = S && S.sound ? '🔊 Sonido' : '🔇 Sonido';
+  const main = $('#main'); main.innerHTML = '';
+  ({ start: vStart, map: vMap, mission: vMission, report: vReport, teacher: vTeacher }[view.v] || vStart)(main);
+}
+
+function vStart(main) {
+  const prev = load() || S;
+  main.innerHTML = `<div class="stage fade-in">${ART.mapSVG({})}</div>
+  <div class="panel title-hero"><h1>${esc(META.titulo)}</h1><p class="sub">${esc(META.modulo)} · ${esc(META.ciclo)}</p>
+  <p>Vuestro equipo se incorpora al <b>Hospital Olivo Azul 24/7</b>, un hospital privado ficticio de Jaén. Resolved 8 misiones para que el hospital cumpla la normativa laboral.</p>
+  ${storageOK() ? '' : '<p class="fb show sol">Este navegador no permite guardar la partida automáticamente. Podéis jugar sin problema, pero usad «💾 Exportar partida» antes de cerrar.</p>'}</div>
+  <div class="grid2">
+   <div class="panel"><h2>Nuevo equipo</h2><form id="fNew"><div class="form"><label>Nombre del equipo<input class="tx" id="tn" required maxlength="40"></label>
+   ${[1, 2, 3, 4].map(i => `<label>Integrante ${i}${i > 2 ? ' (opcional)' : ''}<input class="tx" id="m${i}" maxlength="40" ${i <= 2 ? 'required' : ''}></label>`).join('')}</div>
+   <p class="meta">Escribid solo nombres o iniciales. No hacen falta datos personales.</p><button class="btn gold" type="submit">▶ Empezar a jugar</button></form></div>
+   <div class="panel"><h2>Continuar</h2>${prev ? `<p>Partida guardada en este ordenador: <b>${esc(prev.team)}</b> (${esc(prev.members.join(', '))}).</p><button class="btn" id="bCont">Continuar partida</button>` : '<p class="meta">No hay partida guardada en este navegador.</p>'}
+   <p style="margin-top:14px">¿Venís de otro ordenador? Cargad el archivo de partida (.json) que exportasteis.</p><label class="btn sec" tabindex="0" id="lImp">📂 Importar partida<input type="file" id="fImp" accept=".json" hidden></label></div>
+  </div>`;
+  $('#fNew').addEventListener('submit', async e => { e.preventDefault(); if (prev && !(await askConfirm('Se empezará una partida nueva y la de «' + prev.team + '» dejará de estar guardada en este navegador. Si la necesitáis, exportadla antes. ¿Continuar?'))) return; const mem = [1, 2, 3, 4].map(i => $('#m' + i).value.trim()).filter(Boolean); S = fresh($('#tn').value.trim(), mem); save(); beep('win'); go({ v: 'map' }); });
+  if (prev) $('#bCont').addEventListener('click', () => { S = prev; go({ v: 'map' }); });
+  bindImport($('#fImp')); $('#lImp').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('#fImp').click(); } });
+}
+function bindImport(inp) {
+  inp.addEventListener('change', () => { const f = inp.files[0]; if (!f) return; const rd = new FileReader(); rd.onload = () => { try { const d = JSON.parse(rd.result); if (d.app !== 'hospital247-ud4') throw 0; S = d; save(); toast('Partida cargada: ' + d.team); go({ v: 'map' }); } catch (e) { toast('Ese archivo no es una partida de este juego.'); } }; rd.readAsText(f); });
+}
+
+function vMap(main) {
+  const st = {}; MISIONES.forEach(m => st[m.id] = missionDone(m) ? 'done' : 'todo');
+  const g = globalScore();
+  main.innerHTML = `<div class="stage fade-in">${ART.mapSVG(st)}</div><p class="meta" style="text-align:center">Toca una sala del hospital para entrar en su misión.</p>
+  <div class="grid2"><div class="panel"><h2>Cumplimiento laboral del hospital</h2><div class="meter" role="img" aria-label="${compliance()} por ciento"><i style="width:${compliance()}%"></i></div><p class="meta">${compliance()} % de las actividades resueltas · ${MISIONES.filter(missionDone).length} de 8 misiones completadas. Podéis jugar las misiones en cualquier orden; el orden recomendado es del 1 al 8.</p>
+  <div class="dots">${MISIONES.map(m => `<button class="dot ${missionDone(m) ? 'win' : ''}" data-m="${m.id}" title="${esc(m.titulo)}">${m.n}</button>`).join('')}</div></div>
+  <div class="panel"><h2>Calificación por criterios</h2><div class="kpi">${Object.keys(CE).map(c => { const s = ceStats(c); return `<div><span class="ce ${c}">${CE[c].code}</span><b>${fmt(s.score)}</b><span class="meta">${s.done}/${s.n} actividades</span></div>`; }).join('')}<div><span class="meta">Global</span><b>${fmt(g)}</b><span class="lvl ${level(g)[1]}">${level(g)[0]}</span></div></div>
+  <p class="meta">Las actividades sin hacer cuentan 0. Monedas 🪙 = puntuación de juego (no es nota).</p>
+  <div class="row noprint"><button class="btn gold" id="bRep">📄 Informe final</button><button class="btn sec" id="bExp">💾 Exportar partida</button><button class="btn sec" id="bNew">👥 Otro equipo</button></div></div></div>`;
+  $('#bNew').addEventListener('click', () => go({ v: 'start' }));
+  $$('.hot', main).forEach(h => { const go2 = () => go({ v: 'mission', m: h.dataset.hot, i: -1 }); h.addEventListener('click', go2); h.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go2(); } }); });
+  $$('[data-m]', main).forEach(b => b.addEventListener('click', () => go({ v: 'mission', m: b.dataset.m, i: -1 })));
+  $('#bRep').addEventListener('click', () => go({ v: 'report' }));
+  $('#bExp').addEventListener('click', exportJSON);
+}
+
+/* ---------- Misión ---------- */
+function vMission(main) {
+  const m = MISIONES.find(x => x.id === view.m); const i = view.i;
+  const done = missionDone(m);
+  const sceneHTML = m.final ? ART.finalSVG(finalStatus(m)) : ART.scene(m.escena, { done: done && i < 0 });
+  const guide = PJ[m.guia];
+  main.innerHTML = `<div class="row noprint" style="justify-content:space-between;margin-bottom:8px"><button class="btn sec" id="bMap">← Mapa</button>
+  <div class="dots">${['Intro'].concat(m.acts.map((a, k) => k + 1)).map((t, k) => { const a = m.acts[k - 1]; const r = a && S.acts[a.id]; return `<button class="dot ${k - 1 === i ? 'cur' : ''} ${r && r.done ? (r.solved ? 'win' : 'fail') : ''}" data-i="${k - 1}" title="${a ? esc(a.titulo) : 'Introducción'}">${k === 0 ? 'i' : t}</button>`; }).join('')}</div>
+  <button class="btn sec" id="bLearn">📘 Aprende</button></div>
+  <div class="stage fade-in" id="stage">${sceneHTML}<div class="stage-title"><small>MISIÓN ${m.n}${m.final ? ' · FINAL' : ''}</small>${esc(m.titulo)}</div></div>
+  <div class="dialog"><div class="face">${ART.portrait(m.guia)}</div><div><div class="who">${esc(guide.nombre)} · ${esc(guide.rol)}</div><div class="typing" id="say">${esc(i < 0 ? m.intro : m.acts[i].instr)}</div></div></div>
+  <div id="act"></div>`;
+  $('#bMap').addEventListener('click', () => go({ v: 'map' }));
+  $('#bLearn').addEventListener('click', () => openLearn(m));
+  $$('[data-i]', main).forEach(b => b.addEventListener('click', () => go({ v: 'mission', m: m.id, i: +b.dataset.i })));
+  const box = $('#act');
+  if (i < 0) {
+    box.innerHTML = `<div class="panel"><h2>Aprende antes de jugar</h2><div class="learn">${m.aprende.map(([t, d]) => `<div><b>${esc(t)}</b>${d}</div>`).join('')}</div>
+    <p class="meta">Podréis volver a esta ficha en cualquier momento con «📘 Aprende» (se registra como ayuda, pero no resta puntos).</p>
+    <div class="row"><button class="btn gold" id="bStart">▶ ${done ? 'Repasar actividades' : 'Empezar la misión'}</button></div>
+    ${done ? missionSummary(m) : ''}</div>`;
+    $('#bStart').addEventListener('click', () => go({ v: 'mission', m: m.id, i: firstPending(m) }));
+    sceneHotspotsInfo(m);
+    return;
+  }
+  renderActivity(m, m.acts[i], box);
+}
+function firstPending(m) { const k = m.acts.findIndex(a => !(S.acts[a.id] && S.acts[a.id].done)); return k < 0 ? 0 : k; }
+function finalStatus(m) { const st = {}; m.acts.forEach(a => { const r = S.acts[a.id]; st[a.room] = r && r.done ? 'done' : 'alert'; }); return st; }
+function missionSummary(m) {
+  return `<h3 style="margin-top:16px">Resultado de la misión</h3><table class="t"><tr><th>Actividad</th><th>Criterios</th><th>Intentos</th><th>Puntuación</th><th>Estrellas (juego)</th></tr>${m.acts.map(a => { const r = S.acts[a.id] || {}; return `<tr><td>${esc(a.titulo)}</td><td>${a.ce.map(c => CE[c].code).join(', ')}</td><td>${r.att || 0}</td><td>${r.done ? fmt(r.score) : '—'}</td><td>${'★'.repeat(stars(r))}${'☆'.repeat(3 - stars(r))}</td></tr>`; }).join('')}</table>`;
+}
+const stars = (r) => r && r.solved ? 4 - r.att : 0;
+function sceneHotspotsInfo(m) {
+  $$('#stage .hot').forEach(h => { const f = () => { if (m.final) { const a = m.acts.find(x => x.room === h.dataset.hot); if (a) go({ v: 'mission', m: m.id, i: m.acts.indexOf(a) }); } else { beep('tap'); h.classList.add('flash'); setTimeout(() => h.classList.remove('flash'), 2000); $('#say').textContent = h.getAttribute('aria-label') + '. Empieza la misión para interactuar.'; } };
+    h.addEventListener('click', f); h.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } }); });
+}
+function openLearn(m) {
+  if (activeAct) { const r = rec(activeAct.id); if (!r.done) { r.helps++; save(); } }
+  modal(`<h2>📘 Aprende · Misión ${m.n}</h2><div class="learn">${m.aprende.map(([t, d]) => `<div><b>${esc(t)}</b>${d}</div>`).join('')}</div><p class="meta">Consultar esta ficha no resta puntos.</p><div class="row"><button class="btn" data-close>Volver al juego</button></div>`);
+}
+function openGlossary() {
+  if (activeAct) { const r = rec(activeAct.id); if (!r.done) { r.helps++; save(); } }
+  modal(`<h2>📖 Glosario</h2><input class="tx" id="gq" placeholder="Buscar…" aria-label="Buscar en el glosario"><div id="gl" style="margin-top:10px"></div><div class="row" style="margin-top:10px"><button class="btn" data-close>Cerrar</button></div>`, (m) => {
+    const draw = () => { const q = $('#gq', m).value.toLowerCase(); $('#gl', m).innerHTML = GLOSARIO.filter(g => (g[0] + g[1]).toLowerCase().indexOf(q) >= 0).map(g => `<p><b>${esc(g[0])}:</b> ${esc(g[1])}</p>`).join(''); };
+    $('#gq', m).addEventListener('input', draw); draw();
+  });
+}
+
+/* ---------- Actividad ---------- */
+function renderActivity(m, a, box) {
+  activeAct = a;
+  const r = rec(a.id); save();
+  box.innerHTML = `<div class="panel"><div class="row" style="justify-content:space-between"><h2>${esc(a.titulo)}</h2>${ceChips(a)}</div>
+  <div class="meta"><span>Intentos: <span class="att">${[0, 1, 2].map(k => `<i class="${k < r.att ? (r.solved && k === r.att - 1 ? 'win' : 'used') : ''}"></i>`).join('')}</span> ${r.att}/3</span><span>Puntos: 10 · 7 · 4 según el intento</span>${r.done ? `<span><b>Nota: ${fmt(r.score)}</b></span>` : ''}</div>
+  <p class="instr">${esc(a.instr)}</p><div id="body"></div>
+  <div class="row" style="margin-top:12px"><button class="btn" id="bCheck">✔ Comprobar</button><button class="btn sec" id="bReset">↺ Reiniciar colocación</button><span id="next"></span></div>
+  <div class="fb" id="fb" aria-live="polite"></div></div>`;
+  const body = $('#body', box);
+  const ui = TYPES[a.type](a, body);
+  if (m.final) $$('#stage .hot').forEach(h => { const t = m.acts.find(x => x.room === h.dataset.hot); if (!t) return; if (t === a) h.classList.add('sel'); const f = () => go({ v: 'mission', m: m.id, i: m.acts.indexOf(t) }); h.addEventListener('click', f); h.addEventListener('keydown', e => { if (e.key === 'Enter') f(); }); });
+  const practice = r.done;
+  if (practice) { showFb('info', `<b class="h">${r.solved ? '✔ Actividad superada' : 'Actividad finalizada'}</b> · Nota registrada: <b>${fmt(r.score)}</b> (${esc(ruleText(r))}).<br>Puedes repetirla para practicar: <b>no cambia la nota</b>.<p>${esc(a.explain)}</p>`); nextBtn(m, a); }
+  $('#bReset', box).addEventListener('click', () => { ui.reset(); $('#fb').className = 'fb'; });
+  $('#bCheck', box).addEventListener('click', () => {
+    const res = ui.check();
+    if (res.incomplete) { showFb('info', esc(res.incomplete)); return; }
+    ui.mark(res);
+    if (practice) { showFb(res.ok ? 'ok' : 'ko', (res.ok ? '<b class="h">✔ ¡Correcto!</b>' : '<b class="h">✗ Todavía no.</b> ' + reasons(res)) + `<p>${esc(a.explain)}</p><p class="meta">Modo práctica: la nota registrada no cambia.</p>`); beep(res.ok ? 'ok' : 'ko'); return; }
+    r.att++; r.best = Math.max(r.best, res.frac); r.log.push({ t: now(), intento: r.att, ok: res.ok, acierto: Math.round(res.frac * 100) });
+    if (res.ok) {
+      r.solved = true; r.done = true; r.score = REGLAS.porIntento[r.att - 1]; S.coins += stars(r) * 10; save(); beep('ok');
+      showFb('ok', `<b class="h">✔ ¡Correcto! ${'★'.repeat(stars(r))}</b> Nota de la actividad: <b>${fmt(r.score)}</b> (intento ${r.att}).<p>${esc(a.explain)}</p>`);
+      afterDone(m, a);
+    } else if (r.att < REGLAS.maxIntentos) {
+      r.helps++; save(); beep('ko');
+      const hint = a.hints[Math.min(r.att - 1, a.hints.length - 1)];
+      showFb('ko', `<b class="h">✗ No es correcto todavía.</b> ${reasons(res)}<div class="hint">💡 Pista: ${esc(hint)}</div><p class="meta">Te quedan ${REGLAS.maxIntentos - r.att} intento(s). Corrige lo marcado en rojo y vuelve a comprobar.</p>`);
+    } else {
+      r.done = true; r.score = r1(3 * (a.type === 'choice' && a.steps.length === 1 ? 0 : r.best)); save(); beep('ko');
+      ui.solve();
+      showFb('sol', `<b class="h">Has agotado los 3 intentos.</b> ${reasons(res)}<p><b>Solución:</b> se muestra colocada arriba.</p><p><b>Por qué:</b> ${esc(a.explain)}</p><p class="meta">Nota registrada: ${fmt(r.score)} (${esc(ruleText(r))}).</p>`);
+      afterDone(m, a);
+    }
+    refreshDots(m);
+  });
+  function showFb(cls, html) { const f = $('#fb'); f.className = 'fb show ' + cls; f.innerHTML = html; }
+}
+function reasons(res) { return res.why && res.why.length ? '<ul>' + res.why.map(w => `<li>${esc(w)}</li>`).join('') + '</ul>' : ''; }
+function refreshDots(m) { $$('[data-i]').forEach(b => { const k = +b.dataset.i; const a = m.acts[k]; if (!a) return; const r = S.acts[a.id]; b.classList.toggle('win', !!(r && r.solved)); b.classList.toggle('fail', !!(r && r.done && !r.solved)); }); }
+function afterDone(m, a) {
+  nextBtn(m, a);
+  if (missionDone(m)) {
+    setTimeout(() => {
+      if (view.v !== 'mission' || view.m !== m.id) return;
+      confetti(); beep('win');
+      const st = $('#stage'); if (st && !m.final) { st.querySelector('svg').outerHTML = ART.scene(m.escena, { done: true }); st.firstElementChild.classList.add('fade-in'); }
+      modal(`<h2>🏅 ¡Misión ${m.n} completada!</h2><p>${esc(m.titulo)}: el hospital mejora su cumplimiento laboral. Mira la escena: ¡las cosas han cambiado!</p>${missionSummary(m)}<div class="row" style="margin-top:12px"><button class="btn gold" id="mMap">Volver al mapa</button><button class="btn sec" data-close>Ver la escena</button></div>`, (mm, close) => { $('#mMap', mm).addEventListener('click', () => { close(); go({ v: 'map' }); }); });
+    }, 900);
+  }
+}
+function nextBtn(m, a) {
+  const n = $('#next'); if (!n) return;
+  const k = m.acts.indexOf(a);
+  n.innerHTML = k < m.acts.length - 1 ? `<button class="btn gold" id="bNext">Siguiente actividad →</button>` : `<button class="btn gold" id="bNext">Volver al mapa</button>`;
+  $('#bNext').addEventListener('click', () => k < m.acts.length - 1 ? go({ v: 'mission', m: m.id, i: k + 1 }) : go({ v: 'map' }));
+}
+
+/* ---------- Arrastrar y soltar (ratón, táctil, toque y teclado) ---------- */
+function dnd(root, onDrop) {
+  let sel = null, drag = null;
+  root.addEventListener('pointerdown', e => {
+    const chip = e.target.closest('[data-chip]'); if (!chip || chip.dataset.lock) return;
+    drag = { chip, x: e.clientX, y: e.clientY, moved: false, ghost: null, pid: e.pointerId };
+  });
+  document.addEventListener('pointermove', onMove);
+  document.addEventListener('pointerup', onUp);
+  function onMove(e) {
+    if (!drag) return;
+    if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 6) {
+      drag.moved = true; const g = drag.chip.cloneNode(true); g.classList.add('ghost'); g.style.width = drag.chip.offsetWidth + 'px'; document.body.appendChild(g); drag.ghost = g;
+    }
+    if (drag.moved) { e.preventDefault(); drag.ghost.style.left = (e.clientX - 20) + 'px'; drag.ghost.style.top = (e.clientY - 18) + 'px';
+      $$('.zone.over', root).forEach(z => z.classList.remove('over')); const z = zoneAt(e); if (z) z.classList.add('over'); }
+  }
+  function zoneAt(e) { const el = document.elementFromPoint(e.clientX, e.clientY); return el && root.contains(el) ? el.closest('[data-zone],[data-tray]') : null; }
+  function onUp(e) {
+    if (!drag) return; const d = drag; drag = null;
+    if (d.moved) { const z = zoneAt(e); d.ghost.remove(); $$('.zone.over', root).forEach(x => x.classList.remove('over')); if (z) { beep('tap'); onDrop(d.chip.dataset.chip, z.dataset.zone || null); } sel = null; }
+    else { // toque: seleccionar
+      if (sel === d.chip.dataset.chip) sel = null; else sel = d.chip.dataset.chip;
+      $$('[data-chip]', root).forEach(c => c.classList.toggle('sel', c.dataset.chip === sel));
+      $$('[data-zone]', root).forEach(z => z.classList.toggle('target', !!sel));
+    }
+  }
+  root.addEventListener('click', e => {
+    const z = e.target.closest('[data-zone],[data-tray]'); if (!z || e.target.closest('[data-chip]') || !sel) return;
+    beep('tap'); onDrop(sel, z.dataset.zone || null); sel = null;
+  });
+  root.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const chip = e.target.closest('[data-chip]');
+    if (chip && !chip.dataset.lock) { e.preventDefault(); sel = sel === chip.dataset.chip ? null : chip.dataset.chip; $$('[data-chip]', root).forEach(c => c.classList.toggle('sel', c.dataset.chip === sel)); $$('[data-zone]', root).forEach(z => z.classList.toggle('target', !!sel)); return; }
+    const z = e.target.closest('[data-zone],[data-tray]'); if (z && sel) { e.preventDefault(); const id = sel; sel = null; onDrop(id, z.dataset.zone || null); const again = root.querySelector(`[data-zone="${z.dataset.zone}"]`); if (again) again.focus(); }
+  });
+  return { clear() { sel = null; } };
+}
+
+/* ---------- Tipos de actividad ---------- */
+const TYPES = {};
+function seededOrder(arr, seed) { let h = 7; for (const c of seed) h = (h * 31 + c.charCodeAt(0)) >>> 0; return arr.map((x, i) => [((h ^ (i * 2654435761)) >>> 0) % 1000, x]).sort((a, b) => a[0] - b[0]).map(p => p[1]); }
+
+TYPES.sort = function (a, body) {
+  const single = a.layout === 'match' || a.layout === 'slots';
+  let place = {}; let marks = {};
+  const order = seededOrder(a.chips, a.id);
+  function chipHTML(c) { return `<button type="button" class="chip ${marks[c.id] || ''}" data-chip="${c.id}" aria-label="Tarjeta: ${esc(c.t)}${place[c.id] ? ', colocada' : ''}">${esc(c.t)}</button>`; }
+  function draw() {
+    const free = order.filter(c => !place[c.id]);
+    let zhtml = '';
+    if (a.layout === 'match') zhtml = `<div class="match">${a.zones.map(z => `<div class="mrow"><div><b>${esc(z.t)}</b></div><div class="zone" data-zone="${z.id}" tabindex="0" role="button" aria-label="Hueco para: ${esc(z.t)}">${order.filter(c => place[c.id] === z.id).map(chipHTML).join('')}</div></div>`).join('')}</div>`;
+    else if (a.layout === 'slots') zhtml = `<div class="slots">${a.zones.map(z => `<div class="slot"><span class="num">${esc(z.t)}</span><div class="zone" data-zone="${z.id}" tabindex="0" role="button" aria-label="Posición ${esc(z.t)}">${order.filter(c => place[c.id] === z.id).map(chipHTML).join('')}</div></div>`).join('')}</div>`;
+    else zhtml = `<div class="zones">${a.zones.map(z => `<div class="zone stamp-${z.id}" data-zone="${z.id}" tabindex="0" role="button" aria-label="Zona: ${esc(z.t)}"><span class="zt">${esc(z.t)}</span>${order.filter(c => place[c.id] === z.id).map(chipHTML).join('')}</div>`).join('')}</div>`;
+    body.innerHTML = `<div class="tray-label">Tarjetas (arrastra o toca una tarjeta y después su destino):</div><div class="tray" data-tray="1" tabindex="0" role="button" aria-label="Bandeja de tarjetas">${free.length ? free.map(chipHTML).join('') : '<span class="meta">Todas colocadas ✔</span>'}</div>${zhtml}<div id="ficha"></div>`;
+  }
+  dnd(body, (cid, zid) => {
+    if (zid && single) { const occ = Object.keys(place).find(k => place[k] === zid && k !== cid); if (occ) delete place[occ]; }
+    if (zid) place[cid] = zid; else delete place[cid];
+    delete marks[cid]; draw();
+  });
+  draw();
+  // Personajes de la escena con ficha (misión 1)
+  if (a.chips.some(c => c.hot)) $$('#stage .hot').forEach(h => { const c = a.chips.find(x => x.hot === h.dataset.hot); if (!c) return; const f = () => { beep('tap'); $('#say').innerHTML = `<b>${esc(c.t)}:</b> ${esc(c.ficha)}`; const el = body.querySelector(`[data-chip="${c.id}"]`); if (el) { el.classList.add('sel'); setTimeout(() => el.classList.remove('sel'), 1200); } };
+    h.addEventListener('click', f); h.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } }); });
+  const ok = (c) => (Array.isArray(c.z) ? c.z : [c.z]).indexOf(place[c.id]) >= 0;
+  return {
+    check() { if (a.chips.some(c => !place[c.id])) return { incomplete: 'Coloca todas las tarjetas antes de comprobar.' }; const good = a.chips.filter(ok).length; return { ok: good === a.chips.length, frac: good / a.chips.length, why: a.chips.filter(c => !ok(c)).map(c => `«${strip(c.t)}» no va ahí.${c.why ? ' ' + c.why : ''}`).slice(0, 4) }; },
+    mark() { marks = {}; a.chips.forEach(c => marks[c.id] = ok(c) ? 'good' : 'bad'); draw(); },
+    reset() { place = {}; marks = {}; draw(); },
+    solve() { place = {}; marks = {}; a.chips.forEach(c => { place[c.id] = Array.isArray(c.z) ? c.z[0] : c.z; marks[c.id] = 'good'; }); draw(); }
+  };
+};
+
+TYPES.choice = function (a, body) {
+  let pick = a.steps.map(() => null), marks = {};
+  function draw() {
+    body.innerHTML = (a.docs ? `<div class="docs">${a.docs.map((d, k) => `<button type="button" class="btn sec" data-doc="${k}">📄 ${esc(d[0])}</button>`).join('')}</div><div class="docs">${a.docs.map((d, k) => `<div class="paper hidden" id="doc${k}"><b>${esc(d[0])}</b>${esc(d[1])}</div>`).join('')}</div>` : '')
+      + a.steps.map((s, si) => `<div class="step"><div class="q">${a.steps.length > 1 ? (si + 1) + '. ' : ''}${esc(s.q)}</div><div class="opts" role="radiogroup">${seededOrder(s.opts.map((o, oi) => [o, oi]), a.id + si).map(([o, oi]) => `<button type="button" role="radio" aria-checked="${pick[si] === oi}" class="opt ${pick[si] === oi ? 'sel' : ''} ${marks[si + '_' + oi] || ''}" data-s="${si}" data-o="${oi}">${esc(o.t)}</button>`).join('')}</div></div>`).join('');
+    $$('[data-o]', body).forEach(b => b.addEventListener('click', () => { beep('tap'); pick[+b.dataset.s] = +b.dataset.o; marks = {}; draw(); }));
+    $$('[data-doc]', body).forEach(b => b.addEventListener('click', () => { $('#doc' + b.dataset.doc, body).classList.toggle('hidden'); }));
+  }
+  draw();
+  // documentos y archivador de la escena
+  const docMap = { doc_ley: 0, doc_conv: 1, doc_con: 2 };
+  $$('#stage .hot').forEach(h => { const f = () => { if (a.docs && docMap[h.dataset.hot] != null) { $('#doc' + docMap[h.dataset.hot], body).classList.remove('hidden'); h.classList.add('flash'); } else if (h.dataset.hot === 'arch') { $('#say').textContent = 'En el archivador hay cuatro convenios. Elige abajo el que corresponde.'; h.classList.add('flash'); } };
+    h.addEventListener('click', f); h.addEventListener('keydown', e => { if (e.key === 'Enter') f(); }); });
+  return {
+    check() { if (pick.some(p => p == null)) return { incomplete: 'Elige una opción en cada pregunta.' }; const good = a.steps.filter((s, i) => s.opts[pick[i]].ok).length; return { ok: good === a.steps.length, frac: good / a.steps.length, why: a.steps.map((s, i) => !s.opts[pick[i]].ok ? s.opts[pick[i]].why : null).filter(Boolean) }; },
+    mark() { marks = {}; a.steps.forEach((s, i) => marks[i + '_' + pick[i]] = s.opts[pick[i]].ok ? 'good' : 'bad'); draw(); },
+    reset() { pick = a.steps.map(() => null); marks = {}; draw(); },
+    solve() { pick = a.steps.map(s => s.opts.findIndex(o => o.ok)); marks = {}; pick.forEach((p, i) => marks[i + '_' + p] = 'good'); draw(); }
+  };
+};
+
+TYPES.multi = function (a, body) {
+  let selS = new Set(), marks = {};
+  const order = seededOrder(a.tiles.map((t, i) => [t, i]), a.id);
+  function draw() {
+    body.innerHTML = `<div class="opts">${order.map(([t, i]) => `<button type="button" role="checkbox" aria-checked="${selS.has(i)}" class="opt ${selS.has(i) ? 'sel' : ''} ${marks[i] || ''}" data-t="${i}">${selS.has(i) ? '☑' : '☐'} ${esc(t.t)}</button>`).join('')}</div>`;
+    $$('[data-t]', body).forEach(b => b.addEventListener('click', () => { beep('tap'); const i = +b.dataset.t; selS.has(i) ? selS.delete(i) : selS.add(i); marks = {}; draw(); }));
+  }
+  draw();
+  const tgt = a.tiles.map((t, i) => t.ok ? i : -1).filter(i => i >= 0);
+  return {
+    check() { if (!selS.size) return { incomplete: 'Selecciona al menos una opción.' }; const tp = tgt.filter(i => selS.has(i)).length, fp = [...selS].filter(i => !a.tiles[i].ok).length; return { ok: tp === tgt.length && fp === 0, frac: Math.max(0, tp - fp) / tgt.length, why: [...selS].filter(i => !a.tiles[i].ok).map(i => `«${a.tiles[i].t}» no es correcta. ${a.tiles[i].why || ''}`).concat(tp < tgt.length ? [`Te falta${tgt.length - tp > 1 ? 'n' : ''} ${tgt.length - tp} opción(es) correcta(s).`] : []) }; },
+    mark() { marks = {}; selS.forEach(i => marks[i] = a.tiles[i].ok ? 'good' : 'bad'); draw(); },
+    reset() { selS = new Set(); marks = {}; draw(); },
+    solve() { selS = new Set(tgt); marks = {}; tgt.forEach(i => marks[i] = 'good'); draw(); }
+  };
+};
+
+TYPES.hotspot = function (a, body) {
+  let selS = new Set();
+  const all = a.targets.concat(a.distract);
+  function draw() {
+    body.innerHTML = `<p class="meta">Toca los elementos de la escena (los marcados con ❓ son interactivos). Puedes volver a tocar uno para desmarcarlo.</p><div class="selected-list"><b>Marcados (${selS.size}):</b> ${[...selS].map(id => esc(a.labels[id])).join(' · ') || 'ninguno'}</div>`;
+  }
+  $$('#stage .hot').forEach(h => {
+    const id = h.dataset.hot; if (all.indexOf(id) < 0) return;
+    const f = () => { beep('tap'); h.classList.remove('good', 'bad'); if (selS.has(id)) { selS.delete(id); h.classList.remove('sel'); } else { selS.add(id); h.classList.add('sel'); $('#say').textContent = a.labels[id]; } draw(); };
+    h.addEventListener('click', f); h.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } });
+  });
+  draw();
+  const hs = () => $$('#stage .hot');
+  return {
+    check() { if (!selS.size) return { incomplete: 'Toca en la escena los elementos que creas irregulares.' }; const tp = a.targets.filter(i => selS.has(i)).length, fp = [...selS].filter(i => a.targets.indexOf(i) < 0).length; return { ok: tp === a.targets.length && fp === 0, frac: Math.max(0, tp - fp) / a.targets.length, why: [...selS].filter(i => a.targets.indexOf(i) < 0).map(i => `«${a.labels[i]}» no es una irregularidad.`).concat(tp < a.targets.length ? [`Te falta${a.targets.length - tp > 1 ? 'n' : ''} por encontrar ${a.targets.length - tp}.`] : []) }; },
+    mark() { hs().forEach(h => { const id = h.dataset.hot; h.classList.remove('good', 'bad'); if (selS.has(id)) h.classList.add(a.targets.indexOf(id) >= 0 ? 'good' : 'bad'); }); },
+    reset() { selS = new Set(); hs().forEach(h => h.classList.remove('sel', 'good', 'bad')); draw(); },
+    solve() { selS = new Set(a.targets); hs().forEach(h => { h.classList.remove('sel', 'bad', 'good'); if (selS.has(h.dataset.hot)) h.classList.add('good'); }); draw(); body.insertAdjacentHTML('beforeend', `<ul>${a.targets.map(t => `<li>${esc(a.labels[t])}</li>`).join('')}</ul>`); }
+  };
+};
+
+TYPES.calendar = function (a, body) {
+  let selS = new Set(), marks = {};
+  const days = Array.from({ length: a.len }, (_, k) => a.start + k);
+  const we = (d) => (d - a.start) % 7 >= 5;
+  function draw() {
+    body.innerHTML = `<p class="meta">Toca los días para marcarlos o desmarcarlos. Los fines de semana aparecen en rojo claro.</p><h3>${esc(a.label)}</h3><div class="cal">${['L', 'M', 'X', 'J', 'V', 'S', 'D'].map(d => `<div class="dh">${d}</div>`).join('')}${days.map(d => `<button type="button" class="day ${we(d) ? 'we' : ''} ${selS.has(d) ? 'sel' : ''} ${marks[d] || ''}" data-d="${d}" aria-pressed="${selS.has(d)}" aria-label="${d} de marzo${we(d) ? ', fin de semana' : ''}">${d}${(a.id === 'f2' && d === 8) || (a.id === 'f3' && d === 12) ? '<span class="ev">⚑</span>' : ''}</button>`).join('')}</div>`;
+    $$('[data-d]', body).forEach(b => b.addEventListener('click', () => { beep('tap'); const d = +b.dataset.d; selS.has(d) ? selS.delete(d) : selS.add(d); marks = {}; draw(); }));
+  }
+  draw();
+  return {
+    check() { if (!selS.size) return { incomplete: 'Marca los días de permiso en el calendario.' }; const tp = a.correct.filter(d => selS.has(d)).length, fp = [...selS].filter(d => a.correct.indexOf(d) < 0).length; const why = []; if ([...selS].some(we)) why.push('Has marcado días de fin de semana: el permiso es de días laborables.'); if (tp < a.correct.length) why.push('Faltan días de permiso.'); if (fp && ![...selS].some(we)) why.push('Sobran días.'); return { ok: tp === a.correct.length && fp === 0, frac: Math.max(0, tp - fp) / a.correct.length, why }; },
+    mark() { marks = {}; selS.forEach(d => marks[d] = a.correct.indexOf(d) >= 0 ? 'good' : 'bad'); a.correct.forEach(d => { if (!selS.has(d)) marks[d] = 'miss'; }); draw(); },
+    reset() { selS = new Set(); marks = {}; draw(); },
+    solve() { selS = new Set(a.correct); marks = {}; a.correct.forEach(d => marks[d] = 'good'); draw(); }
+  };
+};
+
+TYPES.schedule = function (a, body) {
+  let cells = a.fixed.slice(); let bad = {};
+  const P = {}; a.palette.forEach(p => P[p.id] = p);
+  function draw() {
+    body.innerHTML = `<div class="tray-label">Turnos disponibles (se pueden usar varias veces):</div><div class="tray" data-tray="1">${a.palette.map(p => `<button type="button" class="chip pal" data-chip="${p.id}">${esc(p.t)}</button>`).join('')}</div>
+    <div class="sched">${a.days.map(d => `<div class="dh">${d}</div>`).join('')}${a.days.map((d, k) => a.fixed[k] ? `<div class="cell fixed ${a.fixed[k]}">${esc(P[a.fixed[k]].t)}<br><small>fijo</small></div>` : `<div class="cell zone ${cells[k] || ''} ${bad[k] ? 'bad' : ''}" data-zone="c${k}" tabindex="0" role="button" aria-label="${d}: ${cells[k] ? P[cells[k]].t : 'vacío'}">${cells[k] ? esc(P[cells[k]].t) : 'arrastra aquí'}</div>`).join('')}</div>`;
+  }
+  dnd(body, (pid, zid) => { if (!zid) return; const k = +zid.slice(1); cells[k] = pid; bad = {}; draw(); });
+  draw();
+  function rules() {
+    const res = []; const work = [0, 1, 2, 3, 4];
+    work.forEach(k => { if (!a.fixed[k]) res.push({ ok: cells[k] && cells[k] !== 'L', k, msg: `${a.days[k]}: Lucía trabaja de lunes a viernes; no puede quedar libre.` }); });
+    for (let k = 1; k < 5; k++) { const p = P[cells[k - 1]], q = P[cells[k]]; if (p && q && p.e != null && q.s != null && (a.fixed[k] == null || a.fixed[k - 1] == null)) { const rest = 24 - p.e + q.s; res.push({ ok: rest >= 12, k, msg: `Entre ${a.days[k - 1]} (sale a las ${p.e}:00) y ${a.days[k]} (entra a las ${q.s}:00) solo hay ${rest} h de descanso.` }); } }
+    return res;
+  }
+  return {
+    check() { if (a.days.some((d, k) => !cells[k])) return { incomplete: 'Rellena todas las casillas vacías.' }; const rs = rules(); const good = rs.filter(r => r.ok).length; return { ok: good === rs.length, frac: rs.length ? good / rs.length : 0, why: rs.filter(r => !r.ok).map(r => r.msg) }; },
+    mark() { bad = {}; rules().filter(r => !r.ok).forEach(r => bad[r.k] = 1); draw(); },
+    reset() { cells = a.fixed.slice(); bad = {}; draw(); },
+    solve() { cells = a.fixed.map((f, k) => f || (k < 5 ? 'T' : 'L')); bad = {}; draw(); }
+  };
+};
+
+/* ---------- Informes ---------- */
+function strengths() {
+  const out = { f: [], r: [], p: [] };
+  Object.keys(CONTENIDOS).forEach(n => {
+    const list = ACTS.filter(a => a.cont.indexOf(+n) >= 0); const done = list.filter(a => S.acts[a.id] && S.acts[a.id].done);
+    if (!done.length) { out.p.push(CONTENIDOS[n]); return; }
+    const avg = done.reduce((s, a) => s + S.acts[a.id].score, 0) / done.length;
+    if (avg >= 7) out.f.push(CONTENIDOS[n] + ' (' + fmt(avg) + ')'); else if (avg < 5) out.r.push(CONTENIDOS[n] + ' (' + fmt(avg) + ')');
+  });
+  return out;
+}
+function reportBody(full) {
+  const g = globalScore(); const sf = strengths();
+  let h = `<h1>Informe de evaluación · ${esc(META.titulo)}</h1><p><b>${esc(META.unidad)}</b> · ${esc(META.modulo)} · ${esc(META.ciclo)}</p>
+  <table class="t"><tr><th>Equipo</th><td>${esc(S.team)}</td></tr><tr><th>Integrantes</th><td>${esc(S.members.join(', '))}</td></tr><tr><th>Fecha del informe</th><td>${esc(new Date().toLocaleString('es-ES'))}</td></tr>
+  <tr><th>Misiones completadas</th><td>${MISIONES.filter(missionDone).map(m => 'M' + m.n + ' ' + esc(m.titulo)).join(' · ') || 'Ninguna'} (${MISIONES.filter(missionDone).length}/8)</td></tr></table>
+  <h2>Calificación por criterios de evaluación</h2><p class="meta">${esc(RA3)}</p><table class="t"><tr><th>Criterio (formulación oficial)</th><th>Actividades</th><th>Aciertos</th><th>Errores</th><th>Intentos</th><th>Ayudas</th><th>Nota (0-10)</th><th>Nivel</th></tr>`;
+  Object.keys(CE).forEach(c => { const s = ceStats(c); const lv = level(s.score); h += `<tr><td><b>${CE[c].code}</b> ${esc(CE[c].txt)}</td><td>${s.done}/${s.n}</td><td>${s.solved}</td><td>${s.fails}</td><td>${s.att}</td><td>${s.helps}</td><td><b>${fmt(s.score)}</b></td><td><span class="lvl ${lv[1]}">${lv[0]}</span></td></tr>`; });
+  h += `<tr><th colspan="6">CALIFICACIÓN GLOBAL (media de los criterios, mismo peso)</th><th>${fmt(g)}</th><th><span class="lvl ${level(g)[1]}">${level(g)[0]}</span></th></tr></table>
+  <p class="meta">${esc(CE_NO)}</p>
+  <h2>Fortalezas y aspectos a reforzar</h2><p><b>Fortalezas (media ≥ 7):</b> ${esc(sf.f.join(' · ') || 'Aún sin datos suficientes')}</p><p><b>Necesitan refuerzo (media &lt; 5):</b> ${esc(sf.r.join(' · ') || 'Ninguno')}</p><p><b>Contenidos sin evidencias todavía:</b> ${esc(sf.p.join(' · ') || 'Ninguno')}</p>
+  <h2>Cómo se ha calculado cada nota</h2><ul>${REGLAS.texto.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+  <table class="t"><tr><th>Misión</th><th>Actividad</th><th>Criterios</th><th>Intentos</th><th>Ayudas</th><th>Resultado</th><th>Regla aplicada</th><th>Nota</th></tr>`;
+  ACTS.forEach(a => { const r = S.acts[a.id] || {}; h += `<tr><td>M${a.mn}</td><td>${esc(a.titulo)}</td><td>${a.ce.map(c => CE[c].code).join(', ')}</td><td>${r.att || 0}</td><td>${r.helps || 0}</td><td>${r.done ? (r.solved ? 'Resuelta' : 'No resuelta') : 'Pendiente'}</td><td>${esc(ruleText(r))}</td><td>${r.done ? fmt(r.score) : '0 (pend.)'}</td></tr>`; });
+  h += `</table>`;
+  if (full) { h += `<h2>Registro detallado de intentos</h2><table class="t"><tr><th>Actividad</th><th>Intento</th><th>Fecha y hora</th><th>Correcto</th><th>% de elementos correctos</th></tr>`; ACTS.forEach(a => { const r = S.acts[a.id]; if (r) r.log.forEach(l => h += `<tr><td>${esc(a.id)} · ${esc(a.titulo)}</td><td>${l.intento}</td><td>${esc(new Date(l.t).toLocaleString('es-ES'))}</td><td>${l.ok ? 'Sí' : 'No'}</td><td>${l.acierto} %</td></tr>`); }); h += `</table>`; }
+  h += `<p class="meta">Puntuación lúdica (no forma parte de la calificación): ${S.coins} monedas.</p>`;
+  return h;
+}
+function vReport(main) {
+  main.innerHTML = `<div class="row noprint" style="margin-bottom:8px"><button class="btn sec" id="bMap">← Mapa</button><button class="btn gold" id="bH">⬇ Descargar informe (HTML)</button><button class="btn" id="bC">⬇ Descargar informe (CSV)</button><button class="btn sec" id="bP">🖨 Imprimir / guardar PDF</button><button class="btn sec" id="bJ">💾 Exportar partida</button></div>
+  <div class="panel noprint"><b>Para entregar en Classroom:</b> descargad el informe HTML (y el CSV si os lo pide vuestra profesora) y subidlo a la tarea.</div><div class="panel">${reportBody(true)}</div>`;
+  $('#bMap').addEventListener('click', () => go({ v: 'map' }));
+  $('#bH').addEventListener('click', exportHTML); $('#bC').addEventListener('click', exportCSV); if (inClaude()) $('#bP').remove(); else $('#bP').addEventListener('click', () => window.print()); $('#bJ').addEventListener('click', exportJSON);
+}
+function exportHTML() {
+  const css = $('#css').textContent;
+  download('Informe_HOSPITAL247_' + slug(S.team) + '.html', `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Informe ${esc(S.team)}</title><style>${css} body{background:#fff;padding:20px}</style></head><body><main>${reportBody(true)}</main></body></html>`, 'text/html;charset=utf-8', 'Informe HTML guardado');
+}
+function csvRow(a) { return a.map(v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"').join(';'); }
+function exportCSV() {
+  const L = [csvRow(['Equipo', S.team]), csvRow(['Integrantes', S.members.join(', ')]), csvRow(['Fecha', new Date().toLocaleString('es-ES')]), ''];
+  L.push(csvRow(['Criterio', 'Descripción oficial', 'Actividades realizadas', 'Total actividades', 'Aciertos', 'Errores', 'Intentos', 'Ayudas', 'Nota 0-10', 'Nivel']));
+  Object.keys(CE).forEach(c => { const s = ceStats(c); L.push(csvRow([CE[c].code, CE[c].txt, s.done, s.n, s.solved, s.fails, s.att, s.helps, fmt(s.score), level(s.score)[0]])); });
+  L.push(csvRow(['GLOBAL', 'Media de criterios (mismo peso)', '', '', '', '', '', '', fmt(globalScore()), level(globalScore())[0]]), '');
+  L.push(csvRow(['Misión', 'Actividad', 'Criterios', 'Contenidos', 'Intentos', 'Ayudas', 'Resultado', 'Regla aplicada', 'Nota']));
+  ACTS.forEach(a => { const r = S.acts[a.id] || {}; L.push(csvRow(['M' + a.mn, a.titulo, a.ce.map(c => CE[c].code).join(' '), a.cont.map(n => CONTENIDOS[n]).join(' / '), r.att || 0, r.helps || 0, r.done ? (r.solved ? 'Resuelta' : 'No resuelta') : 'Pendiente', ruleText(r), r.done ? fmt(r.score) : '0'])); });
+  download('Informe_HOSPITAL247_' + slug(S.team) + '.csv', '﻿' + L.join('\r\n'), 'text/csv;charset=utf-8', 'Informe CSV guardado');
+}
+function exportJSON() { download('Partida_HOSPITAL247_' + slug(S.team) + '.json', JSON.stringify(S), 'application/json', 'Partida exportada'); }
+
+/* ---------- Panel docente ---------- */
+let tOK = false;
+function vTeacher(main) {
+  if (!tOK) {
+    let k = null; try { k = localStorage.getItem(KEY + '_k'); } catch (e) { }
+    main.innerHTML = `<div class="panel"><h2>Panel docente</h2><p>Este panel muestra <b>soluciones</b>. ${k ? 'Introduce la clave local.' : 'Puedes crear una clave local opcional para ocultarlo al alumnado.'}</p><p class="meta">La clave solo oculta el panel de forma básica en este navegador: no es una medida de seguridad.</p>
+    <form id="fK" class="row"><input class="tx" style="max-width:240px" id="kv" type="password" ${k ? 'required' : ''} placeholder="${k ? 'Clave' : 'Clave (opcional)'}" aria-label="Clave"><button class="btn" type="submit">Entrar</button><button class="btn sec" type="button" id="bBack">Volver</button></form></div>`;
+    $('#bBack').addEventListener('click', () => go({ v: S ? 'map' : 'start' }));
+    $('#fK').addEventListener('submit', e => { e.preventDefault(); const v = $('#kv').value; if (k && v !== k) { toast('Clave incorrecta'); return; } if (!k && v) { try { localStorage.setItem(KEY + '_k', v); } catch (er) { } } tOK = true; render(); });
+    return;
+  }
+  const tab = view.tab || 'ce';
+  const T = { ce: 'Criterios y actividades', cob: 'Cobertura del libro', pts: 'Sistema de puntuación', res: 'Resultados del equipo', sol: 'Soluciones', exp: 'Exportar y reiniciar' };
+  main.innerHTML = `<div class="row noprint"><button class="btn sec" id="bBack">← Volver</button></div><div class="panel"><h2>Panel docente</h2><div class="tabs" role="tablist">${Object.keys(T).map(k => `<button class="tab" role="tab" aria-selected="${k === tab}" data-t="${k}">${T[k]}</button>`).join('')}</div><div id="tb"></div></div>`;
+  $('#bBack').addEventListener('click', () => go({ v: S ? 'map' : 'start' }));
+  $$('[data-t]').forEach(b => b.addEventListener('click', () => { view.tab = b.dataset.t; render(); }));
+  const tb = $('#tb');
+  if (tab === 'ce') tb.innerHTML = `<p class="meta">${esc(RA3)}</p>` + Object.keys(CE).map(c => `<h3>${CE[c].code}</h3><p>«${esc(CE[c].txt)}»</p><table class="t"><tr><th>Misión</th><th>Actividad</th><th>Mecánica</th><th>Contenidos</th><th>Evidencia</th></tr>${ACTS.filter(a => a.ce.indexOf(c) >= 0).map(a => `<tr><td>M${a.mn}</td><td>${esc(a.titulo)}</td><td>${esc(MEC[a.type])}</td><td>${a.cont.map(n => n + '. ' + CONTENIDOS[n]).join('<br>')}</td><td>${a.ce.length > 1 ? 'Compartida con ' + a.ce.filter(x => x !== c).map(x => CE[x].code).join(', ') : 'Exclusiva'}${c === 'a' ? ' · ' + (a.dim === 'CV' ? 'convenio' : 'derechos y obligaciones') : ''}</td></tr>`).join('')}</table>`).join('') + `<p class="meta">${esc(CE_NO)}</p>`;
+  if (tab === 'cob') tb.innerHTML = `<p class="meta">Correspondencia entre las 20 fotografías del libro (págs. 100-119, «UD 6» en el libro, Unidad 4 en el juego) y las actividades evaluables.</p><table class="t"><tr><th>Foto</th><th>Pág.</th><th>Contenido del libro</th><th>Actividades del juego</th></tr>${COBERTURA.map(([f, p, c, ids]) => `<tr><td>${f}</td><td>${p}</td><td>${esc(c)}</td><td>${ids.map(id => ACT[id] ? `M${ACT[id].mn} · ${esc(ACT[id].titulo)}` : id).join('<br>')}</td></tr>`).join('')}</table>`;
+  if (tab === 'pts') tb.innerHTML = `<ul>${REGLAS.texto.map(t => `<li>${esc(t)}</li>`).join('')}</ul><p>Número de actividades: RA3.a = ${ceStats('a').n}; RA3.e = ${ceStats('e').n}. Las actividades vinculadas a los dos criterios cuentan en ambos.</p>`;
+  if (tab === 'res') tb.innerHTML = S ? reportBody(true) : '<p>No hay partida cargada. Importa el archivo .json de un equipo.</p>';
+  if (tab === 'sol') tb.innerHTML = MISIONES.map(m => `<h3>Misión ${m.n} · ${esc(m.titulo)}</h3>` + m.acts.map(a => `<div class="panel" style="box-shadow:none;border:1px solid var(--line)"><b>${esc(a.titulo)}</b> ${ceChips(a)}<p class="meta">${esc(a.instr)}</p><p>${solution(a)}</p><p><i>${esc(a.explain)}</i></p></div>`).join('')).join('');
+  if (tab === 'exp') {
+    tb.innerHTML = `<div class="row"><button class="btn gold" id="eH" ${S ? '' : 'disabled'}>Informe HTML</button><button class="btn" id="eC" ${S ? '' : 'disabled'}>Informe CSV</button><button class="btn sec" id="eJ" ${S ? '' : 'disabled'}>Partida (.json)</button><label class="btn sec" tabindex="0">Importar partida (.json)<input type="file" id="iJ" accept=".json" hidden></label></div>
+    <h3 style="margin-top:16px">Reiniciar</h3><p class="meta">Borra la partida guardada en este navegador. Exporta antes si la necesitas.</p><button class="btn danger" id="rs" ${S ? '' : 'disabled'}>Reiniciar partida…</button>
+    <h3 style="margin-top:16px">Clave local</h3><button class="btn sec" id="ck">Quitar la clave local</button>`;
+    if (S) { $('#eH').addEventListener('click', exportHTML); $('#eC').addEventListener('click', exportCSV); $('#eJ').addEventListener('click', exportJSON); $('#rs').addEventListener('click', async () => { if (await askConfirm('Se borrará la partida de «' + S.team + '». Escribe BORRAR para confirmar.', 'BORRAR')) { try { localStorage.removeItem(KEY); } catch (e) { } S = null; tOK = false; go({ v: 'start' }); } }); }
+    bindImport($('#iJ'));
+    $('#ck').addEventListener('click', () => { try { localStorage.removeItem(KEY + '_k'); } catch (e) { } toast('Clave eliminada'); });
+  }
+}
+const MEC = { sort: 'Arrastrar y soltar / clasificar / ordenar / relacionar', choice: 'Decisión entre alternativas', multi: 'Selección múltiple', hotspot: 'Localizar en la escena', calendar: 'Calendario manipulable', schedule: 'Cuadrante con reglas' };
+function solution(a) {
+  if (a.type === 'sort') return a.chips.map(c => `${esc(c.t)} → <b>${esc((a.zones.find(z => z.id === (Array.isArray(c.z) ? c.z[0] : c.z)) || {}).t)}</b>`).join('<br>');
+  if (a.type === 'choice') return a.steps.map(s => `${esc(s.q)} → <b>${esc(s.opts.find(o => o.ok).t)}</b>`).join('<br>');
+  if (a.type === 'multi') return a.tiles.filter(t => t.ok).map(t => '✔ ' + esc(t.t)).join('<br>');
+  if (a.type === 'hotspot') return a.targets.map(t => '✔ ' + esc(a.labels[t])).join('<br>');
+  if (a.type === 'calendar') return 'Días: <b>' + a.correct.join(', ') + '</b> de marzo';
+  if (a.type === 'schedule') return 'Jueves y viernes: <b>Tarde 15-22</b> (cualquier combinación que cumpla 12 h de descanso y 5 días de trabajo se acepta).';
+  return '';
+}
+
+/* ---------- Arranque ---------- */
+function init() {
+  S = load();
+  $('#sndBtn').addEventListener('click', () => { if (!S) { toast('Crea o carga un equipo primero'); return; } S.sound = !S.sound; save(); render(); beep('ok'); });
+  $('#gloBtn').addEventListener('click', openGlossary);
+  $('#tchBtn').addEventListener('click', () => go({ v: 'teacher' }));
+  $('#mapBtn').addEventListener('click', () => go({ v: S ? 'map' : 'start' }));
+  view = { v: 'start' };
+  render();
+}
+document.addEventListener('DOMContentLoaded', init);
+})();
+</script>
+</body>
+</html>
