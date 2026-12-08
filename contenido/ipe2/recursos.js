@@ -7,8 +7,7 @@ CAMPUS.recursos.ipe2 = [
   "tipo": "canva",
   "titulo": "Primera sesión · Del aula al empleo",
   "detalle": "Presentación en Canva",
-  "enlace": "https://www.canva.com/design/DAHUm9pYbGU/view",
-  "oculto": true
+  "enlace": "https://www.canva.com/design/DAHUm9pYbGU/view"
  },
  {
   "ud": 0,

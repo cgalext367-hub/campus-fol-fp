@@ -7,8 +7,7 @@ CAMPUS.recursos.rrsv = [
   "tipo": "canva",
   "titulo": "Primera sesión · SEGURVIAL LAB",
   "detalle": "Presentación en Canva",
-  "enlace": "https://www.canva.com/design/DAHUmCA_qZc/view",
-  "oculto": true
+  "enlace": "https://www.canva.com/design/DAHUmCA_qZc/view"
  },
  {
   "ud": 0,

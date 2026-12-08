@@ -7,8 +7,7 @@ CAMPUS.recursos.ipe1 = [
   "tipo": "canva",
   "titulo": "Primera sesión · IPE LAB",
   "detalle": "Presentación en Canva",
-  "enlace": "https://www.canva.com/design/DAHUmYiE8ms/view",
-  "oculto": true
+  "enlace": "https://www.canva.com/design/DAHUmYiE8ms/view"
  },
  {
   "ud": 0,
