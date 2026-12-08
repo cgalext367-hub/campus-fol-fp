@@ -20,7 +20,7 @@ llevan la etiqueta **«Creado por Claude»**.
 ## Cómo verla en tu ordenador
 
 Haz doble clic en `index.html`: la web funciona sin instalar nada y sin conexión, salvo los enlaces externos
-(Educaplay, Canva) y las tipografías.
+(Educaplay, Canva). Las tipografías van incluidas en `fonts/`.
 
 Si algún navegador pone pegas al abrir archivos locales, sírvela desde esta carpeta con:
 
@@ -91,12 +91,15 @@ No hay cuentas ni registro. El progreso (apartados vistos y mejor resultado en c
 solo en el navegador de cada dispositivo (`localStorage`, clave `campusfp.progreso.v1`) y no se envía a ningún
 sitio. La web no recoge datos personales del alumnado.
 
-## Publicar en GitHub Pages
+## Publicación
 
-1. Crea un repositorio público en GitHub (por ejemplo, `campus-fp`) y sube el contenido de esta carpeta.
-2. En el repositorio: **Settings → Pages → Build and deployment → Deploy from a branch**, rama `main`,
-   carpeta `/ (root)`.
-3. En unos minutos la web estará en `https://<usuario>.github.io/campus-fp/`.
+La web está publicada con GitHub Pages:
+
+- Web: <https://cgalext367-hub.github.io/campus-fol-fp/>
+- Repositorio: <https://github.com/cgalext367-hub/campus-fol-fp>
+
+GitHub Pages publica la rama `main` desde la raíz. Cada vez que se sube un cambio a `main`, la web se
+actualiza sola en uno o dos minutos. El archivo `.nojekyll` evita que GitHub procese la web.
 
 Límites a tener en cuenta: ningún archivo puede superar 100 MB, y conviene que el sitio entero no pase
 de 1 GB. Ahora ocupa unos 360 MB, y el archivo más grande, 37 MB.
@@ -106,4 +109,4 @@ de 1 GB. Ahora ocupa unos 360 MB, y el archivo más grande, 37 MB.
 - Materiales, presentaciones, juegos y actividades enlazadas: de la profesora del módulo.
 - Ilustraciones isométricas, diseño y código de la web, y contenidos marcados «Creado por Claude»:
   elaborados con Claude (Anthropic) a partir de las programaciones didácticas.
-- Tipografías Sora e Inter (licencia SIL Open Font License), servidas desde Google Fonts.
+- Tipografías Sora e Inter (licencia SIL Open Font License; ver `fonts/OFL-*.txt`), incluidas en la web.
