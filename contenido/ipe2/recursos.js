@@ -28,14 +28,6 @@ CAMPUS.recursos.ipe2 = [
  {
   "ud": 1,
   "apartado": "aprende",
-  "tipo": "apuntes",
-  "titulo": "La búsqueda de empleo",
-  "detalle": "Apuntes de la unidad",
-  "archivo": "recursos/ipe2/ud1-busqueda-de-empleo.pdf"
- },
- {
-  "ud": 1,
-  "apartado": "aprende",
   "tipo": "video",
   "titulo": "Entrevista 10/10",
   "detalle": "Vídeo",
