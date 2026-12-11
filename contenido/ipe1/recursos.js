@@ -53,14 +53,6 @@ CAMPUS.recursos.ipe1 = [
  },
  {
   "ud": 4,
-  "apartado": "aprende",
-  "tipo": "presentacion",
-  "titulo": "Derechos y deberes laborales",
-  "detalle": "Presentación de apoyo",
-  "archivo": "recursos/ipe1/ud4-derechos-y-deberes.pdf"
- },
- {
-  "ud": 4,
   "apartado": "practica",
   "tipo": "enlace",
   "titulo": "Casos prácticos de relaciones laborales",

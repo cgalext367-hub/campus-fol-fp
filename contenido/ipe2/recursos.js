@@ -85,14 +85,6 @@ CAMPUS.recursos.ipe2 = [
  },
  {
   "ud": 5,
-  "apartado": "aprende",
-  "tipo": "presentacion",
-  "titulo": "El entorno y la competencia: repaso",
-  "detalle": "Presentación de apoyo",
-  "archivo": "recursos/ipe2/ud5-entorno-competencia-apoyo.pdf"
- },
- {
-  "ud": 5,
   "apartado": "practica",
   "tipo": "actividad",
   "titulo": "Ejercicios DAFO",
