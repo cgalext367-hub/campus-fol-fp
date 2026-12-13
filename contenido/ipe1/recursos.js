@@ -7,7 +7,12 @@ CAMPUS.recursos.ipe1 = [
   "tipo": "canva",
   "titulo": "Primera sesión · IPE LAB",
   "detalle": "Presentación en Canva",
-  "enlace": "https://www.canva.com/design/DAHUmYiE8ms/view"
+  "enlace": "https://www.canva.com/design/DAHUmYiE8ms/view",
+  "autoria": {
+   "aut": "canva",
+   "herr": "Canva",
+   "terceros": "Los elementos gráficos de Canva tienen su propia licencia."
+  }
  },
  {
   "ud": 0,
@@ -15,7 +20,11 @@ CAMPUS.recursos.ipe1 = [
   "tipo": "comic",
   "titulo": "Misión Radiodiagnóstico",
   "detalle": "Cómic del módulo",
-  "archivo": "recursos/ipe1/mision-radiodiagnostico.pdf"
+  "archivo": "recursos/ipe1/mision-radiodiagnostico.pdf",
+  "autoria": {
+   "aut": "C",
+   "herr": "NotebookLM (Google)"
+  }
  },
  {
   "ud": 1,
@@ -41,7 +50,13 @@ CAMPUS.recursos.ipe1 = [
     "archivo": "recursos/ipe1/riesgo-cero/peones.pdf"
    }
   ],
-  "imagen": "img/juegos/riesgo-cero.svg"
+  "imagen": "img/juegos/riesgo-cero.svg",
+  "autoria": {
+   "aut": "C",
+   "herr": "ChatGPT (OpenAI) y un programa de maquetación",
+   "terceros": "Las fotos de las cartas no tienen datos de origen: están pendientes de verificar.",
+   "resp": "Carmen Gálvez Extremera: diseño del juego, dirección y revisión"
+  }
  },
  {
   "ud": 4,
@@ -49,7 +64,12 @@ CAMPUS.recursos.ipe1 = [
   "tipo": "presentacion",
   "titulo": "Derechos laborales",
   "detalle": "Presentación de la unidad",
-  "archivo": "recursos/ipe1/ud4-derechos-laborales.pdf"
+  "archivo": "recursos/ipe1/ud4-derechos-laborales.pdf",
+  "autoria": {
+   "aut": "C",
+   "herr": "Asistente de IA sin identificar (presentación generada por programa)",
+   "terceros": "11 fotos de Unsplash, con licencia Unsplash y acreditadas en la propia presentación."
+  }
  },
  {
   "ud": 4,
@@ -57,7 +77,11 @@ CAMPUS.recursos.ipe1 = [
   "tipo": "enlace",
   "titulo": "Casos prácticos de relaciones laborales",
   "detalle": "Actividad interactiva en Educaplay",
-  "enlace": "https://es.educaplay.com/recursos-educativos/31112051-casos_practicos_de_relaciones_laborales.html"
+  "enlace": "https://es.educaplay.com/recursos-educativos/31112051-casos_practicos_de_relaciones_laborales.html",
+  "autoria": {
+   "aut": "educaplay",
+   "herr": "Educaplay"
+  }
  },
  {
   "ud": 4,
@@ -66,7 +90,15 @@ CAMPUS.recursos.ipe1 = [
   "titulo": "Código Laboral · Hospital 24/7",
   "detalle": "Resuelve en equipo los casos laborales de un hospital que no para nunca.",
   "archivo": "recursos/ipe1/juegos/hospital-24-7/index.html",
-  "imagen": "img/juegos/hospital-24-7.svg"
+  "imagen": "img/juegos/hospital-24-7.svg",
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic)",
+   "lic": "consultar",
+   "motivo": "La autora está revisando qué licencia corresponde a este recurso.",
+   "resp": "Carmen Gálvez Extremera: diseño pedagógico, encargo y revisión",
+   "ia": "Sí: programación y desarrollo técnico con Claude (Anthropic)"
+  }
  },
  {
   "ud": 5,
@@ -74,7 +106,12 @@ CAMPUS.recursos.ipe1 = [
   "tipo": "presentacion",
   "titulo": "El contrato de trabajo",
   "detalle": "Presentación de la unidad",
-  "archivo": "recursos/ipe1/ud5-contrato.pdf"
+  "archivo": "recursos/ipe1/ud5-contrato.pdf",
+  "autoria": {
+   "aut": "C",
+   "herr": "Asistente de IA sin identificar (presentación generada por programa)",
+   "terceros": "11 fotos de Unsplash, con licencia Unsplash y acreditadas en la propia presentación."
+  }
  },
  {
   "ud": 5,
@@ -82,7 +119,11 @@ CAMPUS.recursos.ipe1 = [
   "tipo": "presentacion",
   "titulo": "El contrato de trabajo en 10 sesiones",
   "detalle": "Presentación visual paso a paso",
-  "archivo": "recursos/ipe1/ud5-contrato-10-sesiones.pdf"
+  "archivo": "recursos/ipe1/ud5-contrato-10-sesiones.pdf",
+  "autoria": {
+   "aut": "C",
+   "herr": "ChatGPT (OpenAI)"
+  }
  },
  {
   "ud": 5,
@@ -90,7 +131,11 @@ CAMPUS.recursos.ipe1 = [
   "tipo": "comic",
   "titulo": "Radiografía de tu contrato",
   "detalle": "Cómic",
-  "archivo": "recursos/ipe1/ud5-radiografia-contrato.pdf"
+  "archivo": "recursos/ipe1/ud5-radiografia-contrato.pdf",
+  "autoria": {
+   "aut": "C",
+   "herr": "NotebookLM (Google)"
+  }
  },
  {
   "ud": 5,
@@ -98,7 +143,11 @@ CAMPUS.recursos.ipe1 = [
   "tipo": "video",
   "titulo": "El contrato de trabajo",
   "detalle": "Vídeo",
-  "archivo": "recursos/ipe1/ud5-el-contrato-de-trabajo.mp4"
+  "archivo": "recursos/ipe1/ud5-el-contrato-de-trabajo.mp4",
+  "autoria": {
+   "aut": "C",
+   "herr": "NotebookLM (Google)"
+  }
  },
  {
   "ud": 5,
@@ -106,7 +155,11 @@ CAMPUS.recursos.ipe1 = [
   "tipo": "enlace",
   "titulo": "Ruleta de palabras: los contratos laborales",
   "detalle": "Actividad interactiva en Educaplay",
-  "enlace": "https://es.educaplay.com/recursos-educativos/31596356-los_contratos_laborales.html"
+  "enlace": "https://es.educaplay.com/recursos-educativos/31596356-los_contratos_laborales.html",
+  "autoria": {
+   "aut": "educaplay",
+   "herr": "Educaplay"
+  }
  },
  {
   "ud": 5,
@@ -115,7 +168,15 @@ CAMPUS.recursos.ipe1 = [
   "titulo": "Firma o Fracasa",
   "detalle": "Decide qué contrato firmar en cada caso y sostén la empresa sin saltarte la ley.",
   "archivo": "recursos/ipe1/juegos/firma-o-fracasa/index.html",
-  "imagen": "img/juegos/firma-o-fracasa.svg"
+  "imagen": "img/juegos/firma-o-fracasa.svg",
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic)",
+   "lic": "consultar",
+   "motivo": "La autora está revisando qué licencia corresponde a este recurso.",
+   "resp": "Carmen Gálvez Extremera: diseño pedagógico, encargo y revisión",
+   "ia": "Sí: programación y desarrollo técnico con Claude (Anthropic)"
+  }
  },
  {
   "ud": 5,
@@ -124,7 +185,14 @@ CAMPUS.recursos.ipe1 = [
   "titulo": "Misión Contrato: Código Laboral",
   "detalle": "Supera los retos sobre contratos, jornada y cambios en la relación laboral.",
   "archivo": "recursos/ipe1/juegos/mision-contrato/index.html",
-  "imagen": "img/juegos/mision-contrato.svg"
+  "imagen": "img/juegos/mision-contrato.svg",
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic)",
+   "lic": "cc-by",
+   "resp": "Carmen Gálvez Extremera: diseño pedagógico, encargo y revisión",
+   "ia": "Sí: programación y desarrollo técnico con Claude (Anthropic)"
+  }
  },
  {
   "ud": 6,
@@ -132,6 +200,10 @@ CAMPUS.recursos.ipe1 = [
   "tipo": "enlace",
   "titulo": "Salario y nómina",
   "detalle": "Actividad interactiva en Educaplay",
-  "enlace": "https://es.educaplay.com/recursos-educativos/28304503-salario_y_nomina.html"
+  "enlace": "https://es.educaplay.com/recursos-educativos/28304503-salario_y_nomina.html",
+  "autoria": {
+   "aut": "educaplay",
+   "herr": "Educaplay"
+  }
  }
 ];

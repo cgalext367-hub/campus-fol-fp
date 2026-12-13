@@ -312,6 +312,77 @@ button.res { width: 100%; border: 0; background: transparent; text-align: left; 
 .foot nav a:hover, .foot nav button:hover { text-decoration: underline; color: #fff; }
 .foot :focus-visible { outline-color: #FFD66B; }
 .brand.inv b { color: #FFFDF9; }
+.foot .wrap.legal { flex-wrap: nowrap; justify-content: flex-start; gap: 16px; padding-top: 26px; padding-bottom: 34px; border-top: 1px solid rgba(255,255,255,.14); }
+.foot .legal .mk { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: rgba(255,214,107,.14); color: #FFD66B; }
+.foot .legal .tx { min-width: 0; max-width: 940px; display: flex; flex-direction: column; gap: 4px; }
+.foot .legal .l { font-size: 14px; color: #E9EBF0; }
+.foot .legal .l.b { font-family: var(--sora); font-size: 15px; font-weight: 700; color: #FFFDF9; }
+.foot .legal .l.s { font-size: 13px; color: #C9CDD6; }
+.foot .legal .go { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-top: 6px; color: #FFD66B; font-size: 14.5px; font-weight: 700; text-decoration: none; }
+.foot .legal .go:hover { text-decoration: underline; color: #FFE39A; }
+
+/* ---------- autoría y licencia de cada recurso ---------- */
+.res-wrap > .res:focus-visible { outline-offset: -3px; border-radius: var(--r); }
+.cred { border-top: 1px solid var(--line2); font-size: 13.5px; line-height: 1.45; }
+.cred > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 44px; padding: 8px 16px; cursor: pointer; list-style: none; color: var(--muted2); font-weight: 600; }
+.cred > summary::-webkit-details-marker { display: none; }
+.cred > summary:hover { color: var(--ink0); }
+.cred > summary > svg { flex: 0 0 auto; color: var(--muted); }
+.cred .who { flex: 1 1 11em; min-width: 0; }
+.cred .who b { font-weight: 700; color: var(--ink0); }
+.cred .lic { margin-left: auto; }
+.cred .chev { display: inline-flex; flex: 0 0 auto; transition: transform .2s ease; }
+.cred[open] .chev { transform: rotate(90deg); }
+.cred .in { padding: 2px 16px 16px; display: flex; flex-direction: column; gap: 10px; }
+.cred dl { margin: 0; display: grid; grid-template-columns: minmax(0, 9em) minmax(0, 1fr); gap: 6px 12px; }
+.cred dt { color: var(--muted); font-weight: 600; }
+.cred dd { margin: 0; color: var(--ink0); overflow-wrap: anywhere; }
+.cred dd small { display: block; margin-top: 3px; color: var(--muted); font-size: 12.5px; }
+.cred .more { align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; min-height: 32px; font-weight: 700; }
+.cred.solo { margin-top: -4px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.cite { padding: 10px 12px; border-radius: 12px; background: var(--bg); font-size: 13.5px; overflow-wrap: anywhere; }
+.lic { display: inline-flex; align-items: center; gap: 5px; flex: 0 0 auto; padding: 3px 9px; border-radius: 999px; background: var(--sand); color: var(--muted2); font-size: 12px; font-weight: 700; white-space: nowrap; }
+.lic.cc { background: #fff; color: var(--ink0); box-shadow: inset 0 0 0 1px var(--line); }
+.ccic { display: inline-flex; gap: 2px; }
+.ccic img { width: 16px; height: 16px; }
+@media (max-width: 420px) {
+  .cred dl { grid-template-columns: 1fr; gap: 2px; }
+  .cred dd { margin-bottom: 6px; }
+  .cred .who b { font-weight: 600; }
+}
+
+/* ---------- página de autoría ---------- */
+.aut-toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.aut-toc a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: var(--ink0); font-size: 14px; font-weight: 600; text-decoration: none; }
+.aut-toc a:hover { border-color: var(--ink0); }
+.aut-page { display: flex; flex-direction: column; gap: 18px; }
+.aut-sum { padding: 22px 24px; background: var(--ink0); color: #FFFDF9; border: 0; }
+.aut-sum h2 { font-size: 20px; margin-bottom: 12px; }
+.aut-sum ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px 22px; }
+.aut-sum li { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.5; color: #E9EBF0; }
+.aut-sum li svg { flex: 0 0 auto; color: #FFD66B; margin-top: 1px; }
+.aut-sum b { color: #fff; }
+.aut-aviso { padding: 20px 24px; display: flex; flex-direction: column; gap: 4px; max-width: 860px; font-size: 14.5px; color: var(--muted2); }
+.aut-aviso h2 { font-size: 18px; margin-bottom: 6px; color: var(--ink0); }
+.aut-aviso .b { font-weight: 700; color: var(--ink0); }
+.prose.aut h2 { scroll-margin-top: 90px; }
+.prose.aut h3 { font-size: 17px; margin-top: 4px; }
+.prose.aut ol { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; }
+.prose code { font-size: 14px; background: var(--bg); padding: 1px 6px; border-radius: 6px; }
+.prose .small { font-size: 13.5px; }
+.aut-tipos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.aut-tipos > div { display: flex; flex-direction: column; gap: 4px; padding: 14px; border-radius: 14px; background: var(--bg); font-size: 14.5px; line-height: 1.45; }
+.aut-tipos .i { color: var(--ink0); }
+.lic-ref { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.ccbig { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 14px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--ink0); color: var(--ink0); text-decoration: none; }
+.ccbig .ccic img { width: 24px; height: 24px; }
+.lic-ref > span { flex: 1 1 320px; min-width: 0; }
+.aut-lista { list-style: none; padding-left: 0 !important; }
+.aut-lista .tipo { padding: 10px 14px; border-radius: 12px; background: var(--bg); }
+.aut-lista summary { cursor: pointer; min-height: 32px; }
+.aut-lista details ul { margin-top: 8px; font-size: 14.5px; }
+.aut-lista details li { display: block; }
+.aut-lista .lic { margin-left: 4px; vertical-align: 1px; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }

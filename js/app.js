@@ -43,7 +43,8 @@
     gauge: 'M4 16a8 8 0 1 1 16 0 M12 16l4-5 M6.5 16h11', road: 'M8 3L5 21 M16 3l3 18 M12 4v3 M12 10v3 M12 16v3',
     clip: 'M8 4h8v3H8z M6 5.5H5v15h14v-15h-1 M8.5 11h7 M8.5 14.5h7 M8.5 18h4', building: 'M4 21V8l8-5 8 5v13 M9 21v-6h6v6 M4 21h16',
     heart: 'M12 20s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.7-7 10-7 10z', coin: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 7v10 M9.5 9.5h4a1.8 1.8 0 0 1 0 3.5h-3a1.8 1.8 0 0 0 0 3.5h4',
-    trash: 'M4 7h16 M9 7V4h6v3 M6 7l1 13h10l1-13'
+    trash: 'M4 7h16 M9 7V4h6v3 M6 7l1 13h10l1-13',
+    copy: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M14.7 9.5a3.6 3.6 0 1 0 0 5'
   };
   function ic(n, size, sw) {
     return '<svg width="' + (size || 20) + '" height="' + (size || 20) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (sw || 1.8) +
@@ -80,6 +81,45 @@
   function udLabel(u) { return 'UD ' + u.n + ' · ' + u.titulo; }
   function raList(u) { return Array.isArray(u.ra) ? u.ra : [u.ra]; }
   function link(r) { return r.enlace || r.archivo || '#'; }
+
+  /* ---------- autoría y licencia ----------
+     Textos en contenido/autoria.js; tipo de autoría y licencia de cada recurso en su campo «autoria»
+     (los escribe herramientas/copiar_recursos.py a partir de recursos_def.py). */
+  var AU = C.autoria || { autora: 'Carmen Gálvez Extremera', aviso: [], tipos: {}, licencias: {} };
+  var WEB_URL = 'https://cgalext367-hub.github.io/campus-fol-fp/';
+  function ficha(a) {
+    a = a || {};
+    var aut = AU.tipos[a.aut] ? a.aut : 'P', t = AU.tipos[aut] || {}, lic = AU.licencias[a.lic] ? a.lic : (t.lic || 'consultar');
+    return { aut: aut, tipo: t.nombre || 'Pendiente de clasificar', corto: t.corto || 'Pendiente de clasificar', resp: a.resp || t.resp || '',
+      herr: a.herr || '', ia: a.ia || t.ia || '', lic: lic, L: AU.licencias[lic] || { nombre: 'Consultar condiciones', largo: 'Consulta las condiciones de uso' },
+      motivo: lic !== 'consultar' ? '' : (a.motivo || t.motivo || ''), terceros: a.terceros || '' };
+  }
+  function ccIcons() { return '<span class="ccic"><img src="img/licencias/cc.svg" alt="" width="16" height="16"><img src="img/licencias/by.svg" alt="" width="16" height="16"></span>'; }
+  function licTag(f) { return '<span class="lic' + (f.lic === 'cc-by' ? ' cc' : '') + '">' + (f.lic === 'cc-by' ? ccIcons() : '') + esc(f.L.nombre) + '</span>'; }
+  function licLink(f) {
+    return f.L.url ? '<a href="' + esc(f.L.url) + '" target="_blank" rel="noopener license">' + esc(f.L.largo) + '<span class="sr"> (se abre en otra pestaña)</span></a>' : esc(f.L.largo);
+  }
+  function cita(titulo, url) {
+    return '«' + esc(titulo) + '», de ' + esc(AU.autora) + '. Campus FOL FP, ' + esc(url) + '. Licencia CC BY 4.0: ' + esc((AU.licencias['cc-by'] || {}).url || '') + '.';
+  }
+  function pagina(m, r) {
+    var n = Array.isArray(r.ud) ? r.ud[0] : r.ud;
+    return WEB_URL + (n ? '#/m/' + m.id + '/' + n + '/' + (r.apartado || 'aprende') : '#/m/' + m.id);
+  }
+  function credHTML(titulo, a, url, solo) {
+    var f = ficha(a);
+    var lic = licLink(f) + (f.lic === 'cc-by' && f.L.alcance ? '<small>' + esc(f.L.alcance) + '</small>' : '') + (f.motivo ? '<small>' + esc(f.motivo) + '</small>' : '');
+    var rows = [['Recurso', esc(titulo)], ['Tipo de autoría', esc(f.tipo)], ['Autora o responsable', esc(f.resp)]]
+      .concat(f.herr ? [['Herramientas', esc(f.herr)]] : []).concat([['Asistencia de IA', esc(f.ia)], ['Licencia', lic]])
+      .concat(f.terceros ? [['Observaciones', esc(f.terceros)]] : []);
+    return '<details class="cred' + (solo ? ' solo' : '') + '"><summary>' + ic('copy', 16) + '<span class="who">Autoría: <b>' + esc(f.corto) + '</b></span>' + licTag(f) +
+      '<span class="chev">' + ic('chev', 16) + '</span></summary><div class="in"><dl>' + rows.map(function (x) { return '<dt>' + x[0] + '</dt><dd>' + x[1] + '</dd>'; }).join('') + '</dl>' +
+      (f.lic === 'cc-by' && url ? '<p class="cite"><b>Cómo citarlo:</b> ' + cita(titulo, url) + '</p>' : '') +
+      '<a class="more" href="#/autoria">Condiciones de uso de Campus FOL FP' + ic('arrow', 14) + '</a></div></details>';
+  }
+  function credRec(r, m) { return credHTML(r.titulo, r.autoria, pagina(m, r)); }
+  var CL_AUT = { aut: 'C', herr: 'Claude (Anthropic)', resp: 'Carmen Gálvez Extremera: encargo, criterios y revisión', ia: 'Sí: generado con Claude a partir de la programación del módulo' };
+  function credClaude(t) { return credHTML(t, CL_AUT, null, true); }
   function isExt(href) { return /^https?:/.test(href); }
 
   /* ---------- progreso (solo en este navegador) ---------- */
@@ -108,8 +148,15 @@
       '<p>Materiales de clase de Formación Profesional, organizados por módulo y unidad.</p></div>' +
       '<div class="col">' + CLAUDE + '<p>Esta marca señala las actividades nuevas preparadas con Claude, una inteligencia artificial, a partir de la programación de cada módulo.</p>' +
       '<p class="row">' + ic('lock', 18) + '<span>Sin cuentas ni datos personales: tu progreso se guarda solo en este dispositivo.</span></p></div>' +
-      '<nav aria-label="Información del campus"><a href="#/ayuda">Cómo usar el campus</a><a href="#/accesibilidad">Accesibilidad</a><a href="#/creditos">Créditos y derechos</a>' +
-      '<button type="button" data-act="reset">Borrar mi progreso</button></nav></div>';
+      '<nav aria-label="Información del campus"><a href="#/ayuda">Cómo usar el campus</a><a href="#/accesibilidad">Accesibilidad</a><a href="#/autoria">Autoría y condiciones de uso</a>' +
+      '<button type="button" data-act="reset">Borrar mi progreso</button></nav></div>' + avisoAutoria();
+  }
+  function avisoAutoria() {
+    var av = AU.aviso || [];
+    if (!av.length) return '';
+    return '<div class="wrap legal"><span class="mk">' + ic('copy', 22) + '</span><div class="tx">' +
+      av.map(function (l, i) { return '<p class="l' + (i === 0 ? ' b' : (i > 3 ? ' s' : '')) + '">' + esc(l) + '</p>'; }).join('') +
+      '<a class="go" href="#/autoria">Autoría, propiedad intelectual y condiciones de uso' + ic('arrow', 16) + '</a></div></div>';
   }
   function crumbs(items) {
     var h = '<nav class="crumbs" aria-label="Estás en"><a href="#/">' + ic('home', 16) + 'Inicio</a>';
@@ -130,15 +177,15 @@
     var inner = '<span class="ico">' + ic(T.ic, 24) + '</span><span class="tx"><b>' + esc(r.titulo) + '</b><span>' + esc(meta || T.nom) + '</span>' + badge + '</span>';
     if (r.archivos) {
       var L = r.archivos.map(function (a) { return '<a class="btn ghost sm" href="' + esc(a.archivo) + '" download>' + ic('download', 16) + esc(a.t) + '</a>'; }).join('');
-      return '<div class="card res-wrap"><div class="res">' + inner + '</div><div class="player" style="display:flex;flex-wrap:wrap;gap:8px">' + L + '</div></div>';
+      return '<div class="card res-wrap"><div class="res">' + inner + '</div><div class="player" style="display:flex;flex-wrap:wrap;gap:8px">' + L + '</div>' + credRec(r, m) + '</div>';
     }
     if (T.media) {
       return '<div class="card res-wrap"><button type="button" class="res" data-act="media" data-target="' + id + '" aria-expanded="false">' + inner +
-        '<span class="act">' + esc(r.accion || T.acc) + ic('arrow', 16) + '</span></button><div class="player" id="' + id + '" hidden data-kind="' + T.media + '" data-src="' + esc(href) + '"></div></div>';
+        '<span class="act">' + esc(r.accion || T.acc) + ic('arrow', 16) + '</span></button><div class="player" id="' + id + '" hidden data-kind="' + T.media + '" data-src="' + esc(href) + '"></div>' + credRec(r, m) + '</div>';
     }
     var ext = isExt(href) || /\.(pdf|html?|png|jpe?g|docx?|zip)$/i.test(href);
-    return '<a class="card res lift" href="' + esc(href) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + inner +
-      '<span class="act">' + esc(r.accion || T.acc) + ic(ext ? 'ext' : 'arrow', 16) + (ext ? '<span class="sr"> (se abre en otra pestaña)</span>' : '') + '</span></a>';
+    return '<div class="card res-wrap lift"><a class="res" href="' + esc(href) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + inner +
+      '<span class="act">' + esc(r.accion || T.acc) + ic(ext ? 'ext' : 'arrow', 16) + (ext ? '<span class="sr"> (se abre en otra pestaña)</span>' : '') + '</span></a>' + credRec(r, m) + '</div>';
   }
 
   /* ---------- portada ---------- */
@@ -285,7 +332,7 @@
     var btn = r.archivos ? '<span class="tags" style="gap:8px">' + r.archivos.map(function (a) { return '<a class="btn ghost sm" href="' + esc(a.archivo) + '" download>' + ic('download', 16) + esc(a.t) + '</a>'; }).join('') + '</span>'
       : '<a class="btn dark" href="' + esc(href) + '" target="_blank" rel="noopener">' + ic('game', 18) + 'Jugar<span class="sr"> (se abre en otra pestaña)</span></a>';
     return '<article class="card gcard" style="' + modVars(m) + '"><div class="pic"><img src="' + esc(r.imagen || 'img/juegos/generico.svg') + '" alt="" width="360" height="290"></div><div class="body"><span class="tags">' + tags + '</span>' +
-      '<h3>' + esc(r.titulo) + '</h3><p>' + esc(r.detalle || '') + '</p>' + btn + '</div></article>';
+      '<h3>' + esc(r.titulo) + '</h3><p>' + esc(r.detalle || '') + '</p>' + btn + '</div>' + credRec(r, m) + '</article>';
   }
 
   /* ---------- unidad ---------- */
@@ -359,7 +406,7 @@
     }).join('');
     var map = nodes ? '<figure class="map"><figcaption><b>Mapa de la unidad</b><span class="from">Contenidos de la programación del módulo</span></figcaption><span class="core">' + esc(u.titulo) + '</span><div class="nodes">' + nodes + '</div></figure>' : '';
     var ideas = (c.ideas || []).map(function (x) { return '<div class="card idea"><b>' + esc(x.t) + '</b><p>' + esc(x.x) + '</p></div>'; }).join('');
-    return map + (ideas ? '<div class="box-h"><h3 style="font-size:21px;font-weight:800">Ideas clave</h3>' + CLAUDE + '</div><div class="ideas">' + ideas + '</div>' : '') +
+    return map + (ideas ? '<div class="box-h"><h3 style="font-size:21px;font-weight:800">Ideas clave</h3>' + CLAUDE + '</div><div class="ideas">' + ideas + '</div>' + credClaude('Ideas clave · ' + udLabel(u)) : '') +
       (R.length ? '<h3>Para estudiar</h3><div class="grid" style="--min:300px">' + R.map(function (r) { return resCard(r, m); }).join('') + '</div>' : '') +
       (!map && !ideas && !R.length ? empty('Pronto habrá contenidos en este apartado.') : '');
   }
@@ -370,7 +417,8 @@
       var k = c.caso;
       h += '<section class="card case" aria-labelledby="h-caso"><div class="box-h"><h3 id="h-caso">Caso práctico: ' + esc(k.titulo) + '</h3>' + CLAUDE + '</div><p class="story">' + esc(k.historia) + '</p>' +
         '<ol>' + (k.preguntas || []).map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ol>' +
-        (k.pistas ? '<details><summary>Ver pistas para resolverlo</summary>' + k.pistas.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</details>' : '') + '</section>';
+        (k.pistas ? '<details><summary>Ver pistas para resolverlo</summary>' + k.pistas.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</details>' : '') + '</section>' +
+        credClaude('Caso práctico: ' + k.titulo);
     }
     if (u.actividades && u.actividades.length) {
       h += '<section class="card box" aria-labelledby="h-act"><div class="box-h"><h3 id="h-act">Actividades de clase</h3><span class="from muted" style="font-size:13px">De la programación del módulo</span></div><ul class="acts">' +
@@ -381,13 +429,13 @@
   function pJuega(m, u) {
     var c = cl(m.id, u.n), R = recs(m.id, u.n, 'juega'), h = '';
     if (R.length) h += '<h3>Juegos de la unidad</h3><div class="grid" style="--min:280px">' + R.map(function (r) { return r.tipo === 'juego' ? gameCard(m, r) : resCard(r, m); }).join('') + '</div>';
-    if (c.juego) h += '<div class="box-h"><h3 style="font-size:21px;font-weight:800">Decide: ' + esc(c.juego.titulo) + '</h3>' + CLAUDE + '</div><div id="decide" class="card decide">' + decideHTML(m, u) + '</div>';
+    if (c.juego) h += '<div class="box-h"><h3 style="font-size:21px;font-weight:800">Decide: ' + esc(c.juego.titulo) + '</h3>' + CLAUDE + '</div><div id="decide" class="card decide">' + decideHTML(m, u) + '</div>' + credClaude('Decide: ' + c.juego.titulo);
     return h || empty('Pronto habrá un juego en este apartado.');
   }
   function pComprueba(m, u) {
     var c = cl(m.id, u.n);
     if (!c.autoeval) return empty('Pronto habrá una autoevaluación en este apartado.');
-    return '<section class="card quiz" aria-labelledby="h-q"><div class="box-h"><h3 id="h-q">Autoevaluación</h3>' + CLAUDE + '</div><div id="quiz">' + quizHTML(m, u) + '</div></section>';
+    return '<section class="card quiz" aria-labelledby="h-q"><div class="box-h"><h3 id="h-q">Autoevaluación</h3>' + CLAUDE + '</div><div id="quiz">' + quizHTML(m, u) + '</div></section>' + credClaude('Autoevaluación · ' + udLabel(u));
   }
 
   /* Orden fijo pero «barajado» de las opciones: depende del texto de la pregunta,
@@ -491,10 +539,99 @@
         AP.map(function (a) { return '<li><b>' + a.t + ':</b> ' + a.d.toLowerCase() + '</li>'; }).join('') +
         '</ul><h2>Tu progreso</h2><p>Cuando abres un apartado, queda marcado como hecho. Al terminar la autoevaluación, se guarda tu mejor resultado. Todo se guarda solo en este navegador: no hay cuentas ni se envían datos a ningún sitio. Si usas otro ordenador o borras los datos del navegador, el progreso empieza de cero.</p>' +
         '<h2>Buscar</h2><p>Con el botón «Buscar» encuentras unidades, presentaciones, actividades y juegos de todos los módulos. No hace falta escribir las tildes.</p>'],
-      accesibilidad: ['Accesibilidad', '<p>El campus está pensado para que todo el alumnado pueda usarlo:</p><ul><li>Se puede recorrer entero con el teclado (tabulador, Intro y flechas en las pestañas).</li><li>Los textos tienen buen contraste con el fondo y se pueden ampliar con el zoom del navegador.</li><li>Las imágenes decorativas no molestan a los lectores de pantalla y las importantes tienen texto alternativo.</li><li>Si tu sistema tiene activada la opción de reducir el movimiento, las animaciones se paran.</li><li>Funciona en ordenador, tableta y móvil.</li></ul><p>Si encuentras algo que no puedes usar, díselo a tu profesora.</p>'],
-      creditos: ['Créditos y derechos', '<ul><li><b>Materiales del módulo</b> (presentaciones, cómics, vídeos, apuntes, actividades y juegos): de la profesora del módulo.</li><li><b>Actividades marcadas «Creado por Claude»</b>: preparadas con Claude, de Anthropic, a partir de la programación de cada módulo.</li><li><b>Ilustraciones</b>: dibujos isométricos propios en SVG, hechos para este campus.</li><li><b>Tipografías</b>: Sora e Inter, con licencia SIL Open Font License.</li></ul><p>No se usa material de terceros sin permiso. El campus no tiene publicidad ni recoge datos personales.</p>']
+      accesibilidad: ['Accesibilidad', '<p>El campus está pensado para que todo el alumnado pueda usarlo:</p><ul><li>Se puede recorrer entero con el teclado (tabulador, Intro y flechas en las pestañas).</li><li>Los textos tienen buen contraste con el fondo y se pueden ampliar con el zoom del navegador.</li><li>Las imágenes decorativas no molestan a los lectores de pantalla y las importantes tienen texto alternativo.</li><li>Si tu sistema tiene activada la opción de reducir el movimiento, las animaciones se paran.</li><li>Funciona en ordenador, tableta y móvil.</li></ul><p>Si encuentras algo que no puedes usar, díselo a tu profesora.</p>']
     }[k];
     return '<div class="wrap page-h">' + crumbs([{ t: pages[0] }]) + '<h1 tabindex="-1">' + pages[0] + '</h1></div><div class="wrap"><div class="card prose">' + pages[1] + '</div></div>';
+  }
+  /* ---------- autoría, propiedad intelectual y condiciones de uso ---------- */
+  function autoriaPage() {
+    var todos = [];
+    C.modulos.forEach(function (m) {
+      ((C.recursos && C.recursos[m.id]) || []).forEach(function (r) { if (!r.oculto) todos.push({ m: m, r: r, f: ficha(r.autoria) }); });
+    });
+    function n(fn) { return todos.filter(fn).length; }
+    var cc = AU.licencias['cc-by'] || {};
+    var ccLink = '<a href="' + esc(cc.url) + '" target="_blank" rel="noopener license">' + esc(cc.largo) + '<span class="sr"> (se abre en otra pestaña)</span></a>';
+    var orden = ['A', 'B', 'C', 'canva', 'educaplay', 'E', 'P'];
+    var porTipo = orden.map(function (k) {
+      var L = todos.filter(function (x) { return x.f.aut === k; }), t = AU.tipos[k] || {};
+      if (!L.length) return '<li class="tipo"><b>' + esc(t.nombre) + '</b> <span class="muted">· ningún recurso entero de este tipo; las piezas de terceros se indican en cada ficha.</span></li>';
+      return '<li class="tipo"><details><summary><b>' + esc(t.nombre) + '</b> <span class="muted">· ' + plural(L.length, 'recurso', 'recursos') + '</span></summary><ul>' +
+        L.map(function (x) {
+          var nu = Array.isArray(x.r.ud) ? x.r.ud : [x.r.ud], h = x.r.ud ? '#/m/' + x.m.id + '/' + nu[0] + '/' + (x.r.apartado || 'aprende') : '#/m/' + x.m.id;
+          return '<li><a href="' + h + '">' + esc(x.r.titulo) + '</a> <span class="muted">· ' + esc(x.m.nombre) + (x.r.ud ? ' · UD ' + nu.join(' y ') : ' · inicio') + '</span> ' + licTag(x.f) + '</li>';
+        }).join('') + '</ul></details></li>';
+    }).join('');
+    var aviso = (AU.aviso || []).map(function (l, i) { return '<p' + (i === 0 ? ' class="b"' : '') + '>' + esc(l) + '</p>'; }).join('');
+    var mods = C.modulos.map(function (m) { return esc(m.completo); });
+    var h =
+      '<section class="card aut-sum" aria-labelledby="h-res"><h2 id="h-res">En resumen</h2><ul>' +
+      '<li>' + ic('flag', 20) + '<span>Campus FOL FP es un proyecto educativo creado y dirigido por <b>' + esc(AU.autora) + '</b>.</span></li>' +
+      '<li>' + ic('pencil', 20) + '<span>Los contenidos originales y las aportaciones humanas tienen una autora identificable: ' + esc(AU.autora) + '.</span></li>' +
+      '<li>' + ic('spark', 20) + '<span>Se ha utilizado <b>Claude</b>, de Anthropic, como herramienta de asistencia en su desarrollo.</span></li>' +
+      '<li>' + ic('users', 20) + '<span>Puedes usar y compartir los recursos cuando su licencia lo permite. Cada recurso indica la suya en su ficha «Autoría y licencia».</span></li>' +
+      '<li>' + ic('shield', 20) + '<span>Reconocer a la autora es obligatorio en los materiales sujetos a atribución, y nadie debe presentar sus aportaciones originales como propias.</span></li></ul></section>' +
+      '<section class="card aut-aviso" aria-labelledby="h-av"><h2 id="h-av">Aviso de autoría</h2>' + aviso + '</section>' +
+      '<div class="card prose aut">' +
+      '<h2 id="a-identidad">A. Identidad y titularidad del proyecto</h2>' +
+      '<p>Campus FOL FP es un proyecto educativo concebido, organizado, coordinado y dirigido por ' + esc(AU.autora) + ', que es su creadora, promotora y responsable.</p>' +
+      '<p>Su finalidad es educativa: reunir, ordenar y explicar materiales de clase de Formación Profesional, en los ámbitos de Formación y Orientación Laboral y del Itinerario Personal para la Empleabilidad. Incluye estos módulos: ' + mods.join(', ') + '. Cada módulo se organiza por unidades didácticas, con los resultados de aprendizaje y los criterios de evaluación de su programación.</p>' +
+      '<p>Según los materiales que correspondan, la intervención de la autora comprende:</p><ul>' +
+      ['la concepción y orientación general del proyecto;', 'la selección y organización de los contenidos educativos;', 'la planificación pedagógica;', 'el diseño de actividades y propuestas didácticas;', 'la definición de objetivos de aprendizaje;', 'la creación y revisión de materiales;', 'la selección y validación de los recursos;', 'la dirección del desarrollo de juegos y aplicaciones educativas;', 'la revisión y mejora de los resultados generados con herramientas digitales e inteligencia artificial.']
+        .map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' +
+      '<h2 id="a-autoria">B. Autoría de los contenidos</h2>' +
+      '<p>Los textos, propuestas didácticas, actividades, diseños y demás aportaciones originales de elaboración humana están protegidos por la normativa de propiedad intelectual cuando reúnen los requisitos legales.</p>' +
+      '<p>Se reconoce expresamente la intervención de ' + esc(AU.autora) + ' en la concepción, el diseño pedagógico, la selección, la elaboración, la revisión y la coordinación de los materiales que correspondan. También son suyas la selección y la organización del conjunto del campus.</p>' +
+      '<p>Los resultados de aprendizaje y los criterios de evaluación reproducen el currículo oficial de cada módulo. Las normas oficiales no están protegidas por derechos de autor.</p>' +
+      '<h2 id="a-ia">C. Uso de inteligencia artificial</h2>' +
+      '<p>En el desarrollo de Campus FOL FP se han utilizado herramientas de inteligencia artificial, principalmente <b>Claude, de Anthropic</b>, como apoyo al desarrollo técnico y educativo del proyecto. Claude ha asistido en:</p><ul>' +
+      ['el desarrollo y la programación de la web;', 'la elaboración y revisión de contenidos;', 'el desarrollo técnico de juegos interactivos;', 'el diseño de actividades digitales;', 'propuestas de organización y presentación de los recursos;', 'la generación de elementos y componentes digitales, como las ilustraciones y los iconos.']
+        .map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' +
+      '<p>En algunos materiales se han utilizado también NotebookLM (Google) y ChatGPT (OpenAI). La ficha «Autoría y licencia» de cada recurso indica la herramienta.</p>' +
+      '<p>Claude es una herramienta de asistencia: no es autor de las obras ni cotitular de derechos. Mencionarlo no sustituye ni reduce el reconocimiento de las aportaciones humanas de ' + esc(AU.autora) + '.</p>' +
+      '<p>Los textos con la marca ' + CLAUDE + ' (ideas clave, casos prácticos, juegos «Decide» y autoevaluaciones) se generaron con Claude a partir de las programaciones, por encargo de la autora y con su revisión.</p>' +
+      '<p>Campus FOL FP distingue cuatro clases de contenido:</p><div class="aut-tipos">' +
+      [['pencil', 'Aportaciones originales de ' + AU.autora, 'Están protegidas por la propiedad intelectual. Pueden llevar la licencia CC BY 4.0.'],
+       ['spark', 'Recursos creados con asistencia de IA y aportación humana', 'La licencia, cuando la tienen, cubre solo las aportaciones de la autora.'],
+       ['screen', 'Elementos generados principalmente o íntegramente con IA', 'No se atribuyen derechos exclusivos a la autora sobre ellos y no llevan licencia general.'],
+       ['globe', 'Recursos de terceros', 'Conservan sus propias condiciones: Canva, Educaplay, fotos de Unsplash, tipografías y librerías.']]
+        .map(function (x) { return '<div><span class="i">' + ic(x[0], 20) + '</span><b>' + esc(x[1]) + '</b><span>' + esc(x[2]) + '</span></div>'; }).join('') + '</div>' +
+      '<h2 id="a-uso">D. Condiciones de utilización</h2>' +
+      '<p>Cualquier docente, estudiante o persona interesada puede utilizar los recursos originales sobre los que la autora tiene derechos suficientes, conforme a la licencia que indica cada uno. Se permite:</p><ul>' +
+      ['utilizarlos con fines educativos;', 'descargarlos y consultarlos;', 'compartirlos;', 'adaptarlos;', 'incorporarlos a actividades docentes;', 'difundirlos en otros entornos educativos.']
+        .map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' +
+      '<p>La condición fundamental es reconocer siempre la autoría original. Quien utilice un recurso debe:</p><ol>' +
+      ['identificar a ' + AU.autora + ' como autora de las aportaciones originales que correspondan;', 'citar Campus FOL FP como fuente;', 'incluir el enlace a la página original del recurso cuando sea posible;', 'mantener los créditos de autoría;', 'indicar las modificaciones realizadas cuando adapte el material;', 'no presentar el recurso original como una creación propia;', 'no eliminar ni ocultar deliberadamente las referencias de autoría.']
+        .map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>' +
+      '<h3>Cómo citar un recurso</h3><p class="cite">' + cita('Título del recurso', 'enlace a la página del recurso') + '</p>' +
+      '<p>Si lo adaptas, añade «Adaptación de…» y explica qué has cambiado, para que se distinga qué parte es tuya. La ficha «Autoría y licencia» de cada recurso con licencia CC BY 4.0 trae su cita preparada.</p>' +
+      '<p>La licencia CC BY 4.0 no prohíbe el uso comercial: lo permite siempre que se cumplan sus condiciones, empezando por la atribución.</p>' +
+      '<p>Los recursos sin licencia general pueden consultarse y usarse para aprender desde el campus. Para cualquier otro uso, consulta antes con la autora.</p>' +
+      '<h2 id="a-licencias">E. Licencias</h2>' +
+      '<p class="lic-ref"><a class="ccbig" href="' + esc(cc.url) + '" target="_blank" rel="noopener license">' + ccIcons() + '<b>CC BY 4.0</b><span class="sr"> (se abre en otra pestaña)</span></a><span>La licencia de referencia es ' + ccLink + '. Se aplica solo a los materiales originales sobre los que ' + esc(AU.autora) + ' tiene derechos suficientes para concederla.</span></p>' +
+      '<p>No se aplica de forma automática a toda la web. Cada recurso muestra la licencia que le corresponde según la revisión de autoría, en su ficha «Autoría y licencia»:</p><ul>' +
+      '<li><b>CC BY 4.0:</b> ' + plural(n(function (x) { return x.f.lic === 'cc-by'; }), 'recurso', 'recursos') + '. La licencia cubre las aportaciones originales de la autora; las imágenes u otras piezas que indica la ficha quedan fuera.</li>' +
+      '<li><b>Sin licencia general:</b> ' + plural(n(function (x) { return x.f.lic === 'consultar'; }), 'recurso', 'recursos') + '. Son recursos generados con IA, recursos pendientes de clasificar o recursos cuya licencia está en revisión. Cuando no hay base suficiente para conceder una licencia, no se inventa: sus condiciones de uso deben consultarse.</li>' +
+      '<li><b>Condiciones de Canva:</b> ' + plural(n(function (x) { return x.f.lic === 'canva'; }), 'presentación', 'presentaciones') + ' hechas desde la cuenta de la autora. Sus elementos gráficos tienen la licencia de Canva.</li>' +
+      '<li><b>Condiciones de Educaplay:</b> ' + plural(n(function (x) { return x.f.lic === 'educaplay'; }), 'actividad', 'actividades') + ' creadas desde la cuenta de la autora, sujetas a las condiciones de esa plataforma.</li>' +
+      '<li><b>Piezas de terceros dentro de algunos recursos:</b> fotos de Unsplash (<a href="https://unsplash.com/es/licencia" target="_blank" rel="noopener">licencia Unsplash</a>), tipografías Sora e Inter (<a href="https://openfontlicense.org/" target="_blank" rel="noopener">SIL Open Font License 1.1</a>) y librerías Phaser, React y jsPDF (<a href="https://opensource.org/license/mit" target="_blank" rel="noopener">licencia MIT</a>) en el juego «Emprende o Fracasa».</li></ul>' +
+      '<h3>Recursos por tipo de autoría</h3><ul class="aut-lista">' + porTipo + '</ul>' +
+      '<h3>La web</h3><ul>' +
+      '<li><b>Organización del campus</b> (selección, orden y estructura de módulos, unidades y apartados): ' + esc(AU.autora) + '.</li>' +
+      '<li><b>Código, iconos e ilustraciones isométricas:</b> generados con Claude bajo la dirección de la autora. No llevan licencia general.</li>' +
+      '<li><b>Tipografías:</b> Sora e Inter, con licencia SIL Open Font License 1.1 (el texto de la licencia va en la carpeta <code>fonts</code>).</li>' +
+      '<li><b>Iconos de las licencias:</b> Creative Commons.</li></ul>' +
+      '<p>El campus no tiene publicidad ni recoge datos personales.</p>' +
+      '<h2 id="a-indebido">F. Uso indebido de los materiales</h2><p>No se permite:</p><ul>' +
+      '<li>atribuirse falsamente la autoría de las aportaciones originales de ' + esc(AU.autora) + ';</li><li>eliminar deliberadamente los créditos;</li><li>presentar como propio el trabajo original de Campus FOL FP.</li></ul>' +
+      '<p>Las adaptaciones deben reconocer el material de procedencia y distinguir claramente las aportaciones de quien adapta.</p>' +
+      '<p>Estas condiciones no limitan los usos que la ley permite sin autorización, como la cita.</p>' +
+      '<p class="muted small">Última revisión: 13 de diciembre de 2026.</p></div>';
+    var toc = [['a-identidad', 'A. Identidad'], ['a-autoria', 'B. Autoría'], ['a-ia', 'C. Inteligencia artificial'], ['a-uso', 'D. Condiciones de uso'], ['a-licencias', 'E. Licencias'], ['a-indebido', 'F. Uso indebido']]
+      .map(function (x) { return '<a href="#' + x[0] + '">' + x[1] + '</a>'; }).join('');
+    return '<div class="wrap page-h">' + crumbs([{ t: 'Autoría y condiciones de uso' }]) + '<h1 tabindex="-1">Autoría, propiedad intelectual y condiciones de uso</h1>' +
+      '<p>Campus FOL FP comparte conocimiento para facilitar el trabajo docente y el aprendizaje, sin renunciar al reconocimiento de la autoría.</p>' +
+      '<nav class="aut-toc" aria-label="Apartados de esta página">' + toc + '</nav></div><div class="wrap aut-page">' + h + '</div>';
   }
   function notFound() {
     return '<div class="wrap page-h"><h1 tabindex="-1">No encontramos esta página</h1><p>Vuelve al <a href="#/">inicio</a> o usa el buscador.</p></div>';
@@ -520,7 +657,8 @@
     } else if (p[0] === 'buscar') html = searchPage(p.slice(1).join('/'));
     else if (p[0] === 'juegos' || p[0] === 'presentaciones' || p[0] === 'videos') html = listPage(p[0]);
     else if (p[0] === 'autoevaluaciones') html = quizList();
-    else if (p[0] === 'ayuda' || p[0] === 'accesibilidad' || p[0] === 'creditos') html = infoPage(p[0]);
+    else if (p[0] === 'ayuda' || p[0] === 'accesibilidad') html = infoPage(p[0]);
+    else if (p[0] === 'autoria' || p[0] === 'creditos') html = autoriaPage();  // #/creditos era la página anterior: se mantiene el enlace
     else if (!p[0]) html = home();
     else html = notFound();
     document.getElementById('cabecera').innerHTML = header(active);

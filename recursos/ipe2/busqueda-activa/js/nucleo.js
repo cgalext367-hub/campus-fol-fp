@@ -228,7 +228,14 @@
   };
   B.pintaPie = function () {
     document.getElementById('foot').innerHTML = '<div class="wrap"><div><b>Campus FOL FP</b><br>Autora y responsable del diseño pedagógico: Carmen Gálvez Extremera.<br>Desarrollo técnico y elaboración de contenidos con asistencia de inteligencia artificial.</div>' +
-      '<nav aria-label="Información del recurso"><a href="#/fuentes">Fuentes y créditos</a><a href="#/privacidad">Tus datos</a><a href="#/docente">Guía para el profesorado</a><a href="' + B.UD + '">Volver a la UD 1</a></nav></div>';
+      '<nav aria-label="Información del recurso"><a href="#/fuentes">Fuentes y créditos</a><a href="#/privacidad">Tus datos</a><a href="#/docente">Guía para el profesorado</a><a href="' + B.UD + '">Volver a la UD 1</a></nav>' + B.avisoAutoria() + '</div>';
+  };
+  /* Aviso de autoría de Campus FOL FP: el texto está en contenido/autoria.js del campus (lo escribe herramientas/copiar_recursos.py). */
+  B.avisoAutoria = function () {
+    var A = (window.CAMPUS && window.CAMPUS.autoria) || {}, av = A.aviso || [];
+    if (!av.length) return '';
+    return '<div class="legal">' + av.map(function (l, i) { return '<p' + (i === 0 ? ' class="b"' : '') + '>' + B.esc(l) + '</p>'; }).join('') +
+      '<a href="../../../index.html#/autoria">Autoría, propiedad intelectual y condiciones de uso →</a></div>';
   };
 
   document.addEventListener('click', function (e) {

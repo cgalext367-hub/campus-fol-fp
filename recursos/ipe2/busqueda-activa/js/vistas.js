@@ -367,7 +367,8 @@
       '<h2>Propiedad intelectual</h2><ul><li>Textos, actividades, casos, ofertas, currículums y perfiles de ejemplo: originales, creados para este recurso. Las empresas y personas de los casos son ficticias.</li>' +
       '<li>Ilustraciones, personajes, infografías e iconos: dibujados con código para este recurso. No se usan imágenes, fotos, vídeos ni bibliotecas de terceros.</li>' +
       '<li>Tipografías Sora e Inter, con licencia SIL Open Font License 1.1, alojadas en el campus.</li>' +
-      '<li>Este recurso no se publica con licencia Creative Commons.</li></ul>' +
+      '<li>Este recurso no se publica con licencia Creative Commons.</li>' +
+      '<li>Condiciones generales del campus: <a href="../../../index.html#/autoria">Autoría, propiedad intelectual y condiciones de uso</a>.</li></ul>' +
       '<h2>Créditos</h2><p><b>Campus FOL FP</b><br>Autora y responsable del diseño pedagógico: Carmen Gálvez Extremera.<br>Desarrollo técnico y elaboración de contenidos con asistencia de inteligencia artificial.</p>' +
       '<p class="small muted">La identificación de autoría no implica atribuir derechos exclusivos sobre los elementos generados íntegramente por inteligencia artificial.</p></div></div>';
   });

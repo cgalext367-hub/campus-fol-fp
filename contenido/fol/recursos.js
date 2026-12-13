@@ -7,6 +7,10 @@ CAMPUS.recursos.fol = [
   "tipo": "infografia",
   "titulo": "Matriz DAFO del TCAE",
   "detalle": "Infografía",
-  "archivo": "recursos/fol/ud1-matriz-dafo-tcae.jpg"
+  "archivo": "recursos/fol/ud1-matriz-dafo-tcae.jpg",
+  "autoria": {
+   "aut": "C",
+   "herr": "NotebookLM (Google)"
+  }
  }
 ];

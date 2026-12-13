@@ -391,6 +391,10 @@ input:focus, select:focus, textarea:focus { border-color: var(--ink0); outline: 
 .foot .wrap { padding-top: 22px; padding-bottom: 28px; display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; font-size: .9rem; color: var(--muted); line-height: 1.6; }
 .foot b { color: var(--ink0); }
 .foot nav { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.foot .legal { flex: 1 1 100%; display: flex; flex-direction: column; gap: 2px; padding-top: 14px; border-top: 1px solid var(--line); font-size: .84rem; line-height: 1.55; }
+.foot .legal p { margin: 0; }
+.foot .legal .b { font-weight: 700; color: var(--ink0); }
+.foot .legal a { align-self: flex-start; margin-top: 6px; font-weight: 700; }
 .toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%) translateY(140%); background: var(--ink0); color: #fff; padding: 12px 18px; border-radius: 999px; font-weight: 600; font-size: .92rem; transition: transform .3s ease; z-index: 60; max-width: calc(100% - 32px); }
 .toast.on { transform: translateX(-50%) translateY(0); }
 .page { padding-top: 32px; padding-bottom: 40px; display: flex; flex-direction: column; gap: 20px; }

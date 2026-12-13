@@ -7,7 +7,12 @@ CAMPUS.recursos.rrsv = [
   "tipo": "canva",
   "titulo": "Primera sesión · SEGURVIAL LAB",
   "detalle": "Presentación en Canva",
-  "enlace": "https://www.canva.com/design/DAHUmCA_qZc/view"
+  "enlace": "https://www.canva.com/design/DAHUmCA_qZc/view",
+  "autoria": {
+   "aut": "canva",
+   "herr": "Canva",
+   "terceros": "Los elementos gráficos de Canva tienen su propia licencia."
+  }
  },
  {
   "ud": 0,
@@ -15,7 +20,11 @@ CAMPUS.recursos.rrsv = [
   "tipo": "actividad",
   "titulo": "Segurvial Lab · El sabotaje del plan de movilidad",
   "detalle": "Hoja de trabajo del caso en equipo",
-  "archivo": "recursos/rrsv/segurvial-lab-hoja-alumnado.pdf"
+  "archivo": "recursos/rrsv/segurvial-lab-hoja-alumnado.pdf",
+  "autoria": {
+   "aut": "P",
+   "herr": "Sin confirmar: los datos del archivo apuntan a un asistente de IA"
+  }
  },
  {
   "ud": 0,
@@ -41,7 +50,12 @@ CAMPUS.recursos.rrsv = [
     "archivo": "recursos/rrsv/ruta-cero/instrucciones.pdf"
    }
   ],
-  "imagen": "img/juegos/ruta-cero.svg"
+  "imagen": "img/juegos/ruta-cero.svg",
+  "autoria": {
+   "aut": "C",
+   "herr": "ChatGPT (OpenAI) y un programa de maquetación",
+   "resp": "Carmen Gálvez Extremera: diseño del juego, dirección y revisión"
+  }
  },
  {
   "ud": 1,
@@ -49,7 +63,10 @@ CAMPUS.recursos.rrsv = [
   "tipo": "apuntes",
   "titulo": "Tema 1 · El factor humano en la conducción",
   "detalle": "Apuntes de la unidad",
-  "archivo": "recursos/rrsv/ud1-tema.pdf"
+  "archivo": "recursos/rrsv/ud1-tema.pdf",
+  "autoria": {
+   "aut": "P"
+  }
  },
  {
   "ud": 2,
@@ -57,7 +74,10 @@ CAMPUS.recursos.rrsv = [
   "tipo": "apuntes",
   "titulo": "Tema 2 · Factores de riesgo en la conducción",
   "detalle": "Apuntes de la unidad",
-  "archivo": "recursos/rrsv/ud2-tema.pdf"
+  "archivo": "recursos/rrsv/ud2-tema.pdf",
+  "autoria": {
+   "aut": "P"
+  }
  },
  {
   "ud": [
@@ -68,7 +88,11 @@ CAMPUS.recursos.rrsv = [
   "tipo": "apuntes",
   "titulo": "Tema de estudio del RA 1",
   "detalle": "Apuntes",
-  "archivo": "recursos/rrsv/ra1-tema-estudio.pdf"
+  "archivo": "recursos/rrsv/ra1-tema-estudio.pdf",
+  "autoria": {
+   "aut": "C",
+   "herr": "ChatGPT (OpenAI)"
+  }
  },
  {
   "ud": [
@@ -79,7 +103,11 @@ CAMPUS.recursos.rrsv = [
   "tipo": "apuntes",
   "titulo": "Manual de estudio: el factor humano",
   "detalle": "Apuntes",
-  "archivo": "recursos/rrsv/ra1-manual-estudio.pdf"
+  "archivo": "recursos/rrsv/ra1-manual-estudio.pdf",
+  "autoria": {
+   "aut": "P",
+   "herr": "Sin confirmar: los datos del archivo apuntan a un asistente de IA"
+  }
  },
  {
   "ud": [
@@ -90,7 +118,11 @@ CAMPUS.recursos.rrsv = [
   "tipo": "comic",
   "titulo": "Manual de estudio en cómic",
   "detalle": "Cómic",
-  "archivo": "recursos/rrsv/ra1-manual-comic.pdf"
+  "archivo": "recursos/rrsv/ra1-manual-comic.pdf",
+  "autoria": {
+   "aut": "P",
+   "herr": "Sin confirmar: los datos del archivo apuntan a un asistente de IA"
+  }
  },
  {
   "ud": [
@@ -101,7 +133,11 @@ CAMPUS.recursos.rrsv = [
   "tipo": "presentacion",
   "titulo": "El factor humano: presentación visual",
   "detalle": "Presentación",
-  "archivo": "recursos/rrsv/ra1-presentacion-visual.pdf"
+  "archivo": "recursos/rrsv/ra1-presentacion-visual.pdf",
+  "autoria": {
+   "aut": "C",
+   "herr": "ChatGPT (OpenAI)"
+  }
  },
  {
   "ud": [
@@ -112,7 +148,11 @@ CAMPUS.recursos.rrsv = [
   "tipo": "presentacion",
   "titulo": "SEGURVIAL LAB",
   "detalle": "Presentación",
-  "archivo": "recursos/rrsv/ra1-segurvial-lab.pdf"
+  "archivo": "recursos/rrsv/ra1-segurvial-lab.pdf",
+  "autoria": {
+   "aut": "C",
+   "herr": "NotebookLM (Google)"
+  }
  },
  {
   "ud": [
@@ -123,7 +163,11 @@ CAMPUS.recursos.rrsv = [
   "tipo": "comic",
   "titulo": "Cómics del factor humano",
   "detalle": "Cómic",
-  "archivo": "recursos/rrsv/ra1-comics-factor-humano.pdf"
+  "archivo": "recursos/rrsv/ra1-comics-factor-humano.pdf",
+  "autoria": {
+   "aut": "C",
+   "herr": "NotebookLM (Google)"
+  }
  },
  {
   "ud": [
@@ -134,7 +178,11 @@ CAMPUS.recursos.rrsv = [
   "tipo": "comic",
   "titulo": "Segurvial Lab · cómic",
   "detalle": "Cómic",
-  "archivo": "recursos/rrsv/ra1-comic.pdf"
+  "archivo": "recursos/rrsv/ra1-comic.pdf",
+  "autoria": {
+   "aut": "P",
+   "herr": "Sin confirmar: los datos del archivo apuntan a un asistente de IA"
+  }
  },
  {
   "ud": 1,
@@ -142,7 +190,11 @@ CAMPUS.recursos.rrsv = [
   "tipo": "comic",
   "titulo": "El expediente Carlos",
   "detalle": "Cómic",
-  "archivo": "recursos/rrsv/ud1-expediente-carlos.pdf"
+  "archivo": "recursos/rrsv/ud1-expediente-carlos.pdf",
+  "autoria": {
+   "aut": "C",
+   "herr": "NotebookLM (Google)"
+  }
  },
  {
   "ud": [
@@ -162,7 +214,11 @@ CAMPUS.recursos.rrsv = [
     "t": "Cuaderno (PDF)",
     "archivo": "recursos/rrsv/ra1-cuaderno-actividades.pdf"
    }
-  ]
+  ],
+  "autoria": {
+   "aut": "C",
+   "herr": "ChatGPT (OpenAI)"
+  }
  },
  {
   "ud": [
@@ -173,7 +229,11 @@ CAMPUS.recursos.rrsv = [
   "tipo": "actividad",
   "titulo": "Cuaderno de actividades prácticas",
   "detalle": "Actividades",
-  "archivo": "recursos/rrsv/ra1-cuaderno-practicas.pdf"
+  "archivo": "recursos/rrsv/ra1-cuaderno-practicas.pdf",
+  "autoria": {
+   "aut": "P",
+   "herr": "Sin confirmar: los datos del archivo apuntan a un asistente de IA"
+  }
  },
  {
   "ud": [
@@ -184,7 +244,11 @@ CAMPUS.recursos.rrsv = [
   "tipo": "actividad",
   "titulo": "Ejemplos de carteles de sensibilización",
   "detalle": "Ideas para tu cartel",
-  "archivo": "recursos/rrsv/ra1-ejemplos-carteles.pdf"
+  "archivo": "recursos/rrsv/ra1-ejemplos-carteles.pdf",
+  "autoria": {
+   "aut": "P",
+   "herr": "Sin confirmar: los datos del archivo apuntan a un asistente de IA"
+  }
  },
  {
   "ud": [
@@ -195,7 +259,11 @@ CAMPUS.recursos.rrsv = [
   "tipo": "casos",
   "titulo": "Diez casos: la frenada",
   "detalle": "Casos prácticos",
-  "archivo": "recursos/rrsv/ra1-casos-frenada.pdf"
+  "archivo": "recursos/rrsv/ra1-casos-frenada.pdf",
+  "autoria": {
+   "aut": "P",
+   "herr": "Sin confirmar: los datos del archivo apuntan a un asistente de IA"
+  }
  },
  {
   "ud": [
@@ -206,7 +274,11 @@ CAMPUS.recursos.rrsv = [
   "tipo": "casos",
   "titulo": "Cuaderno de casos prácticos",
   "detalle": "Casos prácticos",
-  "archivo": "recursos/rrsv/ra1-cuaderno-casos.pdf"
+  "archivo": "recursos/rrsv/ra1-cuaderno-casos.pdf",
+  "autoria": {
+   "aut": "P",
+   "herr": "Sin confirmar: los datos del archivo apuntan a un asistente de IA"
+  }
  },
  {
   "ud": [
@@ -217,7 +289,11 @@ CAMPUS.recursos.rrsv = [
   "tipo": "casos",
   "titulo": "Casos resueltos y glosario",
   "detalle": "Para estudiar con ejemplos",
-  "archivo": "recursos/rrsv/ra1-casos-resueltos.pdf"
+  "archivo": "recursos/rrsv/ra1-casos-resueltos.pdf",
+  "autoria": {
+   "aut": "P",
+   "herr": "Sin confirmar: los datos del archivo apuntan a un asistente de IA"
+  }
  },
  {
   "ud": 3,
@@ -225,7 +301,10 @@ CAMPUS.recursos.rrsv = [
   "tipo": "apuntes",
   "titulo": "Tema 3 · El vehículo como equipo de trabajo",
   "detalle": "Apuntes de la unidad",
-  "archivo": "recursos/rrsv/ud3-tema.pdf"
+  "archivo": "recursos/rrsv/ud3-tema.pdf",
+  "autoria": {
+   "aut": "P"
+  }
  },
  {
   "ud": 4,
@@ -233,7 +312,10 @@ CAMPUS.recursos.rrsv = [
   "tipo": "apuntes",
   "titulo": "Tema 4 · El tacógrafo",
   "detalle": "Apuntes de la unidad",
-  "archivo": "recursos/rrsv/ud4-tema.pdf"
+  "archivo": "recursos/rrsv/ud4-tema.pdf",
+  "autoria": {
+   "aut": "P"
+  }
  },
  {
   "ud": [
@@ -244,7 +326,10 @@ CAMPUS.recursos.rrsv = [
   "tipo": "apuntes",
   "titulo": "Manual completo del RA 2",
   "detalle": "Apuntes (131 páginas)",
-  "archivo": "recursos/rrsv/ra2-manual-completo.pdf"
+  "archivo": "recursos/rrsv/ra2-manual-completo.pdf",
+  "autoria": {
+   "aut": "P"
+  }
  },
  {
   "ud": 3,
@@ -252,7 +337,10 @@ CAMPUS.recursos.rrsv = [
   "tipo": "apuntes",
   "titulo": "Vehículo: normativa, formación y documentación",
   "detalle": "Apuntes",
-  "archivo": "recursos/rrsv/ud3-normativa-documentacion.pdf"
+  "archivo": "recursos/rrsv/ud3-normativa-documentacion.pdf",
+  "autoria": {
+   "aut": "P"
+  }
  },
  {
   "ud": 3,
@@ -260,7 +348,10 @@ CAMPUS.recursos.rrsv = [
   "tipo": "apuntes",
   "titulo": "Resumen: normativa, formación y documentación",
   "detalle": "Resumen",
-  "archivo": "recursos/rrsv/ud3-resumen.pdf"
+  "archivo": "recursos/rrsv/ud3-resumen.pdf",
+  "autoria": {
+   "aut": "P"
+  }
  },
  {
   "ud": 3,
@@ -268,7 +359,11 @@ CAMPUS.recursos.rrsv = [
   "tipo": "apuntes",
   "titulo": "Mantenimiento, ITV y evaluación de la flota",
   "detalle": "Apuntes",
-  "archivo": "recursos/rrsv/ud3-mantenimiento-itv-flota.pdf"
+  "archivo": "recursos/rrsv/ud3-mantenimiento-itv-flota.pdf",
+  "autoria": {
+   "aut": "P",
+   "herr": "Sin confirmar: el documento indica que sus imágenes se generaron para el manual"
+  }
  },
  {
   "ud": 4,
@@ -276,7 +371,11 @@ CAMPUS.recursos.rrsv = [
   "tipo": "apuntes",
   "titulo": "Tacógrafos, datos y sanciones",
   "detalle": "Apuntes",
-  "archivo": "recursos/rrsv/ud4-tacografos.pdf"
+  "archivo": "recursos/rrsv/ud4-tacografos.pdf",
+  "autoria": {
+   "aut": "P",
+   "herr": "Sin confirmar: el documento indica que sus imágenes se generaron para el manual"
+  }
  },
  {
   "ud": 3,
@@ -284,7 +383,12 @@ CAMPUS.recursos.rrsv = [
   "tipo": "presentacion",
   "titulo": "El vehículo como equipo de trabajo",
   "detalle": "Presentación con actividades y casos",
-  "archivo": "recursos/rrsv/ud3-presentacion.pdf"
+  "archivo": "recursos/rrsv/ud3-presentacion.pdf",
+  "autoria": {
+   "aut": "A",
+   "lic": "cc-by",
+   "terceros": "Las imágenes quedan fuera de la licencia: su origen está pendiente de verificar."
+  }
  },
  {
   "ud": [
@@ -295,7 +399,11 @@ CAMPUS.recursos.rrsv = [
   "tipo": "apuntes",
   "titulo": "Manual de estudio: el vehículo como equipo de trabajo",
   "detalle": "Apuntes",
-  "archivo": "recursos/rrsv/ra2-manual-estudio.pdf"
+  "archivo": "recursos/rrsv/ra2-manual-estudio.pdf",
+  "autoria": {
+   "aut": "P",
+   "herr": "Sin confirmar: los datos del archivo apuntan a un asistente de IA"
+  }
  },
  {
   "ud": [
@@ -306,7 +414,10 @@ CAMPUS.recursos.rrsv = [
   "tipo": "apuntes",
   "titulo": "El vehículo y la tecnología de flotas",
   "detalle": "Unidad completa del RA 2",
-  "archivo": "recursos/rrsv/ra2-unidad-completa.pdf"
+  "archivo": "recursos/rrsv/ra2-unidad-completa.pdf",
+  "autoria": {
+   "aut": "P"
+  }
  },
  {
   "ud": [
@@ -317,7 +428,11 @@ CAMPUS.recursos.rrsv = [
   "tipo": "casos",
   "titulo": "Casos resueltos del RA 2",
   "detalle": "Para estudiar con ejemplos",
-  "archivo": "recursos/rrsv/ra2-casos-resueltos.pdf"
+  "archivo": "recursos/rrsv/ra2-casos-resueltos.pdf",
+  "autoria": {
+   "aut": "P",
+   "herr": "Sin confirmar: los datos del archivo apuntan a un asistente de IA"
+  }
  },
  {
   "ud": 3,
@@ -325,7 +440,11 @@ CAMPUS.recursos.rrsv = [
   "tipo": "actividad",
   "titulo": "Auditoría de sistemas ADAS en flotas",
   "detalle": "Plantilla",
-  "archivo": "recursos/rrsv/ud3-auditoria-adas.pdf"
+  "archivo": "recursos/rrsv/ud3-auditoria-adas.pdf",
+  "autoria": {
+   "aut": "P",
+   "herr": "Sin confirmar: los datos del archivo apuntan a un asistente de IA"
+  }
  },
  {
   "ud": 3,
@@ -333,7 +452,11 @@ CAMPUS.recursos.rrsv = [
   "tipo": "video",
   "titulo": "El vehículo como equipo de trabajo",
   "detalle": "Vídeo",
-  "archivo": "recursos/rrsv/ud3-vehiculo-equipo.mp4"
+  "archivo": "recursos/rrsv/ud3-vehiculo-equipo.mp4",
+  "autoria": {
+   "aut": "P",
+   "herr": "Herramienta de Google (probablemente NotebookLM), sin confirmar"
+  }
  },
  {
   "ud": 3,
@@ -341,7 +464,11 @@ CAMPUS.recursos.rrsv = [
   "tipo": "infografia",
   "titulo": "Revisión del vehículo: neumáticos",
   "detalle": "Imagen",
-  "archivo": "recursos/rrsv/ud3-revision-neumaticos.jpg"
+  "archivo": "recursos/rrsv/ud3-revision-neumaticos.jpg",
+  "autoria": {
+   "aut": "C",
+   "herr": "ChatGPT (OpenAI)"
+  }
  },
  {
   "ud": 3,
@@ -349,7 +476,11 @@ CAMPUS.recursos.rrsv = [
   "tipo": "infografia",
   "titulo": "Revisión del vehículo: lista de comprobación",
   "detalle": "Imagen",
-  "archivo": "recursos/rrsv/ud3-revision-checklist.jpg"
+  "archivo": "recursos/rrsv/ud3-revision-checklist.jpg",
+  "autoria": {
+   "aut": "C",
+   "herr": "ChatGPT (OpenAI)"
+  }
  },
  {
   "ud": [
@@ -361,7 +492,15 @@ CAMPUS.recursos.rrsv = [
   "titulo": "Centro de Control: Misión RA 2",
   "detalle": "Supervisa la flota desde el centro de control y resuelve las incidencias.",
   "archivo": "recursos/rrsv/juegos/centro-control/index.html",
-  "imagen": "img/juegos/centro-control.svg"
+  "imagen": "img/juegos/centro-control.svg",
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic)",
+   "lic": "consultar",
+   "motivo": "La autora está revisando qué licencia corresponde a este recurso.",
+   "resp": "Carmen Gálvez Extremera: diseño pedagógico, encargo y revisión",
+   "ia": "Sí: programación y desarrollo técnico con Claude (Anthropic)"
+  }
  },
  {
   "ud": 5,
@@ -369,7 +508,10 @@ CAMPUS.recursos.rrsv = [
   "tipo": "apuntes",
   "titulo": "Tema 5 · La vía y las rutas seguras",
   "detalle": "Apuntes de la unidad",
-  "archivo": "recursos/rrsv/ud5-tema.pdf"
+  "archivo": "recursos/rrsv/ud5-tema.pdf",
+  "autoria": {
+   "aut": "P"
+  }
  },
  {
   "ud": 6,
@@ -377,7 +519,10 @@ CAMPUS.recursos.rrsv = [
   "tipo": "apuntes",
   "titulo": "Tema 6 · Normativa y responsabilidades",
   "detalle": "Apuntes de la unidad",
-  "archivo": "recursos/rrsv/ud6-tema.pdf"
+  "archivo": "recursos/rrsv/ud6-tema.pdf",
+  "autoria": {
+   "aut": "P"
+  }
  },
  {
   "ud": 7,
@@ -385,7 +530,10 @@ CAMPUS.recursos.rrsv = [
   "tipo": "apuntes",
   "titulo": "Tema 7 · Investigación de accidentes",
   "detalle": "Apuntes de la unidad",
-  "archivo": "recursos/rrsv/ud7-tema.pdf"
+  "archivo": "recursos/rrsv/ud7-tema.pdf",
+  "autoria": {
+   "aut": "P"
+  }
  },
  {
   "ud": 8,
@@ -393,7 +541,10 @@ CAMPUS.recursos.rrsv = [
   "tipo": "apuntes",
   "titulo": "Tema 8 · Reconstrucción e informe pericial",
   "detalle": "Apuntes de la unidad",
-  "archivo": "recursos/rrsv/ud8-tema.pdf"
+  "archivo": "recursos/rrsv/ud8-tema.pdf",
+  "autoria": {
+   "aut": "P"
+  }
  },
  {
   "ud": 9,
@@ -401,6 +552,9 @@ CAMPUS.recursos.rrsv = [
   "tipo": "apuntes",
   "titulo": "Tema 9 · Gestión de la seguridad vial",
   "detalle": "Apuntes de la unidad",
-  "archivo": "recursos/rrsv/ud9-tema.pdf"
+  "archivo": "recursos/rrsv/ud9-tema.pdf",
+  "autoria": {
+   "aut": "P"
+  }
  }
 ];

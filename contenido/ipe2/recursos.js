@@ -7,7 +7,12 @@ CAMPUS.recursos.ipe2 = [
   "tipo": "canva",
   "titulo": "Primera sesión · Del aula al empleo",
   "detalle": "Presentación en Canva",
-  "enlace": "https://www.canva.com/design/DAHUm9pYbGU/view"
+  "enlace": "https://www.canva.com/design/DAHUm9pYbGU/view",
+  "autoria": {
+   "aut": "canva",
+   "herr": "Canva",
+   "terceros": "Los elementos gráficos de Canva tienen su propia licencia."
+  }
  },
  {
   "ud": 0,
@@ -15,7 +20,11 @@ CAMPUS.recursos.ipe2 = [
   "tipo": "infografia",
   "titulo": "El módulo de un vistazo",
   "detalle": "Infografía resumen",
-  "archivo": "recursos/ipe2/infografia-modulo.jpg"
+  "archivo": "recursos/ipe2/infografia-modulo.jpg",
+  "autoria": {
+   "aut": "C",
+   "herr": "ChatGPT (OpenAI)"
+  }
  },
  {
   "ud": 1,
@@ -23,7 +32,11 @@ CAMPUS.recursos.ipe2 = [
   "tipo": "video",
   "titulo": "Del aula al empleo",
   "detalle": "Vídeo",
-  "archivo": "recursos/ipe2/ud1-del-aula-al-empleo.mp4"
+  "archivo": "recursos/ipe2/ud1-del-aula-al-empleo.mp4",
+  "autoria": {
+   "aut": "P",
+   "herr": "Herramienta de Google (probablemente NotebookLM), sin confirmar"
+  }
  },
  {
   "ud": 1,
@@ -31,7 +44,11 @@ CAMPUS.recursos.ipe2 = [
   "tipo": "video",
   "titulo": "Entrevista 10/10",
   "detalle": "Vídeo",
-  "archivo": "recursos/ipe2/ud1-entrevista-10.mp4"
+  "archivo": "recursos/ipe2/ud1-entrevista-10.mp4",
+  "autoria": {
+   "aut": "P",
+   "herr": "Herramienta de Google (probablemente NotebookLM), sin confirmar"
+  }
  },
  {
   "ud": 1,
@@ -41,7 +58,15 @@ CAMPUS.recursos.ipe2 = [
   "detalle": "Recurso completo: 10 módulos, actividades y tu dossier de empleabilidad",
   "enlace": "recursos/ipe2/busqueda-activa/index.html",
   "ce": "a, b, c, d",
-  "claude": true
+  "claude": true,
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic)",
+   "lic": "consultar",
+   "motivo": "Por decisión de la autora, este recurso no se publica con licencia Creative Commons.",
+   "resp": "Carmen Gálvez Extremera: autora y responsable del diseño pedagógico",
+   "ia": "Sí: desarrollo técnico y elaboración de contenidos con asistencia de inteligencia artificial"
+  }
  },
  {
   "ud": 1,
@@ -51,7 +76,15 @@ CAMPUS.recursos.ipe2 = [
   "detalle": "Cinco entrevistadores y preguntas que cambian en cada sesión",
   "enlace": "recursos/ipe2/busqueda-activa/index.html#/entrevista",
   "ce": "a, c",
-  "claude": true
+  "claude": true,
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic)",
+   "lic": "consultar",
+   "motivo": "Por decisión de la autora, este recurso no se publica con licencia Creative Commons.",
+   "resp": "Carmen Gálvez Extremera: autora y responsable del diseño pedagógico",
+   "ia": "Sí: desarrollo técnico y elaboración de contenidos con asistencia de inteligencia artificial"
+  }
  },
  {
   "ud": 1,
@@ -61,7 +94,15 @@ CAMPUS.recursos.ipe2 = [
   "detalle": "Escape room: recorre seis salas y consigue el puesto antes de que se cierre el proceso de selección.",
   "enlace": "recursos/ipe2/busqueda-activa/index.html#/escape",
   "imagen": "img/juegos/la-ultima-vacante.svg",
-  "claude": true
+  "claude": true,
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic)",
+   "lic": "consultar",
+   "motivo": "Por decisión de la autora, este recurso no se publica con licencia Creative Commons.",
+   "resp": "Carmen Gálvez Extremera: autora y responsable del diseño pedagógico",
+   "ia": "Sí: desarrollo técnico y elaboración de contenidos con asistencia de inteligencia artificial"
+  }
  },
  {
   "ud": 4,
@@ -69,7 +110,11 @@ CAMPUS.recursos.ipe2 = [
   "tipo": "presentacion",
   "titulo": "El cliente antes que la idea",
   "detalle": "Presentación de la unidad",
-  "archivo": "recursos/ipe2/ud4-cliente-y-idea.pdf"
+  "archivo": "recursos/ipe2/ud4-cliente-y-idea.pdf",
+  "autoria": {
+   "aut": "C",
+   "herr": "ChatGPT (OpenAI)"
+  }
  },
  {
   "ud": 4,
@@ -78,7 +123,16 @@ CAMPUS.recursos.ipe2 = [
   "titulo": "Emprende o Fracasa",
   "detalle": "Entrevista a posibles clientes y descubre si tu idea resuelve un problema real.",
   "archivo": "recursos/ipe2/juegos/emprende-o-fracasa/index.html",
-  "imagen": "img/juegos/emprende-o-fracasa.svg"
+  "imagen": "img/juegos/emprende-o-fracasa.svg",
+  "autoria": {
+   "aut": "B",
+   "herr": "Asistente de IA sin confirmar",
+   "lic": "consultar",
+   "terceros": "Incluye las librerías Phaser, React y jsPDF (licencia MIT), con sus avisos de licencia.",
+   "motivo": "La autora está revisando qué licencia corresponde a este recurso.",
+   "resp": "Carmen Gálvez Extremera: diseño pedagógico, encargo y revisión",
+   "ia": "Sí: herramienta sin confirmar"
+  }
  },
  {
   "ud": 4,
@@ -87,7 +141,15 @@ CAMPUS.recursos.ipe2 = [
   "titulo": "Expediente Emprende",
   "detalle": "Investiga las pistas y valida la idea de negocio antes de lanzarla.",
   "archivo": "recursos/ipe2/juegos/expediente-emprende/index.html",
-  "imagen": "img/juegos/expediente-emprende.svg"
+  "imagen": "img/juegos/expediente-emprende.svg",
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic)",
+   "lic": "consultar",
+   "motivo": "La autora está revisando qué licencia corresponde a este recurso.",
+   "resp": "Carmen Gálvez Extremera: diseño pedagógico, encargo y revisión",
+   "ia": "Sí: programación y desarrollo técnico con Claude (Anthropic)"
+  }
  },
  {
   "ud": 5,
@@ -95,7 +157,10 @@ CAMPUS.recursos.ipe2 = [
   "tipo": "presentacion",
   "titulo": "El entorno y la competencia",
   "detalle": "Presentación de la unidad",
-  "archivo": "recursos/ipe2/ud5-entorno-competencia.pdf"
+  "archivo": "recursos/ipe2/ud5-entorno-competencia.pdf",
+  "autoria": {
+   "aut": "P"
+  }
  },
  {
   "ud": 5,
@@ -103,7 +168,12 @@ CAMPUS.recursos.ipe2 = [
   "tipo": "presentacion",
   "titulo": "El entorno y la competencia (RA 4)",
   "detalle": "Presentación ampliada",
-  "archivo": "recursos/ipe2/ud5-entorno-competencia-ra4.pdf"
+  "archivo": "recursos/ipe2/ud5-entorno-competencia-ra4.pdf",
+  "autoria": {
+   "aut": "C",
+   "herr": "Asistente de IA sin identificar (presentación generada por programa)",
+   "terceros": "7 fotos de Unsplash, con licencia Unsplash y acreditadas en la propia presentación."
+  }
  },
  {
   "ud": 5,
@@ -120,7 +190,12 @@ CAMPUS.recursos.ipe2 = [
     "t": "DAFO · Administración y Finanzas",
     "archivo": "recursos/ipe2/ud5-dafo-administracion-finanzas.docx"
    }
-  ]
+  ],
+  "autoria": {
+   "aut": "B",
+   "herr": "Asistente de IA (documento generado por programa), con edición de la autora",
+   "lic": "cc-by"
+  }
  },
  {
   "ud": 5,
@@ -129,7 +204,16 @@ CAMPUS.recursos.ipe2 = [
   "titulo": "Empresa Life",
   "detalle": "Dirige tu empresa día a día: analiza el entorno y responde a la competencia.",
   "archivo": "recursos/ipe2/juegos/empresa-life/index.html",
-  "imagen": "img/juegos/empresa-life.svg"
+  "imagen": "img/juegos/empresa-life.svg",
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic)",
+   "lic": "consultar",
+   "terceros": "Usa las tipografías Inter y Sora (licencia SIL Open Font License).",
+   "motivo": "La autora está revisando qué licencia corresponde a este recurso.",
+   "resp": "Carmen Gálvez Extremera: diseño pedagógico, encargo y revisión",
+   "ia": "Sí: programación y desarrollo técnico con Claude (Anthropic)"
+  }
  },
  {
   "ud": 5,
@@ -138,7 +222,15 @@ CAMPUS.recursos.ipe2 = [
   "titulo": "Misión Empresa: el desafío estratégico",
   "detalle": "Un reto por equipos para tomar decisiones estratégicas con PESTEL, Porter y DAFO.",
   "archivo": "recursos/ipe2/juegos/mision-empresa/index.html",
-  "imagen": "img/juegos/mision-empresa.svg"
+  "imagen": "img/juegos/mision-empresa.svg",
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic)",
+   "lic": "consultar",
+   "motivo": "La autora está revisando qué licencia corresponde a este recurso.",
+   "resp": "Carmen Gálvez Extremera: diseño pedagógico, encargo y revisión",
+   "ia": "Sí: programación y desarrollo técnico con Claude (Anthropic)"
+  }
  },
  {
   "ud": 5,
@@ -146,7 +238,15 @@ CAMPUS.recursos.ipe2 = [
   "tipo": "actividad",
   "titulo": "Guía del alumnado · Misión Empresa",
   "detalle": "Cómo se juega y qué tenéis que entregar",
-  "archivo": "recursos/ipe2/juegos/mision-empresa/guia-alumnado.html"
+  "archivo": "recursos/ipe2/juegos/mision-empresa/guia-alumnado.html",
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic)",
+   "lic": "consultar",
+   "motivo": "La autora está revisando qué licencia corresponde a este recurso.",
+   "resp": "Carmen Gálvez Extremera: diseño pedagógico, encargo y revisión",
+   "ia": "Sí: programación y desarrollo técnico con Claude (Anthropic)"
+  }
  },
  {
   "ud": 6,
@@ -154,7 +254,11 @@ CAMPUS.recursos.ipe2 = [
   "tipo": "comic",
   "titulo": "Misión: Marketing",
   "detalle": "Cómic",
-  "archivo": "recursos/ipe2/ud6-mision-marketing.pdf"
+  "archivo": "recursos/ipe2/ud6-mision-marketing.pdf",
+  "autoria": {
+   "aut": "C",
+   "herr": "NotebookLM (Google)"
+  }
  },
  {
   "ud": 6,
@@ -163,7 +267,16 @@ CAMPUS.recursos.ipe2 = [
   "titulo": "HYPE CITY",
   "detalle": "Lanzad por equipos la campaña de marketing de vuestra marca en la ciudad.",
   "archivo": "recursos/ipe2/juegos/hype-city/index.html",
-  "imagen": "img/juegos/hype-city.svg"
+  "imagen": "img/juegos/hype-city.svg",
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic)",
+   "lic": "consultar",
+   "terceros": "Usa las tipografías Inter y Sora (licencia SIL Open Font License).",
+   "motivo": "La autora está revisando qué licencia corresponde a este recurso.",
+   "resp": "Carmen Gálvez Extremera: diseño pedagógico, encargo y revisión",
+   "ia": "Sí: programación y desarrollo técnico con Claude (Anthropic)"
+  }
  },
  {
   "ud": 6,
@@ -172,6 +285,13 @@ CAMPUS.recursos.ipe2 = [
   "titulo": "El rescate del puesto",
   "detalle": "Prueba práctica individual de 20 minutos: rescata un negocio que reabre en una feria (4 P, atención al cliente y prototipo).",
   "archivo": "recursos/ipe2/juegos/rescate-del-puesto/index.html",
-  "imagen": "img/juegos/rescate-del-puesto.svg"
+  "imagen": "img/juegos/rescate-del-puesto.svg",
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic)",
+   "lic": "cc-by",
+   "resp": "Carmen Gálvez Extremera: diseño pedagógico, encargo y revisión",
+   "ia": "Sí: programación y desarrollo técnico con Claude (Anthropic)"
+  }
  }
 ];
