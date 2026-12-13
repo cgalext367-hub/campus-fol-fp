@@ -105,6 +105,42 @@ CAMPUS.recursos.ipe2 = [
   }
  },
  {
+  "ud": 2,
+  "apartado": "practica",
+  "tipo": "actividad",
+  "titulo": "Taller de comunicación profesional",
+  "detalle": "La comunicación como soft skill: charla, correos e informe con casos de tu ciclo",
+  "enlace": "recursos/ipe2/comunicacion/index.html",
+  "ce": "c",
+  "claude": true,
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic)",
+   "lic": "consultar",
+   "motivo": "Por ahora, este recurso no se publica con licencia Creative Commons.",
+   "resp": "Carmen Gálvez Extremera: dirección, selección y revisión, a partir de su programación didáctica",
+   "ia": "Sí: recurso elaborado con inteligencia artificial (Claude, de Anthropic)"
+  }
+ },
+ {
+  "ud": 3,
+  "apartado": "practica",
+  "tipo": "actividad",
+  "titulo": "Reto de innovación digital",
+  "detalle": "En equipo: fuentes fiables, tablero colaborativo, IA responsable y un prototipo",
+  "enlace": "recursos/ipe2/reto-digital/index.html",
+  "ce": "e",
+  "claude": true,
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic)",
+   "lic": "consultar",
+   "motivo": "Por ahora, este recurso no se publica con licencia Creative Commons.",
+   "resp": "Carmen Gálvez Extremera: dirección, selección y revisión, a partir de su programación didáctica",
+   "ia": "Sí: recurso elaborado con inteligencia artificial (Claude, de Anthropic)"
+  }
+ },
+ {
   "ud": 4,
   "apartado": "presentacion",
   "tipo": "presentacion",
@@ -286,6 +322,24 @@ CAMPUS.recursos.ipe2 = [
    "lic": "cc-by",
    "resp": "Carmen Gálvez Extremera: diseño pedagógico, encargo y revisión",
    "ia": "Sí: programación y desarrollo técnico con Claude (Anthropic)"
+  }
+ },
+ {
+  "ud": 7,
+  "apartado": "practica",
+  "tipo": "actividad",
+  "titulo": "Tecnología y cambio del modelo productivo",
+  "detalle": "Dos casos de tu sector, un debate y tu reflexión escrita",
+  "enlace": "recursos/ipe2/tecnologia-modelo-productivo/index.html",
+  "ce": "c",
+  "claude": true,
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic)",
+   "lic": "consultar",
+   "motivo": "Por ahora, este recurso no se publica con licencia Creative Commons.",
+   "resp": "Carmen Gálvez Extremera: dirección, selección y revisión, a partir de su programación didáctica",
+   "ia": "Sí: recurso elaborado con inteligencia artificial (Claude, de Anthropic)"
   }
  }
 ];

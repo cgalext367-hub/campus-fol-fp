@@ -203,5 +203,41 @@ CAMPUS.recursos.ipe1 = [
    "aut": "educaplay",
    "herr": "Educaplay"
   }
+ },
+ {
+  "ud": 8,
+  "apartado": "practica",
+  "tipo": "actividad",
+  "titulo": "Cuaderno de autoorientación",
+  "detalle": "Tus hard skills y soft skills, tu línea de vida, tus expectativas y tus itinerarios formativos",
+  "enlace": "recursos/ipe1/autoorientacion/index.html",
+  "ce": "g, h, i",
+  "claude": true,
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic)",
+   "lic": "consultar",
+   "motivo": "Por ahora, este recurso no se publica con licencia Creative Commons.",
+   "resp": "Carmen Gálvez Extremera: dirección, selección y revisión, a partir de su programación didáctica",
+   "ia": "Sí: recurso elaborado con inteligencia artificial (Claude, de Anthropic)"
+  }
+ },
+ {
+  "ud": 9,
+  "apartado": "practica",
+  "tipo": "actividad",
+  "titulo": "Taller: tu entorno personal de aprendizaje",
+  "detalle": "Configura tu entorno, justifícalo y conviértelo en tu plan de desarrollo individual",
+  "enlace": "recursos/ipe1/entorno-aprendizaje/index.html",
+  "ce": "d, f, i",
+  "claude": true,
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic)",
+   "lic": "consultar",
+   "motivo": "Por ahora, este recurso no se publica con licencia Creative Commons.",
+   "resp": "Carmen Gálvez Extremera: dirección, selección y revisión, a partir de su programación didáctica",
+   "ia": "Sí: recurso elaborado con inteligencia artificial (Claude, de Anthropic)"
+  }
  }
 ];

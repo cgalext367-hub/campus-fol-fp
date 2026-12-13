@@ -86,7 +86,7 @@ La tabla se genera a partir del catálogo (`herramientas/recursos_def.py`, fuera
 
 <!-- tabla-recursos:inicio (la escribe herramientas/copiar_recursos.py) -->
 
-Recursos publicados: 86. CC BY 4.0: 19; Consultar condiciones: 61; Condiciones de Canva: 3; Condiciones de Educaplay: 3.
+Recursos publicados: 91. CC BY 4.0: 19; Consultar condiciones: 66; Condiciones de Canva: 3; Condiciones de Educaplay: 3.
 
 En «Observaciones» solo aparecen las piezas de terceros y los motivos propios de cada recurso. Los recursos generados con IA o pendientes de clasificar no llevan licencia general por su tipo de autoría.
 
@@ -108,6 +108,8 @@ En «Observaciones» solo aparecen las piezas de terceros y los motivos propios 
 | 5 | Firma o Fracasa | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es) | — |
 | 5 | Misión Contrato: Código Laboral | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es) | — |
 | 6 | Salario y nómina | Recurso creado con Educaplay | Educaplay | Condiciones de Educaplay | — |
+| 8 | Cuaderno de autoorientación | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | Consultar condiciones | Por ahora, este recurso no se publica con licencia Creative Commons. |
+| 9 | Taller: tu entorno personal de aprendizaje | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | Consultar condiciones | Por ahora, este recurso no se publica con licencia Creative Commons. |
 
 ### IPE II
 
@@ -120,6 +122,8 @@ En «Observaciones» solo aparecen las piezas de terceros y los motivos propios 
 | 1 | Búsqueda activa de empleo | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | Consultar condiciones | Por decisión de la autora, este recurso no se publica con licencia Creative Commons. |
 | 1 | Simulador de entrevista | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | Consultar condiciones | Por decisión de la autora, este recurso no se publica con licencia Creative Commons. |
 | 1 | La última vacante | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | Consultar condiciones | Por decisión de la autora, este recurso no se publica con licencia Creative Commons. |
+| 2 | Taller de comunicación profesional | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | Consultar condiciones | Por ahora, este recurso no se publica con licencia Creative Commons. |
+| 3 | Reto de innovación digital | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | Consultar condiciones | Por ahora, este recurso no se publica con licencia Creative Commons. |
 | 4 | El cliente antes que la idea | Recurso generado mediante IA con supervisión o dirección humana | ChatGPT (OpenAI) | Consultar condiciones | — |
 | 4 | Emprende o Fracasa | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es) | Incluye las librerías Phaser, React y jsPDF (licencia MIT), con sus avisos de licencia. |
 | 4 | Expediente Emprende | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es) | — |
@@ -132,6 +136,7 @@ En «Observaciones» solo aparecen las piezas de terceros y los motivos propios 
 | 6 | Misión: Marketing | Recurso generado mediante IA con supervisión o dirección humana | NotebookLM (Google) | Consultar condiciones | — |
 | 6 | HYPE CITY | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es) | Usa las tipografías Inter y Sora (licencia SIL Open Font License). |
 | 6 | El rescate del puesto | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es) | — |
+| 7 | Tecnología y cambio del modelo productivo | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | Consultar condiciones | Por ahora, este recurso no se publica con licencia Creative Commons. |
 
 ### Sostenibilidad
 
