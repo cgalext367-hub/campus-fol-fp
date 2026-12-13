@@ -34,6 +34,36 @@ CAMPUS.recursos.ipe2 = [
   "archivo": "recursos/ipe2/ud1-entrevista-10.mp4"
  },
  {
+  "ud": 1,
+  "apartado": "aprende",
+  "tipo": "actividad",
+  "titulo": "Búsqueda activa de empleo",
+  "detalle": "Recurso completo: 10 módulos, actividades y tu dossier de empleabilidad",
+  "enlace": "recursos/ipe2/busqueda-activa/index.html",
+  "ce": "a, b, c, d",
+  "claude": true
+ },
+ {
+  "ud": 1,
+  "apartado": "practica",
+  "tipo": "actividad",
+  "titulo": "Simulador de entrevista",
+  "detalle": "Cinco entrevistadores y preguntas que cambian en cada sesión",
+  "enlace": "recursos/ipe2/busqueda-activa/index.html#/entrevista",
+  "ce": "a, c",
+  "claude": true
+ },
+ {
+  "ud": 1,
+  "apartado": "juega",
+  "tipo": "juego",
+  "titulo": "La última vacante",
+  "detalle": "Escape room: recorre seis salas y consigue el puesto antes de que se cierre el proceso de selección.",
+  "enlace": "recursos/ipe2/busqueda-activa/index.html#/escape",
+  "imagen": "img/juegos/la-ultima-vacante.svg",
+  "claude": true
+ },
+ {
   "ud": 4,
   "apartado": "presentacion",
   "tipo": "presentacion",
