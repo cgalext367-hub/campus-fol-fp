@@ -86,7 +86,7 @@ La tabla se genera a partir del catálogo (`herramientas/recursos_def.py`, fuera
 
 <!-- tabla-recursos:inicio (la escribe herramientas/copiar_recursos.py) -->
 
-Recursos publicados: 86. CC BY 4.0: 15; Consultar condiciones: 65; Condiciones de Canva: 3; Condiciones de Educaplay: 3.
+Recursos publicados: 86. CC BY 4.0: 19; Consultar condiciones: 61; Condiciones de Canva: 3; Condiciones de Educaplay: 3.
 
 En «Observaciones» solo aparecen las piezas de terceros y los motivos propios de cada recurso. Los recursos generados con IA o pendientes de clasificar no llevan licencia general por su tipo de autoría.
 
@@ -105,7 +105,7 @@ En «Observaciones» solo aparecen las piezas de terceros y los motivos propios 
 | 5 | Radiografía de tu contrato | Recurso generado mediante IA con supervisión o dirección humana | NotebookLM (Google) | Consultar condiciones | — |
 | 5 | El contrato de trabajo | Recurso generado mediante IA con supervisión o dirección humana | NotebookLM (Google) | Consultar condiciones | — |
 | 5 | Ruleta de palabras: los contratos laborales | Recurso creado con Educaplay | Educaplay | Condiciones de Educaplay | — |
-| 5 | Firma o Fracasa | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | Consultar condiciones | — |
+| 5 | Firma o Fracasa | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es) | — |
 | 5 | Misión Contrato: Código Laboral | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es) | — |
 | 6 | Salario y nómina | Recurso creado con Educaplay | Educaplay | Condiciones de Educaplay | — |
 
@@ -121,8 +121,8 @@ En «Observaciones» solo aparecen las piezas de terceros y los motivos propios 
 | 1 | Simulador de entrevista | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | Consultar condiciones | Por decisión de la autora, este recurso no se publica con licencia Creative Commons. |
 | 1 | La última vacante | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | Consultar condiciones | Por decisión de la autora, este recurso no se publica con licencia Creative Commons. |
 | 4 | El cliente antes que la idea | Recurso generado mediante IA con supervisión o dirección humana | ChatGPT (OpenAI) | Consultar condiciones | — |
-| 4 | Emprende o Fracasa | Creación de Carmen Gálvez Extremera con asistencia de IA | Asistente de IA sin confirmar | Consultar condiciones | Incluye las librerías Phaser, React y jsPDF (licencia MIT), con sus avisos de licencia. |
-| 4 | Expediente Emprende | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | Consultar condiciones | — |
+| 4 | Emprende o Fracasa | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es) | Incluye las librerías Phaser, React y jsPDF (licencia MIT), con sus avisos de licencia. |
+| 4 | Expediente Emprende | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es) | — |
 | 5 | El entorno y la competencia | Pendiente de clasificar | — | Consultar condiciones | — |
 | 5 | El entorno y la competencia (RA 4) | Recurso generado mediante IA con supervisión o dirección humana | Asistente de IA sin identificar (presentación generada por programa) | Consultar condiciones | 7 fotos de Unsplash, con licencia Unsplash y acreditadas en la propia presentación. |
 | 5 | Ejercicios DAFO | Creación de Carmen Gálvez Extremera con asistencia de IA | Asistente de IA (documento generado por programa), con edición de la autora | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es) | — |
@@ -194,7 +194,7 @@ En «Observaciones» solo aparecen las piezas de terceros y los motivos propios 
 | 3 | El vehículo como equipo de trabajo | Pendiente de clasificar | Herramienta de Google (probablemente NotebookLM), sin confirmar | Consultar condiciones | — |
 | 3 | Revisión del vehículo: neumáticos | Recurso generado mediante IA con supervisión o dirección humana | ChatGPT (OpenAI) | Consultar condiciones | — |
 | 3 | Revisión del vehículo: lista de comprobación | Recurso generado mediante IA con supervisión o dirección humana | ChatGPT (OpenAI) | Consultar condiciones | — |
-| 3 y 4 | Centro de Control: Misión RA 2 | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | Consultar condiciones | — |
+| 3 y 4 | Centro de Control: Misión RA 2 | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es) | — |
 | 5 | Tema 5 · La vía y las rutas seguras | Pendiente de clasificar | — | Consultar condiciones | — |
 | 6 | Tema 6 · Normativa y responsabilidades | Pendiente de clasificar | — | Consultar condiciones | — |
 | 7 | Tema 7 · Investigación de accidentes | Pendiente de clasificar | — | Consultar condiciones | — |

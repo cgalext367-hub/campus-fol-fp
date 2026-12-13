@@ -126,12 +126,11 @@ CAMPUS.recursos.ipe2 = [
   "imagen": "img/juegos/emprende-o-fracasa.svg",
   "autoria": {
    "aut": "B",
-   "herr": "Asistente de IA sin confirmar",
-   "lic": "consultar",
+   "herr": "Claude (Anthropic)",
+   "lic": "cc-by",
    "terceros": "Incluye las librerías Phaser, React y jsPDF (licencia MIT), con sus avisos de licencia.",
-   "motivo": "La autora está revisando qué licencia corresponde a este recurso.",
    "resp": "Carmen Gálvez Extremera: diseño pedagógico, encargo y revisión",
-   "ia": "Sí: herramienta sin confirmar"
+   "ia": "Sí: programación y desarrollo técnico con Claude (Anthropic)"
   }
  },
  {
@@ -145,8 +144,7 @@ CAMPUS.recursos.ipe2 = [
   "autoria": {
    "aut": "B",
    "herr": "Claude (Anthropic)",
-   "lic": "consultar",
-   "motivo": "La autora está revisando qué licencia corresponde a este recurso.",
+   "lic": "cc-by",
    "resp": "Carmen Gálvez Extremera: diseño pedagógico, encargo y revisión",
    "ia": "Sí: programación y desarrollo técnico con Claude (Anthropic)"
   }

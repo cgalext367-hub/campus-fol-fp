@@ -496,8 +496,7 @@ CAMPUS.recursos.rrsv = [
   "autoria": {
    "aut": "B",
    "herr": "Claude (Anthropic)",
-   "lic": "consultar",
-   "motivo": "La autora está revisando qué licencia corresponde a este recurso.",
+   "lic": "cc-by",
    "resp": "Carmen Gálvez Extremera: diseño pedagógico, encargo y revisión",
    "ia": "Sí: programación y desarrollo técnico con Claude (Anthropic)"
   }

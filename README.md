@@ -150,8 +150,8 @@ los cambios. No se puede presentar el trabajo original como propio ni quitar los
 **Licencias aplicables.**
 - [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es) solo en los materiales originales sobre los que la
   autora tiene derechos suficientes, y solo sobre sus aportaciones. Cada recurso lo indica.
-- Sin licencia general: los recursos generados principalmente con IA, los pendientes de clasificar y los que están en
-  revisión. Sus condiciones deben consultarse.
+- Sin licencia general: los recursos generados principalmente con IA, los pendientes de clasificar y los que, por
+  decisión de la autora, no llevan licencia Creative Commons. Sus condiciones deben consultarse.
 - Condiciones de Canva y de Educaplay en los recursos hechos con esas plataformas.
 - Piezas de terceros: fotos de Unsplash (licencia Unsplash) en algunas presentaciones, tipografías Sora e Inter
   (SIL Open Font License 1.1; ver `fonts/OFL-*.txt`) y librerías Phaser, React y jsPDF (licencia MIT) en
