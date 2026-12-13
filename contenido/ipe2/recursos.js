@@ -164,5 +164,14 @@ CAMPUS.recursos.ipe2 = [
   "detalle": "Lanzad por equipos la campaña de marketing de vuestra marca en la ciudad.",
   "archivo": "recursos/ipe2/juegos/hype-city/index.html",
   "imagen": "img/juegos/hype-city.svg"
+ },
+ {
+  "ud": 6,
+  "apartado": "juega",
+  "tipo": "juego",
+  "titulo": "El rescate del puesto",
+  "detalle": "Prueba práctica individual de 20 minutos: rescata un negocio que reabre en una feria (4 P, atención al cliente y prototipo).",
+  "archivo": "recursos/ipe2/juegos/rescate-del-puesto/index.html",
+  "imagen": "img/juegos/rescate-del-puesto.svg"
  }
 ];

@@ -1,0 +1,1043 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El rescate del puesto</title>
+<meta name="description" content="El rescate del puesto · Prueba práctica individual · IPE II · Unidad 6 El marketing · RA4 (CE h e i)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 26 32 8l24 18v6H8z' fill='%23ff6b4a'/%3E%3Crect x='12' y='32' width='40' height='24' rx='3' fill='%231f2a44'/%3E%3Crect x='26' y='40' width='12' height='16' fill='%23ffc845'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#1f2a44;--ink2:#3d4a66;--ink3:#66718a;--line:#dfe3ec;--paper:#fff;--cream:#fffaf2;--soft:#f3f5f9;--coral:#ff6b4a;--coral-d:#d9472a;--mint:#2bb6a3;--mint-d:#1d8a7b;--sun:#ffc845;--violet:#a066f5;--red:#e5484d;--green:#22a06b;--amber:#b7791f;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--r:16px;--sh:0 14px 34px rgba(15,20,40,.25);--fs:16px}
+:root[data-texto="1"]{--fs:18px}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;font-family:var(--font);font-size:var(--fs);color:var(--ink);background:#26304a;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3,h4{margin:0;line-height:1.15}
+p{margin:0 0 .5em}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+[hidden]{display:none!important}
+#world{position:fixed;inset:0;width:100%;height:100%;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45em;min-height:48px;padding:.6em 1.15em;border-radius:14px;border:0;background:var(--ink);color:#fff;font-weight:700;cursor:pointer;box-shadow:0 4px 10px rgba(15,20,40,.18);transition:transform .1s,filter .15s}
+.btn:hover:not(:disabled){filter:brightness(1.08)}.btn:active:not(:disabled){transform:translateY(1px)}
+.btn:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+.btn.coral{background:var(--coral)}.btn.mint{background:var(--mint)}.btn.sun{background:var(--sun);color:var(--ink)}.btn.light{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.btn.small{min-height:38px;padding:.4em .8em;font-size:.9em}.btn.big{min-height:58px;font-size:1.1em;padding:.7em 1.5em}
+.btn.full{width:100%}
+/* barra superior */
+#top{position:fixed;top:0;left:0;right:0;height:64px;display:flex;align-items:center;gap:14px;padding:0 14px;background:rgba(20,26,44,.92);color:#fff;z-index:20;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#top .brand{font-weight:800;font-size:1.05em;white-space:nowrap}
+#top .case{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:12px;background:rgba(255,255,255,.08);font-weight:700;font-size:.88em;white-space:nowrap}
+#top .goal{flex:1;min-width:0;font-size:.95em;line-height:1.25}
+#top .goal b{color:var(--sun);display:block;font-size:.72em;letter-spacing:.08em;text-transform:uppercase}
+#top .goal span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clock{display:flex;flex-direction:column;align-items:flex-end;font-variant-numeric:tabular-nums;white-space:nowrap}
+.clock .big{font-size:1.5em;font-weight:800;line-height:1}
+.clock .sm{font-size:.74em;opacity:.8}
+.clock.warn .big{color:var(--sun)}.clock.alert .big{color:#ff8f7a}
+.phases{display:flex;gap:4px}
+.phases i{width:34px;height:8px;border-radius:5px;background:rgba(255,255,255,.18)}
+.phases i.d{background:var(--mint)}.phases i.n{background:var(--sun)}
+/* ficha del caso */
+#ficha{position:fixed;top:76px;left:12px;width:300px;bottom:96px;overflow:auto;background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:14px;z-index:15;font-size:.86em}
+#ficha h3{font-size:1.05em;margin:0 0 6px}
+#ficha .k{font-size:.72em;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--ink3);margin:10px 0 2px}
+#ficha .comp{background:var(--soft);border-radius:10px;padding:6px 8px;margin:4px 0}
+#ficha .money{display:grid;grid-template-columns:minmax(115px,1fr) auto;gap:3px 8px;background:var(--soft);border-radius:10px;padding:8px}
+#ficha .money b{text-align:right;font-variant-numeric:tabular-nums;max-width:120px}
+.budget{font-weight:800;padding:6px 10px;border-radius:10px;background:#fff4d6;margin-top:8px;display:flex;justify-content:space-between}
+.budget.over{background:#ffe1dc;color:var(--red)}
+/* panel de tarea */
+#panel{position:fixed;top:76px;right:12px;width:440px;bottom:96px;display:flex;flex-direction:column;background:#fff;border-radius:var(--r);box-shadow:var(--sh);z-index:15;overflow:hidden}
+.ph{padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+.ph .eyebrow{font-size:.72em;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--coral-d)}
+.ph h2{font-size:1.2em;margin:3px 0 0}
+.pb{flex:1;overflow:auto;padding:14px 16px}
+.pf{padding:10px 14px;border-top:1px solid var(--line);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pf .grow{flex:1;font-size:.85em;color:var(--ink3)}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.steps button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:6px 10px;font-weight:700;font-size:.82em;cursor:pointer;min-height:40px}
+.steps button.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.steps button.done{border-color:var(--mint);background:#e2f6f2;color:var(--mint-d)}
+.steps button.done.on{background:var(--mint);color:#fff}
+.steps button:disabled{opacity:.45;cursor:not-allowed}
+.q{font-weight:800;margin:4px 0 8px}
+.hint{font-size:.84em;color:var(--ink3);margin:-2px 0 10px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:.65em .8em;border:2px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;min-height:48px;font-size:.95em}
+.opt:hover:not(:disabled){border-color:var(--ink3)}
+.opt.sel{border-color:var(--ink);background:#eef1f7;box-shadow:inset 0 0 0 1px var(--ink)}
+.opt .lt{flex:none;width:26px;height:26px;border-radius:8px;background:var(--soft);display:grid;place-items:center;font-weight:800;font-size:.8em}
+.opt.sel .lt{background:var(--ink);color:#fff}
+.opt small{display:block;color:var(--ink3)}
+.opt:disabled{cursor:default}
+.layer{font-size:.72em;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:99px;display:inline-block;margin:10px 0 4px}
+.l1{background:#ffe9e2;color:var(--coral-d)}.l2{background:#e2f6f2;color:var(--mint-d)}.l3{background:#efe6ff;color:#6c3fc2}
+.done-box{background:#e2f6f2;border:2px solid #9fdcd0;border-radius:14px;padding:10px 12px;margin:10px 0;font-weight:700;color:var(--mint-d)}
+.info{background:var(--soft);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:.9em}
+.warn-box{background:#fff4d6;border:2px solid #ffe08a;border-radius:12px;padding:8px 12px;margin:8px 0;font-size:.9em}
+/* precio */
+.prices{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pcard{border:2px solid var(--line);border-radius:14px;padding:10px;background:#fff}
+.pcard.sel{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.pcard .pp{font-size:1.6em;font-weight:800}
+.pcard table{width:100%;font-size:.8em;border-collapse:collapse;margin-top:6px}
+.pcard td{padding:2px 0}.pcard td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.pcard .res{font-weight:800}.pos{color:var(--green)}.neg{color:var(--red)}
+.cmp{width:100%;border-collapse:collapse;font-size:.86em;margin:6px 0}
+.cmp th,.cmp td{border-bottom:1px solid var(--line);padding:6px;text-align:left}
+.cmp th{background:var(--soft)}
+/* nav de espacios */
+#nav{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;display:flex;gap:10px;z-index:20}
+#nav button{min-width:150px;min-height:64px;border-radius:18px;border:3px solid transparent;background:rgba(20,26,44,.92);color:#fff;font-weight:800;font-size:1em;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:var(--sh)}
+#nav button span{font-size:1.35em;line-height:1}
+#nav button.on{border-color:var(--sun)}
+#nav button.task::after{content:"Tarea aquí";font-size:.62em;color:var(--sun);font-weight:800}
+/* modal */
+#modal{position:fixed;inset:0;z-index:50;display:none;place-items:center;background:rgba(15,20,40,.62);padding:16px}
+#modal.open{display:grid}
+.mbox{width:min(980px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--cream);border-radius:22px;box-shadow:var(--sh);padding:24px}
+.mbox.narrow{width:min(560px,100%)}
+.mbox h1{font-size:2.1em;letter-spacing:-.02em}
+.mbox h2{font-size:1.35em;margin-bottom:8px}
+.field{display:grid;gap:4px;margin:0 0 12px}
+.field label{font-weight:700;font-size:.9em}
+.field input,.field select{min-height:48px;border-radius:12px;border:2px solid var(--line);padding:0 12px;background:#fff;font-size:1.05em}
+.field input.err{border-color:var(--red)}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.casec{border:3px solid var(--line);border-radius:16px;background:#fff;padding:12px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:4px;min-height:120px}
+.casec.sel{border-color:var(--coral);box-shadow:0 0 0 4px #ffe1d8}
+.casec b{font-size:1.05em}.casec small{color:var(--ink3)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ctrl{display:grid;gap:6px;font-size:.9em}
+.ctrl div{display:flex;gap:8px;align-items:flex-start}
+.ctrl span.ic{flex:none;width:30px;height:30px;border-radius:9px;background:#fff;border:2px solid var(--line);display:grid;place-items:center}
+.tl{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}
+.tl div{background:#fff;border-radius:12px;padding:8px;font-size:.82em;border:2px solid var(--line)}
+.tl b{display:block;color:var(--coral-d)}
+/* toast */
+#toast{position:fixed;left:50%;top:72px;transform:translateX(-50%);z-index:60;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.toast{background:var(--ink);color:#fff;padding:10px 16px;border-radius:14px;box-shadow:var(--sh);font-weight:700;max-width:520px;text-align:center}
+.toast.warn{background:var(--coral)}
+/* informe */
+.rep{background:#fff;border-radius:18px;padding:18px}
+.rep h2{font-size:1.3em}
+.rep .head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.rep .head>div:first-child{flex:1;min-width:300px}
+.nota{font-size:3em;font-weight:900;line-height:1}
+.ces{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}
+.ce{border-radius:14px;padding:12px;border:2px solid var(--line);background:var(--soft)}
+.ce .sc{font-size:1.8em;font-weight:900}
+.st{display:inline-block;font-size:.78em;font-weight:800;padding:3px 10px;border-radius:99px}
+.st.ok{background:#d8f3e6;color:var(--green)}.st.no{background:#ffe1dc;color:var(--red)}.st.na{background:#e7e9ef;color:var(--ink3)}
+table.rt{width:100%;border-collapse:collapse;font-size:.86em;margin:6px 0 12px}
+table.rt th,table.rt td{border-bottom:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}
+table.rt th{background:var(--soft)}
+table.rt td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+.rep h3{font-size:1.05em;margin:14px 0 6px}
+.muted{color:var(--ink3)}.small{font-size:.85em}
+@media (max-width:1180px){ #ficha{width:250px} #panel{width:380px} #nav button{min-width:120px} }
+@media (max-width:900px){ #ficha{display:none} #ficha.show{display:block;z-index:30;bottom:96px} #panel{left:12px;right:12px;width:auto;top:auto;height:52vh;bottom:92px} #top .goal{display:none} .ces{grid-template-columns:1fr} .two{grid-template-columns:1fr} }
+.fbtn{display:none}
+@media (max-width:900px){ .fbtn{display:inline-flex} }
+@media print{
+  html,body{overflow:visible;height:auto;background:#fff}
+  #world,#top,#ficha,#panel,#nav,#toast,.noprint{display:none!important}
+  #modal{position:static;display:block!important;background:none;padding:0}
+  .mbox{max-height:none;box-shadow:none;width:100%;padding:0;background:#fff}
+  .rep{padding:0 6px}
+  .ces{grid-template-columns:repeat(2,1fr)!important}
+  @page{size:A4;margin:12mm}
+  table.rt tr,.ce{break-inside:avoid}
+}
+:root[data-reducido="1"] *{transition:none!important;animation:none!important}
+</style>
+</head>
+<body>
+<canvas id="world" aria-label="Feria en 3D con el puesto: mesa de gestión, mostrador y taller"></canvas>
+<header id="top" hidden></header>
+<aside id="ficha" hidden aria-label="Ficha del caso"></aside>
+<section id="panel" hidden aria-live="polite"></section>
+<nav id="nav" hidden aria-label="Espacios del puesto"></nav>
+<div id="toast" aria-live="polite"></div>
+<div id="modal" role="dialog" aria-modal="true"></div>
+<script>
+
+/* =====================================================================
+   MOTOR 3D LIGERO (canvas 2D, sin librerías)
+   Geometría 3D real en perspectiva: cajas, cilindros y esferas de pocos
+   polígonos, sombreado plano, ordenación por profundidad (pintor),
+   texturas planas para carteles y caras, y avatares articulados.
+   ===================================================================== */
+const E3=(()=>{
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]], sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]], mul=(a,s)=>[a[0]*s,a[1]*s,a[2]*s];
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2], cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const len=a=>Math.hypot(a[0],a[1],a[2]), norm=a=>{const l=len(a)||1;return [a[0]/l,a[1]/l,a[2]/l];};
+const I3=()=>[1,0,0,0,1,0,0,0,1];
+const rx=a=>{const c=Math.cos(a),s=Math.sin(a);return [1,0,0,0,c,-s,0,s,c];};
+const ry=a=>{const c=Math.cos(a),s=Math.sin(a);return [c,0,s,0,1,0,-s,0,c];};
+const rz=a=>{const c=Math.cos(a),s=Math.sin(a);return [c,-s,0,s,c,0,0,0,1];};
+const mm=(A,B)=>{const R=new Array(9);for(let i=0;i<3;i++)for(let j=0;j<3;j++)R[i*3+j]=A[i*3]*B[j]+A[i*3+1]*B[3+j]+A[i*3+2]*B[6+j];return R;};
+const mv=(M,v)=>[M[0]*v[0]+M[1]*v[1]+M[2]*v[2],M[3]*v[0]+M[4]*v[1]+M[5]*v[2],M[6]*v[0]+M[7]*v[1]+M[8]*v[2]];
+const rotE=(r)=>mm(ry(r[1]||0),mm(rx(r[0]||0),rz(r[2]||0)));
+const hex=c=>{c=c.replace("#","");if(c.length===3)c=c.split("").map(x=>x+x).join("");const n=parseInt(c,16);return [n>>16&255,n>>8&255,n&255];};
+const LIGHT=norm([.45,.85,.55]);
+/* ---------- geometría ---------- */
+function face(v,c,o){ const f=Object.assign({v,c},o||{}); f.rgb=c?hex(c):[200,200,200]; return f; }
+function fixOut(f,center){ const n=cross(sub(f.v[1],f.v[0]),sub(f.v[2],f.v[1])); const cen=f.v.reduce((a,p)=>add(a,p),[0,0,0]).map(x=>x/f.v.length); if(dot(n,sub(cen,center))<0) f.v.reverse(); return f; }
+function box(x0,y0,z0,x1,y1,z1,c,o){ o=o||{}; const C=(k,def)=>o[k]||def||c;
+  const F=[];
+  if(!o.noFront) F.push(face([[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]],C("front"),o.texFront?{tex:o.texFront}:null));
+  if(!o.noBack) F.push(face([[x1,y0,z0],[x0,y0,z0],[x0,y1,z0],[x1,y1,z0]],C("back"),o.texBack?{tex:o.texBack}:null));
+  if(!o.noRight) F.push(face([[x1,y0,z1],[x1,y0,z0],[x1,y1,z0],[x1,y1,z1]],C("right")));
+  if(!o.noLeft) F.push(face([[x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0]],C("left")));
+  if(!o.noTop) F.push(face([[x0,y1,z1],[x1,y1,z1],[x1,y1,z0],[x0,y1,z0]],C("top"),o.texTop?{tex:o.texTop}:null));
+  if(o.bottom) F.push(face([[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1]],C("bottom")));
+  return F; }
+function cbox(w,h,d,c,o){ return box(-w/2,0,-d/2,w/2,h,d/2,c,o); }
+function cyl(r,h,seg,c,o){ o=o||{}; const F=[], y0=o.y0||0, top=[], bot=[]; const r1=o.r1!=null?o.r1:r;
+  for(let i=0;i<seg;i++){ const a0=i/seg*Math.PI*2, a1=(i+1)/seg*Math.PI*2;
+    F.push(fixOut(face([[Math.sin(a0)*r,y0,Math.cos(a0)*r],[Math.sin(a1)*r,y0,Math.cos(a1)*r],[Math.sin(a1)*r1,y0+h,Math.cos(a1)*r1],[Math.sin(a0)*r1,y0+h,Math.cos(a0)*r1]],o.side||c),[0,y0+h/2,0]));
+    top.push([Math.sin(a0)*r1,y0+h,Math.cos(a0)*r1]); bot.push([Math.sin(a0)*r,y0,Math.cos(a0)*r]); }
+  if(!o.noTop&&r1>0) F.push(face(top,o.top||c));
+  if(o.bottom) F.push(face(bot.reverse(),c));
+  return F; }
+function sphere(r,lat,lon,c,cy){ cy=cy||0; const F=[];
+  for(let i=0;i<lat;i++){ const t0=i/lat*Math.PI, t1=(i+1)/lat*Math.PI;
+    for(let j=0;j<lon;j++){ const p0=j/lon*Math.PI*2, p1=(j+1)/lon*Math.PI*2;
+      const P=(t,p)=>[r*Math.sin(t)*Math.sin(p),cy+r*Math.cos(t),r*Math.sin(t)*Math.cos(p)];
+      const v=[P(t0,p0),P(t1,p0),P(t1,p1),P(t0,p1)]; const vv=i===0?[v[0],v[1],v[2]]:i===lat-1?[v[0],v[1],v[3]]:v;
+      F.push(fixOut(face(vv,c),[0,cy,0])); } }
+  return F; }
+function quad(p0,p1,p2,p3,c,o){ return face([p0,p1,p2,p3],c,o); }
+function tf(F,pos,rot,sc){ const M=rot?rotE(rot):null, s=sc||1; return F.map(f=>{ const g=Object.assign({},f); g.v=f.v.map(p=>{ let q=[p[0]*s,p[1]*s,p[2]*s]; if(M) q=mv(M,q); return pos?add(q,pos):q; }); return g; }); }
+/* ---------- texturas ---------- */
+function tex(w,h,draw){ const c=document.createElement("canvas"); c.width=w; c.height=h; const t=c.getContext("2d"); draw(t,w,h); c._draw=draw; return c; }
+function retex(c,draw){ const t=c.getContext("2d"); t.setTransform(1,0,0,1,0,0); t.clearRect(0,0,c.width,c.height); (draw||c._draw)(t,c.width,c.height); if(draw) c._draw=draw; }
+/* ---------- nodos (para objetos animados) ---------- */
+function node(o){ return Object.assign({pos:[0,0,0],rot:[0,0,0],sc:1,faces:[],kids:[],vis:true},o); }
+function flatten(n,M,P,out){ if(!n.vis) return; const R=mm(M,rotE(n.rot)), T=add(mv(M,n.pos),P);
+  for(const f of n.faces){ const g={c:f.c,rgb:f.rgb,tex:f.tex,both:f.both,layer:f.layer,alpha:f.alpha,v:f.v.map(p=>add(mv(R,mul(p,n.sc)),T))}; out.push(g); }
+  for(const k of n.kids) flatten(k,R,T,out); }
+/* ---------- render ---------- */
+function shadeRGB(rgb,n,extra){ let s=.58+.42*Math.max(0,dot(n,LIGHT)); if(n[1]>0) s+=.06*n[1]; s*=extra||1; return `rgb(${Math.min(255,rgb[0]*s)|0},${Math.min(255,rgb[1]*s)|0},${Math.min(255,rgb[2]*s)|0})`; }
+function render(ctx,W,H,cam,lists,opts){ opts=opts||{};
+  const f=norm(sub(cam.target,cam.pos)), r=norm(cross(f,[0,1,0])), u=cross(r,f), foc=(opts.vh||H)*.5/Math.tan((cam.fov||50)*Math.PI/360), cx=opts.cx!=null?opts.cx:W/2, cy=opts.cy!=null?opts.cy:H/2;
+  const proj=p=>{ const d=sub(p,cam.pos); const z=dot(d,f); return [cx+dot(d,r)*foc/z, cy-dot(d,u)*foc/z, z]; };
+  const items=[];
+  for(const L of lists) for(const fc of L){ const v=fc.v; const n=norm(cross(sub(v[1],v[0]),sub(v[2],v[1])));
+    if(!fc.both&&dot(n,sub(cam.pos,v[0]))<=0) continue;
+    const P=new Array(v.length); let zs=0, zmax=-1e9, ok=true;
+    for(let i=0;i<v.length;i++){ const p=proj(v[i]); if(p[2]<.25){ ok=false; break; } P[i]=p; zs+=p[2]; if(p[2]>zmax) zmax=p[2]; }
+    if(!ok) continue;
+    items.push({fc,P,n,z:zs/v.length*.7+zmax*.3,layer:fc.layer??1}); }
+  items.sort((a,b)=>a.layer-b.layer||b.z-a.z);
+  for(const it of items){ const P=it.P, fc=it.fc; ctx.beginPath(); ctx.moveTo(P[0][0],P[0][1]); for(let i=1;i<P.length;i++) ctx.lineTo(P[i][0],P[i][1]); ctx.closePath();
+    if(fc.alpha!=null) ctx.globalAlpha=fc.alpha;
+    if(fc.tex&&P.length===4){ ctx.save(); ctx.clip(); const w=fc.tex.width, h=fc.tex.height, p0=P[3], p1=P[2], p3=P[0];
+      const B=opts.dpr||1; ctx.setTransform(B*(p1[0]-p0[0])/w,B*(p1[1]-p0[1])/w,B*(p3[0]-p0[0])/h,B*(p3[1]-p0[1])/h,B*p0[0],B*p0[1]); ctx.drawImage(fc.tex,0,0); ctx.restore(); }
+    else { const col=fc.flat?fc.c:shadeRGB(fc.rgb,it.n); ctx.fillStyle=col; ctx.fill(); ctx.strokeStyle=col; ctx.lineWidth=.6; ctx.stroke(); }
+    if(fc.alpha!=null) ctx.globalAlpha=1; }
+  return proj; }
+return {add,sub,mul,dot,cross,norm,len,rx,ry,rz,mm,mv,rotE,hex,box,cbox,cyl,sphere,quad,tf,tex,retex,node,flatten,render,I3,face};
+})();
+
+/* =====================================================================
+   AVATARES ARTICULADOS
+   Huesos: cadera, torso, cabeza, brazos (hombro-codo) y piernas (cadera-rodilla).
+   Poses: idle, walk, point, compare, test, think, talk, happy, confused, sad, wave, show.
+   ===================================================================== */
+const FACES={};
+function faceTex(kind,skin){ const k=kind+skin; if(FACES[k]) return FACES[k];
+  return FACES[k]=E3.tex(64,64,(t)=>{ t.fillStyle=skin; t.fillRect(0,0,64,64);
+    const eye=(x,y,clos)=>{ t.fillStyle="#1d2433"; if(clos){ t.fillRect(x-5,y,10,2.5); } else { t.beginPath(); t.ellipse(x,y,4,kind==="surprised"?6:5,0,0,Math.PI*2); t.fill(); t.fillStyle="#fff"; t.beginPath(); t.arc(x+1.4,y-1.6,1.3,0,Math.PI*2); t.fill(); } };
+    eye(21,28,kind==="happy"); eye(43,28,kind==="happy");
+    t.strokeStyle="#1d2433"; t.lineWidth=2.6; t.lineCap="round"; t.beginPath();
+    if(kind==="confused"){ t.moveTo(14,18); t.lineTo(27,21); t.moveTo(37,17); t.lineTo(50,15); }
+    else if(kind==="sad"||kind==="worried"){ t.moveTo(15,19); t.lineTo(27,16); t.moveTo(37,16); t.lineTo(49,19); }
+    else if(kind==="angry"){ t.moveTo(15,16); t.lineTo(27,20); t.moveTo(37,20); t.lineTo(49,16); }
+    else { t.moveTo(15,18); t.lineTo(27,17); t.moveTo(37,17); t.lineTo(49,18); }
+    t.stroke(); t.beginPath(); t.lineWidth=3;
+    if(kind==="happy"){ t.fillStyle="#7a2a2a"; t.beginPath(); t.moveTo(20,42); t.quadraticCurveTo(32,58,44,42); t.closePath(); t.fill(); }
+    else if(kind==="sad"||kind==="worried"){ t.moveTo(22,50); t.quadraticCurveTo(32,42,42,50); t.stroke(); }
+    else if(kind==="surprised"){ t.fillStyle="#7a2a2a"; t.beginPath(); t.ellipse(32,47,5,6,0,0,Math.PI*2); t.fill(); }
+    else if(kind==="confused"){ t.moveTo(23,48); t.quadraticCurveTo(30,44,36,49); t.quadraticCurveTo(40,52,43,47); t.stroke(); }
+    else if(kind==="angry"){ t.moveTo(23,49); t.lineTo(41,49); t.stroke(); }
+    else { t.moveTo(23,45); t.quadraticCurveTo(32,50,41,45); t.stroke(); }
+    if(kind==="happy"){ t.fillStyle="rgba(255,120,120,.35)"; t.beginPath(); t.arc(14,38,5,0,7); t.arc(50,38,5,0,7); t.fill(); } }); }
+function makeAvatar(o){
+  const L=Object.assign({skin:"#e9b98f",hair:"#2b1d14",shirt:"#3b6fd4",pants:"#2d3446",shoes:"#1d2433",hairStyle:"short",h:1,acc:null,accC:"#ff6b4a",name:""},o);
+  const B=E3.box, N=E3.node;
+  const root=N({pos:[0,0,0]}), hips=N({pos:[0,.9,0]}), torso=N({}), head=N({pos:[0,.56,0]});
+  torso.faces=B(-.22,0,-.13,.22,.56,.13,L.shirt).concat(B(-.23,.42,-.135,.23,.56,.135,L.shirt));
+  if(L.jacket) torso.faces=torso.faces.concat(B(-.225,.02,.1,-.05,.55,.14,L.jacket),B(.05,.02,.1,.225,.55,.14,L.jacket));
+  head.faces=B(-.15,.05,-.15,.15,.37,.15,L.skin,{noFront:true}).concat([E3.quad([-.15,.05,.15],[.15,.05,.15],[.15,.37,.15],[-.15,.37,.15],L.skin,{tex:faceTex("neutral",L.skin)})]);
+  head.faces=head.faces.concat(B(-.16,.3,-.16,.16,.41,.16,L.hair));
+  if(L.hairStyle==="long") head.faces=head.faces.concat(B(-.165,.05,-.17,.165,.36,-.06,L.hair),B(-.17,.12,-.12,-.14,.36,.12,L.hair),B(.14,.12,-.12,.17,.36,.12,L.hair));
+  if(L.hairStyle==="bun") head.faces=head.faces.concat(E3.tf(E3.sphere(.09,4,6,L.hair),[0,.45,-.08]));
+  if(L.hairStyle==="curly") head.faces=head.faces.concat(E3.tf(E3.sphere(.19,4,7,L.hair),[0,.33,-.02]));
+  if(L.acc==="cap") head.faces=head.faces.concat(B(-.17,.36,-.17,.17,.44,.17,L.accC),B(-.15,.36,.15,.15,.38,.32,L.accC));
+  if(L.acc==="glasses") head.faces=head.faces.concat(B(-.13,.22,.15,-.02,.25,.16,"#1d2433"),B(.02,.22,.15,.13,.25,.16,"#1d2433"));
+  if(L.acc==="headphones") head.faces=head.faces.concat(B(-.18,.14,-.05,-.15,.3,.05,L.accC),B(.15,.14,-.05,.18,.3,.05,L.accC),B(-.18,.4,-.03,.18,.44,.03,L.accC));
+  const arm=(sx)=>{ const sh=N({pos:[sx*.29,.5,0]}), el=N({pos:[0,-.29,0]}); sh.faces=B(-.06,-.3,-.06,.06,0,.06,L.shirt); el.faces=B(-.055,-.26,-.055,.055,0,.055,L.skin).concat(B(-.065,-.33,-.06,.065,-.24,.06,L.skin)); sh.kids.push(el); return [sh,el]; };
+  const leg=(sx)=>{ const th=N({pos:[sx*.11,0,0]}), kn=N({pos:[0,-.44,0]}); th.faces=B(-.085,-.45,-.09,.085,0,.09,L.pants); kn.faces=B(-.08,-.42,-.085,.08,0,.085,L.pants).concat(B(-.085,-.47,-.09,.085,-.4,.17,L.shoes)); th.kids.push(kn); return [th,kn]; };
+  const [shR,elR]=arm(-1), [shL,elL]=arm(1), [thR,knR]=leg(-1), [thL,knL]=leg(1);
+  torso.kids.push(head,shR,shL); hips.kids.push(torso,thR,thL); root.kids.push(hips);
+  root.sc=L.h;
+  const a={L,root,hips,torso,head,shR,elR,shL,elL,thR,knR,thL,knL,x:0,z:0,dir:0,pose:"idle",poseT:0,phase:0,speed:1.5,target:null,path:[],onArrive:null,expr:"neutral",say:null,lookAt:null,seed:Math.random()*10,name:L.name,badge:null};
+  a.setExpr=(k)=>{ if(a.expr===k) return; a.expr=k; head.faces[head.faces.findIndex(f=>f.tex)].tex=faceTex(k,L.skin); };
+  return a; }
+function avWalk(a,x,z,cb){ a.path=[[x,z]]; a.onArrive=cb||null; }
+function avFace(a,x,z){ a.dir=Math.atan2(x-a.x,z-a.z); }
+function avPose(a,p,dur,expr){ a.pose=p; a.poseT=dur||0; a.poseStart=performance.now()/1000; if(expr) a.setExpr(expr); }
+function avSay(a,text,dur){ a.say={text,until:performance.now()/1000+(dur||4)}; }
+function avUpdate(a,dt,t){
+  const R=a; let walking=false;
+  if(R.path.length){ const [tx,tz]=R.path[0]; const dx=tx-R.x, dz=tz-R.z, d=Math.hypot(dx,dz), st=R.speed*dt;
+    if(d<=st||REDUCED()){ R.x=tx; R.z=tz; R.path.shift(); if(!R.path.length&&R.onArrive){ const f=R.onArrive; R.onArrive=null; f(R); } }
+    else { R.x+=dx/d*st; R.z+=dz/d*st; R.dir=Math.atan2(dx,dz); walking=true; R.phase+=dt*R.speed*5.2; } }
+  if(R.poseT>0){ R.poseT-=dt; if(R.poseT<=0){ R.pose="idle"; if(R.expr!=="neutral"&&!R.keepExpr) R.setExpr("neutral"); } }
+  const s=t+R.seed, P=walking?"walk":R.pose;
+  const set=(n,x,y,z)=>{ n.rot[0]=x||0; n.rot[1]=y||0; n.rot[2]=z||0; };
+  set(R.shR,0,0,-.08); set(R.shL,0,0,.08); set(R.elR); set(R.elL); set(R.thR); set(R.thL); set(R.knR); set(R.knL); set(R.head,0,Math.sin(s*.45)*.18,0); set(R.torso); R.hips.pos[1]=.9+Math.sin(s*2.2)*.006;
+  if(P==="walk"){ const w=Math.sin(R.phase); set(R.thR,-w*.55); set(R.thL,w*.55); set(R.knR,Math.max(0,w)*.7); set(R.knL,Math.max(0,-w)*.7); set(R.shR,w*.45,0,-.06); set(R.shL,-w*.45,0,.06); set(R.elR,-.25); set(R.elL,-.25); R.hips.pos[1]=.9+Math.abs(Math.cos(R.phase))*.035; set(R.head,0,0,0); }
+  else if(P==="point"){ set(R.shR,-1.45,0,-.12); set(R.elR,-.1); set(R.head,-.05,-.15,0); }
+  else if(P==="compare"){ const k=Math.sin(s*2.4)*.25; set(R.shR,-1.05+k,0,-.15); set(R.shL,-1.05-k,0,.15); set(R.elR,-.5); set(R.elL,-.5); set(R.head,.15,Math.sin(s*1.2)*.45,0); }
+  else if(P==="test"){ set(R.shR,-.85,0,-.05); set(R.shL,-.85,0,.05); set(R.elR,-1+Math.sin(s*9)*.12); set(R.elL,-1+Math.cos(s*9)*.12); set(R.head,.32,0,0); set(R.torso,.08); }
+  else if(P==="think"){ set(R.shR,-1.65,0,-.2); set(R.elR,-1.9); set(R.head,-.12,.2,.12); }
+  else if(P==="talk"){ set(R.shR,-.6+Math.sin(s*5)*.3,0,-.15); set(R.elR,-.9+Math.sin(s*6)*.25); set(R.shL,-.3+Math.cos(s*4)*.15,0,.12); set(R.elL,-.5); set(R.head,Math.sin(s*3)*.05,Math.sin(s*1.3)*.2,0); }
+  else if(P==="happy"){ const j=Math.abs(Math.sin(s*7)); set(R.shR,0,0,-2.6); set(R.shL,0,0,2.6); set(R.elR,0,0,-.3); set(R.elL,0,0,.3); R.hips.pos[1]=.9+j*.12; set(R.head,-.15); }
+  else if(P==="confused"){ set(R.shR,-.4,0,-2.3); set(R.elR,-1.3); set(R.head,0,Math.sin(s*5)*.35,.15); }
+  else if(P==="sad"){ set(R.head,.45); set(R.torso,.15); set(R.shR,-.15,0,.05); set(R.shL,-.15,0,-.05); }
+  else if(P==="wave"){ set(R.shR,0,0,-2.5+Math.sin(s*9)*.3); set(R.elR,0,0,-.4); }
+  else if(P==="show"){ set(R.shR,-1.2,0,-.25); set(R.elR,-.2); set(R.shL,-1.2,0,.25); set(R.elL,-.2); set(R.head,.1); }
+  else if(P==="cross"){ set(R.shR,-.7,0,.35); set(R.elR,-1.9); set(R.shL,-.7,0,-.35); set(R.elL,-1.9); }
+  R.root.pos=[R.x,0,R.z]; R.root.rot[1]=R.dir; }
+
+/* =====================================================================
+   LA FERIA: puesto con tres espacios, competencia, carteles vivos y cámara
+   ===================================================================== */
+const REDUCED=()=>document.documentElement.dataset.reducido==="1"||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
+const F3={static:[],dyn:[],signs:{},avs:{},visitors:[],cam:{pos:[0,7.5,14],target:[0,1,-.5],fov:48},camT:null,view:"general",t:0,last:0,canvas:null,ctx:null,dpr:1,bubbles:true};
+const CAMS={general:{pos:[0,7.2,13.5],target:[0,1,-.3],fov:50},mesa:{pos:[-4.4,3.5,5.3],target:[-4.7,1.35,-1.4],fov:50},mostrador:{pos:[0,3.3,7.4],target:[0,1.35,0],fov:50},taller:{pos:[4.4,3.5,5.3],target:[4.7,1.35,-1.3],fov:50},apertura:{pos:[0,6.2,12.8],target:[0,.9,1.2],fov:52}};
+function wrapText(t,text,maxW){ const words=String(text).split(/\s+/), lines=[]; let cur=""; for(const w of words){ const s=cur?cur+" "+w:w; if(t.measureText(s).width>maxW&&cur){ lines.push(cur); cur=w; } else cur=s; } if(cur) lines.push(cur); return lines; }
+function textBlock(t,text,x,y,maxW,lh,max){ const L=wrapText(t,text,maxW).slice(0,max||9); L.forEach((l,i)=>t.fillText(l,x,y+i*lh)); return y+L.length*lh; }
+function rr(t,x,y,w,h,r){ t.beginPath(); t.moveTo(x+r,y); t.arcTo(x+w,y,x+w,y+h,r); t.arcTo(x+w,y+h,x,y+h,r); t.arcTo(x,y+h,x,y,r); t.arcTo(x,y,x+w,y,r); t.closePath(); }
+const FONT="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
+function buildFair(C){
+  const B=E3.box, S=[], dyn=[], T=E3.tex, Q=E3.quad;
+  F3.static=S; F3.dyn=dyn; F3.signs={}; F3.avs={}; F3.visitors=[];
+  /* suelo del pabellón */
+  for(let x=-16;x<16;x+=2) for(let z=-10;z<16;z+=2){ const c=((x+z)/2)%2===0?"#d9dde6":"#cfd4de"; S.push(Object.assign(Q([x,0,z+2],[x+2,0,z+2],[x+2,0,z],[x,0,z],c),{layer:0})); }
+  S.push(Object.assign(Q([-16,.005,9],[16,.005,9],[16,.005,4.2],[-16,.005,4.2],"#b9c0cf"),{layer:0}));
+  /* plataforma del puesto */
+  E3.box(-7.6,0,-3.7,7.6,.12,3.2,"#3a4256",{top:"#efe7da"}).forEach(f=>{ f.layer=0; S.push(f); });
+  [[-7.4,-4.2,"#e6f4f1"],[0,-1.2,"#fff1e8"],[4.2,7.4,"#eef0ff"]].forEach(([a,b,c],i)=>{ const x0=i===0?-7.4:i===1?-1.9:2.4, x1=i===0?-2.4:i===1?1.9:7.4; S.push(Object.assign(Q([x0,.125,3.0],[x1,.125,3.0],[x1,.125,-3.5],[x0,.125,-3.5],c),{layer:.5})); });
+  /* pared del fondo con rótulo */
+  B(-7.6,.12,-3.8,7.6,3.4,-3.6,"#f7f3ec",{back:"#cfc8bb"}).forEach(f=>{ f.layer=.9; S.push(f); });
+  F3.signs.banner=T(1024,128,(t,w,h)=>{ t.fillStyle=C.color; t.fillRect(0,0,w,h); t.fillStyle="#fff"; t.font=`800 64px ${FONT}`; t.textAlign="center"; t.textBaseline="middle"; t.fillText(C.icon+"  "+C.name,w/2,h/2-6); t.font=`600 22px ${FONT}`; t.fillText("¡Reabrimos! · "+C.sector,w/2,h-22); });
+  S.push(Object.assign(Q([-5,2.55,-3.59],[5,2.55,-3.59],[5,3.3,-3.59],[-5,3.3,-3.59],"#fff",{tex:F3.signs.banner}),{layer:.95}));
+  /* pilares y viga */
+  [[-7.5,-3.6],[7.3,-3.6],[-7.5,3.0],[7.3,3.0]].forEach(([x,z])=>S.push(...B(x,.12,z,x+.2,3.6,z+.2,"#2b3247")));
+  S.push(...B(-7.5,3.6,2.9,7.5,3.85,3.2,"#2b3247"));
+  F3.signs.header=T(1024,64,(t,w,h)=>{ t.fillStyle="#2b3247"; t.fillRect(0,0,w,h); t.fillStyle="#ffc845"; t.font=`800 34px ${FONT}`; t.textAlign="center"; t.textBaseline="middle"; t.fillText("MESA DE GESTIÓN            MOSTRADOR            TALLER",w/2,h/2+2); });
+  S.push(Q([-7.4,3.62,3.21],[7.4,3.62,3.21],[7.4,3.84,3.21],[-7.4,3.84,3.21],"#fff",{tex:F3.signs.header}));
+  /* --- MESA DE GESTIÓN (izquierda) --- */
+  S.push(...B(-6.1,.78,-1.7,-3.5,.86,-.5,"#8a6a4f"));
+  [[-6,-1.6],[-3.7,-1.6],[-6,-.6],[-3.7,-.6]].forEach(([x,z])=>S.push(...B(x,.12,z,x+.12,.78,z+.12,"#5b4636")));
+  S.push(...B(-5.3,.86,-1.45,-4.6,.88,-.95,"#2b3247"), ...E3.tf(E3.box(-.35,0,-.02,.35,.45,.02,"#2b3247"),[-4.95,.88,-1.45],[-.25,0,0]));
+  /* pizarra con la ficha del negocio (caballete) */
+  S.push(...B(-6.3,.12,-2.75,-6.2,2.7,-2.65,"#5b4636"), ...B(-3.3,.12,-2.75,-3.2,2.7,-2.65,"#5b4636"));
+  F3.signs.canvas=T(768,480,(t,w,h)=>drawFichaBoard(t,w,h,C));
+  S.push(Q([-6.2,1.0,-2.62],[-3.3,1.0,-2.62],[-3.3,2.65,-2.62],[-6.2,2.65,-2.62],"#fff",{tex:F3.signs.canvas}));
+  S.push(...B(-7.2,.12,-.3,-6.6,.55,.3,"#3b6fd4"), ...B(-7.2,.55,-.3,-7.1,1.1,.3,"#3b6fd4"));
+  plant(S,-7,2.3); plant(S,-2.8,-3.2);
+  /* --- MOSTRADOR (centro) --- */
+  F3.signs.counter=T(512,160,(t,w,h)=>{ t.fillStyle="#fff"; t.fillRect(0,0,w,h); t.fillStyle=C.color; t.fillRect(0,0,w,18); t.fillStyle="#1f2a44"; t.font=`800 52px ${FONT}`; t.textAlign="center"; t.fillText(C.icon+" "+C.name,w/2,96); t.font=`600 22px ${FONT}`; t.fillStyle="#53607a"; t.fillText("Atención y venta",w/2,136); });
+  S.push(...B(-1.7,.12,.9,1.7,1.05,1.5,"#f7f3ec",{front:"#fff",texFront:F3.signs.counter,top:"#2b3247"}));
+  F3.signs.product=T(256,256,(t,w,h)=>drawProduct(t,w,h,C,null));
+  S.push(...B(-.45,1.05,1.0,.45,1.12,1.4,"#2b3247"), Q([-.42,1.12,1.25],[.42,1.12,1.25],[.42,1.8,1.12],[-.42,1.8,1.12],"#fff",{tex:F3.signs.product}));
+  F3.signs.price=T(512,320,(t,w,h)=>drawPriceBoard(t,w,h,C,null));
+  S.push(Object.assign(Q([-1.45,1.55,-3.59],[1.45,1.55,-3.59],[1.45,2.45,-3.59],[-1.45,2.45,-3.59],"#fff",{tex:F3.signs.price}),{layer:.95}));
+  F3.signs.promo=T(320,480,(t,w,h)=>drawPromo(t,w,h,C,null));
+  S.push(...B(2.2,.12,2.0,2.3,1.9,2.1,"#2b3247"), Object.assign(Q([1.75,.5,2.12],[2.75,.5,2.12],[2.75,2.0,2.12],[1.75,2.0,2.12],"#fff",{tex:F3.signs.promo}),{both:false}));
+  F3.signs.channel=T(320,400,(t,w,h)=>drawChannel(t,w,h,C,null));
+  S.push(...B(-2.75,.12,1.8,-1.95,1.1,2.4,"#2b3247",{top:"#ffc845"}), Q([-2.7,1.1,2.42],[-2.0,1.1,2.42],[-2.0,2.0,2.42],[-2.7,2.0,2.42],"#fff",{tex:F3.signs.channel}));
+  /* --- TALLER (derecha) --- */
+  S.push(...B(3.5,.82,-1.7,6.1,.92,-.4,"#b9905e"));
+  [[3.6,-1.6],[5.9,-1.6],[3.6,-.6],[5.9,-.6]].forEach(([x,z])=>S.push(...B(x,.12,z,x+.12,.82,z+.12,"#7a5a3e")));
+  F3.signs.proto=T(640,360,(t,w,h)=>drawProto(t,w,h,C,null));
+  S.push(...B(4.0,.92,-1.65,5.6,.98,-1.4,"#1f2a44"), ...B(4.75,.98,-1.6,4.85,1.15,-1.5,"#1f2a44"), ...B(3.85,1.12,-1.62,5.75,2.25,-1.52,"#1f2a44"));
+  S.push(Q([3.9,1.16,-1.5],[5.7,1.16,-1.5],[5.7,2.21,-1.5],[3.9,2.21,-1.5],"#fff",{tex:F3.signs.proto}));
+  [[3.7,"#ff6b4a"],[3.95,"#2bb6a3"],[6.0,"#ffc845"]].forEach(([x,c])=>S.push(...B(x-.1,.92,-.9,x+.1,1.05,-.6,c)));
+  S.push(...B(6.4,.12,-3.2,7.2,1.8,-2.4,"#7a5a3e",{top:"#8a6a4f"}));
+  plant(S,7,2.3); plant(S,2.8,-3.2);
+  /* --- COMPETENCIA --- */
+  C.ficha.comp.forEach((c,i)=>{ const sx=i===0?-12.5:12.5, sz=5.2, rot=i===0?.7:-.7;
+    const sign=T(512,320,(t,w,h)=>{ t.fillStyle="#fff"; t.fillRect(0,0,w,h); t.fillStyle=i===0?"#53607a":"#8a5a00"; t.fillRect(0,0,w,64); t.fillStyle="#fff"; t.font=`800 34px ${FONT}`; t.textAlign="center"; t.fillText(c.n,w/2,44); t.fillStyle="#1f2a44"; t.font=`600 26px ${FONT}`; textBlock(t,c.o,w/2,112,w-60,34,3); t.fillStyle="#ff6b4a"; t.font=`800 52px ${FONT}`; t.fillText(c.p,w/2,h-34); });
+    F3.signs["comp"+i]=sign;
+    const parts=[].concat(E3.box(-2,0,-1,2,.1,1,"#cfd4de"),E3.box(-2,.1,-1.1,2,2.6,-.95,"#e8e3da"),E3.box(-1.3,.1,.2,1.3,.95,.7,"#53607a"),[Q([-1.5,1.1,-.94],[1.5,1.1,-.94],[1.5,2.5,-.94],[-1.5,2.5,-.94],"#fff",{tex:sign})]);
+    E3.tf(parts,[sx,0,sz],[0,rot,0]).forEach(f=>S.push(f)); });
+  /* lámparas y banderines */
+  for(let i=0;i<7;i++){ const x=-6+i*2; S.push(...E3.tf(E3.cyl(.16,.12,6,"#ffc845",{r1:.05}),[x,4.25,6.2])); }
+  /* avatares */
+  const look=(o)=>Object.assign({},o);
+  F3.avs.player=makeAvatar(look({shirt:C.color,pants:"#2d3446",skin:"#e9b98f",hair:"#3a2418",hairStyle:"short",name:"Tú"})); F3.avs.player.x=-4.8; F3.avs.player.z=.3; F3.avs.player.dir=Math.PI;
+  F3.avs.client=makeAvatar(look({shirt:"#ffc845",pants:"#53607a",skin:"#c98d5f",hair:"#1d1410",hairStyle:"long",name:C.venta.cliente.split(",")[0]})); F3.avs.client.x=3.5; F3.avs.client.z=8.5; F3.avs.client.dir=Math.PI;
+  const TLOOK={cc:{skin:"#f1c7a5",hair:"#7a4a2a",hairStyle:"bun",shirt:"#e5484d"},ap:{skin:"#e9b98f",hair:"#bdbdbd",hairStyle:"short",shirt:"#7d8fb3",acc:"glasses"},sl:{skin:"#9a623c",hair:"#1d1410",hairStyle:"curly",shirt:"#22a06b",acc:"cap",accC:"#ff6b4a"},bb:{skin:"#f6d7bd",hair:"#2b1d14",hairStyle:"short",shirt:"#a066f5",acc:"headphones",accC:"#1f2a44"}}[C.id];
+  F3.avs.tester=makeAvatar(Object.assign({pants:"#2d3446",name:C.proto.tester.split(",")[0].split(" (")[0]},TLOOK)); F3.avs.tester.x=6.6; F3.avs.tester.z=1.6; F3.avs.tester.dir=-2.4;
+  F3.avs.comp0=makeAvatar({shirt:"#53607a",skin:"#f6d7bd",hair:"#6b3f1f",name:""}); F3.avs.comp0.x=-11.6; F3.avs.comp0.z=6.4; F3.avs.comp0.dir=.7;
+  F3.avs.comp1=makeAvatar({shirt:"#8a5a00",skin:"#c98d5f",hair:"#2b1d14",hairStyle:"long",name:""}); F3.avs.comp1.x=11.6; F3.avs.comp1.z=6.4; F3.avs.comp1.dir=-.7;
+  const VC=["#ff6b4a","#3b6fd4","#22a06b","#ffc845","#a066f5","#e5484d","#19c6e6","#53607a","#8a5a00","#2bb6a3"], SK=["#f6d7bd","#e9b98f","#c98d5f","#9a623c","#6b4127"], HS=["short","long","curly","bun","short"];
+  for(let i=0;i<10;i++){ const v=makeAvatar({shirt:VC[i],skin:SK[i%5],hair:i%3?"#2b1d14":"#c48a3f",hairStyle:HS[i%5],h:.92+(i%4)*.03}); v.x=-14+i*3; v.z=4.8+(i%3)*.6; v.dir=Math.PI/2; v.speed=1+(i%3)*.25; v.home=[v.x,v.z]; v.wander=true; F3.visitors.push(v); }
+}
+function plant(S,x,z){ S.push(...E3.tf(E3.cyl(.22,.45,7,"#b5653d",{r1:.26}),[x,.12,z])); S.push(...E3.tf(E3.sphere(.42,4,7,"#3f8f5a"),[x,1.0,z])); }
+/* ---------- dibujo de carteles ---------- */
+function cardT(t,x,y,w,h,txt,bg,fg,sz){ t.fillStyle=bg; rr(t,x,y,w,h,10); t.fill(); t.fillStyle=fg||"#1f2a44"; t.font=`600 ${sz||17}px ${FONT}`; t.textAlign="left"; textBlock(t,txt,x+10,y+24,w-20,(sz||17)+3,3); }
+function drawFichaBoard(t,w,h,C){ t.fillStyle="#fffdf8"; t.fillRect(0,0,w,h); t.strokeStyle="#1f2a44"; t.lineWidth=6; t.strokeRect(3,3,w-6,h-6);
+  t.fillStyle="#1f2a44"; t.font=`800 30px ${FONT}`; t.textAlign="left"; t.fillText("Ficha del negocio",18,40);
+  const f=C.ficha, filas=[["Público objetivo",f.publico],["Quién lo usa",f.usuario],["Necesidad",f.necesidad],["Posicionamiento",f.posicionamiento]];
+  const cw=(w-40)/2, ch=(h-80)/2;
+  filas.forEach(([l,txt],i)=>{ const x=16+(i%2)*(cw+8), y=56+Math.floor(i/2)*(ch+8); t.fillStyle="#eef1f6"; rr(t,x,y,cw,ch,12); t.fill(); t.textAlign="left"; t.fillStyle="#53607a"; t.font=`800 18px ${FONT}`; t.fillText(l.toUpperCase(),x+10,y+26);
+    t.fillStyle="#1f2a44"; t.font=`600 18px ${FONT}`; textBlock(t,txt,x+10,y+54,cw-20,22,6); }); }
+function drawProduct(t,w,h,C,p){ t.fillStyle="#fff"; t.fillRect(0,0,w,h); t.fillStyle=C.color; t.fillRect(0,0,w,40); t.fillStyle="#fff"; t.font=`800 22px ${FONT}`; t.textAlign="center"; t.fillText("NUESTRA OFERTA",w/2,28);
+  t.font=`64px ${FONT}`; t.fillText(C.icon,w/2,112); t.fillStyle="#1f2a44"; t.font=`600 17px ${FONT}`;
+  if(p&&p.caracteristica!=null) textBlock(t,C.producto.caracteristica[p.caracteristica].t,w/2,160,w-24,20,4); else { t.fillStyle="#8a93a8"; t.fillText("Oferta por definir",w/2,170); } }
+function money(x){ return (Math.round(x*100)/100).toLocaleString("es-ES",{minimumFractionDigits:x%1?2:0,maximumFractionDigits:2})+" €"; }
+function drawPriceBoard(t,w,h,C,pr){ t.fillStyle="#1f2a44"; t.fillRect(0,0,w,h); t.fillStyle="#ffc845"; t.font=`800 30px ${FONT}`; t.textAlign="center"; t.fillText("PRECIO",w/2,48);
+  if(pr&&pr.elegido!=null){ const o=C.precio.opciones[pr.elegido]; t.fillStyle="#fff"; t.font=`800 92px ${FONT}`; t.fillText(money(o.p),w/2,160); t.font=`600 22px ${FONT}`; t.fillStyle="#c9d1e3"; if(pr.estrategia!=null) textBlock(t,C.precio.estrategias[pr.estrategia].t,w/2,210,w-40,28,3); }
+  else { t.fillStyle="#8a93a8"; t.font=`600 26px ${FONT}`; t.fillText("Por decidir",w/2,170); } }
+function drawPromo(t,w,h,C,pm){ t.fillStyle="#fff7ef"; t.fillRect(0,0,w,h); t.fillStyle=C.color; t.fillRect(0,0,w,14);
+  t.textAlign="center"; t.fillStyle="#1f2a44";
+  if(!pm||pm.beneficio==null){ t.font=`800 30px ${FONT}`; t.fillText("¿Mensaje?",w/2,h/2); return; }
+  t.font=`800 28px ${FONT}`; let y=textBlock(t,C.promo.beneficio[pm.beneficio].t,w/2,64,w-34,32,4)+14;
+  if(pm.soporte!=null){ t.font=`500 20px ${FONT}`; t.fillStyle="#53607a"; y=textBlock(t,C.promo.soporte[pm.soporte].t,w/2,y,w-40,24,3)+14; }
+  if(pm.cta!=null){ t.fillStyle="#ff6b4a"; rr(t,20,h-118,w-40,92,16); t.fill(); t.fillStyle="#fff"; t.font=`800 21px ${FONT}`; textBlock(t,C.promo.cta[pm.cta].t,w/2,h-82,w-60,24,3); } }
+function drawChannel(t,w,h,C,d){ t.fillStyle="#fff"; t.fillRect(0,0,w,h); t.fillStyle="#2b3247"; t.fillRect(0,0,w,60); t.fillStyle="#ffc845"; t.font=`800 26px ${FONT}`; t.textAlign="center"; t.fillText("CONTRATA AQUÍ",w/2,40);
+  t.fillStyle="#1f2a44"; t.font=`600 22px ${FONT}`;
+  if(d&&d.opcion!=null){ textBlock(t,C.dist.opciones[d.opcion].t,w/2,110,w-34,28,6); if(d.entrega!=null){ t.fillStyle="#2bb6a3"; t.font=`700 19px ${FONT}`; textBlock(t,"Llega así: "+C.dist.entrega[d.entrega].t,w/2,h-90,w-34,24,3); } }
+  else { t.fillStyle="#8a93a8"; t.fillText("Canal por decidir",w/2,h/2); } }
+function drawProto(t,w,h,C,P){ t.fillStyle="#f4f6fb"; t.fillRect(0,0,w,h); t.fillStyle="#1f2a44"; t.font=`800 24px ${FONT}`; t.textAlign="left"; t.fillText("Maqueta "+(P&&P.version===2?"v2":"v1")+" · "+C.name,16,34);
+  const steps=C.proto.pasos, n=steps.length, bw=(w-32-(n-1)*12)/n;
+  steps.forEach((s,i)=>{ const x=16+i*(bw+12), y=60; let bg="#ffffff", br="#b9c0cf";
+    if(P&&P.active===i){ bg="#fff1c7"; br="#ffc845"; } if(P&&P.stuck===s.k){ bg="#ffe1dc"; br="#e5484d"; } if(P&&P.changed===s.k){ br="#2bb6a3"; }
+    t.fillStyle=bg; rr(t,x,y,bw,h-120,14); t.fill(); t.strokeStyle=br; t.lineWidth=4; rr(t,x,y,bw,h-120,14); t.stroke();
+    t.fillStyle="#53607a"; t.font=`800 18px ${FONT}`; t.fillText(String(i+1),x+12,y+28); t.fillStyle="#1f2a44"; t.font=`600 17px ${FONT}`; textBlock(t,s.t,x+12,y+56,bw-24,21,6);
+    if(P&&P.changed===s.k){ t.fillStyle="#2bb6a3"; t.font=`800 15px ${FONT}`; t.fillText("CAMBIADO",x+12,y+h-138); } });
+  if(P&&P.msg){ t.fillStyle=P.ok?"#22a06b":P.stuck?"#e5484d":"#53607a"; t.font=`700 19px ${FONT}`; t.fillText(P.msg.slice(0,64),16,h-24); } }
+function redrawSigns(St){ const C=CASES[St.caseId]; if(!F3.signs.canvas) return;
+  E3.retex(F3.signs.canvas,(t,w,h)=>drawFichaBoard(t,w,h,C));
+  E3.retex(F3.signs.product,(t,w,h)=>drawProduct(t,w,h,C,St.p2.producto.confirmed?St.p2.producto:null));
+  E3.retex(F3.signs.price,(t,w,h)=>drawPriceBoard(t,w,h,C,St.p2.precio.confirmed?St.p2.precio:null));
+  E3.retex(F3.signs.promo,(t,w,h)=>drawPromo(t,w,h,C,St.p2.promo));
+  E3.retex(F3.signs.channel,(t,w,h)=>drawChannel(t,w,h,C,St.p2.dist.confirmed?St.p2.dist:null));
+  E3.retex(F3.signs.proto,(t,w,h)=>drawProto(t,w,h,C,F3.protoView||{version:St.p3.cambio!=null?2:1})); }
+/* ---------- cámara y bucle ---------- */
+function setView(v,instant){ F3.view=v; const c=CAMS[v]; F3.camT={pos:c.pos.slice(),target:c.target.slice(),fov:c.fov}; if(instant||REDUCED()){ F3.cam={pos:c.pos.slice(),target:c.target.slice(),fov:c.fov}; F3.camT=null; } }
+function initFair(){ F3.canvas=document.getElementById("world"); F3.ctx=F3.canvas.getContext("2d"); const rs=()=>{ F3.dpr=Math.min(2,window.devicePixelRatio||1); F3.canvas.width=Math.round(innerWidth*F3.dpr); F3.canvas.height=Math.round(innerHeight*F3.dpr); }; rs(); addEventListener("resize",rs); requestAnimationFrame(loop); }
+function loop(ts){ requestAnimationFrame(loop); const dt=Math.min(.05,(ts-(F3.last||ts))/1000); F3.last=ts; F3.t+=dt; if(document.hidden) return; frame(dt); }
+function frame(dt){ if(!F3.static.length) { const t=F3.ctx; t.setTransform(1,0,0,1,0,0); t.fillStyle="#1f2a44"; t.fillRect(0,0,F3.canvas.width,F3.canvas.height); return; }
+  if(F3.camT){ const k=Math.min(1,dt*3.2), c=F3.cam, T=F3.camT; for(let i=0;i<3;i++){ c.pos[i]+=(T.pos[i]-c.pos[i])*k; c.target[i]+=(T.target[i]-c.target[i])*k; } c.fov+=(T.fov-c.fov)*k; if(Math.abs(T.pos[0]-c.pos[0])+Math.abs(T.pos[2]-c.pos[2])<.01) F3.camT=null; }
+  const now=performance.now()/1000;
+  for(const k in F3.avs) avUpdate(F3.avs[k],dt,now);
+  for(const v of F3.visitors){ if(v.wander&&!v.path.length&&!REDUCED()){ v.wait=(v.wait||0)-dt; if(v.wait<=0){ const tx=-14+Math.random()*28, tz=4.6+Math.random()*1.8; avWalk(v,tx,tz,a=>{ a.wait=2+Math.random()*4; a.pose=Math.random()<.4?"compare":"idle"; }); } } avUpdate(v,dt,now); }
+  const ctx=F3.ctx, W=F3.canvas.width/F3.dpr, H=F3.canvas.height/F3.dpr; ctx.setTransform(F3.dpr,0,0,F3.dpr,0,0);
+  const g=ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,"#26304a"); g.addColorStop(1,"#3a4560"); ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  const vp=F3.vp||{x0:0,x1:W,y0:0,y1:H}; ctx.save();
+  const dynFaces=[]; const cp=F3.cam.pos; const avs=Object.values(F3.avs).concat(F3.visitors).filter(a=>Math.hypot(a.x-cp[0],a.z-cp[2])>2.6);
+  for(const a of avs){ E3.flatten(a.root,E3.I3(),[0,0,0],dynFaces); }
+  const shadows=avs.map(a=>{ const pts=[]; for(let i=0;i<10;i++){ const an=i/10*Math.PI*2; pts.push([a.x+Math.cos(an)*.32,.13,a.z+Math.sin(an)*.25]); } return {v:pts.reverse(),c:"#000",rgb:[0,0,0],flat:true,alpha:.18,layer:.6,both:true}; });
+  shadows.forEach(s=>s.c="rgba(20,24,40,1)");
+  const proj=E3.render(ctx,W,H,F3.cam,[F3.static,shadows,dynFaces],{dpr:F3.dpr,cx:(vp.x0+vp.x1)/2,cy:(vp.y0+vp.y1)/2,vh:Math.max(260,vp.y1-vp.y0)});
+  /* bocadillos y nombres */
+  for(const a of avs){ const head=proj([a.x,2.05*(a.L.h||1),a.z]); if(head[2]<.3) continue;
+    if(a.say&&now<a.say.until) bubble(ctx,head[0],head[1]-6,a.say.text);
+    else if(a.name&&F3.bubbles&&(a===F3.avs.player||a===F3.avs.client||a===F3.avs.tester)) tag(ctx,head[0],head[1]-4,a.name);
+    if(a.badge) tag(ctx,head[0],head[1]-28,a.badge.t,a.badge.c); }
+  ctx.restore(); }
+function bubble(ctx,x,y,text){ ctx.save(); ctx.font=`600 13px ${FONT}`; const L=wrapText(ctx,text,220).slice(0,5), w=Math.min(240,Math.max(...L.map(l=>ctx.measureText(l).width))+20), h=L.length*17+14;
+  ctx.fillStyle="rgba(0,0,0,.18)"; rr(ctx,x-w/2+2,y-h-8,w,h,10); ctx.fill(); ctx.fillStyle="#fff"; rr(ctx,x-w/2,y-h-10,w,h,10); ctx.fill(); ctx.beginPath(); ctx.moveTo(x-6,y-11); ctx.lineTo(x,y-2); ctx.lineTo(x+6,y-11); ctx.fill();
+  ctx.fillStyle="#1f2a44"; ctx.textAlign="left"; ctx.textBaseline="top"; L.forEach((l,i)=>ctx.fillText(l,x-w/2+10,y-h-3+i*17)); ctx.restore(); }
+function tag(ctx,x,y,text,col){ ctx.save(); ctx.font=`700 12px ${FONT}`; const w=ctx.measureText(text).width+16; ctx.fillStyle=col||"rgba(31,42,68,.85)"; rr(ctx,x-w/2,y-20,w,20,10); ctx.fill(); ctx.fillStyle="#fff"; ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.fillText(text,x,y-10); ctx.restore(); }
+
+/* =====================================================================
+   LOS CUATRO CASOS · misma estructura, misma puntuación máxima
+   v: 1 = adecuada · .5 = mejorable · .25 = débil · 0 = inadecuada
+   Todos los datos, empresas e instalaciones son ficticios.
+   ===================================================================== */
+const CASES={
+cc:{id:"cc",code:"CC-41",name:"CUENTA CLARA",ciclo:"Administración y Finanzas",sector:"Servicio de facturas y cobros para pequeños negocios",color:"#2bb6a3",icon:"🧾",
+ resumen:"Un panel sencillo para que los comercios detecten sus facturas vencidas y envíen el recordatorio.",
+ ficha:{publico:"Comercios de barrio y autónomos con 5–40 facturas al mes y sin personal administrativo.",usuario:"La propia comerciante, desde el móvil o el ordenador.",necesidad:"Saber qué facturas están vencidas y cobrarlas sin perder tiempo.",posicionamiento:"Sencillez y cobro rápido a precio de pequeño comercio (calidad alta, precio bajo).",
+  comp:[{n:"FacturaPro Total",o:"Software con 40 funciones y curso de 6 horas",p:"29 €/mes"},{n:"Gestoría Martín",o:"Revisa los cobros una vez al mes en su oficina",p:"45 €/mes"}],
+  wtp:[12,20],wtpT:"12–20 € al mes",cvu:4,cvuT:"por comercio y mes (servidor, avisos y soporte)",cf:1800,unidad:"suscripciones",presupuesto:400},
+ problemas:["Los clientes no saben qué incluye la suscripción ni quién da soporte.","En la maqueta, el comerciante no distingue qué factura está vencida."],
+ producto:{beneficio:[{t:"Cobrar a tiempo sin perder horas con papeles",v:1},{t:"Tener la contabilidad completa de la empresa",v:.5},{t:"Disponer de 40 funciones avanzadas",v:0}],
+  caracteristica:[{t:"Vencidas en rojo arriba y botón «Recordar» al lado",v:1},{t:"Plantillas de factura personalizables",v:.5},{t:"Panel con 12 gráficos de ventas",v:0}],
+  servicio:[{t:"Alta guiada de 15 minutos y chat de soporte en horario comercial",v:1},{t:"Un mes gratis si un aviso falla",v:.5},{t:"Formación presencial de 6 horas",v:0}]},
+ precio:{opciones:[{p:14.9,ventas:220},{p:24.9,ventas:90}],mejor:0,estrategias:[{t:"Precio psicológico: 14,90 € en vez de 15 €",v:1},{t:"Precio de penetración los primeros meses",v:.5},{t:"Precio de prestigio, por encima de la competencia",v:0},{t:"Precio descremado: caro al principio y luego más barato",v:0}]},
+ promo:{beneficio:[{t:"Cobra tus facturas a tiempo, sin perder la tarde",v:1},{t:"Diseño moderno y colores",v:.5},{t:"El software más completo del mercado",v:0}],
+  soporte:[{t:"Rosa, mercería Luna: «Recuperé 600 € en un mes»",v:1},{t:"Avisos enviados en un toque",v:.5},{t:"El mejor programa del mundo",v:0}],
+  cta:[{t:"Prueba 14 días gratis: escanea el QR",v:1},{t:"Llámanos cuando puedas",v:.5},{t:"Compra hoy el plan anual",v:0}],
+  formato:[{k:"anuncio",t:"Anuncio segmentado en redes para comercios del barrio",c:250,v:1},{k:"colab",t:"Colaboración con la asociación de comerciantes",c:150,v:1},{k:"demo",t:"Demostración de 2 minutos con facturas de prueba",c:100,v:1},{k:"otro",t:"Cartel en el metro de la capital",c:300,v:0}]},
+ dist:{opciones:[{k:"directo",t:"Contratación en la web propia y alta guiada por videollamada",c:200,alcance:"Medio",control:"Alto",nota:"Precio, trato y datos bajo tu control",v:1},{k:"inter",t:"Venta a través de asesorías del barrio (30 % de comisión)",c:100,alcance:"Alto",control:"Bajo",nota:"La asesoría decide cómo lo presenta",v:.5}],
+  entrega:[{t:"Acceso inmediato tras el alta guiada",v:1},{t:"Instalación en la oficina de la asesoría",v:.5},{t:"Envío de un CD por correo",v:0}]},
+ segmentos:["Comerciantes del barrio","Grandes empresas","Estudiantes de paso"],
+ venta:{cliente:"Rosa, comerciante",objecion:"Me gusta, pero ¿qué incluye exactamente la cuota? ¿Y si algo falla, quién me ayuda?",tipo:"Lo que incluye la oferta",
+  datos:[{t:"Hoja de la suscripción: qué incluye y horario de soporte",v:1,r:"Incluye avisos ilimitados y chat de 9 a 20 h."},{t:"Precio de FacturaPro",v:.5,r:"Es más caro, pero no responde a su duda."},{t:"Gráfico de ventas del mes",v:0,r:"No tiene nada que ver con su pregunta."}],
+  mostrar:[{t:"Enseñarle en la demo cómo se marca una vencida y se envía el aviso",v:1,r:"«¡Ah, así de fácil!»"},{t:"Darle un folleto",v:.5,r:"Lo mira por encima."},{t:"Enseñarle la lista de 40 funciones",v:0,r:"«Uf, esto es demasiado para mí»."}],
+  solucion:[{t:"Alta guiada hoy, 14 días de prueba y chat de soporte en horario comercial",v:1,r:"«Así sí. ¿Empezamos?»"},{t:"Que se lo piense y vuelva otro día",v:.25,r:"«Bueno… ya veré»."},{t:"Le prometo soporte por teléfono las 24 horas",v:0,r:"No podéis cumplirlo con vuestro equipo."},{t:"Le hago un 50 % de descuento para siempre",v:0,r:"Regala el margen y no resuelve su duda."}]},
+ proto:{tarea:"Detecta la factura vencida de Bazar Luna y envíale un recordatorio.",tester:"Paco, ferretero del barrio (usa el móvil entre clientes)",
+  pasos:[{k:"login",t:"Entrar al panel"},{k:"lista",t:"Lista de facturas (todas iguales)"},{k:"detalle",t:"Detalle: vencimiento solo aquí"},{k:"aviso",t:"Botón «Recordatorio» en «Más»"}],barrera:"lista",
+  fallo:"Abre tres facturas sin saber cuál está vencida y lo deja a los 90 segundos.",
+  obs:[{k:"lista",t:"En la lista: no distingue cuál está vencida",v:3},{k:"aviso",t:"Al enviar el recordatorio",v:1},{k:"login",t:"Al entrar al panel",v:0},{k:"precio",t:"Al ver el precio de la suscripción",v:0}],
+  preguntas:[{t:"¿Qué esperabas ver en la lista para saber si una factura estaba vencida?",v:1.5,r:"«Algo que la marque, un color o una etiqueta. Las fechas no las miro.»"},{t:"¿Te ha gustado el diseño?",v:.5,r:"«Es bonito.»"},{t:"¿Verdad que el panel es muy fácil?",v:0,r:"«Eh… sí, supongo.»"},{t:"Si te hago un 20 % de descuento, ¿lo contratas hoy?",v:0,r:"«Primero quiero que funcione.»"}],
+  cambios:[{k:"rojo",t:"Marcar las vencidas en rojo con la etiqueta «Vencida» y ponerlas arriba",comp:"lista",target:true,fix:true,r2:"Encuentra la vencida en 8 segundos y envía el aviso (35 s en total)."},
+   {k:"fecha",t:"Añadir una columna con la fecha de vencimiento",comp:"lista",target:true,fix:false,r2:"Ve las fechas, pero tiene que calcular cuál ha pasado y elige una que no está vencida (80 s)."},
+   {k:"boton",t:"Sacar el botón «Recordatorio» del menú «Más»",comp:"aviso",target:false,fix:false,r2:"Sigue sin saber cuál está vencida y no llega al botón (90 s)."},
+   {k:"video",t:"Añadir un vídeo tutorial de 5 minutos al entrar",comp:"login",target:false,fix:false,r2:"No ve el vídeo entero y sigue sin distinguir la vencida (90 s)."}],
+  siguiente:[{k:"marca",t:"Cómo se distingue una factura vencida (señal o estado)",v:1},{k:"precio",t:"Si el precio de la suscripción es adecuado",v:0},{k:"login",t:"Cómo se entra en el panel",v:0}]}},
+
+ap:{id:"ap",code:"AP-52",name:"ANTES DE LA PRUEBA",ciclo:"Imagen para el Diagnóstico y Medicina Nuclear",sector:"Visita virtual para orientar a pacientes antes de una resonancia",color:"#5b8def",icon:"🧭",
+ resumen:"Una visita virtual que el centro contrata y el paciente usa para llegar sin perderse a la sala de espera.",
+ ficha:{publico:"Centros de diagnóstico por imagen de tamaño medio: el centro contrata el servicio.",usuario:"Pacientes citados para una resonancia: usan la visita en el móvil.",necesidad:"Que los pacientes lleguen a tiempo a la sala correcta, sin nervios ni llamadas.",posicionamiento:"Orientación clara y tranquila, paso a paso (calidad alta, precio medio).",
+  comp:[{n:"Tour360 Clínicas",o:"Visita 360° vistosa, sin indicaciones paso a paso",p:"220 €/mes"},{n:"Imprenta Rápida",o:"Folleto con plano y llamada recordatorio",p:"90 €/mes"}],
+  wtp:[120,180],wtpT:"120–180 € al mes por centro",cvu:35,cvuT:"por centro y mes (fotos, alojamiento y mantenimiento)",cf:2400,unidad:"centros",presupuesto:650,nota:"Centro e instalaciones ficticios (Centro Diagnóstico Alameda)."},
+ problemas:["El centro duda de cuándo estará lista la visita y qué incluye.","En la maqueta, el paciente se pierde antes de llegar a la sala de espera."],
+ producto:{beneficio:[{t:"Llegar tranquilo y a tiempo a la sala correcta",v:1},{t:"Ver los equipos de última generación",v:.5},{t:"Conocer la historia del centro",v:0}],
+  caracteristica:[{t:"Fotos reales del recorrido y flechas en cada cruce",v:1},{t:"Vista 360° sin indicaciones",v:.5},{t:"Música relajante de fondo",v:0}],
+  servicio:[{t:"Actualización de fotos incluida cuando cambie el centro",v:1},{t:"Informe mensual de uso para el centro",v:.5},{t:"Visita presencial guiada para cada paciente",v:0}]},
+ precio:{opciones:[{p:149,ventas:30},{p:199,ventas:14}],mejor:0,estrategias:[{t:"Precio paquete: alta, fotos y un año de actualizaciones en una cuota",v:1},{t:"Precio psicológico: 149 € en vez de 150 €",v:.5},{t:"Precio de prestigio, por encima de Tour360",v:0},{t:"Precio gancho: primer mes a 1 €",v:0}]},
+ promo:{beneficio:[{t:"Pacientes que llegan orientados: menos retrasos y llamadas",v:1},{t:"Tecnología 3D de última generación",v:.5},{t:"La visita más bonita del sector",v:0}],
+  soporte:[{t:"Piloto ficticio: 30 % menos llamadas de «¿dónde está la sala?»",v:1},{t:"Diseño premiado",v:.5},{t:"Garantizamos cero nervios",v:0}],
+  cta:[{t:"Pide una visita de prueba con el plano de tu centro",v:1},{t:"Llámanos",v:.5},{t:"Descarga la app ya",v:0}],
+  formato:[{k:"anuncio",t:"Anuncio en una revista profesional para gerencias sanitarias",c:350,v:1},{k:"colab",t:"Colaboración con una asociación de clínicas",c:250,v:1},{k:"demo",t:"Demostración de 2 minutos con el plano del centro",c:150,v:1},{k:"otro",t:"Anuncio en TikTok para pacientes",c:300,v:0}]},
+ dist:{opciones:[{k:"directo",t:"Venta directa a la gerencia; alta y fotos con equipo propio",c:400,alcance:"Medio",control:"Alto",nota:"Tú haces las fotos y cuidas la calidad",v:1},{k:"inter",t:"Distribuidor de software sanitario (25 % de comisión)",c:200,alcance:"Alto",control:"Bajo",nota:"El distribuidor decide cómo lo presenta",v:.5}],
+  entrega:[{t:"Enlace en el SMS de la cita y código QR en recepción",v:1},{t:"Pantalla solo en la sala de espera",v:.5},{t:"Que cada paciente la pida por correo",v:0}]},
+ segmentos:["Gerencias de centros","Pacientes sueltos","Estudiantes de paso"],
+ venta:{cliente:"Marta, gerente del centro",objecion:"Tenemos 200 resonancias al mes. ¿Cuándo estaría lista la visita y qué pasa si cambiamos una sala?",tipo:"La entrega",
+  datos:[{t:"Calendario de implantación: fotos en 1 semana, visita lista en 10 días",v:1,r:"Fotos la primera semana y visita activa el día 10."},{t:"Precio de Tour360",v:.5,r:"Es más caro, pero no responde a su duda."},{t:"Seguidores en redes",v:0,r:"No tiene nada que ver con su pregunta."}],
+  mostrar:[{t:"Mostrar en la tablet el recorrido de ejemplo hasta la sala de espera",v:1,r:"«Ah, así lo verían los pacientes.»"},{t:"Darle el folleto",v:.5,r:"Lo guarda sin leerlo."},{t:"Mostrar el vídeo promocional",v:0,r:"«Bonito, pero no veo cómo llegan.»"}],
+  solucion:[{t:"Visita lista en 10 días y actualización de fotos incluida si cambiáis una sala",v:1,r:"«Perfecto, eso nos encaja.»"},{t:"Ya lo veremos más adelante",v:.25,r:"«Necesito saberlo ahora.»"},{t:"La tendréis mañana mismo",v:0,r:"No podéis hacer las fotos en un día."},{t:"Os la regalamos el primer año",v:0,r:"Regala el margen y no resuelve su duda."}]},
+ proto:{tarea:"Desde la entrada, llega a la sala de espera de resonancia y localiza el punto de ayuda.",tester:"Antonio, 67 años, primera resonancia",
+  pasos:[{k:"entrada",t:"Pantalla 1: entrada y recepción"},{k:"ascensor",t:"Pantalla 2: ascensor a la planta 1"},{k:"cruce",t:"Pantalla 3: cruce (señal «Área de Imagen»)"},{k:"sala",t:"Pantalla 4: sala de espera y punto de ayuda"}],barrera:"cruce",
+  fallo:"En el cruce gira hacia Radiología, vuelve atrás y no llega a la sala de espera.",
+  obs:[{k:"cruce",t:"En el cruce: la señal no dice hacia dónde está la resonancia",v:3},{k:"sala",t:"Al buscar el punto de ayuda",v:1},{k:"entrada",t:"En la entrada",v:0},{k:"ascensor",t:"En el ascensor",v:0}],
+  preguntas:[{t:"¿Qué buscabas en el cruce para saber hacia dónde ir?",v:1.5,r:"«Un cartel que dijera "+"«Resonancia» o «Sala de espera». «Área de Imagen» no me dice nada.»"},{t:"¿Le ha gustado la música?",v:.5,r:"«Sí, es agradable.»"},{t:"¿A que la visita es muy clara?",v:0,r:"«Bueno… sí.»"},{t:"¿Recomendaría el centro a un amigo?",v:0,r:"«Supongo.»"}],
+  cambios:[{k:"senal",t:"Cambiar la señal del cruce por «Resonancia · Sala de espera →» con flecha y color",comp:"cruce",target:true,fix:true,r2:"Sigue la flecha, llega a la sala y ve el punto de ayuda (50 s)."},
+   {k:"texto",t:"Añadir en la pantalla del cruce el texto «Siga las indicaciones»",comp:"cruce",target:true,fix:false,r2:"Lee el texto, pero sigue sin saber hacia qué lado ir y gira mal (85 s)."},
+   {k:"orden",t:"Mover la pantalla del ascensor al final del recorrido",comp:"ascensor",target:false,fix:false,r2:"Se confunde aún más con el orden y se pierde en el cruce (95 s)."},
+   {k:"musica",t:"Añadir música relajante a la visita",comp:"entrada",target:false,fix:false,r2:"Está más tranquilo, pero vuelve a girar mal en el cruce (90 s)."}],
+  siguiente:[{k:"senal",t:"La señal del cruce: si indica claramente el destino y la dirección",v:1},{k:"musica",t:"Si la música tranquiliza al paciente",v:0},{k:"precio",t:"Si el centro pagaría más",v:0}]}},
+
+sl:{id:"sl",code:"SL-63",name:"SNEAKER LAB",ciclo:"Personalización de zapatillas",sector:"Configurador para personalizar zapatillas",color:"#ff6b4a",icon:"👟",
+ resumen:"Zapatillas personalizadas con un configurador que debe mostrar el precio a tiempo.",
+ ficha:{publico:"Jóvenes de 16 a 25 años que quieren zapatillas únicas con un presupuesto ajustado.",usuario:"La misma persona compra y usa el configurador en el móvil.",necesidad:"Personalizar sin pasarse del presupuesto ni llevarse sorpresas al pagar.",posicionamiento:"Personalización auténtica a precio cerrado (calidad alta, precio medio).",
+  comp:[{n:"MegaSport Custom",o:"Base de 79 € y extras que suman hasta 140 € al pagar",p:"79–140 €"},{n:"Kit Pinta Tú",o:"Pinturas y plantillas para hacerlo en casa",p:"35 €"}],
+  wtp:[85,110],wtpT:"85–110 € por par personalizado",cvu:46,cvuT:"por par (zapatilla, pintura y mano de obra)",cf:2200,unidad:"pares",presupuesto:450},
+ problemas:["Los clientes dudan del precio final: los extras aparecen al pagar.","En la maqueta, el cliente abandona al ver el total con extras."],
+ producto:{beneficio:[{t:"Llevar zapatillas únicas sin pasarte de tu presupuesto",v:1},{t:"Probar muchas pinturas distintas",v:.5},{t:"Tener la marca más cara",v:0}],
+  caracteristica:[{t:"Pack con 3 acabados a elegir y el total siempre visible",v:1},{t:"25 extras sueltos",v:.5},{t:"Caja de lujo de madera",v:0}],
+  servicio:[{t:"Retoque gratis durante 6 meses",v:1},{t:"Envío exprés en 24 h con coste",v:.5},{t:"Fiesta privada de presentación",v:0}]},
+ precio:{opciones:[{p:89,ventas:120},{p:119,ventas:60}],mejor:0,estrategias:[{t:"Precio paquete: 3 acabados incluidos por un precio cerrado",v:1},{t:"Precio psicológico: 89 € en vez de 90 €",v:.5},{t:"Precio en dos partes: base barata y extras caros",v:0},{t:"Precio de prestigio",v:0}]},
+ promo:{beneficio:[{t:"Tus zapatillas únicas, con el precio cerrado desde el principio",v:1},{t:"60 colores para elegir",v:.5},{t:"Las zapatillas más caras de la ciudad",v:0}],
+  soporte:[{t:"Vídeo real: Lucía diseña las suyas por 89 €",v:1},{t:"Pintura de calidad",v:.5},{t:"Somos los mejores",v:0}],
+  cta:[{t:"Diseña las tuyas en 3 minutos: escanea el QR",v:1},{t:"Síguenos",v:.5},{t:"Compra 3 pares hoy",v:0}],
+  formato:[{k:"anuncio",t:"Anuncio segmentado en redes para 16–25 años de la ciudad",c:250,v:1},{k:"colab",t:"Colaboración con una tienda de skate y un artista local",c:200,v:1},{k:"demo",t:"Demostración: personalizas un cordón en 2 minutos",c:120,v:1},{k:"otro",t:"Anuncio en una radio de música clásica",c:250,v:0}]},
+ dist:{opciones:[{k:"directo",t:"Configurador web propio y recogida en el taller",c:250,alcance:"Medio",control:"Alto",nota:"Controlas el precio y la experiencia",v:1},{k:"inter",t:"Tienda de skate del centro (30 % de comisión)",c:150,alcance:"Alto",control:"Medio",nota:"Más visibilidad, menos margen",v:.5}],
+  entrega:[{t:"Recogida en el taller o envío en 5 días",v:1},{t:"Envío sin plazo garantizado",v:.5},{t:"Solo recogida en otra ciudad",v:0}]},
+ segmentos:["Jóvenes de 16 a 25 años","Coleccionistas de lujo","Familias de paso"],
+ venta:{cliente:"Lucía, 19 años",objecion:"¿Por qué 89 € si en MegaSport empiezan en 79 €?",tipo:"El precio",
+  datos:[{t:"Comparativa: MegaSport 79 € + extras = 112 € de media",v:1,r:"Con extras, en MegaSport la media es de 112 €."},{t:"Coste de nuestras pinturas",v:.5,r:"Es un dato interno; no responde del todo."},{t:"Número de pares vendidos",v:0,r:"No tiene nada que ver con su pregunta."}],
+  mostrar:[{t:"Configurar con ella su modelo viendo el total de 89 €",v:1,r:"«Vale, aquí ya está todo incluido.»"},{t:"Enseñarle la caja",v:.5,r:"«Bonita, pero…»"},{t:"Enseñarle el catálogo de 60 colores",v:0,r:"«Me agobio con tanto.»"}],
+  solucion:[{t:"Pack de 89 € con 3 acabados y retoque gratis 6 meses",v:1,r:"«¡Me lo quedo!»"},{t:"Que se lo piense",v:.25,r:"«Bueno… ya veré.»"},{t:"Te lo dejo en 40 €",v:0,r:"Por debajo del coste (46 €): pierdes dinero."},{t:"Te prometo entrega mañana",v:0,r:"El taller tarda 5 días: no podéis cumplirlo."}]},
+ proto:{tarea:"Personaliza unas zapatillas con suela de color y cordones reflectantes sin pasar de 95 €.",tester:"Iker, 17 años",
+  pasos:[{k:"modelo",t:"Paso 1: elegir modelo"},{k:"colores",t:"Paso 2: colores"},{k:"acabados",t:"Paso 3: acabados (sin precio)"},{k:"resumen",t:"Paso 4: resumen con extras y total"}],barrera:"resumen",
+  fallo:"Elige los extras sin ver su precio y, al llegar al resumen, ve 109 € y abandona.",
+  obs:[{k:"resumen",t:"En el resumen: el total con extras supera su presupuesto y abandona",v:3},{k:"acabados",t:"En acabados: elige extras sin ver cuánto cuestan",v:3},{k:"modelo",t:"Al elegir el modelo",v:0},{k:"colores",t:"Al elegir los colores",v:0}],
+  preguntas:[{t:"¿En qué momento esperabas saber cuánto te iba a costar?",v:1.5,r:"«Mientras elegía los extras. Si lo hubiera visto antes, habría quitado uno.»"},{t:"¿Te ha gustado?",v:.5,r:"«Sí, es chulo.»"},{t:"¿A que el diseño mola?",v:0,r:"«Sí…»"},{t:"Si te rebajo 10 €, ¿lo compras?",v:0,r:"«No sé, quería saber el precio antes.»"}],
+  cambios:[{k:"total",t:"Mostrar el total actualizado en cada paso y avisar al pasar del presupuesto",comp:"acabados",target:true,fix:true,r2:"Ve 109 € al elegir, quita un extra y termina con 94 € (60 s)."},
+   {k:"grande",t:"Mostrar los extras del resumen con letra más grande",comp:"resumen",target:true,fix:false,r2:"Ve mejor el total, pero lo descubre al final y vuelve a abandonar (80 s)."},
+   {k:"colores",t:"Añadir 20 colores más en el paso 2",comp:"colores",target:false,fix:false,r2:"Tarda más eligiendo color y abandona igual en el resumen (100 s)."},
+   {k:"pagar",t:"Hacer más grande el botón de pagar",comp:"resumen",target:false,fix:false,r2:"Ve el botón, pero el total sigue pasando de 95 € y abandona (85 s)."}],
+  siguiente:[{k:"precio",t:"Cuándo y cómo se muestra el precio de los extras",v:1},{k:"colores",t:"Si hay suficientes colores",v:0},{k:"modelo",t:"Si gustan los modelos",v:0}]}},
+
+bb:{id:"bb",code:"BB-74",name:"BEATBOX STUDIO",ciclo:"Cabinas para música, pódcast y vídeo",sector:"Reserva de cabinas de grabación por horas",color:"#a066f5",icon:"🎙️",
+ resumen:"Cabinas de grabación por horas que deben dejar claro qué incluye cada reserva.",
+ ficha:{publico:"Grupos de jóvenes creadores (música, pódcast y vídeo) de 16 a 24 años con poco presupuesto.",usuario:"El mismo grupo reserva y graba.",necesidad:"Reservar una hora real de grabación con el micrófono incluido y sin líos.",posicionamiento:"Estudio accesible y listo para grabar (calidad media-alta, precio bajo).",
+  comp:[{n:"SoundPro Estudios",o:"Estudio con técnico, mínimo 2 horas",p:"45 €/hora"},{n:"Local de ensayo 7",o:"Sala sin equipo de grabación",p:"15 €/hora"}],
+  wtp:[20,30],wtpT:"20–30 € por hora",cvu:9,cvuT:"por reserva (limpieza, energía y desgaste)",cf:1900,unidad:"reservas",presupuesto:450},
+ problemas:["No está claro qué incluye la hora ni dónde se reserva.","En la maqueta, el grupo no sabe si la hora incluye el micrófono."],
+ producto:{beneficio:[{t:"Grabar vuestra idea en una hora, sin complicaciones",v:1},{t:"Sonar como en un disco profesional",v:.5},{t:"Tener el estudio más grande",v:0}],
+  caracteristica:[{t:"Cabina insonorizada con micro y auriculares ya conectados",v:1},{t:"Mesa de mezclas de 48 canales",v:.5},{t:"Sofá de diseño",v:0}],
+  servicio:[{t:"Audio enviado al móvil al terminar",v:1},{t:"Técnico de sonido a 40 €/hora",v:.5},{t:"Taquillas de lujo",v:0}]},
+ precio:{opciones:[{p:24.9,ventas:160},{p:34.9,ventas:70}],mejor:0,estrategias:[{t:"Precio paquete: «Hora pódcast» con micrófono incluido",v:1},{t:"Precio psicológico: 24,90 € en vez de 25 €",v:.5},{t:"Precio en dos partes: hora barata y micrófono como extra",v:0},{t:"Precio de prestigio",v:0}]},
+ promo:{beneficio:[{t:"Graba tu pódcast en una hora, con micro incluido",v:1},{t:"Micrófonos de marca",v:.5},{t:"El estudio más profesional",v:0}],
+  soporte:[{t:"Escucha la demo que grabó el grupo Ruido Rosa en 60 minutos",v:1},{t:"Equipos de calidad",v:.5},{t:"Los mejores precios del universo",v:0}],
+  cta:[{t:"Reserva tu hora en la app con el código BEAT10",v:1},{t:"Visítanos algún día",v:.5},{t:"Compra hoy un bono anual",v:0}],
+  formato:[{k:"anuncio",t:"Anuncio segmentado en redes para creadores de 16–24 años",c:250,v:1},{k:"colab",t:"Colaboración con un pódcast local que graba allí",c:150,v:1},{k:"demo",t:"Demostración: graba 30 segundos en la cabina del puesto",c:120,v:1},{k:"otro",t:"Anuncio en el periódico en papel",c:250,v:0}]},
+ dist:{opciones:[{k:"directo",t:"Web propia con reserva y pago",c:300,alcance:"Bajo al abrir",control:"Alto",nota:"Nadie la conoce todavía",v:.5},{k:"inter",t:"App de reservas de salas (15 % de comisión)",c:150,alcance:"Alto",control:"Medio",nota:"Los grupos ya buscan allí",v:1}],
+  entrega:[{t:"Confirmación con hora de entrada y salida y código de acceso",v:1},{t:"Que llamen para confirmar",v:.5},{t:"Sin confirmación: «ya os avisaremos»",v:0}]},
+ segmentos:["Grupos de creadores jóvenes","Discográficas","Turistas de paso"],
+ venta:{cliente:"Dani, grupo Ruido Rosa",objecion:"¿La hora incluye el micrófono y el tiempo de montaje?",tipo:"Lo que incluye la oferta",
+  datos:[{t:"Ficha de la reserva: 60 min reales, entrada 15 min antes, micro y auriculares incluidos",v:1,r:"60 minutos de grabación; el montaje va antes."},{t:"Precio de SoundPro",v:.5,r:"Es más caro, pero no responde a su duda."},{t:"Horarios de limpieza",v:0,r:"No tiene nada que ver con su pregunta."}],
+  mostrar:[{t:"Enseñar la cabina con el micrófono ya conectado",v:1,r:"«¡Anda, ya está todo listo!»"},{t:"Darle un folleto",v:.5,r:"Lo mira por encima."},{t:"Enseñar la mesa de 48 canales",v:0,r:"«No sabemos usar eso.»"}],
+  solucion:[{t:"Hora pódcast: 60 min reales con micro y auriculares, entrada 15 min antes",v:1,r:"«¡Reservamos el sábado!»"},{t:"Ya lo veréis al llegar",v:.25,r:"«Preferimos saberlo antes.»"},{t:"Os regalo dos horas",v:0,r:"Regala el margen y no resuelve la duda."},{t:"Os prometo un técnico gratis",v:0,r:"No tenéis técnico: no podéis cumplirlo."}]},
+ proto:{tarea:"Reserva una hora de grabación el sábado a las 17:00 con micrófono incluido.",tester:"Noa y su grupo de pódcast, 17 años",
+  pasos:[{k:"dia",t:"Paso 1: elegir día"},{k:"entrada",t:"Paso 2: hora de entrada"},{k:"duracion",t:"Paso 3: duración (incluye montaje) y extras"},{k:"confirmar",t:"Paso 4: confirmar y pagar"}],barrera:"duracion",
+  fallo:"Eligen «60 min», pero no saben si el micro va aparte ni si el montaje cuenta; dudan y no reservan.",
+  obs:[{k:"duracion",t:"En duración y extras: no saben si la hora incluye el micro y el montaje",v:3},{k:"confirmar",t:"Al confirmar el pago",v:1},{k:"dia",t:"Al elegir el día",v:0},{k:"entrada",t:"Al elegir la hora de entrada",v:0}],
+  preguntas:[{t:"¿Qué esperabais que incluyera la hora al elegir la duración?",v:1.5,r:"«Una hora grabando, con el micro. Aquí no sé si el montaje cuenta ni si el micro va aparte.»"},{t:"¿Os gusta la app?",v:.5,r:"«Está bien.»"},{t:"¿Verdad que reservar es facilísimo?",v:0,r:"«Ehh… sí.»"},{t:"Si reserváis hoy, os regalo 10 minutos, ¿vale?",v:0,r:"«Primero queremos saber qué incluye.»"}],
+  cambios:[{k:"unir",t:"Unir en una opción «Hora de grabación: 60 min reales con micro» y mostrar entrada y salida",comp:"duracion",target:true,fix:true,r2:"Eligen la opción, ven 16:45–18:00 y reservan con el micro (45 s)."},
+   {k:"nota",t:"Añadir al final una nota: «el montaje cuenta en la duración»",comp:"duracion",target:true,fix:false,r2:"Leen la nota tarde y siguen dudando si el micro va aparte (80 s)."},
+   {k:"color",t:"Cambiar el color de los botones",comp:"confirmar",target:false,fix:false,r2:"Los botones se ven mejor, pero siguen dudando y no reservan (85 s)."},
+   {k:"mas",t:"Añadir más horarios por la mañana",comp:"entrada",target:false,fix:false,r2:"Hay más horas, pero la duda sobre el micro sigue igual (85 s)."}],
+  siguiente:[{k:"incluye",t:"Cómo se explica qué incluye la hora (micro, montaje y duración real)",v:1},{k:"color",t:"El color de los botones",v:0},{k:"horas",t:"Si hay suficientes horarios",v:0}]}}
+};
+const CASE_ORDER=["cc","ap","sl","bb"];
+function caseByCode(code){ code=String(code||"").trim().toUpperCase().replace(/\s+/g,""); return CASE_ORDER.map(k=>CASES[k]).find(c=>c.code.replace("-","")===code.replace("-",""))||null; }
+
+/* =====================================================================
+   NÚCLEO: estado, cronómetro, guardado, inicio, barra superior y espacios
+   ===================================================================== */
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const r1=x=>Math.round(x*10)/10, r2=x=>Math.round(x*100)/100;
+const fmt1=x=>r1(x).toFixed(1).replace(".",",");
+const SAVE="rescatePuesto_partida_v1", HIST="rescatePuesto_informes_v1", CFGK="rescatePuesto_ajustes_v1";
+const DEAD={2:600,3:1080,4:1200};
+const PH={2:{n:"Fase 1 · 0–10 min",t:"Relanza la oferta y atiende al cliente",ce:"i",zone:"mostrador",goal:"Decide producto, precio, promoción y canal; abre el puesto y atiende la objeción del cliente."},
+  3:{n:"Fase 2 · 10–18 min",t:"Valida y modifica el prototipo",ce:"h",zone:"taller",goal:"Observa la prueba, pregunta sin influir, cambia el prototipo y repite la prueba en las mismas condiciones."},
+  4:{n:"Minutos 18–20",t:"Informe individual",ce:"",zone:"mesa",goal:"Revisa tus evidencias. La partida termina en el minuto 20 o cuando la entregues."},
+  5:{n:"Partida terminada",t:"Informe final",ce:"",zone:"mesa",goal:"Imprime o descarga tu informe."}};
+const ZONES={mesa:{t:"Mesa de gestión",i:"🗂️",x:-3.05,z:.15,fx:-4.75,fz:-2.6},mostrador:{t:"Mostrador",i:"🛎️",x:0,z:.25},taller:{t:"Taller",i:"🔧",x:3.15,z:.15,fx:4.8,fz:-1.5},general:{t:"Vista general",i:"🎪"}};
+let CFG={pin:"1234",w:{h:48,i:52},umbral:5,elegir:true}; /* pesos de la programación: h 11 % e i 12 % del RA 4 */
+let S=null;
+const SPEED=(()=>{ try{ const v=parseFloat(new URLSearchParams(location.search).get("acelerar")); return v>=1&&v<=600?v:1; }catch(e){ return 1; } })();
+function loadCfg(){ try{ const c=JSON.parse(localStorage.getItem(CFGK)||"null"); if(c) CFG=Object.assign(CFG,c); }catch(e){} if(!CFG.w||CFG.w.c!=null||!(CFG.w.h>=0)||!(CFG.w.i>=0)||CFG.w.h+CFG.w.i!==100) CFG.w={h:48,i:52}; }
+function saveCfg(){ try{ localStorage.setItem(CFGK,JSON.stringify(CFG)); }catch(e){} }
+let warnedSave=false;
+function save(){ if(!S) return; try{ localStorage.setItem(SAVE,JSON.stringify(S)); }catch(e){ if(!warnedSave){ warnedSave=true; toast("Este navegador no permite guardar. Al terminar, descarga el informe.",true); } } }
+function loadSaved(){ try{ return JSON.parse(localStorage.getItem(SAVE)||"null"); }catch(e){ return null; } }
+function hist(){ try{ return JSON.parse(localStorage.getItem(HIST)||"[]"); }catch(e){ return []; } }
+function C(){ return CASES[S.caseId]; }
+function elapsed(){ if(!S) return 0; const end=S.finishedAt||Date.now(); return Math.max(0,(end-S.start)*(S.speed||1)/1000); }
+function mmss(sec){ sec=Math.max(0,Math.ceil(sec)); return Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0"); }
+function log(ce,a,d){ S.log.push({t:Math.round(elapsed()),ce,a,d:d==null?"":String(d)}); save(); }
+function toast(msg,warn){ const b=$("#toast"); const el=document.createElement("div"); el.className="toast"+(warn?" warn":""); el.textContent=msg; b.appendChild(el); setTimeout(()=>{ el.style.transition="opacity .4s"; el.style.opacity=0; setTimeout(()=>el.remove(),450); },3800); }
+function freshState(sid,caseId){ const c=CASES[caseId];
+  return {v:2,sid,caseId,start:Date.now(),speed:SPEED,phase:2,phaseEnd:{},zone:"mostrador",log:[],finishedAt:null,
+    p2:{tab:"producto",producto:{beneficio:null,caracteristica:null,servicio:null,confirmed:false},precio:{viewed:[false,false],elegido:null,estrategia:null,confirmed:false},
+      promo:{beneficio:null,soporte:null,cta:null,formato:null,confirmed:false},dist:{opcion:null,entrega:null,confirmed:false},
+      apertura:{runs:[],ajuste:null,reopen:null},venta:{dato:null,mostrar:null,solucion:null}},
+    p3:{step:1,test1:null,obs:null,pregunta:null,cambio:null,cfg:{tarea:null,usuario:null,cond:null},test2:null,decision:null,siguiente:null,done:false}}; }
+
+/* ---------- pantalla de inicio ---------- */
+let PICK=null;
+function showModal(html,cls){ const m=$("#modal"); m.innerHTML=`<div class="mbox ${cls||""}">${html}</div>`; m.classList.add("open"); m.scrollTop=0; const f=m.querySelector("input,button"); if(f) f.focus({preventScroll:true}); }
+function closeModal(){ $("#modal").classList.remove("open"); $("#modal").innerHTML=""; }
+function showStart(){ loadCfg(); const sv=loadSaved(), last=hist()[0]; PICK=null;
+  ["#top","#ficha","#panel","#nav"].forEach(s=>$(s).hidden=true);
+  showModal(`<div class="two"><div>
+    <div class="small muted" style="font-weight:800;letter-spacing:.08em;text-transform:uppercase">IPE II · Unidad 6 · El marketing · Prueba práctica individual</div>
+    <h1 style="margin:6px 0 8px">El rescate del puesto</h1>
+    <p>Te pones al frente de un negocio que está a punto de <b>reabrir</b> en una feria. Recibes una ficha con tu público objetivo, dos ofertas de la competencia y un presupuesto limitado. Hay dos problemas: la <b>oferta</b> genera dudas y el <b>prototipo</b> falla en un paso importante.</p>
+    <p><b>Tu misión:</b> reparar el negocio y comprobar qué ocurre al reabrir.</p>
+    <div class="tl"><div><b>0–10 min</b>Oferta y cliente · CE i</div><div><b>10–18 min</b>Prototipo · CE h</div><div><b>18–20 min</b>Informe</div></div>
+    <h3 style="margin:10px 0 6px">Controles</h3>
+    <div class="ctrl">
+      <div><span class="ic">🗂️</span><span>Los botones de abajo te llevan en un clic a la <b>mesa de gestión</b>, el <b>mostrador</b> o el <b>taller</b>. «Tarea aquí» marca dónde trabajar.</span></div>
+      <div><span class="ic">👆</span><span>Las tareas están en el panel de la derecha: toca una opción para elegirla.</span></div>
+      <div><span class="ic">✅</span><span>Cada decisión cuenta cuando pulsas <b>Confirmar</b> y se guarda al momento.</span></div>
+      <div><span class="ic">⏱️</span><span>Arriba ves el objetivo y el tiempo. Si se acaba el tiempo de una fase, se guarda lo hecho y pasas a la siguiente.</span></div>
+      <div><span class="ic">📄</span><span>En el minuto 18 se abre tu informe; en el 20 termina la partida.</span></div>
+    </div></div>
+   <div>
+    <div class="field"><label for="sid">Identificador de estudiante</label><input id="sid" maxlength="40" placeholder="Ej.: 2AFA-07 o tu nombre" autocomplete="off"></div>
+    <div class="field"><label for="code">Código del caso (si te lo ha dado tu docente)</label><input id="code" maxlength="10" placeholder="Ej.: CC-41" autocomplete="off" oninput="codeTyped(this.value)"></div>
+    ${CFG.elegir?`<div class="small muted" style="margin:-4px 0 6px">…o elige el caso:</div><div class="cases">${CASE_ORDER.map(k=>{ const c=CASES[k]; return `<button class="casec" id="cs-${k}" onclick="pickCase('${k}')"><b>${c.icon} ${esc(c.name)}</b><small>${esc(c.ciclo)}</small><span class="small">${esc(c.resumen)}</span></button>`; }).join("")}</div>`:`<div class="info">Introduce el código que te ha dado tu docente.</div>`}
+    <div id="pickmsg" class="small muted" style="margin:8px 0"></div>
+    <button class="btn coral big full" onclick="tryStart()">▶ Comenzar · empieza la cuenta atrás de 20:00</button>
+    ${sv&&!sv.finishedAt?`<button class="btn light full" style="margin-top:8px" onclick="resumeGame()">⏯ Continuar la partida en curso (${esc(sv.sid)} · ${esc(CASES[sv.caseId].name)})</button>`:""}
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">${last?`<button class="btn light small" onclick="openHistory()">📄 Ver informes guardados</button>`:""}<button class="btn light small" onclick="teacherLogin()">🎓 Ajustes docentes</button><button class="btn light small" onclick="toggleText()">A+ Texto grande</button></div>
+    ${SPEED>1?`<div class="warn-box">Modo de prueba: el tiempo corre ×${SPEED}.</div>`:""}
+   </div></div>`);
+  setTimeout(()=>$("#sid")&&$("#sid").focus(),50); }
+function toggleText(){ const r=document.documentElement; r.dataset.texto=r.dataset.texto==="1"?"0":"1"; }
+function pickCase(k){ PICK=k; $$(".casec").forEach(e=>e.classList.toggle("sel",e.id==="cs-"+k)); $("#pickmsg").textContent="Caso elegido: "+CASES[k].name; if($("#code")) $("#code").value=""; }
+function codeTyped(v){ const c=caseByCode(v); if(c){ PICK=c.id; $$(".casec").forEach(e=>e.classList.toggle("sel",e.id==="cs-"+c.id)); $("#pickmsg").textContent="Código correcto: "+c.name; } else if(v.trim()) { $("#pickmsg").textContent="Código no reconocido todavía…"; } }
+function tryStart(){ const sid=($("#sid").value||"").trim(); if(!sid){ $("#sid").classList.add("err"); $("#sid").focus(); toast("Escribe tu identificador",true); return; }
+  const code=($("#code")&&$("#code").value||"").trim(); if(code){ const c=caseByCode(code); if(!c){ toast("El código del caso no es válido",true); return; } PICK=c.id; }
+  if(!PICK){ toast(CFG.elegir?"Elige un caso o escribe su código":"Escribe el código del caso",true); return; }
+  const sv=loadSaved(); if(sv&&!sv.finishedAt){ askInPage("Hay una partida en curso","Si empiezas otra, la partida en curso de «"+sv.sid+"» se cerrará y se guardará su informe con lo que tenga.","Empezar otra",()=>{ S=sv; finalizeGame(true); S=null; beginGame(sid,PICK); }); return; }
+  beginGame(sid,PICK); }
+function askInPage(title,msg,yes,onYes){ window.__yes=onYes; showModal(`<h2>${esc(title)}</h2><p>${esc(msg)}</p><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn light" onclick="showStart()">Cancelar</button><button class="btn coral" onclick="const f=window.__yes;window.__yes=null;f&&f()">${esc(yes)}</button></div>`,"narrow"); }
+function beginGame(sid,caseId){ S=freshState(sid,caseId); log("-","Inicio de la partida","Caso "+CASES[caseId].name+" ("+CASES[caseId].code+")"); save(); closeModal(); enterGame(); toast("¡Empieza la cuenta atrás! Fase 1: relanza la oferta y atiende al cliente."); }
+function resumeGame(){ S=loadSaved(); if(!S) return; if(S.phase===1){ S.phase=2; S.zone="mostrador"; } closeModal(); enterGame(); toast("Partida recuperada: el tiempo ha seguido corriendo."); }
+function enterGame(){ buildFair(C()); redrawSigns(S); ["#top","#ficha","#panel","#nav"].forEach(s=>$(s).hidden=false); checkDeadlines(true); if(S.phase>=4){ openReport(); } goZone(PH[Math.min(S.phase,3)].zone||"mesa",true); renderAll(); }
+
+/* ---------- cronómetro y plazos ---------- */
+setInterval(()=>{ if(!S||S.finishedAt) return; checkDeadlines(false); renderClock(); },250);
+function checkDeadlines(silent){ const e=elapsed();
+  if(S.phase===2&&e>=DEAD[2]) endPhase(2,true,silent);
+  if(S.phase===3&&e>=DEAD[3]) endPhase(3,true,silent);
+  if(S.phase===4&&e>=DEAD[4]) finalizeGame(false); }
+function endPhase(n,timeout,silent){ if(S.phase!==n) return; S.phaseEnd[n]={t:Math.round(elapsed()),timeout:!!timeout};
+  if(timeout){ log(PH[n].ce,"Tiempo agotado en la "+PH[n].n.split(" ·")[0].toLowerCase(),"Se guarda lo realizado"); if(!silent) toast("Se acabó el tiempo de la "+PH[n].n.split(" ·")[0].toLowerCase()+". Lo hecho queda guardado.",true); }
+  else log(PH[n].ce,"Fase terminada",PH[n].t);
+  S.phase=n+1; save();
+  if(S.phase===4){ openReport(); renderAll(); return; }
+  if(S.phase<=3){ goZone(PH[S.phase].zone); renderAll(); if(!silent&&!timeout) toast(PH[S.phase].n+": "+PH[S.phase].t); } }
+function renderClock(){ const el=$("#clk"); if(!el) return; const e=elapsed(), tot=DEAD[4]-e, ph=S.phase<=4?DEAD[S.phase]-e:0;
+  el.innerHTML=`<span class="big">${mmss(tot)}</span><span class="sm">${S.phase<=3?"Fase: "+mmss(ph):S.phase===4?"Informe · fin en "+mmss(ph):"Terminada"}</span>`;
+  el.className="clock"+(tot<120||(S.phase<=3&&ph<60)?" alert":ph<120?" warn":""); }
+
+/* ---------- barra superior, ficha y espacios ---------- */
+function renderAll(){ renderTop(); renderFicha(); renderNav(); renderPanel(); updateVP(); redrawSigns(S); }
+function renderTop(){ const c=C(), p=PH[S.phase]||PH[5];
+  $("#top").innerHTML=`<div class="brand">🎪 El rescate del puesto</div><div class="case"><span>${c.icon}</span>${esc(c.name)} · ${esc(S.sid)}</div>
+   <div class="phases" aria-label="Fases">${[2,3,4].map(i=>`<i class="${i<S.phase?"d":i===S.phase?"n":""}"></i>`).join("")}</div>
+   <div class="goal"><b>${esc(p.n)} · ${esc(p.t)}</b><span>${esc(p.goal)}</span></div>
+   <button class="btn light small fbtn" onclick="$('#ficha').classList.toggle('show')">Ficha</button>
+   <div id="clk" class="clock"></div>`; renderClock(); }
+function renderFicha(){ const c=C(), f=c.ficha, b=budgetUsed();
+  $("#ficha").innerHTML=`<h3>${c.icon} ${esc(c.name)}</h3><div class="small muted">${esc(c.sector)}</div>
+   <div class="k">Público objetivo</div><div>${esc(f.publico)}</div>
+   <div class="k">Quién lo usa</div><div>${esc(f.usuario)}</div>
+   <div class="k">Necesidad</div><div>${esc(f.necesidad)}</div>
+   <div class="k">Posicionamiento</div><div>${esc(f.posicionamiento)}</div>
+   <div class="k">Competencia</div>${f.comp.map(x=>`<div class="comp"><b>${esc(x.n)}</b> · ${esc(x.p)}<br><span class="muted">${esc(x.o)}</span></div>`).join("")}
+   <div class="k">Costes y mercado</div><div class="money"><span>Coste variable unitario</span><b>${money(f.cvu)}</b><span>Costes fijos del mes</span><b>${money(f.cf)}</b><span>Disposición a pagar</span><b>${esc(f.wtpT)}</b></div>
+   <div class="small muted" style="margin-top:4px">${esc(f.cvuT)}</div>
+   <div class="budget ${b>f.presupuesto?"over":""}"><span>Presupuesto ${money(f.presupuesto)}<br><span class="small" style="font-weight:600">promoción + canal</span></span><span>${money(f.presupuesto-b)} libres</span></div>
+   ${f.nota?`<div class="small muted" style="margin-top:6px">${esc(f.nota)}</div>`:""}
+   <div class="k">Problemas que debes resolver</div><ol style="margin:0;padding-left:18px">${c.problemas.map(p=>`<li>${esc(p)}</li>`).join("")}</ol>`; }
+function budgetUsed(){ const c=C(), p=S.p2; let u=0; if(p.promo.formato!=null) u+=c.promo.formato[p.promo.formato].c; if(p.dist.opcion!=null) u+=c.dist.opciones[p.dist.opcion].c; return u; }
+function renderNav(){ const task=S.phase<=3?PH[S.phase].zone:null;
+  $("#nav").innerHTML=["mesa","mostrador","taller","general"].map(z=>`<button class="${S.zone===z?"on":""} ${task===z?"task":""}" onclick="goZone('${z}')" aria-label="${ZONES[z].t}"><span>${ZONES[z].i}</span>${ZONES[z].t}</button>`).join(""); }
+function goZone(z,instant){ S.zone=z; setView(z,instant); const p=F3.avs.player; if(p&&ZONES[z].x!=null){ const Z=ZONES[z]; avWalk(p,Z.x,Z.z,a=>{ if(Z.fx!=null) avFace(a,Z.fx,Z.fz); else a.dir=Math.PI; avPose(a,z==="mesa"?"think":z==="taller"?"point":"idle",1.6); }); }
+  save(); if($("#nav").hidden) return; renderNav(); renderPanel(); }
+function updateVP(){ const W=innerWidth, H=innerHeight; const f=$("#ficha"), p=$("#panel");
+  const fr=f.getBoundingClientRect(); const x0=(!f.hidden&&fr.width>0&&W>900)?fr.right+8:0, x1=(!p.hidden&&W>900)?p.getBoundingClientRect().left-8:W, y1=(!p.hidden&&W<=900)?p.getBoundingClientRect().top-8:H-90;
+  F3.vp={x0,x1,y0:64,y1}; }
+addEventListener("resize",()=>{ if(S) updateVP(); });
+
+/* =====================================================================
+   FASES JUGABLES
+   ===================================================================== */
+const LT="ABCDEFGH";
+function shuf(n,key){ let h=2166136261; const s=(S?S.sid+S.caseId:"")+key; for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); } const a=[...Array(n).keys()]; for(let i=n-1;i>0;i--){ h=Math.imul(h^h>>>15,2246822507)>>>0; const j=h%(i+1); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function optList(list,sel,fn,key,dis){ const ord=shuf(list.length,key); return `<div class="opts">${ord.map((i,k)=>`<button class="opt ${sel===i?"sel":""}" ${dis?"disabled":""} onclick="${fn}(${i})"><span class="lt">${LT[k]}</span><span>${esc(list[i].t)}${list[i].c!=null?`<small>Coste: ${money(list[i].c)}</small>`:""}</span></button>`).join("")}</div>`; }
+function panelHTML(eyebrow,title,body,foot){ return `<div class="ph"><div class="eyebrow">${eyebrow}</div><h2>${title}</h2></div><div class="pb" id="pb">${body}</div><div class="pf">${foot||""}</div>`; }
+function rerender(){ const b=$("#pb"), w=$("#poolw"); const top=b?b.scrollTop:0, wt=w?w.scrollTop:0; renderPanel(); const nb=$("#pb"), nw=$("#poolw"); if(nb) nb.scrollTop=top; if(nw) nw.scrollTop=wt; redrawSigns(S); renderFicha(); }
+function renderPanel(){ const P=$("#panel"); if(!S) return;
+  if(S.phase>=4){ P.innerHTML=panelHTML("Informe","Tu informe está abierto",`<p>Las tareas han terminado. Revisa tu informe.</p>`,`<button class="btn coral full" onclick="openReport()">📄 Ver informe</button>`); updateVP(); return; }
+  const cur=PH[S.phase].zone;
+  if(S.zone!==cur){ P.innerHTML=panelHTML(ZONES[S.zone].t,S.zone==="general"?"Tu puesto en la feria":"Consulta",zoneInfo(S.zone),`<button class="btn coral full" onclick="goZone('${cur}')">Ir a la tarea: ${ZONES[cur].t} →</button>`); updateVP(); return; }
+  if(S.phase===2) P.innerHTML=p2HTML(); else P.innerHTML=p3HTML();
+  updateVP(); }
+function zoneInfo(z){ const c=C(), p=S.p2;
+  if(z==="general") return `<p>${esc(c.resumen)}</p><div class="info"><b>Problemas:</b><ol style="margin:4px 0 0;padding-left:18px">${c.problemas.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div><p class="small muted">A los lados ves los puestos de la competencia con sus ofertas.</p>`;
+  if(z==="mesa") return `<div class="q">Ficha del negocio</div><div class="info"><b>Público objetivo:</b> ${esc(c.ficha.publico)}</div><div class="info"><b>Quién lo usa:</b> ${esc(c.ficha.usuario)}</div><div class="info"><b>Necesidad:</b> ${esc(c.ficha.necesidad)}</div><div class="info"><b>Posicionamiento:</b> ${esc(c.ficha.posicionamiento)}</div>`;
+  if(z==="mostrador") return `<div class="q">La oferta</div><div class="info"><b>Producto:</b> ${p.producto.confirmed?esc(c.producto.caracteristica[p.producto.caracteristica].t):"pendiente"}</div><div class="info"><b>Precio:</b> ${p.precio.confirmed?money(c.precio.opciones[p.precio.elegido].p):"pendiente"}</div><div class="info"><b>Promoción:</b> ${p.promo.confirmed?esc(c.promo.formato[p.promo.formato].t):"pendiente"}</div><div class="info"><b>Canal:</b> ${p.dist.confirmed?esc(c.dist.opciones[p.dist.opcion].t):"pendiente"}</div>`;
+  return `<div class="q">Prototipo</div><p>Tarea de la prueba: ${esc(c.proto.tarea)}</p><div class="info">${c.proto.pasos.map((s,i)=>`${i+1}. ${esc(s.t)}`).join("<br>")}</div>`; }
+
+/* ============================ FASE 1 · OFERTA (CE i) ============================ */
+const TABS=[["producto","1 Producto"],["precio","2 Precio"],["promo","3 Promoción"],["dist","4 Distribución"],["apertura","5 Apertura"],["venta","6 Venta"]];
+function fourP(){ const p=S.p2; return p.producto.confirmed&&p.precio.confirmed&&p.promo.confirmed&&p.dist.confirmed; }
+function tabDone(k){ const p=S.p2; if(k==="apertura") return p.apertura.runs.length>0; if(k==="venta") return p.venta.solucion!=null; return p[k].confirmed; }
+function canEdit(k){ const p=S.p2; return !p[k].confirmed; }
+function p2HTML(){ const p=S.p2; const t=p.tab;
+  const tabs=`<div class="steps">${TABS.map(([k,l])=>`<button class="${t===k?"on":""} ${tabDone(k)?"done":""}" ${(k==="apertura"||k==="venta")&&!fourP()?"disabled":""} onclick="setTab('${k}')">${tabDone(k)?"✔ ":""}${l}</button>`).join("")}</div>`;
+  const body={producto:tProducto,precio:tPrecio,promo:tPromo,dist:tDist,apertura:tApertura,venta:tVenta}[t]();
+  const all=TABS.every(([k])=>tabDone(k));
+  const foot=all?`<span class="grow">Has completado las seis acciones.</span><button class="btn coral" onclick="endPhase(2,false)">Ir al taller →</button>`:`<span class="grow">${TABS.filter(([k])=>tabDone(k)).length}/6 acciones · Mantén a la vista la ficha de la izquierda.</span>${body.foot||""}`;
+  return `<div class="ph"><div class="eyebrow">Fase 1 · CE i · Mostrador</div><h2>Relanza la oferta y atiende al cliente</h2>${tabs}</div><div class="pb" id="pb">${body.html}</div><div class="pf">${foot}</div>`; }
+function setTab(k){ S.p2.tab=k; save(); renderPanel(); const p=F3.avs.player; if(!p) return;
+  const spots={producto:[0,.45,0,1.2],precio:[-.3,-1.5,0,-3.6],promo:[1.5,1.3,2.2,2.1],dist:[-1.4,1.3,-2.3,2.1],apertura:[0,.3,0,6],venta:[0,.45,0,2.4]}[k];
+  avWalk(p,spots[0],spots[1],a=>{ avFace(a,spots[2],spots[3]); avPose(a,k==="precio"?"compare":k==="apertura"?"wave":"point",1.8); });
+  setView(k==="apertura"?"apertura":"mostrador"); }
+function sel(area,field,i){ const o=S.p2[area]; if(o.confirmed) return; o[field]=i; save(); rerender(); }
+function confirmP(area){ const c=C(), o=S.p2[area]; o.confirmed=true; o.t=Math.round(elapsed());
+  let d=""; if(area==="producto") d="Básico: "+c.producto.beneficio[o.beneficio].t+" · Formal: "+c.producto.caracteristica[o.caracteristica].t+" · Ampliado: "+c.producto.servicio[o.servicio].t;
+  if(area==="precio") d="Precio "+money(c.precio.opciones[o.elegido].p)+" · "+c.precio.estrategias[o.estrategia].t+" · Comparó: "+(o.viewed.filter(Boolean).length)+"/2 cálculos";
+  if(area==="promo") d=c.promo.beneficio[o.beneficio].t+" · "+c.promo.soporte[o.soporte].t+" · "+c.promo.cta[o.cta].t+" · Formato: "+c.promo.formato[o.formato].t;
+  if(area==="dist") d=c.dist.opciones[o.opcion].t+" · Llega así: "+c.dist.entrega[o.entrega].t;
+  const re=S.p2.apertura.reopen===area; log("i",(re?"Reconfirma ":"Confirma ")+({producto:"el producto",precio:"el precio",promo:"la promoción",dist:"el canal final"}[area]),d);
+  if(re){ S.p2.apertura.ajuste.after=d; S.p2.apertura.reopen=null; }
+  const p=F3.avs.player; if(p){ avPose(p,"show",1.6,"happy"); }
+  const nx=TABS.map(x=>x[0]).find(k=>!tabDone(k)&&(!["apertura","venta"].includes(k)||fourP())); if(nx&&!re) S.p2.tab=nx; else if(re) S.p2.tab="apertura";
+  save(); rerender(); if(re) toast("Decisión ajustada. Puedes repetir la apertura."); }
+function tProducto(){ const c=C(), o=S.p2.producto, dis=o.confirmed;
+  const grp=(field,cls,lab,list)=>`<div class="layer ${cls}">${lab}</div>${optList(list,o[field],`selProd_${field}`,"prod"+field,dis)}`;
+  const html=`<p class="hint">Configura la oferta: un beneficio que resuelva la necesidad, una característica y un servicio añadido. Cada uno es una capa del producto.</p>
+   ${grp("beneficio","l1","Producto básico · beneficio que resuelve la necesidad",c.producto.beneficio)}
+   ${grp("caracteristica","l2","Producto formal · característica de la oferta",c.producto.caracteristica)}
+   ${grp("servicio","l3","Producto ampliado · servicio añadido",c.producto.servicio)}
+   ${dis?`<div class="done-box">✔ Producto confirmado</div>`:""}`;
+  const ok=o.beneficio!=null&&o.caracteristica!=null&&o.servicio!=null;
+  return {html,foot:dis?"":`<button class="btn mint" ${ok?"":"disabled"} onclick="confirmP('producto')">✔ Confirmar producto</button>`}; }
+function selProd_beneficio(i){ sel("producto","beneficio",i); } function selProd_caracteristica(i){ sel("producto","caracteristica",i); } function selProd_servicio(i){ sel("producto","servicio",i); }
+function priceCalc(c,o){ const cvu=c.ficha.cvu, cf=c.ficha.cf, mcu=o.p-cvu, mt=mcu*o.ventas; return {mcu,mt,cf,res:mt-cf,ing:o.p*o.ventas}; }
+function tPrecio(){ const c=C(), o=S.p2.precio, dis=o.confirmed, f=c.ficha;
+  const cards=c.precio.opciones.map((op,i)=>{ const k=priceCalc(c,op), v=o.viewed[i];
+    return `<div class="pcard ${o.elegido===i?"sel":""}"><div class="small muted">Precio ${LT[i]}</div><div class="pp">${money(op.p)}</div>
+      <div class="small">Previsión de ventas: <b>${op.ventas} ${esc(f.unidad)}/mes</b></div>
+      ${v?`<table><tr><td>Coste variable unitario</td><td>${money(f.cvu)}</td></tr><tr><td>Margen de contribución unitario</td><td>${money(k.mcu)}</td></tr><tr><td>× ventas previstas</td><td>${op.ventas}</td></tr><tr><td>Margen total</td><td>${money(k.mt)}</td></tr><tr><td>− Costes fijos del mes</td><td>${money(k.cf)}</td></tr><tr class="res"><td>Resultado estimado</td><td class="${k.res>=0?"pos":"neg"}">${money(k.res)}</td></tr></table>`:`<button class="btn light small full" style="margin-top:6px" ${dis?"disabled":""} onclick="viewPrice(${i})">🧮 Calcular margen y resultado</button>`}
+      <button class="btn ${o.elegido===i?"":"light"} small full" style="margin-top:6px" ${dis?"disabled":""} onclick="sel('precio','elegido',${i})">${o.elegido===i?"✔ Elegido":"Elegir este precio"}</button></div>`; }).join("");
+  const html=`<p class="hint">Compara los dos precios: calcula su margen y su resultado con la previsión de ventas de cada uno, y tenlos en cuenta junto a la competencia y lo que tu público está dispuesto a pagar.</p>
+   <table class="cmp"><tr><th>Dato del mercado</th><th>Valor</th></tr>${f.comp.map(x=>`<tr><td>${esc(x.n)}</td><td>${esc(x.p)}</td></tr>`).join("")}<tr><td>Tu público está dispuesto a pagar</td><td>${esc(f.wtpT)}</td></tr></table>
+   <div class="prices">${cards}</div>
+   <div class="q" style="margin-top:12px">Estrategia de precio que aplicas</div>${optList(c.precio.estrategias,o.estrategia,"selEstr","estr",dis)}
+   ${dis?`<div class="done-box">✔ Precio confirmado</div>`:""}`;
+  const ok=o.elegido!=null&&o.estrategia!=null;
+  return {html,foot:dis?"":`<button class="btn mint" ${ok?"":"disabled"} onclick="confirmP('precio')">✔ Aplicar precio</button>`}; }
+function viewPrice(i){ const o=S.p2.precio; o.viewed[i]=true; log("i","Calcula margen y resultado del precio "+LT[i],money(C().precio.opciones[i].p)); const p=F3.avs.player; if(p) avPose(p,"compare",2); rerender(); }
+function selEstr(i){ sel("precio","estrategia",i); }
+function tPromo(){ const c=C(), o=S.p2.promo, dis=o.confirmed, f=c.ficha;
+  const prev=`<div class="info" style="text-align:center;background:#fff7ef;border:2px solid #ffd9c7"><div style="font-weight:800;font-size:1.05em">${o.beneficio!=null?esc(c.promo.beneficio[o.beneficio].t):"Beneficio…"}</div><div class="small muted">${o.soporte!=null?esc(c.promo.soporte[o.soporte].t):"Soporte…"}</div><div style="margin-top:6px;font-weight:800;color:#d9472a">${o.cta!=null?esc(c.promo.cta[o.cta].t):"Llamada a la acción…"}</div></div>`;
+  const html=`<p class="hint">Coloca en el puesto un mensaje con beneficio, soporte (una prueba) y llamada a la acción, y elige cómo se difunde.</p>${prev}
+   <div class="q">Beneficio</div>${optList(c.promo.beneficio,o.beneficio,"selPromo_beneficio","pb",dis)}
+   <div class="q">Soporte</div>${optList(c.promo.soporte,o.soporte,"selPromo_soporte","ps",dis)}
+   <div class="q">Llamada a la acción</div>${optList(c.promo.cta,o.cta,"selPromo_cta","pc",dis)}
+   <div class="q">Formato</div>${optList(c.promo.formato,o.formato,"selPromo_formato","pf",dis)}
+   <div class="budget ${budgetUsed()>f.presupuesto?"over":""}"><span>Presupuesto usado</span><span>${money(budgetUsed())} de ${money(f.presupuesto)}</span></div>
+   ${dis?`<div class="done-box">✔ Promoción confirmada</div>`:""}`;
+  const ok=o.beneficio!=null&&o.soporte!=null&&o.cta!=null&&o.formato!=null, over=budgetUsed()>f.presupuesto;
+  return {html,foot:dis?"":`<button class="btn mint" ${ok&&!over?"":"disabled"} onclick="confirmP('promo')">✔ Colocar promoción</button>${over?`<span class="small" style="color:var(--red)">Supera el presupuesto</span>`:""}`}; }
+function selPromo_beneficio(i){ sel("promo","beneficio",i); } function selPromo_soporte(i){ sel("promo","soporte",i); } function selPromo_cta(i){ sel("promo","cta",i); } function selPromo_formato(i){ sel("promo","formato",i); }
+function tDist(){ const c=C(), o=S.p2.dist, dis=o.confirmed, f=c.ficha;
+  const html=`<p class="hint">Decide dónde se contrata o compra y cómo llega al usuario. Compara la opción directa con la que usa un intermediario.</p>
+   <table class="cmp"><tr><th></th>${c.dist.opciones.map(x=>`<th>${x.k==="directo"?"Directa":"Con intermediario"}</th>`).join("")}</tr>
+   <tr><td><b>Opción</b></td>${c.dist.opciones.map(x=>`<td>${esc(x.t)}</td>`).join("")}</tr>
+   <tr><td><b>Coste</b></td>${c.dist.opciones.map(x=>`<td>${money(x.c)}</td>`).join("")}</tr>
+   <tr><td><b>Alcance</b></td>${c.dist.opciones.map(x=>`<td>${esc(x.alcance)}</td>`).join("")}</tr>
+   <tr><td><b>Control</b></td>${c.dist.opciones.map(x=>`<td>${esc(x.control)}<br><span class="small muted">${esc(x.nota)}</span></td>`).join("")}</tr></table>
+   <div class="q">Canal elegido</div><div class="opts">${c.dist.opciones.map((x,i)=>`<button class="opt ${o.opcion===i?"sel":""}" ${dis?"disabled":""} onclick="sel('dist','opcion',${i})"><span class="lt">${LT[i]}</span><span>${x.k==="directo"?"Directa":"Con intermediario"}: ${esc(x.t)}<small>Coste: ${money(x.c)}</small></span></button>`).join("")}</div>
+   <div class="q">Cómo llega al usuario</div>${optList(c.dist.entrega,o.entrega,"selEntrega","de",dis)}
+   <div class="budget ${budgetUsed()>f.presupuesto?"over":""}"><span>Presupuesto usado</span><span>${money(budgetUsed())} de ${money(f.presupuesto)}</span></div>
+   ${dis?`<div class="done-box">✔ Canal final confirmado</div>`:""}`;
+  const ok=o.opcion!=null&&o.entrega!=null, over=budgetUsed()>f.presupuesto;
+  return {html,foot:dis?"":`<button class="btn mint" ${ok&&!over?"":"disabled"} onclick="confirmP('dist')">✔ Confirmar canal final</button>${over?`<span class="small" style="color:var(--red)">Supera el presupuesto</span>`:""}`}; }
+function selEntrega(i){ sel("dist","entrega",i); }
+/* ---- apertura simulada ---- */
+function simFactors(){ const c=C(), p=S.p2, v=(l,i)=>i==null?0:l[i].v;
+  const fB=v(c.producto.beneficio,p.producto.beneficio), fProd=(v(c.producto.caracteristica,p.producto.caracteristica)+v(c.producto.servicio,p.producto.servicio))/2;
+  const fP=(p.precio.elegido===c.precio.mejor?1:.3)*(.7+.3*v(c.precio.estrategias,p.precio.estrategia));
+  const fPr=(v(c.promo.beneficio,p.promo.beneficio)+v(c.promo.soporte,p.promo.soporte)+v(c.promo.cta,p.promo.cta)+v(c.promo.formato,p.promo.formato))/4;
+  const fD=.6*v(c.dist.opciones,p.dist.opcion)+.4*v(c.dist.entrega,p.dist.entrega);
+  return {beneficio:fB,producto:fProd,precio:fP,promo:fPr,canal:fD}; }
+const SIMMSG={beneficio:"Gran parte de tu público pasa de largo: la oferta no habla de su necesidad principal.",producto:"Se acercan, pero lo que incluye la oferta no les convence del todo.",precio:"Se acercan, preguntan el precio y se van: no encaja con lo que están dispuestos a pagar o no deja resultado.",promo:"El cartel no atrae a tu público: el mensaje o el formato no le llegan.",canal:"Quieren comprar, pero no tienen claro dónde contratar ni cómo les llega."};
+const AREAN={producto:"Producto",precio:"Precio",promo:"Promoción",dist:"Distribución"};
+function tApertura(){ const a=S.p2.apertura, last=a.runs[a.runs.length-1];
+  let html=`<p class="hint">Abre el puesto y observa a qué público atrae tu propuesta y cómo reaccionan los visitantes. Después puedes ajustar <b>una</b> decisión.</p>`;
+  if(last) html+=`<div class="info"><b>Apertura ${a.runs.length}</b> (${mmss(last.t)})<br>Pasan 40 visitantes; 22 son de tu público (${esc(C().segmentos[0])}).<br>Se acercan de tu público: <b>${last.n.acercan} de 22</b> · Compran: <b>${last.n.compran}</b><br>Curiosos de otros públicos (${esc(C().segmentos.slice(1).join(", "))}): <b>${last.n.otros}</b><br><span class="small">${esc(last.msg)}</span></div>`;
+  if(a.reopen) html+=`<div class="warn-box">Estás ajustando: <b>${AREAN[a.reopen]}</b>. Ve a su pestaña, cámbialo y confírmalo.</div>`;
+  else if(last&&!a.ajuste) html+=`<div class="q">¿Ajustas una decisión según este resultado?</div><div class="opts">${Object.keys(AREAN).map((k,i)=>`<button class="opt" onclick="reopen('${k}')"><span class="lt">${LT[i]}</span><span>Ajustar: ${AREAN[k]}</span></button>`).join("")}<button class="opt" onclick="keepDecisions()"><span class="lt">E</span><span>Mantener las decisiones</span></button></div>`;
+  else if(a.ajuste) html+=`<div class="done-box">${a.ajuste.area?`Has ajustado: ${AREAN[a.ajuste.area]}.`:"Has decidido mantener las decisiones."}</div>`;
+  const canRun=!a.reopen&&(a.runs.length===0||(a.ajuste&&a.ajuste.area&&a.runs.length<2));
+  return {html,foot:canRun?`<button class="btn coral" onclick="runOpening()">🎪 ${a.runs.length?"Repetir la apertura":"Abrir el puesto"}</button>`:""}; }
+let SIMRUN=false;
+function runOpening(){ if(SIMRUN) return; SIMRUN=true; const f=simFactors(), mean=(...x)=>x.reduce((s,y)=>s+y,0)/x.length;
+  const acercan=Math.round(22*(.2+.8*mean(f.beneficio,f.promo))), compran=Math.round(acercan*(.15+.85*mean(f.precio,f.producto,f.canal))), otros=Math.round(18*.35*(2-f.beneficio-f.promo)/2);
+  const weak=Object.entries(f).sort((x,y)=>x[1]-y[1])[0]; const msg=weak[1]>=.95?"La propuesta encaja: tu público se acerca y compra.":SIMMSG[weak[0]];
+  const run={t:Math.round(elapsed()),f,n:{acercan,compran,otros},weak:weak[0],msg};
+  setView("apertura"); toast("¡Abrimos el puesto!");
+  const vs=F3.visitors, nApp=Math.round(acercan/22*7), nBuy=Math.round(compran/22*7), nOther=Math.min(3,Math.round(otros/6));
+  vs.forEach((v,i)=>{ v.wander=false; v.badge=null; v.path=[]; });
+  const sg=C().segmentos; vs.slice(0,7).forEach((v,i)=>{ v.badge={t:sg[0],c:"rgba(43,182,163,.92)"}; if(i<nApp){ const tx=-2.2+i*.75, tz=3.2+(i%2)*.7; setTimeout(()=>avWalk(v,tx,tz,a=>{ avFace(a,0,0); if(i<nBuy){ avPose(a,"happy",3,"happy"); } else { avPose(a,"confused",3,"confused"); } }),i*250); } else { setTimeout(()=>avWalk(v,14,6+i*.3,a=>{ a.wander=true; }),i*200); } });
+  vs.slice(7).forEach((v,i)=>{ v.badge={t:sg[1+i%2],c:"rgba(83,96,122,.9)"}; if(i<nOther){ setTimeout(()=>avWalk(v,2.6+i*.6,3.6,a=>{ avFace(a,0,0); avPose(a,"compare",2.5); }),300+i*200); } else setTimeout(()=>avWalk(v,-14,7,a=>{ a.wander=true; }),i*200); });
+  const pl=F3.avs.player; if(pl){ avWalk(pl,0,.45,a=>{ a.dir=0; avPose(a,"wave",2.5,"happy"); avSay(a,"¡Bienvenidos!",2.5); }); }
+  setTimeout(()=>{ S.p2.apertura.runs.push(run); log("i","Apertura simulada "+S.p2.apertura.runs.length,"Se acercan "+acercan+"/22 del público objetivo · compran "+compran+" · "+msg); SIMRUN=false; rerender(); setTimeout(()=>{ vs.forEach(v=>{ v.badge=null; v.wander=true; }); },5000); },4200); }
+function reopen(area){ const a=S.p2.apertura; a.ajuste={area,before:null,after:null}; const c=C(), o=S.p2[area];
+  a.ajuste.before={producto:()=>c.producto.caracteristica[o.caracteristica].t,precio:()=>money(c.precio.opciones[o.elegido].p),promo:()=>c.promo.beneficio[o.beneficio].t+" · "+c.promo.formato[o.formato].t,dist:()=>c.dist.opciones[o.opcion].t}[area]();
+  a.reopen=area; o.confirmed=false; log("i","Decide ajustar tras la apertura",AREAN[area]); S.p2.tab=area; save(); renderPanel(); setTab(area); }
+function keepDecisions(){ S.p2.apertura.ajuste={area:null}; log("i","Mantiene las decisiones tras la apertura",""); S.p2.tab="venta"; save(); renderPanel(); setTab("venta"); }
+/* ---- venta y atención ---- */
+function tVenta(){ const c=C(), v=S.p2.venta, cl=F3.avs.client; const s=v.dato==null?"dato":v.mostrar==null?"mostrar":v.solucion==null?"solucion":"fin";
+  if(cl&&(cl.x>3||cl.z>4)&&s!=="fin"){ avWalk(cl,0,2.45,a=>{ a.dir=Math.PI; avPose(a,"talk",3); avSay(a,c.venta.objecion,6); }); }
+  const done=(k,lab)=>v[k]!=null?`<div class="info"><b>${lab}:</b> ${esc(c.venta[k==="dato"?"datos":k][v[k]].t)}<br><span class="small muted">${esc(c.venta[k==="dato"?"datos":k][v[k]].r)}</span></div>`:"";
+  let html=`<div class="info" style="background:#fff7ef"><b>${esc(c.venta.cliente)}</b> pregunta: «${esc(c.venta.objecion)}»</div><p class="hint">Actúa en el mostrador: consulta un dato, muestra el producto y propón una solución que puedas cumplir.</p>
+   ${done("dato","1. Dato consultado")}${done("mostrar","2. Lo que muestras")}${done("solucion","3. Solución propuesta")}`;
+  if(s==="dato") html+=`<div class="q">1. Consulta un dato</div>${optList(c.venta.datos,null,"saleDato","sd")}`;
+  if(s==="mostrar") html+=`<div class="q">2. Muestra el producto</div>${optList(c.venta.mostrar,null,"saleMostrar","sm")}`;
+  if(s==="solucion") html+=`<div class="q">3. Propón una solución</div>${optList(c.venta.solucion,null,"saleSol","ss")}`;
+  if(s==="fin") html+=`<div class="done-box">✔ Atención registrada</div>`;
+  return {html,foot:""}; }
+function saleAct(k,i){ const c=C(), v=S.p2.venta, L=c.venta[k==="dato"?"datos":k], o=L[i]; v[k]=i; log("i",{dato:"Consulta un dato",mostrar:"Muestra el producto",solucion:"Propone una solución"}[k],o.t);
+  const cl=F3.avs.client, pl=F3.avs.player; if(pl){ avPose(pl,k==="mostrar"?"show":k==="dato"?"think":"talk",2); }
+  if(cl){ setTimeout(()=>{ if(o.v>=1){ avPose(cl,"happy",2.5,"happy"); } else if(o.v>=.5){ avPose(cl,"think",2.5,"neutral"); } else { avPose(cl,k==="solucion"?"cross":"confused",2.8,o.v===0?"angry":"worried"); } avSay(cl,o.r,4); },500); }
+  save(); rerender(); }
+function saleDato(i){ saleAct("dato",i); } function saleMostrar(i){ saleAct("mostrar",i); } function saleSol(i){ saleAct("solucion",i); }
+
+/* ============================ FASE 2 · PROTOTIPO (CE h) ============================ */
+const P3S=["1 Prueba","2 Barrera","3 Pregunta","4 Cambio","5 Prueba 2","6 Decisión"];
+function p3HTML(){ const c=C(), p=S.p3, P=c.proto, st=p.step;
+  const steps=`<div class="steps">${P3S.map((l,i)=>`<button class="${st===i+1?"on":""} ${st>i+1?"done":""}" disabled>${st>i+1?"✔ ":""}${l}</button>`).join("")}</div>`;
+  let html=`<div class="info"><b>Tarea de la prueba:</b> ${esc(P.tarea)}<br><b>Quién prueba:</b> ${esc(P.tester)}</div>`, foot="";
+  const maq=(ver)=>`<div class="q">Maqueta ${ver}</div><div class="opts">${P.pasos.map((s,i)=>{ const ch=p.cambio!=null&&ver==="v2"&&P.cambios[p.cambio].comp===s.k; return `<div class="opt" style="cursor:default;${ch?"border-color:#2bb6a3;background:#e2f6f2":""}"><span class="lt">${i+1}</span><span>${esc(s.t)}${ch?`<small style="color:#1d8a7b">Cambiado: ${esc(P.cambios[p.cambio].t)}</small>`:""}</span></div>`; }).join("")}</div>`;
+  if(st===1){ html+=maq("v1")+(p.test1?`<div class="warn-box"><b>Resultado de la prueba 1:</b> ${esc(p.test1.r)}</div>`:`<p class="hint">Lanza la prueba y observa en el taller dónde se atasca.</p>`);
+    foot=p.test1?`<button class="btn coral" onclick="p3go(2)">Siguiente: identificar la barrera →</button>`:`<button class="btn coral" onclick="runTest(1)">▶ Lanzar prueba 1</button>`; }
+  if(st===2){ html+=`<div class="warn-box">${esc(p.test1.r)}</div><div class="q">¿Dónde se ha atascado?</div>${optList(P.obs,p.obs,"selObs","obs")}`; foot=`<button class="btn mint" ${p.obs==null?"disabled":""} onclick="confObs()">✔ Registrar la observación</button>`; }
+  if(st===3){ html+=`<div class="q">Elige una pregunta de entrevista de solución para entender el atasco</div><p class="hint">Recuerda: no se vende ni se presiona; se escucha y se anota.</p>${optList(P.preguntas,p.pregunta,"selPreg","preg",p.preguntaR!=null)}${p.preguntaR!=null?`<div class="info"><b>Respuesta:</b> ${esc(P.preguntas[p.pregunta].r)}</div>`:""}`;
+    foot=p.preguntaR!=null?`<button class="btn coral" onclick="p3go(4)">Siguiente: modificar el prototipo →</button>`:`<button class="btn mint" ${p.pregunta==null?"disabled":""} onclick="confPreg()">💬 Hacer la pregunta</button>`; }
+  if(st===4){ html+=`<div class="q">Cambia un componente o un paso del prototipo</div>${optList(P.cambios,p.cambio,"selCambio","camb")}`+maq(p.cambio!=null?"v2":"v1"); foot=`<button class="btn mint" ${p.cambio==null?"disabled":""} onclick="confCambio()">🔧 Aplicar el cambio (versión 2)</button>`; }
+  if(st===5){ const cf=p.cfg, op=(k,a,b)=>`<div class="q">${k==="tarea"?"Tarea":k==="usuario"?"Persona que prueba":"Condiciones"}</div><div class="opts">${[a,b].map((t,i)=>`<button class="opt ${cf[k]===i?"sel":""}" ${p.test2?"disabled":""} onclick="selCfg('${k}',${i})"><span class="lt">${LT[i]}</span><span>${esc(t)}</span></button>`).join("")}</div>`;
+    html+=maq("v2")+`<p class="hint">Prepara la segunda prueba para que se pueda comparar con la primera.</p>`+op("tarea","La misma tarea: "+P.tarea,"Una tarea más sencilla")+op("usuario","El mismo perfil: "+P.tester,"Una persona experta del equipo")+op("cond","Mismo dispositivo y sin ayuda","Con ayuda del vendedor al lado");
+    if(p.test2) html+=`<div class="${p.test2.ok?"done-box":"warn-box"}"><b>Resultado de la prueba 2:</b> ${esc(p.test2.r)}</div>`;
+    foot=p.test2?`<button class="btn coral" onclick="p3go(6)">Siguiente: decidir →</button>`:`<button class="btn coral" ${cf.tarea==null||cf.usuario==null||cf.cond==null?"disabled":""} onclick="runTest(2)">▶ Lanzar prueba 2</button>`; }
+  if(st===6){ html+=`<div class="info"><b>Prueba 1:</b> ${esc(p.test1.r)}<br><b>Cambio:</b> ${esc(P.cambios[p.cambio].t)}<br><b>Prueba 2:</b> ${esc(p.test2.r)}</div><div class="q">¿Qué decides a partir de la evidencia?</div>
+     <div class="opts">${[["conservar","Conservar el cambio"],["revisar","Revisar otra característica"],["replantear","Replantear la solución"]].map(([k,t],i)=>`<button class="opt ${p.decision===k?"sel":""}" ${p.done?"disabled":""} onclick="selDec('${k}')"><span class="lt">${LT[i]}</span><span>${t}</span></button>`).join("")}</div>
+     ${p.decision==="revisar"?`<div class="q">¿Qué tienes que comprobar a continuación?</div>${optList(P.siguiente,p.siguiente,"selSig","sig",p.done)}`:""}
+     ${p.done?`<div class="done-box">✔ Decisión registrada</div>`:""}`;
+    foot=p.done?`<button class="btn coral" onclick="endPhase(3,false)">📄 Terminar y ver mi informe</button>`:`<button class="btn mint" ${p.decision==null||(p.decision==="revisar"&&p.siguiente==null)?"disabled":""} onclick="confDec()">✔ Registrar la decisión</button>`; }
+  return `<div class="ph"><div class="eyebrow">Fase 2 · CE h · Taller</div><h2>Valida y modifica el prototipo</h2>${steps}</div><div class="pb" id="pb">${html}</div><div class="pf"><span class="grow"></span>${foot}</div>`; }
+function p3go(n){ S.p3.step=n; save(); rerender(); }
+function selObs(i){ S.p3.obs=i; save(); rerender(); }
+function confObs(){ const P=C().proto; log("h","Identifica la barrera",P.obs[S.p3.obs].t); const t=F3.avs.player; if(t){ avFace(t,4.8,-1.5); avPose(t,"point",2); } p3go(3); }
+function selPreg(i){ if(S.p3.preguntaR!=null) return; S.p3.pregunta=i; save(); rerender(); }
+function confPreg(){ const P=C().proto, q=P.preguntas[S.p3.pregunta]; S.p3.preguntaR=true; log("h","Pregunta de entrevista de solución",q.t+" → "+q.r); const tt=F3.avs.tester, pl=F3.avs.player; if(pl){ avFace(pl,tt.x,tt.z); avPose(pl,"talk",2); avSay(pl,q.t,3.5); } setTimeout(()=>{ if(tt){ avFace(tt,pl.x,pl.z); avPose(tt,q.v>=1.5?"think":"idle",3,q.v>=1.5?"neutral":"neutral"); avSay(tt,q.r,5); } },1600); save(); rerender(); }
+function selCambio(i){ S.p3.cambio=i; F3.protoView={version:2,changed:C().proto.cambios[i].comp}; save(); rerender(); }
+function confCambio(){ const P=C().proto, ch=P.cambios[S.p3.cambio]; log("h","Modifica el prototipo (versión 2)",ch.t+" · Componente: "+P.pasos.find(s=>s.k===ch.comp).t); const pl=F3.avs.player; if(pl){ avWalk(pl,4.3,-.35,a=>{ avFace(a,4.8,-1.6); avPose(a,"test",2.2); setTimeout(()=>avWalk(a,3.15,.15,b=>avFace(b,4.8,-1.5)),2300); }); } p3go(5); }
+function selCfg(k,i){ S.p3.cfg[k]=i; save(); rerender(); }
+function selDec(k){ if(S.p3.done) return; S.p3.decision=k; if(k!=="revisar") S.p3.siguiente=null; save(); rerender(); }
+function selSig(i){ S.p3.siguiente=i; save(); rerender(); }
+function confDec(){ const P=C().proto, p=S.p3; p.done=true; log("h","Decisión tras la segunda prueba",{conservar:"Conservar el cambio",revisar:"Revisar otra característica",replantear:"Replantear la solución"}[p.decision]+(p.siguiente!=null?" · Comprobar: "+P.siguiente[p.siguiente].t:"")); save(); rerender(); }
+let TESTRUN=false;
+function runTest(n){ if(TESTRUN) return; TESTRUN=true; const c=C(), P=c.proto, p=S.p3, tt=F3.avs.tester; setView("taller");
+  let stuckAt=P.barrera, ok=false, r=P.fallo, comparable=true, cnt=0;
+  if(n===2){ const ch=P.cambios[p.cambio]; cnt=[p.cfg.tarea,p.cfg.usuario,p.cfg.cond].filter(x=>x===0).length; comparable=cnt===3;
+    if(!comparable){ ok=true; stuckAt=null; r="La completa, pero en condiciones distintas a la prueba 1 ("+(p.cfg.tarea===1?"tarea más sencilla":"")+(p.cfg.usuario===1?(p.cfg.tarea===1?", ":"")+"persona experta":"")+(p.cfg.cond===1?((p.cfg.tarea===1||p.cfg.usuario===1)?", ":"")+"con ayuda":"")+"): el resultado no es comparable."; }
+    else if(ch.fix){ ok=true; stuckAt=null; r=ch.r2; } else { ok=false; r=ch.r2; stuckAt=P.barrera; } }
+  const idx=stuckAt?P.pasos.findIndex(s=>s.k===stuckAt):P.pasos.length;
+  const a=tt; avWalk(tt,4.8,-.25,b=>{ avFace(b,4.8,-1.6); }); avPose(a,"test",30,"neutral"); a.keepExpr=true;
+  { let i=0; const step=()=>{ if(i<P.pasos.length&&(stuckAt==null||i<=idx)){ F3.protoView={version:n,active:i,changed:n===2?P.cambios[p.cambio].comp:null}; redrawSigns(S); if(stuckAt!=null&&i===idx){ F3.protoView.stuck=stuckAt; F3.protoView.msg="Se atasca aquí"; redrawSigns(S); avPose(a,"confused",3.5,"confused"); avSay(a,"Mmm… ¿y ahora qué?",3); setTimeout(fin,2600); return; } i++; setTimeout(step,REDUCED()?50:1000); } else fin(); };
+    const fin=()=>{ a.keepExpr=false; if(ok){ F3.protoView={version:n,changed:n===2?P.cambios[p.cambio].comp:null,msg:"Tarea completada",ok:true}; avPose(a,"happy",2.5,"happy"); avSay(a,"¡Hecho!",2.5); } else { avPose(a,"sad",2.5,"sad"); }
+      redrawSigns(S); const res={t:Math.round(elapsed()),ok,r,stuckAt,comparable,cnt,version:n};
+      if(n===1){ p.test1=res; log("h","Prueba 1 con la maqueta v1",r); } else { p.test2=res; log("h","Prueba 2 con la maqueta v2",(comparable?"Condiciones comparables. ":"Condiciones distintas ("+cnt+"/3 iguales). ")+r); }
+      TESTRUN=false; save(); rerender(); };
+    setTimeout(step,REDUCED()?50:1200); } }
+
+/* =====================================================================
+   EVALUACIÓN AUTOMÁTICA DEL RA4, INFORME, CSV, IMPRESIÓN Y AJUSTES
+   ===================================================================== */
+const CE_TXT={h:"Se ha validado la solución mediante la creación de prototipos buscando el encaje problema-solución.",i:"Se ha experimentado con la puesta en práctica de estrategias de marketing para desarrollar destrezas en técnicas de comunicación y venta."};
+function vOf(list,i){ return i==null?null:list[i].v; }
+function scoreAll(St,cfg){ cfg=cfg||CFG; const c=CASES[St.caseId], items=[], p=St.p2, q=St.p3;
+  const add=(ce,k,ind,max,pts,ev,com)=>items.push({ce,k,ind,max,pts:r2(clamp(pts,0,max)),ev,com});
+  /* ---- CE i ---- */
+  const P=c; const pr=p.producto, pc=p.precio, pm=p.promo, ds=p.dist, vt=p.venta;
+  add("i","i1","Producto adecuado",2,pr.confirmed?.8*vOf(P.producto.beneficio,pr.beneficio)+.6*vOf(P.producto.caracteristica,pr.caracteristica)+.6*vOf(P.producto.servicio,pr.servicio):0,
+    pr.confirmed?"Básico: "+P.producto.beneficio[pr.beneficio].t+" · Formal: "+P.producto.caracteristica[pr.caracteristica].t+" · Ampliado: "+P.producto.servicio[pr.servicio].t:"Sin confirmar",
+    !pr.confirmed?"No confirmaste el producto.":vOf(P.producto.beneficio,pr.beneficio)<1?"El beneficio básico debe resolver la necesidad prioritaria del público: «"+P.ficha.necesidad+"»":(vOf(P.producto.caracteristica,pr.caracteristica)<1||vOf(P.producto.servicio,pr.servicio)<1)?"Elige una característica y un servicio que apoyen esa necesidad, no extras sin relación.":"Las tres capas del producto encajan con la necesidad.");
+  const viewed=pc.viewed.filter(Boolean).length, best=pc.elegido===P.precio.mejor;
+  add("i","i2","Comparación y aplicación del precio",2,(viewed===2?.4:viewed===1?.2:0)+(pc.confirmed?(best?.8:0)+.8*vOf(P.precio.estrategias,pc.estrategia):0),
+    "Cálculos revisados: "+viewed+"/2"+(pc.confirmed?" · Precio: "+money(P.precio.opciones[pc.elegido].p)+" · "+P.precio.estrategias[pc.estrategia].t:" · Sin aplicar"),
+    !pc.confirmed?"No aplicaste ningún precio.":!best?"El precio elegido queda fuera de lo que paga tu público o deja menos resultado: compara margen, ventas previstas y competencia.":vOf(P.precio.estrategias,pc.estrategia)<1?"La estrategia no es la que mejor encaja con el caso: «"+P.precio.estrategias.find(x=>x.v===1).t+"».":viewed<2?"Calcula siempre los dos escenarios antes de decidir.":"Precio comparado y estrategia adecuada.");
+  const pmv=pm.confirmed?(vOf(P.promo.beneficio,pm.beneficio)+vOf(P.promo.soporte,pm.soporte)+vOf(P.promo.cta,pm.cta)+vOf(P.promo.formato,pm.formato))*.5:0;
+  add("i","i3","Promoción coherente",2,pmv,pm.confirmed?"«"+P.promo.beneficio[pm.beneficio].t+"» · "+P.promo.soporte[pm.soporte].t+" · "+P.promo.cta[pm.cta].t+" · "+P.promo.formato[pm.formato].t:"Sin confirmar",
+    !pm.confirmed?"No colocaste la promoción.":pmv<2?"El mensaje debe dar un beneficio para tu público, una prueba creíble y una llamada a la acción concreta, en un formato que le llegue.":"Mensaje y formato coherentes con el público.");
+  add("i","i4","Distribución viable",2,ds.confirmed?vOf(P.dist.opciones,ds.opcion)+.5*vOf(P.dist.entrega,ds.entrega)+.5:0,ds.confirmed?P.dist.opciones[ds.opcion].t+" · "+P.dist.entrega[ds.entrega].t:"Sin confirmar el canal final",
+    !ds.confirmed?"No confirmaste el canal final.":vOf(P.dist.opciones,ds.opcion)<1?((pm.formato!=null&&P.promo.formato[pm.formato].c+P.dist.opciones.find(x=>x.v===1).c>P.ficha.presupuesto)?"Reparte el presupuesto: con una promoción más barata te habría cabido «"+P.dist.opciones.find(x=>x.v===1).t+"», que encaja mejor por coste, alcance y control.":"Compara coste, alcance y control: «"+P.dist.opciones.find(x=>x.v===1).t+"» encaja mejor con este caso."):vOf(P.dist.entrega,ds.entrega)<1?"Explica mejor cómo llega el producto al usuario.":"Canal viable y entrega clara.");
+  const vD=vOf(P.venta.datos,vt.dato), vM=vOf(P.venta.mostrar,vt.mostrar), vS=vOf(P.venta.solucion,vt.solucion);
+  add("i","i5","Comunicación comercial y solución ofrecida",2,.5*(vD||0)+.5*(vM||0)+(vS||0),
+    ["Dato: "+(vt.dato!=null?P.venta.datos[vt.dato].t:"—"),"Muestra: "+(vt.mostrar!=null?P.venta.mostrar[vt.mostrar].t:"—"),"Solución: "+(vt.solucion!=null?P.venta.solucion[vt.solucion].t:"—")].join(" · "),
+    vt.solucion==null?"No terminaste la atención al cliente.":vS<1?"Propón solo lo que puedes cumplir y que resuelva su duda: cumplir las promesas es la clave más valorada.":(vD<1||vM<1)?"Consulta el dato que responde a la objeción y muestra justo lo que resuelve su duda.":"Atención clara y solución que se puede cumplir.");
+  /* ---- CE h ---- */
+  const PP=c.proto, ch=q.cambio!=null?PP.cambios[q.cambio]:null;
+  add("h","h1","Observación e identificación de la barrera",3,q.test1&&q.obs!=null?PP.obs[q.obs].v:0,q.test1?"Prueba 1: "+q.test1.r+(q.obs!=null?" · Barrera señalada: "+PP.obs[q.obs].t:" · Sin señalar la barrera"):"Sin prueba 1",
+    !q.test1?"No lanzaste la primera prueba.":q.obs==null?"Observa y señala en qué paso exacto se atasca.":PP.obs[q.obs].v<3?"Fíjate en el paso donde se detiene o abandona, no en el siguiente ni en otro anterior.":"Barrera bien identificada.");
+  const qv=q.pregunta!=null&&q.preguntaR?PP.preguntas[q.pregunta].v:0, cvv=ch?(ch.target?1.5:(q.obs!=null&&PP.obs[q.obs].k===ch.comp?.5:0)):0;
+  add("h","h2","Pregunta de seguimiento y cambio fundamentado",3,qv+cvv,(q.preguntaR?"Pregunta: «"+PP.preguntas[q.pregunta].t+"»":"Sin pregunta")+" · "+(ch?"Cambio: "+ch.t:"Sin cambio"),
+    [qv<1.5&&q.preguntaR?"Usa una pregunta abierta y neutral sobre lo que esperaba hacer; no sugieras la respuesta ni intentes vender.":(!q.preguntaR?"Haz una pregunta de entrevista de solución.":""),ch&&!ch.target?"El cambio no actúa sobre el paso donde se atasca.":(!ch?"Registra un cambio en el prototipo.":"")].filter(Boolean).join(" ")||"Pregunta neutral y cambio basado en lo observado.");
+  let comp=0, interp=0, fixed=ch?ch.fix:false;
+  if(q.test2){ comp=q.test2.cnt===3?1.5:q.test2.cnt===2?.75:0; }
+  if(q.done){ const d=q.decision, nxt=q.siguiente!=null?PP.siguiente[q.siguiente].v:0;
+    if(fixed) interp=d==="conservar"?2.5:d==="revisar"?1:0; else interp=d==="revisar"?(nxt>=1?2.5:1):d==="replantear"?.5:0;
+    if(q.test2&&!q.test2.comparable) interp=Math.min(interp,1); }
+  add("h","h3","Segunda prueba comparable e interpretación del resultado",4,comp+interp,(q.test2?"Prueba 2 ("+q.test2.cnt+"/3 condiciones iguales): "+q.test2.r:"Sin prueba 2")+(q.done?" · Decisión: "+{conservar:"conservar el cambio",revisar:"revisar otra característica",replantear:"replantear la solución"}[q.decision]+(q.siguiente!=null?" ("+PP.siguiente[q.siguiente].t+")":""):""),
+    [!q.test2?"Lanza la segunda prueba.":comp<1.5?"Repite la prueba con la misma tarea, la misma persona y las mismas condiciones; si no, no puedes comparar.":"",q.done?(q.test2&&!q.test2.comparable?"Con condiciones distintas no puedes saber si el cambio funciona: repite la prueba antes de decidir.":interp<2.5?(fixed?"El cambio funcionó: la evidencia indica conservarlo.":"El cambio no resolvió la barrera: revisa otra característica y comprueba «"+PP.siguiente.find(x=>x.v===1).t+"»."):""):"Registra tu decisión a partir de la evidencia."].filter(Boolean).join(" ")||"Prueba comparable e interpretación correcta.");
+  /* ---- totales, estados y nota ---- */
+  const evI=pr.confirmed||pc.confirmed||pm.confirmed||ds.confirmed||vt.dato!=null||viewed>0||p.apertura.runs.length>0, evH=!!q.test1;
+  const CEs={}; ["h","i"].forEach(k=>{ const it=items.filter(x=>x.ce===k); CEs[k]={score:r2(it.reduce((s,x)=>s+x.pts,0)),items:it}; });
+  CEs.i.ev=evI; CEs.h.ev=evH;
+  CEs.h.missing=[q.test1?null:"Prueba 1",q.test2?null:"Prueba 2",ch&&q.test2?null:"Cambio del prototipo registrado"].filter(Boolean);
+  CEs.i.missing=[pr.confirmed?null:"Producto",pc.confirmed?null:"Precio",pm.confirmed?null:"Promoción",ds.confirmed?null:"Distribución",vt.dato!=null||vt.mostrar!=null||vt.solucion!=null?null:"Interacción comercial"].filter(Boolean);
+  ["h","i"].forEach(k=>{ const o=CEs[k]; if(!o.ev){ o.score=0; o.state="na"; o.stateT="Sin evidencia"; } else if(o.score>=cfg.umbral&&!o.missing.length){ o.state="ok"; o.stateT="Superado"; } else { o.state="no"; o.stateT="No superado"; } });
+  const w=cfg.w, media=(CEs.h.score*w.h+CEs.i.score*w.i)/100, nota=Math.max(1,r1(media));
+  const comments={h:CEs.h.items.filter(x=>x.pts<x.max).sort((a,b)=>(a.pts/a.max)-(b.pts/b.max)).map(x=>x.com)[0]||"Buena validación: observa, pregunta sin influir, cambia y compara.",
+    i:CEs.i.items.filter(x=>x.pts<x.max).sort((a,b)=>(a.pts/a.max)-(b.pts/b.max)).map(x=>x.com)[0]||"Buenas decisiones de marketing y venta."};
+  return {items,CEs,media:r2(media),nota,w:Object.assign({},w),umbral:cfg.umbral,comments}; }
+
+/* ---------- informe ---------- */
+function decisionsHTML(St){ const c=CASES[St.caseId], L=St.log.filter(x=>x.ce!=="-");
+  return `<table class="rt"><tr><th style="width:62px">Min.</th><th style="width:48px">CE</th><th>Acción</th><th>Detalle</th></tr>${L.map(x=>`<tr><td>${mmss(x.t)}</td><td>${x.ce?x.ce.toUpperCase():""}</td><td>${esc(x.a)}</td><td class="small">${esc(x.d)}</td></tr>`).join("")||`<tr><td colspan="4" class="muted">Sin acciones registradas.</td></tr>`}</table>`; }
+function evidenceChecklist(St){ const R=scoreAll(St); return ["i","h"].map(k=>{ const o=R.CEs[k]; return `<div class="ce"><b>CE ${k}</b><div class="small">${o.ev?"Con evidencias":"Sin evidencias todavía"}</div>${o.missing.length?`<div class="small" style="color:var(--red)">Falta: ${o.missing.join(", ")}</div>`:`<div class="small" style="color:var(--green)">Evidencia esencial completa</div>`}</div>`; }).join(""); }
+function openReport(){ if(!S) return; if(S.finishedAt){ showFinal(); return; }
+  const c=C(); showModal(`<div class="rep"><div class="head"><div><div class="small muted" style="font-weight:800;letter-spacing:.08em;text-transform:uppercase">Informe individual · provisional</div><h2>${esc(S.sid)} · ${c.icon} ${esc(c.name)}</h2><div class="small muted">Las tareas han terminado. La partida se cierra en el minuto 20 o al entregarla.</div></div>
+    <div class="clock" id="clk2" style="color:var(--ink)"></div></div>
+    <h3>Evidencias disponibles</h3><div class="ces">${evidenceChecklist(S)}</div>
+    <h3>Decisiones registradas</h3>${decisionsHTML(S)}
+    <div class="noprint" style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px"><button class="btn coral big" onclick="askDeliver()">📨 Entregar ahora y ver la corrección</button></div></div>`);
+  const tick=()=>{ const el=$("#clk2"); if(!el||!S||S.finishedAt) return; el.innerHTML=`<span class="big">${mmss(DEAD[4]-elapsed())}</span><span class="sm">para el cierre</span>`; setTimeout(tick,500); }; tick(); }
+function askDeliver(){ window.__yes=()=>finalizeGame(false); showModal(`<h2>¿Entregar la prueba?</h2><p>Después ya no podrás cambiar nada y verás la corrección detallada.</p><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn light" onclick="openReport()">Volver</button><button class="btn coral" onclick="const f=window.__yes;window.__yes=null;f&&f()">Entregar</button></div>`,"narrow"); }
+function finalizeGame(silent){ if(!S||S.finishedAt) { if(S&&!silent) showFinal(); return; }
+  S.phase=5; S.finishedAt=Date.now(); log("-","Partida finalizada","Tiempo usado: "+mmss(elapsed()));
+  S.report=scoreAll(S); save();
+  try{ const H=hist().filter(h=>!(h.sid===S.sid&&h.start===S.start)); H.unshift(JSON.parse(JSON.stringify(S))); localStorage.setItem(HIST,JSON.stringify(H.slice(0,60))); }catch(e){}
+  if(silent) return; renderAll(); showFinal(); }
+function reportHTML(St,R){ const c=CASES[St.caseId]; R=R||(St.report&&!St.report.CEs.c?St.report:scoreAll(St));
+  const used=St.finishedAt?Math.round((St.finishedAt-St.start)*(St.speed||1)/1000):Math.round(elapsed());
+  return `<div class="rep" id="report"><div class="head"><div><div class="small muted" style="font-weight:800;letter-spacing:.08em;text-transform:uppercase">El rescate del puesto · IPE II · UD 6 El marketing · RA4</div><h2>Informe individual · ${esc(St.sid)}</h2>
+     <div class="small">Caso: <b>${c.icon} ${esc(c.name)}</b> (${esc(c.code)}) · ${esc(c.ciclo)} · ${new Date(St.start).toLocaleString("es-ES")} · Tiempo usado: ${mmss(used)}</div></div>
+     <div style="text-align:right"><div class="small muted">Nota individual</div><div class="nota">${fmt1(R.nota)}</div><div class="small muted">Media ponderada: ${fmt1(R.media)}<br>Pesos: h ${R.w.h} % · i ${R.w.i} % · Umbral ${fmt1(R.umbral)}</div></div></div>
+    <div class="ces">${["h","i"].map(k=>{ const o=R.CEs[k]; return `<div class="ce"><div style="display:flex;justify-content:space-between;align-items:center"><b>CE ${k}</b><span class="st ${o.state}">${o.stateT}</span></div><div class="sc">${fmt1(o.score)}<span class="small muted"> / 10</span></div><div class="small">${esc(CE_TXT[k])}</div>${o.missing.length&&o.ev?`<div class="small" style="color:var(--red);margin-top:4px">Falta la evidencia esencial: ${o.missing.join(", ")}</div>`:""}<div class="small" style="margin-top:6px"><b>Para mejorar:</b> ${esc(R.comments[k])}</div></div>`; }).join("")}</div>
+    <h3>Corrección detallada</h3><table class="rt"><tr><th style="width:44px">CE</th><th style="width:24%">Indicador</th><th style="width:70px">Puntos</th><th>Evidencia registrada</th><th style="width:28%">Comentario</th></tr>
+     ${R.items.map(x=>`<tr><td><b>${x.ce}</b></td><td>${esc(x.ind)}</td><td class="n">${fmt1(x.pts)} / ${x.max}</td><td class="small">${esc(x.ev)}</td><td class="small">${esc(x.com)}</td></tr>`).join("")}</table>
+    <h3>Prototipo: versiones y pruebas</h3>${protoSummary(St)}
+    <h3>Decisiones registradas</h3>${decisionsHTML(St)}
+    <p class="small muted">Un CE sin evidencia aporta 0 a la media. Para «Superado» hacen falta la puntuación mínima y la evidencia esencial: dos pruebas y cambio del prototipo (h), y decisiones en las cuatro P con una interacción comercial (i). Datos y empresas ficticios.</p></div>`; }
+function protoSummary(St){ const P=CASES[St.caseId].proto, q=St.p3, ch=q.cambio!=null?P.cambios[q.cambio]:null;
+  return `<table class="rt"><tr><th>Versión 1</th><th>Versión 2</th></tr><tr><td class="small">${P.pasos.map((s,i)=>(i+1)+". "+esc(s.t)).join("<br>")}</td><td class="small">${ch?P.pasos.map((s,i)=>(i+1)+". "+esc(s.t)+(s.k===ch.comp?" <b>→ "+esc(ch.t)+"</b>":"")).join("<br>"):"Sin cambios"}</td></tr>
+   <tr><td class="small"><b>Prueba 1:</b> ${q.test1?esc(q.test1.r):"—"}<br><b>Barrera observada:</b> ${q.obs!=null?esc(P.obs[q.obs].t):"—"}<br><b>Pregunta:</b> ${q.preguntaR?esc(P.preguntas[q.pregunta].t):"—"}</td><td class="small"><b>Prueba 2:</b> ${q.test2?esc(q.test2.r):"—"}<br><b>Decisión:</b> ${q.done?{conservar:"Conservar el cambio",revisar:"Revisar otra característica",replantear:"Replantear la solución"}[q.decision]+(q.siguiente!=null?" · "+esc(P.siguiente[q.siguiente].t):""):"—"}</td></tr></table>`; }
+function showFinal(St){ St=St||S; const R=(St.report&&!St.report.CEs.c)?St.report:scoreAll(St);
+  showModal(`${reportHTML(St,R)}<div class="noprint" style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:12px"><button class="btn light" onclick="window.print()">🖨️ Imprimir</button><button class="btn mint" onclick="downloadCSV()">⬇ Descargar CSV</button><button class="btn coral" onclick="toStart()">Volver al inicio</button></div>`); window.__repSt=St; }
+function toStart(){ S=null; F3.static=[]; showStart(); }
+function csvOf(St){ const R=(St.report&&!St.report.CEs.c)?St.report:scoreAll(St), c=CASES[St.caseId], q=v=>`"${String(v==null?"":v).replace(/"/g,'""')}"`, rows=[];
+  rows.push(["Identificador","Caso","Código","Fecha","Nota","Media ponderada","Peso h","Peso i","Umbral"]);
+  rows.push([St.sid,c.name,c.code,new Date(St.start).toLocaleString("es-ES"),fmt1(R.nota),fmt1(R.media),R.w.h,R.w.i,fmt1(R.umbral)]);
+  rows.push([]); rows.push(["CE","Puntuación sobre 10","Estado","Evidencia esencial que falta","Comentario de mejora"]);
+  ["h","i"].forEach(k=>{ const o=R.CEs[k]; rows.push(["CE "+k,fmt1(o.score),o.stateT,o.missing.join(", "),R.comments[k]]); });
+  rows.push([]); rows.push(["CE","Indicador","Puntos","Máximo","Evidencia","Comentario"]);
+  R.items.forEach(x=>rows.push(["CE "+x.ce,x.ind,String(x.pts).replace(".",","),x.max,x.ev,x.com]));
+  rows.push([]); rows.push(["Minuto","CE","Acción","Detalle"]); St.log.forEach(x=>rows.push([mmss(x.t),x.ce,x.a,x.d]));
+  return "﻿"+rows.map(r=>r.map(q).join(";")).join("\r\n"); }
+function downloadCSV(){ const St=window.__repSt||S; const name="Informe_"+String(St.sid).normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/gi,"_")+"_"+CASES[St.caseId].code+".csv";
+  try{ const b=new Blob([csvOf(St)],{type:"text/csv;charset=utf-8"}); const a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },800); toast("CSV descargado: "+name); }
+  catch(e){ toast("No se pudo descargar el CSV en este navegador.",true); } }
+/* ---------- ajustes docentes e informes guardados ---------- */
+function teacherLogin(){ showModal(`<h2>Ajustes docentes</h2><div class="field"><label for="pin">PIN</label><input id="pin" type="password" inputmode="numeric" onkeydown="if(event.key==='Enter')checkPin()"></div><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn light" onclick="showStart()">Cancelar</button><button class="btn coral" onclick="checkPin()">Entrar</button></div>`,"narrow"); }
+function checkPin(){ if($("#pin").value===CFG.pin) teacherPanel(); else { $("#pin").classList.add("err"); toast("PIN incorrecto",true); } }
+function teacherPanel(){ const H=hist();
+  showModal(`<h2>Ajustes docentes</h2><div class="two"><div>
+    <div class="field"><label>Pesos de los criterios (deben sumar 100 %)</label><div style="display:flex;gap:8px;align-items:center">h <input id="wh" type="number" min="0" max="100" value="${CFG.w.h}" style="width:80px"> i <input id="wi" type="number" min="0" max="100" value="${CFG.w.i}" style="width:80px"></div></div>
+    <div class="field"><label for="um">Umbral para «Superado» (sobre 10)</label><input id="um" type="number" min="0" max="10" step="0.5" value="${CFG.umbral}"></div>
+    <div class="field"><label><input id="el" type="checkbox" ${CFG.elegir?"checked":""} style="min-height:auto"> El estudiante puede elegir el caso (si no, necesita el código)</label></div>
+    <div class="field"><label for="np">PIN docente</label><input id="np" value="${esc(CFG.pin)}" maxlength="8"></div>
+    <div id="cfgmsg" class="small" style="color:var(--red)"></div>
+    <div style="display:flex;gap:8px"><button class="btn mint" onclick="saveTeacher()">Guardar ajustes</button><button class="btn light" onclick="showStart()">Volver</button></div>
+    <h3 style="margin-top:14px">Códigos de los casos</h3><table class="rt">${CASE_ORDER.map(k=>`<tr><td><b>${CASES[k].code}</b></td><td>${CASES[k].icon} ${esc(CASES[k].name)}</td><td class="small">${esc(CASES[k].ciclo)}</td></tr>`).join("")}</table></div>
+   <div><h3>Informes guardados en este ordenador (${H.length})</h3>${H.length?`<table class="rt"><tr><th>Estudiante</th><th>Caso</th><th>Nota</th><th></th></tr>${H.map((h,i)=>`<tr><td>${esc(h.sid)}<br><span class="small muted">${new Date(h.start).toLocaleString("es-ES")}</span></td><td>${esc(CASES[h.caseId].name)}</td><td class="n">${fmt1(scoreAll(h).nota)}</td><td><button class="btn light small" onclick="viewHist(${i})">Ver</button></td></tr>`).join("")}</table>`:`<p class="muted">Todavía no hay informes.</p>`}
+   <p class="small muted">La nota se recalcula con los pesos y el umbral actuales. Cada estudiante también puede descargar su CSV.</p></div></div>`); }
+function saveTeacher(){ const wh=+$("#wh").value, wi=+$("#wi").value, um=+$("#um").value;
+  if([wh,wi].some(x=>isNaN(x)||x<0)||wh+wi!==100){ $("#cfgmsg").textContent="Los pesos deben ser números positivos que sumen 100 % (ahora suman "+(wh+wi)+" %)."; return; }
+  if(isNaN(um)||um<0||um>10){ $("#cfgmsg").textContent="El umbral debe estar entre 0 y 10."; return; }
+  CFG.w={h:wh,i:wi}; CFG.umbral=um; CFG.elegir=$("#el").checked; CFG.pin=($("#np").value||"1234").trim(); saveCfg(); toast("Ajustes guardados"); teacherPanel(); }
+function viewHist(i){ const h=hist()[i]; if(!h) return; const R=scoreAll(h); showModal(`${reportHTML(h,R)}<div class="noprint" style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button class="btn light" onclick="window.print()">🖨️ Imprimir</button><button class="btn mint" onclick="downloadCSV()">⬇ Descargar CSV</button><button class="btn coral" onclick="teacherPanel()">Volver</button></div>`); window.__repSt=Object.assign({},h,{report:R}); }
+function openHistory(){ teacherLogin(); }
+/* ---------- arranque ---------- */
+addEventListener("load",()=>{ loadCfg(); initFair(); const sv=loadSaved(); if(sv&&sv.finishedAt){ } showStart(); });
+</script>
+</body>
+</html>
