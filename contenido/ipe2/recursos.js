@@ -208,9 +208,8 @@ CAMPUS.recursos.ipe2 = [
   "autoria": {
    "aut": "B",
    "herr": "Claude (Anthropic)",
-   "lic": "consultar",
+   "lic": "cc-by",
    "terceros": "Usa las tipografías Inter y Sora (licencia SIL Open Font License).",
-   "motivo": "La autora está revisando qué licencia corresponde a este recurso.",
    "resp": "Carmen Gálvez Extremera: diseño pedagógico, encargo y revisión",
    "ia": "Sí: programación y desarrollo técnico con Claude (Anthropic)"
   }
@@ -226,8 +225,7 @@ CAMPUS.recursos.ipe2 = [
   "autoria": {
    "aut": "B",
    "herr": "Claude (Anthropic)",
-   "lic": "consultar",
-   "motivo": "La autora está revisando qué licencia corresponde a este recurso.",
+   "lic": "cc-by",
    "resp": "Carmen Gálvez Extremera: diseño pedagógico, encargo y revisión",
    "ia": "Sí: programación y desarrollo técnico con Claude (Anthropic)"
   }
@@ -242,8 +240,7 @@ CAMPUS.recursos.ipe2 = [
   "autoria": {
    "aut": "B",
    "herr": "Claude (Anthropic)",
-   "lic": "consultar",
-   "motivo": "La autora está revisando qué licencia corresponde a este recurso.",
+   "lic": "cc-by",
    "resp": "Carmen Gálvez Extremera: diseño pedagógico, encargo y revisión",
    "ia": "Sí: programación y desarrollo técnico con Claude (Anthropic)"
   }
@@ -271,9 +268,8 @@ CAMPUS.recursos.ipe2 = [
   "autoria": {
    "aut": "B",
    "herr": "Claude (Anthropic)",
-   "lic": "consultar",
+   "lic": "cc-by",
    "terceros": "Usa las tipografías Inter y Sora (licencia SIL Open Font License).",
-   "motivo": "La autora está revisando qué licencia corresponde a este recurso.",
    "resp": "Carmen Gálvez Extremera: diseño pedagógico, encargo y revisión",
    "ia": "Sí: programación y desarrollo técnico con Claude (Anthropic)"
   }

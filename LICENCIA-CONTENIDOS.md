@@ -86,7 +86,7 @@ La tabla se genera a partir del catálogo (`herramientas/recursos_def.py`, fuera
 
 <!-- tabla-recursos:inicio (la escribe herramientas/copiar_recursos.py) -->
 
-Recursos publicados: 86. CC BY 4.0: 10; Consultar condiciones: 70; Condiciones de Canva: 3; Condiciones de Educaplay: 3.
+Recursos publicados: 86. CC BY 4.0: 15; Consultar condiciones: 65; Condiciones de Canva: 3; Condiciones de Educaplay: 3.
 
 En «Observaciones» solo aparecen las piezas de terceros y los motivos propios de cada recurso. Los recursos generados con IA o pendientes de clasificar no llevan licencia general por su tipo de autoría.
 
@@ -99,7 +99,7 @@ En «Observaciones» solo aparecen las piezas de terceros y los motivos propios 
 | 1 | RIESGO CERO | Recurso generado mediante IA con supervisión o dirección humana | ChatGPT (OpenAI) y un programa de maquetación | Consultar condiciones | Las fotos de las cartas no tienen datos de origen: están pendientes de verificar. |
 | 4 | Derechos laborales | Recurso generado mediante IA con supervisión o dirección humana | Asistente de IA sin identificar (presentación generada por programa) | Consultar condiciones | 11 fotos de Unsplash, con licencia Unsplash y acreditadas en la propia presentación. |
 | 4 | Casos prácticos de relaciones laborales | Recurso creado con Educaplay | Educaplay | Condiciones de Educaplay | — |
-| 4 | Código Laboral · Hospital 24/7 | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | Consultar condiciones | — |
+| 4 | Código Laboral · Hospital 24/7 | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es) | — |
 | 5 | El contrato de trabajo | Recurso generado mediante IA con supervisión o dirección humana | Asistente de IA sin identificar (presentación generada por programa) | Consultar condiciones | 11 fotos de Unsplash, con licencia Unsplash y acreditadas en la propia presentación. |
 | 5 | El contrato de trabajo en 10 sesiones | Recurso generado mediante IA con supervisión o dirección humana | ChatGPT (OpenAI) | Consultar condiciones | — |
 | 5 | Radiografía de tu contrato | Recurso generado mediante IA con supervisión o dirección humana | NotebookLM (Google) | Consultar condiciones | — |
@@ -126,11 +126,11 @@ En «Observaciones» solo aparecen las piezas de terceros y los motivos propios 
 | 5 | El entorno y la competencia | Pendiente de clasificar | — | Consultar condiciones | — |
 | 5 | El entorno y la competencia (RA 4) | Recurso generado mediante IA con supervisión o dirección humana | Asistente de IA sin identificar (presentación generada por programa) | Consultar condiciones | 7 fotos de Unsplash, con licencia Unsplash y acreditadas en la propia presentación. |
 | 5 | Ejercicios DAFO | Creación de Carmen Gálvez Extremera con asistencia de IA | Asistente de IA (documento generado por programa), con edición de la autora | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es) | — |
-| 5 | Empresa Life | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | Consultar condiciones | Usa las tipografías Inter y Sora (licencia SIL Open Font License). |
-| 5 | Misión Empresa: el desafío estratégico | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | Consultar condiciones | — |
-| 5 | Guía del alumnado · Misión Empresa | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | Consultar condiciones | — |
+| 5 | Empresa Life | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es) | Usa las tipografías Inter y Sora (licencia SIL Open Font License). |
+| 5 | Misión Empresa: el desafío estratégico | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es) | — |
+| 5 | Guía del alumnado · Misión Empresa | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es) | — |
 | 6 | Misión: Marketing | Recurso generado mediante IA con supervisión o dirección humana | NotebookLM (Google) | Consultar condiciones | — |
-| 6 | HYPE CITY | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | Consultar condiciones | Usa las tipografías Inter y Sora (licencia SIL Open Font License). |
+| 6 | HYPE CITY | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es) | Usa las tipografías Inter y Sora (licencia SIL Open Font License). |
 | 6 | El rescate del puesto | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es) | — |
 
 ### Sostenibilidad
