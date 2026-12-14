@@ -139,6 +139,8 @@
     var nav = C.modulos.map(function (m) {
       return '<a href="#/m/' + m.id + '" style="--mc:' + m.color + '"' + (m.id === active ? ' aria-current="page"' : '') + '><span class="dot"></span>' + esc(m.nombre) + '</a>';
     }).join('');
+    /* Sexta pestaña: Técnicas de estudio (js/tecnicas/) */
+    if (window.TE) nav += '<a href="#/tecnicas" style="--mc:' + TE.color + '"' + (active === 'tecnicas' ? ' aria-current="page"' : '') + '><span class="dot"></span>TÉCNICAS DE ESTUDIO</a>';
     return '<div class="wrap"><a class="brand" href="#/" aria-label="Campus FOL FP, ir al inicio"><img src="img/logo.svg" alt=""><b>Campus FOL FP</b></a>' +
       '<nav class="nav" aria-label="Módulos">' + nav + '</nav>' +
       '<a class="btn-search" href="#/buscar">' + ic('search', 18) + 'Buscar</a></div>';
@@ -246,6 +248,7 @@
         INDEX.push({ m: m, t: r.titulo + (n ? ' · UD ' + (Array.isArray(r.ud) ? r.ud.join(' y ') : n) : ''), k: T.nom, h: h, s: norm(m.nombre + ' ' + r.titulo + ' ' + (r.detalle || '') + ' ' + T.nom) });
       });
     });
+    if (window.TE) TE.indice().forEach(function (e) { INDEX.push({ m: TE.modulo, t: e.t, k: e.k, h: e.h, s: norm(e.s) }); });
   }
   function search(q, max) {
     if (!INDEX) buildIndex();
@@ -659,13 +662,15 @@
     else if (p[0] === 'autoevaluaciones') html = quizList();
     else if (p[0] === 'ayuda' || p[0] === 'accesibilidad') html = infoPage(p[0]);
     else if (p[0] === 'autoria' || p[0] === 'creditos') html = autoriaPage();  // #/creditos era la página anterior: se mantiene el enlace
+    else if (p[0] === 'tecnicas' && window.TE) { active = 'tecnicas'; html = TE.html(p.slice(1)); }  // sexta pestaña
     else if (!p[0]) html = home();
     else html = notFound();
     document.getElementById('cabecera').innerHTML = header(active);
     main.innerHTML = html;
+    if (active === 'tecnicas') TE.montar(main, p.slice(1));
     if (cur.unit) refreshUnitProgress();
     var m = active && mod(active), u = cur.unit && ud(active, parseInt(p[2], 10));
-    document.title = (u ? udLabel(u) + ' · ' + m.nombre + ' · ' : (m ? m.nombre + ' · ' : '')) + 'Campus FOL FP';
+    document.title = (active === 'tecnicas' ? TE.titulo(p.slice(1)) + ' · ' : (u ? udLabel(u) + ' · ' + m.nombre + ' · ' : (m ? m.nombre + ' · ' : ''))) + 'Campus FOL FP';
     if (!scrollKeep) window.scrollTo(0, 0);
     var h1 = $('h1', main); if (h1 && prev.p !== undefined) h1.focus({ preventScroll: true });
     if (p[0] === 'buscar') { var qi = $('#q-page'); if (qi) { qi.focus(); qi.setSelectionRange(qi.value.length, qi.value.length); } }
