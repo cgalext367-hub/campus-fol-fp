@@ -410,6 +410,15 @@
       default: return '';
     }
   }
+  function descargaPDF() {
+    var doc = $('.doc'), nom = ($('#nombre') || {}).value || '';
+    if (!doc) return;
+    if (!window.CampusPDF) { toast('No se ha podido crear el PDF. Pulsa «Imprimir» y elige «Guardar como PDF».'); return; }
+    try {
+      var r = window.CampusPDF.desdeElemento(doc, { titulo: D.titulo, archivo: window.CampusPDF.nombreArchivo(D.titulo + (nom.trim() ? ' ' + nom.trim() : '')) });
+      toast('PDF descargado (' + r.paginas + (r.paginas === 1 ? ' página' : ' páginas') + '). Búscalo en tu carpeta de descargas.');
+    } catch (e) { toast('No se ha podido crear el PDF. Pulsa «Imprimir» y elige «Guardar como PDF».'); }
+  }
   function pagCuaderno() {
     var secs = D.pasos.map(function (p, i) {
       var acts = p.bloques.filter(function (b) { return (b.t === 'act' || (b.t === 'vista' && b.doc)) && visible(b); });
@@ -424,11 +433,12 @@
     }).join('');
     var tot = hechos();
     return '<div class="wrap" style="padding-top:26px;padding-bottom:40px"><div class="stack">' +
-      '<div class="card pad stack no-print"><h1 style="font-size:1.8rem">Mi cuaderno</h1><p>Aquí se reúne todo lo que has escrito. Para entregarlo, <b>descárgalo en PDF</b> y súbelo a Classroom. En la ventana de impresión elige «Guardar como PDF».</p>' +
+      '<div class="card pad stack no-print"><h1 style="font-size:1.8rem">Mi cuaderno</h1><p>Aquí se reúne todo lo que has escrito. Para entregarlo, <b>descárgalo en PDF</b> y entrégalo por Classroom.</p>' +
       '<p class="small muted">' + tot + ' de ' + D.pasos.length + ' pasos terminados.' + (tot < D.pasos.length ? ' Puedes descargarlo antes de terminar, pero lo que falte aparecerá como «Sin responder».' : '') + '</p>' +
       '<div class="field" style="max-width:420px"><label for="nombre">Tu nombre para el PDF (opcional, no se guarda)</label><input type="text" id="nombre" autocomplete="off" placeholder="Nombre y apellidos"></div>' +
       (D.perfiles ? selectorPerfil(true) + (!st.perfil ? '<div class="note warn"><b>Elige tu ciclo antes de descargar el PDF.</b><span>Así en tu cuaderno solo aparecerán los casos de tu sector.</span></div>' : '') : '') +
-      '<div class="row"><button type="button" class="btn" data-accion="imprimir">' + ic('print', 18) + 'Descargar en PDF</button>' +
+      '<div class="row"><button type="button" class="btn" data-accion="pdf">' + ic('download', 18) + 'Descargar en PDF</button>' +
+      '<button type="button" class="btn ghost" data-accion="imprimir">' + ic('print', 18) + 'Imprimir</button>' +
       '<button type="button" class="btn ghost" data-accion="exportar">' + ic('download', 18) + 'Guardar copia en un archivo</button>' +
       '<label class="btn ghost" for="importar" style="cursor:pointer">' + ic('upload', 18) + 'Recuperar desde un archivo</label><input type="file" id="importar" accept="application/json,.json" class="sr">' +
       '</div><div class="row" id="zona-borrar"><button type="button" class="btn danger sm" data-accion="borrar">' + ic('trash', 16) + 'Borrar mis respuestas de este navegador</button></div></div>' +
@@ -563,6 +573,7 @@
     if ((b = e.target.closest('[data-accion]'))) {
       var a = b.getAttribute('data-accion');
       if (a === 'imprimir') window.print();
+      if (a === 'pdf') descargaPDF();
       else if (a === 'exportar') exportar();
       else if (a === 'borrar') {
         $('#zona-borrar').innerHTML = '<span><b>¿Seguro?</b> Se borrarán todas tus respuestas de este cuaderno en este navegador. No se puede deshacer.</span>' +

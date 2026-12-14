@@ -209,7 +209,19 @@
   B.ruta(/^#\/imprimir\/cv$/, function (mt, main) {
     B.migas = [{ t: 'Mi dossier', h: '#/dossier/3' }, { t: 'CV en PDF' }];
     var d = B.pieza(3);
-    main.innerHTML = '<div class="wrap page"><div class="no-print card pad stack"><h1>Tu CV listo para PDF</h1>' + (d ? '<p>Pulsa el botón y, en la ventana de impresión, elige <b>Guardar como PDF</b>. Desactiva «Encabezados y pies de página» y guarda el archivo como <b>CV_Nombre_Apellido_Puesto.pdf</b>.</p><div class="row"><button type="button" class="btn" id="cvimp">' + ic('print', 18) + 'Imprimir o guardar como PDF</button><a class="btn ghost" href="#/m/5/6">Volver al constructor</a></div>' : '<p>Todavía no has empezado tu CV. <a href="#/m/5/6">Ir al constructor</a>.</p>') + '</div>' + (d ? '<div style="max-width:800px;margin:20px auto">' + cvHTML(d) + '</div>' : '') + '</div>';
-    var b = B.$('#cvimp', main); if (b) b.addEventListener('click', function () { window.print(); });
+    main.innerHTML = '<div class="wrap page"><div class="no-print card pad stack"><h1>Tu CV listo para PDF</h1>' + (d ? '<p>Pulsa <b>Descargar PDF</b>. El archivo se llamará <b>CV_Nombre_Apellido_Puesto.pdf</b>, como recomiendan las empresas. Si prefieres imprimirlo, desactiva «Encabezados y pies de página».</p><div class="row"><button type="button" class="btn" id="cvimp">' + ic('download', 18) + 'Descargar PDF</button><button type="button" class="btn ghost" id="cvimp2">' + ic('print', 18) + 'Imprimir</button><a class="btn ghost" href="#/m/5/6">Volver al constructor</a></div>' : '<p>Todavía no has empezado tu CV. <a href="#/m/5/6">Ir al constructor</a>.</p>') + '</div>' + (d ? '<div style="max-width:800px;margin:20px auto">' + cvHTML(d) + '</div>' : '') + '</div>';
+    var b = B.$('#cvimp', main);
+    if (b) b.addEventListener('click', function () {
+      var limpia = function (x) { return String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9 ]+/g, ' ').trim().split(/\s+/).filter(Boolean); };
+      var partes = ['CV'].concat(limpia(d.nom).slice(0, 3), limpia(d.tit).filter(function (w) { return !/^(de|del|la|las|el|los|en|y|e|para|con|a)$/i.test(w); }).slice(0, 3));
+      /* En el PDF el CV va en una sola columna: la plantilla «moderna» se ordena como la clásica (perfil arriba) */
+      var tmp = document.createElement('div');
+      tmp.style.cssText = 'position:absolute;left:-10000px;top:0;width:800px';
+      tmp.innerHTML = cvHTML(d.tpl === 'moderna' ? Object.assign({}, d, { tpl: 'clasica' }) : d);
+      main.appendChild(tmp);
+      B.descargaPDF(tmp.firstElementChild, 'CV' + (d.nom ? ' · ' + d.nom : ''), partes.join('_') + '.pdf', 'Currículum' + (d.nom ? ' · ' + d.nom : ''));   // el CV va a empresas: el pie no menciona el campus
+      tmp.remove();
+    });
+    var b2 = B.$('#cvimp2', main); if (b2) b2.addEventListener('click', function () { window.print(); });
   });
 })();

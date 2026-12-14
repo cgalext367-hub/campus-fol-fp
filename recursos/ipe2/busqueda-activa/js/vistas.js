@@ -315,6 +315,15 @@
   }
   B.vistaPieza = B.vistaPieza || {};
 
+  /* ---------- descarga directa en PDF (recursos/comun/pdf.js); si falla, queda «Imprimir» ---------- */
+  B.descargaPDF = function (el, titulo, archivo, pie) {
+    if (!window.CampusPDF) { B.toast('No se ha podido crear el PDF. Pulsa «Imprimir» y elige «Guardar como PDF».'); return; }
+    try {
+      var r = window.CampusPDF.desdeElemento(el, { titulo: titulo, archivo: archivo, pie: pie });
+      B.toast('PDF descargado (' + r.paginas + (r.paginas === 1 ? ' página' : ' páginas') + '). Búscalo en tu carpeta de descargas.');
+    } catch (e) { B.toast('No se ha podido crear el PDF. Pulsa «Imprimir» y elige «Guardar como PDF».'); }
+  };
+
   /* ---------- versión para imprimir del dossier ---------- */
   B.ruta(/^#\/imprimir\/dossier$/, function (mt, main) {
     B.migas = [{ t: 'Mi dossier', h: '#/dossier' }, { t: 'Imprimir' }];
@@ -323,13 +332,14 @@
       return '<section class="pbreak stack" style="gap:12px"><h2 style="font-size:1.4rem">' + p.n + '. ' + esc(p.t) + '</h2>' + (d && B.vistaPieza[p.n] ? B.vistaPieza[p.n](d) : '<p class="muted">Pieza pendiente.</p>') +
         (r.length ? '<div class="avoid"><h3 style="font-size:1rem;margin-top:10px">Mi autoevaluación</h3><ul>' + p.rub.map(function (c, i) { return r[i] !== undefined ? '<li>' + esc(c.c) + ': ' + esc(['inicial', 'en desarrollo', 'logrado', 'excelente'][r[i]]) + '</li>' : ''; }).join('') + '</ul></div>' : '') + '</section>';
     }).join('');
-    main.innerHTML = '<div class="wrap page"><div class="no-print card pad stack"><h1>Tu dossier listo para PDF</h1><p>Pulsa el botón y, en la ventana de impresión, elige <b>Guardar como PDF</b>. Después súbelo a Classroom.</p>' +
+    main.innerHTML = '<div class="wrap page"><div class="no-print card pad stack"><h1>Tu dossier listo para PDF</h1><p>Pulsa <b>Descargar PDF</b> y entrégalo por Classroom.</p>' +
       '<div class="field" style="max-width:420px"><label for="pnom">Nombre para la portada (opcional, no se guarda)</label><input type="text" id="pnom" autocomplete="off"></div>' +
-      '<div class="row"><button type="button" class="btn" id="pimp">' + ic('print', 18) + 'Imprimir o guardar como PDF</button><a class="btn ghost" href="#/dossier">Volver al dossier</a></div></div>' +
+      '<div class="row"><button type="button" class="btn" id="pimp">' + ic('download', 18) + 'Descargar PDF</button><button type="button" class="btn ghost" id="pimp2">' + ic('print', 18) + 'Imprimir</button><a class="btn ghost" href="#/dossier">Volver al dossier</a></div></div>' +
       '<section class="stack" style="gap:14px;padding:30px 0"><span class="chip" style="align-self:flex-start">Campus FOL FP · IPE II · UD 1</span><h1 style="font-size:2.4rem">Dossier personal de empleabilidad</h1><p style="font-size:1.2rem" id="pnomv"></p>' +
       '<div style="max-width:360px">' + B.ilus.escena('dossier') + '</div><h2 style="font-size:1.1rem">Índice</h2><ol>' + D.piezas.map(function (p) { return '<li>' + esc(p.t) + ' — ' + { hecho: 'terminada', borrador: 'borrador', no: 'pendiente' }[B.piezaEstado(p.n)] + '</li>'; }).join('') + '</ol></section>' + piezas + '</div>';
     B.$('#pnom', main).addEventListener('input', function (e) { B.$('#pnomv', main).textContent = e.target.value; });
-    B.$('#pimp', main).addEventListener('click', function () { window.print(); });
+    B.$('#pimp', main).addEventListener('click', function () { var n = B.$('#pnom', main).value.trim(); B.descargaPDF(main.firstElementChild, 'Dossier personal de empleabilidad', window.CampusPDF ? window.CampusPDF.nombreArchivo('Dossier de empleabilidad' + (n ? ' ' + n : '')) : ''); });
+    B.$('#pimp2', main).addEventListener('click', function () { window.print(); });
   });
 
   /* ---------- informe de progreso ---------- */
@@ -345,13 +355,14 @@
     var fin = st.final ? String(Math.round(st.final.p * 10) / 10).replace('.', ',') + ' / ' + st.final.m : 'sin hacer';
     var escp = st.esc && st.esc.fin ? 'Completada (' + st.esc.pistas + ' pistas usadas)' : (st.esc && st.esc.hechas ? st.esc.hechas.length + ' de 6 salas' : 'sin empezar');
     var ent = st.ent && st.ent.ses ? st.ent.ses.length : 0;
-    main.innerHTML = '<div class="wrap page"><div class="no-print row between"><h1>Mi informe de progreso</h1><div class="row"><button type="button" class="btn" id="iimp">' + ic('print', 18) + 'Imprimir o guardar como PDF</button></div></div>' +
+    main.innerHTML = '<div class="wrap page"><div class="no-print row between"><h1>Mi informe de progreso</h1><div class="row"><button type="button" class="btn" id="iimp">' + ic('download', 18) + 'Descargar PDF</button><button type="button" class="btn ghost" id="iimp2">' + ic('print', 18) + 'Imprimir</button></div></div>' +
       '<h1 class="print-only">Informe de progreso · Búsqueda activa de empleo</h1>' +
       '<div class="field no-print" style="max-width:420px"><label for="inom">Nombre (opcional, no se guarda)</label><input type="text" id="inom" autocomplete="off"></div><p id="inomv" style="font-weight:700"></p>' +
       '<div class="grid" style="--min:200px"><div class="card pad"><b>Punto de partida</b><br>' + ini + '</div><div class="card pad"><b>Escape room</b><br>' + escp + '</div><div class="card pad"><b>Caso final</b><br>' + fin + '</div><div class="card pad"><b>Entrevistas simuladas</b><br>' + ent + '</div><div class="card pad"><b>Dossier</b><br>' + B.piezasHechas() + ' de 8 piezas terminadas</div></div>' +
       '<div class="card pad"><div class="tbl"><table><thead><tr><th>Módulo</th><th>Avance</th><th>Actividad</th><th>Comprueba (mejor)</th><th>Autoevaluación</th></tr></thead><tbody>' + filas.join('') + '</tbody></table></div></div>' +
       '<p class="small muted">Este informe se genera en tu navegador con lo que has hecho en este dispositivo. La web no envía ningún dato.</p></div>';
-    B.$('#iimp', main).addEventListener('click', function () { window.print(); });
+    B.$('#iimp', main).addEventListener('click', function () { var n = B.$('#inom', main).value.trim(); B.descargaPDF(main.firstElementChild, 'Informe de progreso · Búsqueda activa de empleo', window.CampusPDF ? window.CampusPDF.nombreArchivo('Informe de progreso busqueda activa' + (n ? ' ' + n : '')) : ''); });
+    B.$('#iimp2', main).addEventListener('click', function () { window.print(); });
     B.$('#inom', main).addEventListener('input', function (e) { B.$('#inomv', main).textContent = e.target.value; });
   });
 
