@@ -67,7 +67,7 @@
   window.CDATOS = {
     id: 'rrsv-informe-gestion-vial',
     modulo: { k: 'rrsv', nombre: 'Seguridad Vial', largo: 'Riesgos relacionados con la seguridad vial', color: '#875800', dark: '#6A4500', t: '#FDF3D3', t2: '#F9E5A6' },
-    ud: { n: 9, t: 'Gestión de la seguridad vial en la empresa', tab: 'aprende' },
+    ud: { n: 9, t: 'Gestión de la seguridad vial en la empresa', tab: 'practica' },
     titulo: 'Cuaderno práctico: el informe de gestión global de la seguridad vial',
     tipo: 'Cuaderno práctico',
     icono: 'chart',

@@ -51,7 +51,7 @@
   window.CDATOS = {
     id: 'rrsv-reconstruccion-pericial',
     modulo: { k: 'rrsv', nombre: 'Seguridad Vial', largo: 'Riesgos relacionados con la seguridad vial', color: '#875800', dark: '#6A4500', t: '#FDF3D3', t2: '#F9E5A6' },
-    ud: { n: 8, t: 'Reconstrucción de accidentes e informe pericial', tab: 'aprende' },
+    ud: { n: 8, t: 'Reconstrucción de accidentes e informe pericial', tab: 'practica' },
     titulo: 'Cuaderno práctico: reconstruye el accidente y firma el informe pericial',
     tipo: 'Cuaderno práctico',
     icono: 'search',

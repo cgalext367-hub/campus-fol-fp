@@ -34,7 +34,7 @@
   window.CDATOS = {
     id: 'rrsv-mapa-trafico',
     modulo: { k: 'rrsv', nombre: 'Seguridad Vial', largo: 'Riesgos relacionados con la seguridad vial', color: '#875800', dark: '#6A4500', t: '#FDF3D3', t2: '#F9E5A6' },
-    ud: { n: 5, t: 'La vía y las rutas seguras', tab: 'aprende' },
+    ud: { n: 5, t: 'La vía y las rutas seguras', tab: 'practica' },
     titulo: 'Cuaderno práctico: datos del Mapa de Tráfico y ruta más segura',
     tipo: 'Cuaderno práctico',
     icono: 'route',
