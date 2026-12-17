@@ -239,5 +239,131 @@ CAMPUS.recursos.ipe1 = [
    "resp": "Carmen Gálvez Extremera: dirección, selección y revisión, a partir de su programación didáctica",
    "ia": "Sí: recurso elaborado con inteligencia artificial (Claude, de Anthropic)"
   }
+ },
+ {
+  "ud": 1,
+  "apartado": "aprende",
+  "tipo": "apuntes",
+  "titulo": "Tema interactivo: trabajar con salud",
+  "detalle": "Cultura preventiva, factores de riesgo, daños y medidas, con actividades autocorregibles, caso práctico y autoevaluación",
+  "enlace": "recursos/ipe1/prevencion-conceptos/index.html",
+  "ce": "a",
+  "claude": true,
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic)",
+   "lic": "consultar",
+   "motivo": "Por ahora, este recurso no se publica con licencia Creative Commons.",
+   "resp": "Carmen Gálvez Extremera: dirección, selección y revisión, a partir de su programación didáctica",
+   "ia": "Sí: recurso elaborado con inteligencia artificial (Claude, de Anthropic)"
+  }
+ },
+ {
+  "ud": 2,
+  "apartado": "aprende",
+  "tipo": "apuntes",
+  "titulo": "Tema interactivo: riesgos, daños y evaluación",
+  "detalle": "Daños profesionales del perfil, factores de riesgo uno a uno y evaluación de riesgos con su planificación",
+  "enlace": "recursos/ipe1/factores-riesgo/index.html",
+  "ce": "b, c",
+  "claude": true,
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic)",
+   "lic": "consultar",
+   "motivo": "Por ahora, este recurso no se publica con licencia Creative Commons.",
+   "resp": "Carmen Gálvez Extremera: dirección, selección y revisión, a partir de su programación didáctica",
+   "ia": "Sí: recurso elaborado con inteligencia artificial (Claude, de Anthropic)"
+  }
+ },
+ {
+  "ud": 3,
+  "apartado": "aprende",
+  "tipo": "apuntes",
+  "titulo": "Tema interactivo: gestionar la prevención y actuar en una emergencia",
+  "detalle": "Derechos y deberes, organización preventiva, plan de emergencia, vigilancia de la salud, primeros auxilios y botiquín",
+  "enlace": "recursos/ipe1/gestion-prevencion/index.html",
+  "ce": "d, e, f, g, h, i",
+  "claude": true,
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic)",
+   "lic": "consultar",
+   "motivo": "Por ahora, este recurso no se publica con licencia Creative Commons.",
+   "resp": "Carmen Gálvez Extremera: dirección, selección y revisión, a partir de su programación didáctica",
+   "ia": "Sí: recurso elaborado con inteligencia artificial (Claude, de Anthropic)"
+  }
+ },
+ {
+  "ud": 6,
+  "apartado": "aprende",
+  "tipo": "apuntes",
+  "titulo": "Tema interactivo: tu nómina, tu finiquito y tu Seguridad Social",
+  "detalle": "El salario y sus garantías, una nómina resuelta paso a paso, el finiquito, la Seguridad Social y sus prestaciones, con cifras de 2026",
+  "enlace": "recursos/ipe1/salario-seguridad-social/index.html",
+  "ce": "d, f, g",
+  "claude": true,
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic)",
+   "lic": "consultar",
+   "motivo": "Por ahora, este recurso no se publica con licencia Creative Commons.",
+   "resp": "Carmen Gálvez Extremera: dirección, selección y revisión, a partir de su programación didáctica",
+   "ia": "Sí: recurso elaborado con inteligencia artificial (Claude, de Anthropic)"
+  }
+ },
+ {
+  "ud": 7,
+  "apartado": "aprende",
+  "tipo": "apuntes",
+  "titulo": "Tema interactivo: tu sector, tus salidas y tus competencias",
+  "detalle": "Entornos y puestos del título, análisis de ofertas reales, empleo público y privado, habilidades duras y blandas y tu zona de desarrollo próximo",
+  "enlace": "recursos/ipe1/sector-profesional/index.html",
+  "ce": "a, b, c",
+  "claude": true,
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic)",
+   "lic": "consultar",
+   "motivo": "Por ahora, este recurso no se publica con licencia Creative Commons.",
+   "resp": "Carmen Gálvez Extremera: dirección, selección y revisión, a partir de su programación didáctica",
+   "ia": "Sí: recurso elaborado con inteligencia artificial (Claude, de Anthropic)"
+  }
+ },
+ {
+  "ud": 8,
+  "apartado": "aprende",
+  "tipo": "apuntes",
+  "titulo": "Tema interactivo: conócete, cuida tu autoestima y traza tu plan",
+  "detalle": "Intereses, motivaciones y destrezas, competencias demostradas con el método STAR, autoestima, DAFO, objetivos SMART y plan de acción",
+  "enlace": "recursos/ipe1/autoconocimiento/index.html",
+  "ce": "a, b, c, d, e, f, j, k",
+  "claude": true,
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic)",
+   "lic": "consultar",
+   "motivo": "Por ahora, este recurso no se publica con licencia Creative Commons.",
+   "resp": "Carmen Gálvez Extremera: dirección, selección y revisión, a partir de su programación didáctica",
+   "ia": "Sí: recurso elaborado con inteligencia artificial (Claude, de Anthropic)"
+  }
+ },
+ {
+  "ud": 9,
+  "apartado": "aprende",
+  "tipo": "apuntes",
+  "titulo": "Tema interactivo: aprende siempre, cuida tu huella y planifica tu desarrollo",
+  "detalle": "Aprendizaje permanente, empleabilidad, fuentes fiables, identidad digital, técnicas de aprendizaje autónomo y revisión del plan de desarrollo individual",
+  "enlace": "recursos/ipe1/empleabilidad/index.html",
+  "ce": "a, b, c, e, g, h",
+  "claude": true,
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic)",
+   "lic": "consultar",
+   "motivo": "Por ahora, este recurso no se publica con licencia Creative Commons.",
+   "resp": "Carmen Gálvez Extremera: dirección, selección y revisión, a partir de su programación didáctica",
+   "ia": "Sí: recurso elaborado con inteligencia artificial (Claude, de Anthropic)"
+  }
  }
 ];

@@ -159,5 +159,113 @@ CAMPUS.recursos.sost = [
    "aut": "P",
    "herr": "Sin confirmar: los datos del archivo apuntan a un asistente de IA"
   }
+ },
+ {
+  "ud": 1,
+  "apartado": "aprende",
+  "tipo": "apuntes",
+  "titulo": "Tema interactivo: ¿sostenible de verdad? ASG, ODS e inversión responsable",
+  "detalle": "Desarrollo sostenible y marcos internacionales, Agenda 2030, aspectos ASG, grupos de interés, métricas y estándares, inversión socialmente responsable; casos para IDI y PRP",
+  "enlace": "recursos/sost/asg-desarrollo-sostenible/index.html",
+  "ce": "a, b, c, d, e, f",
+  "claude": true,
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic)",
+   "lic": "consultar",
+   "motivo": "Por ahora, este recurso no se publica con licencia Creative Commons.",
+   "resp": "Carmen Gálvez Extremera: dirección, selección y revisión, a partir de su programación didáctica",
+   "ia": "Sí: recurso elaborado con inteligencia artificial (Claude, de Anthropic)"
+  }
+ },
+ {
+  "ud": 2,
+  "apartado": "aprende",
+  "tipo": "apuntes",
+  "titulo": "Tema interactivo: el mundo cambia, retos, impactos y alianzas",
+  "detalle": "Retos ambientales y sociales, relación con la economía, impactos en un caso de cada ciclo, mitigación y adaptación, alianzas",
+  "enlace": "recursos/sost/retos-ambientales-sociales/index.html",
+  "ce": "a, b, c, d, e",
+  "claude": true,
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic)",
+   "lic": "consultar",
+   "motivo": "Por ahora, este recurso no se publica con licencia Creative Commons.",
+   "resp": "Carmen Gálvez Extremera: dirección, selección y revisión, a partir de su programación didáctica",
+   "ia": "Sí: recurso elaborado con inteligencia artificial (Claude, de Anthropic)"
+  }
+ },
+ {
+  "ud": 3,
+  "apartado": "aprende",
+  "tipo": "apuntes",
+  "titulo": "Tema interactivo: los ODS en tu puesto, diario de sostenibilidad",
+  "detalle": "Guía para la estancia en la empresa: ODS relevantes, riesgos y oportunidades, acciones profesionales y personales con seguimiento",
+  "enlace": "recursos/sost/ods-desempeno/index.html",
+  "ce": "a, b, c",
+  "claude": true,
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic)",
+   "lic": "consultar",
+   "motivo": "Por ahora, este recurso no se publica con licencia Creative Commons.",
+   "resp": "Carmen Gálvez Extremera: dirección, selección y revisión, a partir de su programación didáctica",
+   "ia": "Sí: recurso elaborado con inteligencia artificial (Claude, de Anthropic)"
+  }
+ },
+ {
+  "ud": 4,
+  "apartado": "aprende",
+  "tipo": "apuntes",
+  "titulo": "Tema interactivo: cerrar el círculo, ecodiseño y ciclo de vida",
+  "detalle": "Modelo lineal, economía verde y circular, jerarquía de residuos, ecodiseño de un producto del sector, comparador de ciclo de vida y criterios de sostenibilidad",
+  "enlace": "recursos/sost/economia-circular/index.html",
+  "ce": "a, b, c, d, e, f",
+  "claude": true,
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic)",
+   "lic": "consultar",
+   "motivo": "Por ahora, este recurso no se publica con licencia Creative Commons.",
+   "resp": "Carmen Gálvez Extremera: dirección, selección y revisión, a partir de su programación didáctica",
+   "ia": "Sí: recurso elaborado con inteligencia artificial (Claude, de Anthropic)"
+  }
+ },
+ {
+  "ud": 5,
+  "apartado": "aprende",
+  "tipo": "apuntes",
+  "titulo": "Tema interactivo: tu actividad, con menos huella",
+  "detalle": "Ciclo de vida de una actividad del sector, actividades verdes y circulares, calculadora de huella de carbono, plan de reducción y normativa ambiental",
+  "enlace": "recursos/sost/actividades-sostenibles/index.html",
+  "ce": "a, b, c, d, e, f, g, h, i",
+  "claude": true,
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic)",
+   "lic": "consultar",
+   "motivo": "Por ahora, este recurso no se publica con licencia Creative Commons.",
+   "resp": "Carmen Gálvez Extremera: dirección, selección y revisión, a partir de su programación didáctica",
+   "ia": "Sí: recurso elaborado con inteligencia artificial (Claude, de Anthropic)"
+  }
+ },
+ {
+  "ud": 6,
+  "apartado": "aprende",
+  "tipo": "apuntes",
+  "titulo": "Tema interactivo: del diagnóstico al informe, el plan de sostenibilidad",
+  "detalle": "Mapa de grupos de interés, matriz de doble materialidad, plan de acción, indicadores e informe de sostenibilidad",
+  "enlace": "recursos/sost/plan-sostenibilidad/index.html",
+  "ce": "a, b, c, d, e",
+  "claude": true,
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic)",
+   "lic": "consultar",
+   "motivo": "Por ahora, este recurso no se publica con licencia Creative Commons.",
+   "resp": "Carmen Gálvez Extremera: dirección, selección y revisión, a partir de su programación didáctica",
+   "ia": "Sí: recurso elaborado con inteligencia artificial (Claude, de Anthropic)"
+  }
  }
 ];

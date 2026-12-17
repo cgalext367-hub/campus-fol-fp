@@ -502,6 +502,78 @@ CAMPUS.recursos.rrsv = [
   }
  },
  {
+  "ud": 4,
+  "apartado": "practica",
+  "tipo": "actividad",
+  "titulo": "Cuaderno práctico: descarga y análisis de datos del tacógrafo",
+  "detalle": "Cómo se transfieren los datos de tarjetas y vehículo, analizador de una semana de conducción, plazos de descarga, discos analógicos y hechos sancionables",
+  "enlace": "recursos/rrsv/tacografo-datos/index.html",
+  "ce": "h, g, i, j",
+  "claude": true,
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic)",
+   "lic": "consultar",
+   "motivo": "Por ahora, este recurso no se publica con licencia Creative Commons.",
+   "resp": "Carmen Gálvez Extremera: dirección, selección y revisión, a partir de su programación didáctica",
+   "ia": "Sí: recurso elaborado con inteligencia artificial (Claude, de Anthropic)"
+  }
+ },
+ {
+  "ud": 5,
+  "apartado": "practica",
+  "tipo": "actividad",
+  "titulo": "Cuaderno práctico: datos del Mapa de Tráfico y ruta más segura",
+  "detalle": "Consulta guiada del visor oficial del Ministerio, mapa de riesgo de dos rutas con comparador y elección justificada de la ruta más segura",
+  "enlace": "recursos/rrsv/mapa-trafico/index.html",
+  "ce": "c, e, f",
+  "claude": true,
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic)",
+   "lic": "consultar",
+   "motivo": "Por ahora, este recurso no se publica con licencia Creative Commons.",
+   "resp": "Carmen Gálvez Extremera: dirección, selección y revisión, a partir de su programación didáctica",
+   "ia": "Sí: recurso elaborado con inteligencia artificial (Claude, de Anthropic)"
+  }
+ },
+ {
+  "ud": 8,
+  "apartado": "practica",
+  "tipo": "actividad",
+  "titulo": "Cuaderno práctico: reconstruye el accidente y firma el informe pericial",
+  "detalle": "Crítica de un informe ajeno, velocidad por la huella de frenada con intervalo, simulador de hipótesis e informe pericial completo",
+  "enlace": "recursos/rrsv/reconstruccion-pericial/index.html",
+  "ce": "h, i, f, g",
+  "claude": true,
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic)",
+   "lic": "consultar",
+   "motivo": "Por ahora, este recurso no se publica con licencia Creative Commons.",
+   "resp": "Carmen Gálvez Extremera: dirección, selección y revisión, a partir de su programación didáctica",
+   "ia": "Sí: recurso elaborado con inteligencia artificial (Claude, de Anthropic)"
+  }
+ },
+ {
+  "ud": 9,
+  "apartado": "practica",
+  "tipo": "actividad",
+  "titulo": "Cuaderno práctico: el informe de gestión global de la seguridad vial",
+  "detalle": "Índices de siniestralidad de dos años, cuadro de indicadores con semáforo e informe en seis apartados con propuestas",
+  "enlace": "recursos/rrsv/informe-gestion-vial/index.html",
+  "ce": "g, c, f",
+  "claude": true,
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic)",
+   "lic": "consultar",
+   "motivo": "Por ahora, este recurso no se publica con licencia Creative Commons.",
+   "resp": "Carmen Gálvez Extremera: dirección, selección y revisión, a partir de su programación didáctica",
+   "ia": "Sí: recurso elaborado con inteligencia artificial (Claude, de Anthropic)"
+  }
+ },
+ {
   "ud": 5,
   "apartado": "aprende",
   "tipo": "apuntes",

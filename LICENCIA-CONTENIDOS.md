@@ -86,7 +86,7 @@ La tabla se genera a partir del catálogo (`herramientas/recursos_def.py`, fuera
 
 <!-- tabla-recursos:inicio (la escribe herramientas/copiar_recursos.py) -->
 
-Recursos publicados: 91. CC BY 4.0: 19; Consultar condiciones: 66; Condiciones de Canva: 3; Condiciones de Educaplay: 3.
+Recursos publicados: 122. CC BY 4.0: 19; Consultar condiciones: 97; Condiciones de Canva: 3; Condiciones de Educaplay: 3.
 
 En «Observaciones» solo aparecen las piezas de terceros y los motivos propios de cada recurso. Los recursos generados con IA o pendientes de clasificar no llevan licencia general por su tipo de autoría.
 
@@ -110,11 +110,23 @@ En «Observaciones» solo aparecen las piezas de terceros y los motivos propios 
 | 6 | Salario y nómina | Recurso creado con Educaplay | Educaplay | Condiciones de Educaplay | — |
 | 8 | Cuaderno de autoorientación | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | Consultar condiciones | Por ahora, este recurso no se publica con licencia Creative Commons. |
 | 9 | Taller: tu entorno personal de aprendizaje | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | Consultar condiciones | Por ahora, este recurso no se publica con licencia Creative Commons. |
+| 1 | Tema interactivo: trabajar con salud | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | Consultar condiciones | Por ahora, este recurso no se publica con licencia Creative Commons. |
+| 2 | Tema interactivo: riesgos, daños y evaluación | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | Consultar condiciones | Por ahora, este recurso no se publica con licencia Creative Commons. |
+| 3 | Tema interactivo: gestionar la prevención y actuar en una emergencia | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | Consultar condiciones | Por ahora, este recurso no se publica con licencia Creative Commons. |
+| 6 | Tema interactivo: tu nómina, tu finiquito y tu Seguridad Social | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | Consultar condiciones | Por ahora, este recurso no se publica con licencia Creative Commons. |
+| 7 | Tema interactivo: tu sector, tus salidas y tus competencias | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | Consultar condiciones | Por ahora, este recurso no se publica con licencia Creative Commons. |
+| 8 | Tema interactivo: conócete, cuida tu autoestima y traza tu plan | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | Consultar condiciones | Por ahora, este recurso no se publica con licencia Creative Commons. |
+| 9 | Tema interactivo: aprende siempre, cuida tu huella y planifica tu desarrollo | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | Consultar condiciones | Por ahora, este recurso no se publica con licencia Creative Commons. |
 
 ### IPE II
 
 | UD | Recurso | Tipo de autoría | Herramientas | Licencia | Observaciones |
 |---|---|---|---|---|---|
+| 2 | Tema interactivo: equipo, tiempo, emociones y conflictos | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | Consultar condiciones | Por ahora, este recurso no se publica con licencia Creative Commons. |
+| 3 | Tema interactivo: innovar, emprender y hacerlo sostenible | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | Consultar condiciones | Por ahora, este recurso no se publica con licencia Creative Commons. |
+| 7 | Tema interactivo: un proyecto con impacto social y ambiental | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | Consultar condiciones | Por ahora, este recurso no se publica con licencia Creative Commons. |
+| 8 | Tema interactivo: ¿salen los números? Plan de viabilidad | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | Consultar condiciones | Por ahora, este recurso no se publica con licencia Creative Commons. |
+| 9 | Tema interactivo: forma jurídica, trámites e impuestos | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | Consultar condiciones | Por ahora, este recurso no se publica con licencia Creative Commons. |
 | Inicio | Primera sesión · Del aula al empleo | Recurso elaborado con Canva | Canva | Condiciones de Canva | Los elementos gráficos de Canva tienen su propia licencia. |
 | Inicio | El módulo de un vistazo | Recurso generado mediante IA con supervisión o dirección humana | ChatGPT (OpenAI) | Consultar condiciones | — |
 | 1 | Del aula al empleo | Pendiente de clasificar | Herramienta de Google (probablemente NotebookLM), sin confirmar | Consultar condiciones | — |
@@ -154,12 +166,27 @@ En «Observaciones» solo aparecen las piezas de terceros y los motivos propios 
 | 1 | Sostenibilidad y criterios ASG | Pendiente de clasificar | Herramienta de Google (probablemente NotebookLM), sin confirmar | Consultar condiciones | — |
 | 1 | El Informe Brundtland | Recurso generado mediante IA con supervisión o dirección humana | NotebookLM (Google) | Consultar condiciones | — |
 | 1 | Viñetas de los hitos de la sostenibilidad | Pendiente de clasificar | Sin confirmar: los datos del archivo apuntan a un asistente de IA | Consultar condiciones | — |
+| 1 | Tema interactivo: ¿sostenible de verdad? ASG, ODS e inversión responsable | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | Consultar condiciones | Por ahora, este recurso no se publica con licencia Creative Commons. |
+| 2 | Tema interactivo: el mundo cambia, retos, impactos y alianzas | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | Consultar condiciones | Por ahora, este recurso no se publica con licencia Creative Commons. |
+| 3 | Tema interactivo: los ODS en tu puesto, diario de sostenibilidad | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | Consultar condiciones | Por ahora, este recurso no se publica con licencia Creative Commons. |
+| 4 | Tema interactivo: cerrar el círculo, ecodiseño y ciclo de vida | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | Consultar condiciones | Por ahora, este recurso no se publica con licencia Creative Commons. |
+| 5 | Tema interactivo: tu actividad, con menos huella | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | Consultar condiciones | Por ahora, este recurso no se publica con licencia Creative Commons. |
+| 6 | Tema interactivo: del diagnóstico al informe, el plan de sostenibilidad | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | Consultar condiciones | Por ahora, este recurso no se publica con licencia Creative Commons. |
 
 ### FOL
 
 | UD | Recurso | Tipo de autoría | Herramientas | Licencia | Observaciones |
 |---|---|---|---|---|---|
 | 1 | Matriz DAFO del TCAE | Recurso generado mediante IA con supervisión o dirección humana | NotebookLM (Google) | Consultar condiciones | — |
+| 1 | Tema interactivo: tu itinerario profesional como TCAE | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | Consultar condiciones | Por ahora, este recurso no se publica con licencia Creative Commons. |
+| 2 | Tema interactivo: tus derechos en el trabajo, norma a norma | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | Consultar condiciones | Por ahora, este recurso no se publica con licencia Creative Commons. |
+| 3 | Tema interactivo: firma con cabeza, el contrato de trabajo | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | Consultar condiciones | Por ahora, este recurso no se publica con licencia Creative Commons. |
+| 4 | Tema interactivo: tu nómina, línea a línea, y tu Seguridad Social | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | Consultar condiciones | Por ahora, este recurso no se publica con licencia Creative Commons. |
+| 5 | Tema interactivo: cambios, pausas y final del contrato, con tu finiquito | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | Consultar condiciones | Por ahora, este recurso no se publica con licencia Creative Commons. |
+| 6 | Tema interactivo: a la mesa, representación y negociación colectiva | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | Consultar condiciones | Por ahora, este recurso no se publica con licencia Creative Commons. |
+| 7 | Tema interactivo: cuidar sin dañarte, riesgos y daños en sanidad | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | Consultar condiciones | Por ahora, este recurso no se publica con licencia Creative Commons. |
+| 8 | Tema interactivo: evalúa y protege, medidas de prevención en sanidad | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | Consultar condiciones | Por ahora, este recurso no se publica con licencia Creative Commons. |
+| 9 | Tema interactivo: cuando pasa algo, organización, emergencias y primeros auxilios | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | Consultar condiciones | Por ahora, este recurso no se publica con licencia Creative Commons. |
 
 ### Seguridad Vial
 
@@ -200,6 +227,10 @@ En «Observaciones» solo aparecen las piezas de terceros y los motivos propios 
 | 3 | Revisión del vehículo: neumáticos | Recurso generado mediante IA con supervisión o dirección humana | ChatGPT (OpenAI) | Consultar condiciones | — |
 | 3 | Revisión del vehículo: lista de comprobación | Recurso generado mediante IA con supervisión o dirección humana | ChatGPT (OpenAI) | Consultar condiciones | — |
 | 3 y 4 | Centro de Control: Misión RA 2 | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es) | — |
+| 4 | Cuaderno práctico: descarga y análisis de datos del tacógrafo | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | Consultar condiciones | Por ahora, este recurso no se publica con licencia Creative Commons. |
+| 5 | Cuaderno práctico: datos del Mapa de Tráfico y ruta más segura | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | Consultar condiciones | Por ahora, este recurso no se publica con licencia Creative Commons. |
+| 8 | Cuaderno práctico: reconstruye el accidente y firma el informe pericial | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | Consultar condiciones | Por ahora, este recurso no se publica con licencia Creative Commons. |
+| 9 | Cuaderno práctico: el informe de gestión global de la seguridad vial | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | Consultar condiciones | Por ahora, este recurso no se publica con licencia Creative Commons. |
 | 5 | Tema 5 · La vía y las rutas seguras | Pendiente de clasificar | — | Consultar condiciones | — |
 | 6 | Tema 6 · Normativa y responsabilidades | Pendiente de clasificar | — | Consultar condiciones | — |
 | 7 | Tema 7 · Investigación de accidentes | Pendiente de clasificar | — | Consultar condiciones | — |

@@ -2,6 +2,96 @@
    a partir de herramientas/recursos_def.py: para añadir o quitar un recurso, edita ese catálogo y vuelve a ejecutarlo. */
 CAMPUS.recursos.ipe2 = [
  {
+  "ud": 2,
+  "apartado": "aprende",
+  "tipo": "apuntes",
+  "titulo": "Tema interactivo: equipo, tiempo, emociones y conflictos",
+  "detalle": "Competencias personales y sociales, trabajo en equipo y roles, gestión del tiempo y programación de actividades, inteligencia emocional y resolución de conflictos, con casos de los dos ciclos",
+  "enlace": "recursos/ipe2/competencias-equipo/index.html",
+  "ce": "a, b, d, e, f, g",
+  "claude": true,
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic)",
+   "lic": "consultar",
+   "motivo": "Por ahora, este recurso no se publica con licencia Creative Commons.",
+   "resp": "Carmen Gálvez Extremera: dirección, selección y revisión, a partir de su programación didáctica",
+   "ia": "Sí: recurso elaborado con inteligencia artificial (Claude, de Anthropic)"
+  }
+ },
+ {
+  "ud": 3,
+  "apartado": "aprende",
+  "tipo": "apuntes",
+  "titulo": "Tema interactivo: innovar, emprender y hacerlo sostenible",
+  "detalle": "Innovación y sostenibilidad, habilidades emprendedoras e intraemprendimiento, metodologías para emprender, innovación en equipo y plan de sostenibilidad de una empresa",
+  "enlace": "recursos/ipe2/innovacion-emprendimiento/index.html",
+  "ce": "a, b, c, d, f",
+  "claude": true,
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic)",
+   "lic": "consultar",
+   "motivo": "Por ahora, este recurso no se publica con licencia Creative Commons.",
+   "resp": "Carmen Gálvez Extremera: dirección, selección y revisión, a partir de su programación didáctica",
+   "ia": "Sí: recurso elaborado con inteligencia artificial (Claude, de Anthropic)"
+  }
+ },
+ {
+  "ud": 7,
+  "apartado": "aprende",
+  "tipo": "apuntes",
+  "titulo": "Tema interactivo: un proyecto con impacto social y ambiental",
+  "detalle": "Emprendimiento e innovación social, liderazgo ético, pensamiento de diseño para necesidades sociales, modelo de negocio ecosocial alineado con los ODS, financiación responsable y mapa de agentes",
+  "enlace": "recursos/ipe2/proyecto-social/index.html",
+  "ce": "a, b, d, e, f, h, i",
+  "claude": true,
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic)",
+   "lic": "consultar",
+   "motivo": "Por ahora, este recurso no se publica con licencia Creative Commons.",
+   "resp": "Carmen Gálvez Extremera: dirección, selección y revisión, a partir de su programación didáctica",
+   "ia": "Sí: recurso elaborado con inteligencia artificial (Claude, de Anthropic)"
+  }
+ },
+ {
+  "ud": 8,
+  "apartado": "aprende",
+  "tipo": "apuntes",
+  "titulo": "Tema interactivo: ¿salen los números? Plan de viabilidad",
+  "detalle": "Plan de operaciones, costes y umbral de rentabilidad, inversión y financiación, balance, cuenta de resultados, tesorería y ratios, con calculadoras que salen en el PDF",
+  "enlace": "recursos/ipe2/viabilidad/index.html",
+  "ce": "g",
+  "claude": true,
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic)",
+   "lic": "consultar",
+   "motivo": "Por ahora, este recurso no se publica con licencia Creative Commons.",
+   "resp": "Carmen Gálvez Extremera: dirección, selección y revisión, a partir de su programación didáctica",
+   "ia": "Sí: recurso elaborado con inteligencia artificial (Claude, de Anthropic)"
+  }
+ },
+ {
+  "ud": 9,
+  "apartado": "aprende",
+  "tipo": "apuntes",
+  "titulo": "Tema interactivo: forma jurídica, trámites e impuestos",
+  "detalle": "Formas jurídicas y criterios para elegir, trámites de constitución, IVA, IRPF, Impuesto sobre Sociedades e impuestos locales, con calculadoras y calendario fiscal",
+  "enlace": "recursos/ipe2/formas-juridicas/index.html",
+  "ce": "g",
+  "claude": true,
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic)",
+   "lic": "consultar",
+   "motivo": "Por ahora, este recurso no se publica con licencia Creative Commons.",
+   "resp": "Carmen Gálvez Extremera: dirección, selección y revisión, a partir de su programación didáctica",
+   "ia": "Sí: recurso elaborado con inteligencia artificial (Claude, de Anthropic)"
+  }
+ },
+ {
   "ud": 0,
   "apartado": "presentacion",
   "tipo": "canva",
