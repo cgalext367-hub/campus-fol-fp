@@ -235,7 +235,7 @@
             ['Asistencia sanitaria', 'Enfermedad o accidente.', 'Atención médica, hospitalaria y farmacéutica.'],
             ['Incapacidad temporal por enfermedad común o accidente no laboral', 'Baja médica.', '180 días cotizados en los últimos 5 años (no se exigen para el accidente no laboral). Días 1-3: nada; 4-20: 60 %; desde el 21: 75 % de la base reguladora. Del día 4 al 15 paga la empresa.'],
             ['Incapacidad temporal por accidente de trabajo o enfermedad profesional', 'Baja por un daño del trabajo.', 'Sin cotización previa. 75 % desde el día siguiente a la baja. Hasta 365 días, prorrogables 180.'],
-            ['Nacimiento y cuidado de menor', 'Nacimiento, adopción, guarda o acogimiento.', '100 % de la base reguladora. 20 semanas para cada progenitor (34 en familias monoparentales); las 6 primeras tras el parto, obligatorias.'],
+            ['Nacimiento y cuidado de menor', 'Nacimiento, adopción, guarda o acogimiento.', '100 % de la base reguladora. 20 semanas para cada progenitor en los nacimientos desde el 26 de noviembre de 2026 (34 en familias monoparentales); la semana nueva se puede pedir a partir del 1 de marzo de 2027. En los nacimientos anteriores, 19 semanas. Las 6 primeras tras el parto, obligatorias.'],
             ['Riesgo durante el embarazo o la lactancia', 'El puesto es peligroso (por ejemplo, exposición a citostáticos o radiaciones) y no se puede adaptar ni cambiar.', '100 % de la base reguladora.'],
             ['Incapacidad permanente', 'Secuelas tras la incapacidad temporal.', 'Parcial, total (para tu profesión), absoluta (para todo trabajo) y gran incapacidad.'],
             ['Jubilación', 'Por edad.', 'En 2026, 66 años y 10 meses, o 65 con 38 años y 3 meses cotizados; desde 2027, 67 años, o 65 con 38 años y 6 meses. Al menos 15 años cotizados.'],
@@ -285,7 +285,7 @@
                 { q: 'El alta en la Seguridad Social debe hacerse…', ops: ['Antes de empezar a trabajar', 'En 3 días', 'Al cobrar la primera nómina', 'Si el contrato dura más de un mes'], ok: 0, fb: 'Es previa.' },
                 { q: 'En una baja por enfermedad común, del día 4 al 15 paga…', ops: ['El INSS', 'La empresa', 'El SEPE', 'Nadie'], ok: 1, fb: 'Después, el INSS o la mutua.' },
                 { q: 'Con 800 días cotizados, ¿cuántos días de paro tienes?', ops: ['120', '180', '240', '300'], ok: 2, fb: 'De 720 a 899 días: 240.' },
-                { q: 'La prestación por nacimiento es de…', ops: ['16 semanas al 60 %', '20 semanas al 100 % para cada progenitor', '12 meses', '4 semanas'], ok: 1, fb: '34 en familias monoparentales.' }
+                { q: 'Para un bebé nacido desde el 26 de noviembre de 2026, la prestación por nacimiento es de…', ops: ['16 semanas al 60 %', '20 semanas al 100 % para cada progenitor', '12 meses', '4 semanas'], ok: 1, fb: '34 en familias monoparentales; la semana nueva se puede pedir a partir del 1 de marzo de 2027. Si nació antes, 19 semanas.' }
               ] }
             ] },
           { t: 'act', id: 'auto', h: 'Autoevaluación', ce: ['5.1', '5.2', '5.4'], modo: 'Individual · 5 min',
