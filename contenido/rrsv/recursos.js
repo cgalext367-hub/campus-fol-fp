@@ -627,5 +627,113 @@ CAMPUS.recursos.rrsv = [
   "autoria": {
    "aut": "P"
   }
+ },
+ {
+  "ud": 4,
+  "apartado": "presentacion",
+  "tipo": "presentacion",
+  "titulo": "El tacógrafo",
+  "detalle": "Presentación de la unidad",
+  "archivo": "recursos/rrsv/ud4-presentacion.pdf",
+  "claude": true,
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic); imágenes generadas con IA en Canva",
+   "lic": "consultar",
+   "terceros": "Las imágenes de la portada y del caso práctico se han generado con IA en Canva: tienen las condiciones de uso de Canva.",
+   "motivo": "Por ahora, este recurso no se publica con licencia Creative Commons.",
+   "resp": "Carmen Gálvez Extremera: dirección, selección y revisión, a partir de su programación didáctica",
+   "ia": "Sí: recurso elaborado con inteligencia artificial (Claude, de Anthropic)"
+  }
+ },
+ {
+  "ud": 5,
+  "apartado": "presentacion",
+  "tipo": "presentacion",
+  "titulo": "La vía y las rutas seguras",
+  "detalle": "Presentación de la unidad",
+  "archivo": "recursos/rrsv/ud5-presentacion.pdf",
+  "claude": true,
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic); imágenes generadas con IA en Canva",
+   "lic": "consultar",
+   "terceros": "Las imágenes de la portada y del caso práctico se han generado con IA en Canva: tienen las condiciones de uso de Canva.",
+   "motivo": "Por ahora, este recurso no se publica con licencia Creative Commons.",
+   "resp": "Carmen Gálvez Extremera: dirección, selección y revisión, a partir de su programación didáctica",
+   "ia": "Sí: recurso elaborado con inteligencia artificial (Claude, de Anthropic)"
+  }
+ },
+ {
+  "ud": 6,
+  "apartado": "presentacion",
+  "tipo": "presentacion",
+  "titulo": "Normativa y responsabilidades en el tráfico laboral",
+  "detalle": "Presentación de la unidad",
+  "archivo": "recursos/rrsv/ud6-presentacion.pdf",
+  "claude": true,
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic); imágenes generadas con IA en Canva",
+   "lic": "consultar",
+   "terceros": "Las imágenes de la portada y del caso práctico se han generado con IA en Canva: tienen las condiciones de uso de Canva.",
+   "motivo": "Por ahora, este recurso no se publica con licencia Creative Commons.",
+   "resp": "Carmen Gálvez Extremera: dirección, selección y revisión, a partir de su programación didáctica",
+   "ia": "Sí: recurso elaborado con inteligencia artificial (Claude, de Anthropic)"
+  }
+ },
+ {
+  "ud": 7,
+  "apartado": "presentacion",
+  "tipo": "presentacion",
+  "titulo": "Investigación de accidentes laborales de tráfico",
+  "detalle": "Presentación de la unidad",
+  "archivo": "recursos/rrsv/ud7-presentacion.pdf",
+  "claude": true,
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic); imágenes generadas con IA en Canva",
+   "lic": "consultar",
+   "terceros": "Las imágenes de la portada y del caso práctico se han generado con IA en Canva: tienen las condiciones de uso de Canva.",
+   "motivo": "Por ahora, este recurso no se publica con licencia Creative Commons.",
+   "resp": "Carmen Gálvez Extremera: dirección, selección y revisión, a partir de su programación didáctica",
+   "ia": "Sí: recurso elaborado con inteligencia artificial (Claude, de Anthropic)"
+  }
+ },
+ {
+  "ud": 8,
+  "apartado": "presentacion",
+  "tipo": "presentacion",
+  "titulo": "Reconstrucción de accidentes e informe pericial",
+  "detalle": "Presentación de la unidad",
+  "archivo": "recursos/rrsv/ud8-presentacion.pdf",
+  "claude": true,
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic); imágenes generadas con IA en Canva",
+   "lic": "consultar",
+   "terceros": "Las imágenes de la portada y del caso práctico se han generado con IA en Canva: tienen las condiciones de uso de Canva.",
+   "motivo": "Por ahora, este recurso no se publica con licencia Creative Commons.",
+   "resp": "Carmen Gálvez Extremera: dirección, selección y revisión, a partir de su programación didáctica",
+   "ia": "Sí: recurso elaborado con inteligencia artificial (Claude, de Anthropic)"
+  }
+ },
+ {
+  "ud": 9,
+  "apartado": "presentacion",
+  "tipo": "presentacion",
+  "titulo": "Gestión de la seguridad vial en la empresa",
+  "detalle": "Presentación de la unidad",
+  "archivo": "recursos/rrsv/ud9-presentacion.pdf",
+  "claude": true,
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic); imágenes generadas con IA en Canva",
+   "lic": "consultar",
+   "terceros": "Las imágenes de la portada y del caso práctico se han generado con IA en Canva: tienen las condiciones de uso de Canva.",
+   "motivo": "Por ahora, este recurso no se publica con licencia Creative Commons.",
+   "resp": "Carmen Gálvez Extremera: dirección, selección y revisión, a partir de su programación didáctica",
+   "ia": "Sí: recurso elaborado con inteligencia artificial (Claude, de Anthropic)"
+  }
  }
 ];

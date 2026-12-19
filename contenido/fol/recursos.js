@@ -174,5 +174,167 @@ CAMPUS.recursos.fol = [
    "resp": "Carmen Gálvez Extremera: dirección, selección y revisión, a partir de su programación didáctica",
    "ia": "Sí: recurso elaborado con inteligencia artificial (Claude, de Anthropic)"
   }
+ },
+ {
+  "ud": 1,
+  "apartado": "presentacion",
+  "tipo": "presentacion",
+  "titulo": "Itinerarios profesionales",
+  "detalle": "Presentación de la unidad",
+  "archivo": "recursos/fol/ud1-presentacion.pdf",
+  "claude": true,
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic); imágenes generadas con IA en Canva",
+   "lic": "consultar",
+   "terceros": "Las imágenes de la portada y del caso práctico se han generado con IA en Canva: tienen las condiciones de uso de Canva.",
+   "motivo": "Por ahora, este recurso no se publica con licencia Creative Commons.",
+   "resp": "Carmen Gálvez Extremera: dirección, selección y revisión, a partir de su programación didáctica",
+   "ia": "Sí: recurso elaborado con inteligencia artificial (Claude, de Anthropic)"
+  }
+ },
+ {
+  "ud": 2,
+  "apartado": "presentacion",
+  "tipo": "presentacion",
+  "titulo": "La relación laboral",
+  "detalle": "Presentación de la unidad",
+  "archivo": "recursos/fol/ud2-presentacion.pdf",
+  "claude": true,
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic); imágenes generadas con IA en Canva",
+   "lic": "consultar",
+   "terceros": "Las imágenes de la portada y del caso práctico se han generado con IA en Canva: tienen las condiciones de uso de Canva.",
+   "motivo": "Por ahora, este recurso no se publica con licencia Creative Commons.",
+   "resp": "Carmen Gálvez Extremera: dirección, selección y revisión, a partir de su programación didáctica",
+   "ia": "Sí: recurso elaborado con inteligencia artificial (Claude, de Anthropic)"
+  }
+ },
+ {
+  "ud": 3,
+  "apartado": "presentacion",
+  "tipo": "presentacion",
+  "titulo": "El contrato de trabajo",
+  "detalle": "Presentación de la unidad",
+  "archivo": "recursos/fol/ud3-presentacion.pdf",
+  "claude": true,
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic); imágenes generadas con IA en Canva",
+   "lic": "consultar",
+   "terceros": "Las imágenes de la portada y del caso práctico se han generado con IA en Canva: tienen las condiciones de uso de Canva.",
+   "motivo": "Por ahora, este recurso no se publica con licencia Creative Commons.",
+   "resp": "Carmen Gálvez Extremera: dirección, selección y revisión, a partir de su programación didáctica",
+   "ia": "Sí: recurso elaborado con inteligencia artificial (Claude, de Anthropic)"
+  }
+ },
+ {
+  "ud": 4,
+  "apartado": "presentacion",
+  "tipo": "presentacion",
+  "titulo": "El salario y la Seguridad Social",
+  "detalle": "Presentación de la unidad",
+  "archivo": "recursos/fol/ud4-presentacion.pdf",
+  "claude": true,
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic); imágenes generadas con IA en Canva",
+   "lic": "consultar",
+   "terceros": "Las imágenes de la portada y del caso práctico se han generado con IA en Canva: tienen las condiciones de uso de Canva.",
+   "motivo": "Por ahora, este recurso no se publica con licencia Creative Commons.",
+   "resp": "Carmen Gálvez Extremera: dirección, selección y revisión, a partir de su programación didáctica",
+   "ia": "Sí: recurso elaborado con inteligencia artificial (Claude, de Anthropic)"
+  }
+ },
+ {
+  "ud": 5,
+  "apartado": "presentacion",
+  "tipo": "presentacion",
+  "titulo": "Modificación, suspensión y extinción del contrato",
+  "detalle": "Presentación de la unidad",
+  "archivo": "recursos/fol/ud5-presentacion.pdf",
+  "claude": true,
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic); imágenes generadas con IA en Canva",
+   "lic": "consultar",
+   "terceros": "Las imágenes de la portada y del caso práctico se han generado con IA en Canva: tienen las condiciones de uso de Canva.",
+   "motivo": "Por ahora, este recurso no se publica con licencia Creative Commons.",
+   "resp": "Carmen Gálvez Extremera: dirección, selección y revisión, a partir de su programación didáctica",
+   "ia": "Sí: recurso elaborado con inteligencia artificial (Claude, de Anthropic)"
+  }
+ },
+ {
+  "ud": 6,
+  "apartado": "presentacion",
+  "tipo": "presentacion",
+  "titulo": "La representación de los trabajadores",
+  "detalle": "Presentación de la unidad",
+  "archivo": "recursos/fol/ud6-presentacion.pdf",
+  "claude": true,
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic); imágenes generadas con IA en Canva",
+   "lic": "consultar",
+   "terceros": "Las imágenes de la portada y del caso práctico se han generado con IA en Canva: tienen las condiciones de uso de Canva.",
+   "motivo": "Por ahora, este recurso no se publica con licencia Creative Commons.",
+   "resp": "Carmen Gálvez Extremera: dirección, selección y revisión, a partir de su programación didáctica",
+   "ia": "Sí: recurso elaborado con inteligencia artificial (Claude, de Anthropic)"
+  }
+ },
+ {
+  "ud": 7,
+  "apartado": "presentacion",
+  "tipo": "presentacion",
+  "titulo": "Seguridad y salud en el trabajo",
+  "detalle": "Presentación de la unidad",
+  "archivo": "recursos/fol/ud7-presentacion.pdf",
+  "claude": true,
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic); imágenes generadas con IA en Canva",
+   "lic": "consultar",
+   "terceros": "Las imágenes de la portada y del caso práctico se han generado con IA en Canva: tienen las condiciones de uso de Canva.",
+   "motivo": "Por ahora, este recurso no se publica con licencia Creative Commons.",
+   "resp": "Carmen Gálvez Extremera: dirección, selección y revisión, a partir de su programación didáctica",
+   "ia": "Sí: recurso elaborado con inteligencia artificial (Claude, de Anthropic)"
+  }
+ },
+ {
+  "ud": 8,
+  "apartado": "presentacion",
+  "tipo": "presentacion",
+  "titulo": "Prevención de riesgos laborales",
+  "detalle": "Presentación de la unidad",
+  "archivo": "recursos/fol/ud8-presentacion.pdf",
+  "claude": true,
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic); imágenes generadas con IA en Canva",
+   "lic": "consultar",
+   "terceros": "Las imágenes de la portada y del caso práctico se han generado con IA en Canva: tienen las condiciones de uso de Canva.",
+   "motivo": "Por ahora, este recurso no se publica con licencia Creative Commons.",
+   "resp": "Carmen Gálvez Extremera: dirección, selección y revisión, a partir de su programación didáctica",
+   "ia": "Sí: recurso elaborado con inteligencia artificial (Claude, de Anthropic)"
+  }
+ },
+ {
+  "ud": 9,
+  "apartado": "presentacion",
+  "tipo": "presentacion",
+  "titulo": "La organización de la prevención y actuación en caso de emergencia",
+  "detalle": "Presentación de la unidad",
+  "archivo": "recursos/fol/ud9-presentacion.pdf",
+  "claude": true,
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic); imágenes generadas con IA en Canva",
+   "lic": "consultar",
+   "terceros": "Las imágenes de la portada y del caso práctico se han generado con IA en Canva: tienen las condiciones de uso de Canva.",
+   "motivo": "Por ahora, este recurso no se publica con licencia Creative Commons.",
+   "resp": "Carmen Gálvez Extremera: dirección, selección y revisión, a partir de su programación didáctica",
+   "ia": "Sí: recurso elaborado con inteligencia artificial (Claude, de Anthropic)"
+  }
  }
 ];

@@ -431,5 +431,131 @@ CAMPUS.recursos.ipe2 = [
    "resp": "Carmen Gálvez Extremera: dirección, selección y revisión, a partir de su programación didáctica",
    "ia": "Sí: recurso elaborado con inteligencia artificial (Claude, de Anthropic)"
   }
+ },
+ {
+  "ud": 1,
+  "apartado": "presentacion",
+  "tipo": "presentacion",
+  "titulo": "La búsqueda de empleo",
+  "detalle": "Presentación de la unidad",
+  "archivo": "recursos/ipe2/ud1-presentacion.pdf",
+  "claude": true,
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic); imágenes generadas con IA en Canva",
+   "lic": "consultar",
+   "terceros": "Las imágenes de la portada y del caso práctico se han generado con IA en Canva: tienen las condiciones de uso de Canva.",
+   "motivo": "Por ahora, este recurso no se publica con licencia Creative Commons.",
+   "resp": "Carmen Gálvez Extremera: dirección, selección y revisión, a partir de su programación didáctica",
+   "ia": "Sí: recurso elaborado con inteligencia artificial (Claude, de Anthropic)"
+  }
+ },
+ {
+  "ud": 2,
+  "apartado": "presentacion",
+  "tipo": "presentacion",
+  "titulo": "Competencias personales y sociales",
+  "detalle": "Presentación de la unidad",
+  "archivo": "recursos/ipe2/ud2-presentacion.pdf",
+  "claude": true,
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic); imágenes generadas con IA en Canva",
+   "lic": "consultar",
+   "terceros": "Las imágenes de la portada y del caso práctico se han generado con IA en Canva: tienen las condiciones de uso de Canva.",
+   "motivo": "Por ahora, este recurso no se publica con licencia Creative Commons.",
+   "resp": "Carmen Gálvez Extremera: dirección, selección y revisión, a partir de su programación didáctica",
+   "ia": "Sí: recurso elaborado con inteligencia artificial (Claude, de Anthropic)"
+  }
+ },
+ {
+  "ud": 3,
+  "apartado": "presentacion",
+  "tipo": "presentacion",
+  "titulo": "El emprendimiento",
+  "detalle": "Presentación de la unidad",
+  "archivo": "recursos/ipe2/ud3-presentacion.pdf",
+  "claude": true,
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic); imágenes generadas con IA en Canva",
+   "lic": "consultar",
+   "terceros": "Las imágenes de la portada y del caso práctico se han generado con IA en Canva: tienen las condiciones de uso de Canva.",
+   "motivo": "Por ahora, este recurso no se publica con licencia Creative Commons.",
+   "resp": "Carmen Gálvez Extremera: dirección, selección y revisión, a partir de su programación didáctica",
+   "ia": "Sí: recurso elaborado con inteligencia artificial (Claude, de Anthropic)"
+  }
+ },
+ {
+  "ud": 6,
+  "apartado": "presentacion",
+  "tipo": "presentacion",
+  "titulo": "El marketing",
+  "detalle": "Presentación de la unidad",
+  "archivo": "recursos/ipe2/ud6-presentacion.pdf",
+  "claude": true,
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic); imágenes generadas con IA en Canva",
+   "lic": "consultar",
+   "terceros": "Las imágenes de la portada y del caso práctico se han generado con IA en Canva: tienen las condiciones de uso de Canva.",
+   "motivo": "Por ahora, este recurso no se publica con licencia Creative Commons.",
+   "resp": "Carmen Gálvez Extremera: dirección, selección y revisión, a partir de su programación didáctica",
+   "ia": "Sí: recurso elaborado con inteligencia artificial (Claude, de Anthropic)"
+  }
+ },
+ {
+  "ud": 7,
+  "apartado": "presentacion",
+  "tipo": "presentacion",
+  "titulo": "El proyecto social y sostenible",
+  "detalle": "Presentación de la unidad",
+  "archivo": "recursos/ipe2/ud7-presentacion.pdf",
+  "claude": true,
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic); imágenes generadas con IA en Canva",
+   "lic": "consultar",
+   "terceros": "Las imágenes de la portada y del caso práctico se han generado con IA en Canva: tienen las condiciones de uso de Canva.",
+   "motivo": "Por ahora, este recurso no se publica con licencia Creative Commons.",
+   "resp": "Carmen Gálvez Extremera: dirección, selección y revisión, a partir de su programación didáctica",
+   "ia": "Sí: recurso elaborado con inteligencia artificial (Claude, de Anthropic)"
+  }
+ },
+ {
+  "ud": 8,
+  "apartado": "presentacion",
+  "tipo": "presentacion",
+  "titulo": "Viabilidad económica y financiera",
+  "detalle": "Presentación de la unidad",
+  "archivo": "recursos/ipe2/ud8-presentacion.pdf",
+  "claude": true,
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic); imágenes generadas con IA en Canva",
+   "lic": "consultar",
+   "terceros": "Las imágenes de la portada y del caso práctico se han generado con IA en Canva: tienen las condiciones de uso de Canva.",
+   "motivo": "Por ahora, este recurso no se publica con licencia Creative Commons.",
+   "resp": "Carmen Gálvez Extremera: dirección, selección y revisión, a partir de su programación didáctica",
+   "ia": "Sí: recurso elaborado con inteligencia artificial (Claude, de Anthropic)"
+  }
+ },
+ {
+  "ud": 9,
+  "apartado": "presentacion",
+  "tipo": "presentacion",
+  "titulo": "Formas jurídicas e impuestos",
+  "detalle": "Presentación de la unidad",
+  "archivo": "recursos/ipe2/ud9-presentacion.pdf",
+  "claude": true,
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic); imágenes generadas con IA en Canva",
+   "lic": "consultar",
+   "terceros": "Las imágenes de la portada y del caso práctico se han generado con IA en Canva: tienen las condiciones de uso de Canva.",
+   "motivo": "Por ahora, este recurso no se publica con licencia Creative Commons.",
+   "resp": "Carmen Gálvez Extremera: dirección, selección y revisión, a partir de su programación didáctica",
+   "ia": "Sí: recurso elaborado con inteligencia artificial (Claude, de Anthropic)"
+  }
  }
 ];
