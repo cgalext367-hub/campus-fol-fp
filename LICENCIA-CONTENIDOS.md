@@ -86,7 +86,7 @@ La tabla se genera a partir del catálogo (`herramientas/recursos_def.py`, fuera
 
 <!-- tabla-recursos:inicio (la escribe herramientas/copiar_recursos.py) -->
 
-Recursos publicados: 151. CC BY 4.0: 19; Consultar condiciones: 126; Condiciones de Canva: 3; Condiciones de Educaplay: 3.
+Recursos publicados: 152. CC BY 4.0: 19; Consultar condiciones: 127; Condiciones de Canva: 3; Condiciones de Educaplay: 3.
 
 En «Observaciones» solo aparecen las piezas de terceros y los motivos propios de cada recurso. Los recursos generados con IA o pendientes de clasificar no llevan licencia general por su tipo de autoría.
 
@@ -113,6 +113,7 @@ En «Observaciones» solo aparecen las piezas de terceros y los motivos propios 
 | 1 | Tema interactivo: trabajar con salud | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | Consultar condiciones | Por ahora, este recurso no se publica con licencia Creative Commons. |
 | 2 | Tema interactivo: riesgos, daños y evaluación | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | Consultar condiciones | Por ahora, este recurso no se publica con licencia Creative Commons. |
 | 3 | Tema interactivo: gestionar la prevención y actuar en una emergencia | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | Consultar condiciones | Por ahora, este recurso no se publica con licencia Creative Commons. |
+| 3 | RCP: cada segundo cuenta | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic): guion, animación 3D programada, música y efectos; voces sintéticas de Microsoft (Edge TTS) | Consultar condiciones | Narración con voces sintéticas de Microsoft (Edge TTS). Tipografía Fredoka (SIL Open Font License). Por ahora, este recurso no se publica con licencia Creative Commons. |
 | 6 | Tema interactivo: tu nómina, tu finiquito y tu Seguridad Social | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | Consultar condiciones | Por ahora, este recurso no se publica con licencia Creative Commons. |
 | 7 | Tema interactivo: tu sector, tus salidas y tus competencias | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | Consultar condiciones | Por ahora, este recurso no se publica con licencia Creative Commons. |
 | 8 | Tema interactivo: conócete, cuida tu autoestima y traza tu plan | Creación de Carmen Gálvez Extremera con asistencia de IA | Claude (Anthropic) | Consultar condiciones | Por ahora, este recurso no se publica con licencia Creative Commons. |

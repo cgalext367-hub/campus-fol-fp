@@ -295,6 +295,25 @@ CAMPUS.recursos.ipe1 = [
   }
  },
  {
+  "ud": 3,
+  "apartado": "aprende",
+  "tipo": "video",
+  "titulo": "RCP: cada segundo cuenta",
+  "detalle": "Vídeo animado (4 min): soporte vital básico del adulto paso a paso, según las Guías ERC 2025",
+  "archivo": "recursos/ipe1/ud3-rcp-cada-segundo-cuenta.mp4",
+  "ce": "i",
+  "claude": true,
+  "autoria": {
+   "aut": "B",
+   "herr": "Claude (Anthropic): guion, animación 3D programada, música y efectos; voces sintéticas de Microsoft (Edge TTS)",
+   "lic": "consultar",
+   "terceros": "Narración con voces sintéticas de Microsoft (Edge TTS). Tipografía Fredoka (SIL Open Font License).",
+   "motivo": "Por ahora, este recurso no se publica con licencia Creative Commons.",
+   "resp": "Carmen Gálvez Extremera: dirección, selección y revisión, a partir de su programación didáctica",
+   "ia": "Sí: recurso elaborado con inteligencia artificial (Claude, de Anthropic)"
+  }
+ },
+ {
   "ud": 6,
   "apartado": "aprende",
   "tipo": "apuntes",
